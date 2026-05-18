@@ -6,6 +6,7 @@ namespace PhpMyAdmin\Tests;
 
 use PhpMyAdmin\Bookmark;
 use PhpMyAdmin\ConfigStorage\Features\BookmarkFeature;
+use PhpMyAdmin\ConfigStorage\RelationParameters;
 use PhpMyAdmin\Dbal\DatabaseName;
 use PhpMyAdmin\Dbal\TableName;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -38,8 +39,11 @@ class BookmarkTest extends AbstractTestCase
     {
         $this->dummyDbi->addResult(
             'SELECT * FROM `phpmyadmin`.`pma_bookmark` WHERE ( `user` = \'\' OR `user` = \'root\' )'
-                . ' AND dbase = \'sakila\' ORDER BY label ASC',
-            [['1', 'sakila', 'root', 'label', 'SELECT * FROM `actor` WHERE `actor_id` < 10;']],
+                . ' AND ( dbase = \'\' OR dbase = \'sakila\' ) ORDER BY label ASC',
+            [
+                ['1', 'sakila', 'root', 'sakila-only', 'SELECT * FROM `actor` WHERE `actor_id` < 10;'],
+                ['2', '', 'root', 'shared', 'SELECT 1;'],
+            ],
             ['id', 'dbase', 'user', 'label', 'query']
         );
         $actual = Bookmark::getList(
@@ -49,6 +53,7 @@ class BookmarkTest extends AbstractTestCase
             'sakila'
         );
         self::assertContainsOnlyInstancesOf(Bookmark::class, $actual);
+        self::assertCount(2, $actual);
         $this->assertAllSelectsConsumed();
     }
 
@@ -65,6 +70,27 @@ class BookmarkTest extends AbstractTestCase
             '1'
         ));
         $this->assertAllSelectsConsumed();
+    }
+
+    public function testGetBlankDatabaseBookmarkById(): void
+    {
+        $_SESSION['relation'] = [
+            $GLOBALS['server'] => RelationParameters::fromArray([
+                'db' => 'phpmyadmin',
+                'bookmarkwork' => true,
+                'bookmark' => 'pma_bookmark',
+            ])->toArray(),
+        ];
+        $this->dummyDbi->addResult(
+            'SELECT * FROM `phpmyadmin`.`pma_bookmark` WHERE `id` = \'2\''
+                . ' AND ( dbase = \'\' OR dbase = \'sakila\' ) AND (user = \'root\' OR user = \'\') LIMIT 1',
+            [['2', '', 'root', 'shared', 'SELECT 1;']],
+            ['id', 'dbase', 'user', 'label', 'query']
+        );
+
+        $bookmark = Bookmark::get($GLOBALS['dbi'], 'root', 'sakila', '2');
+        self::assertNotNull($bookmark);
+        self::assertSame('SELECT 1;', $bookmark->getQuery());
     }
 
     /**
