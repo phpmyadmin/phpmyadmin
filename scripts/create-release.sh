@@ -191,6 +191,8 @@ cleanup_composer_vendors() {
         vendor/phpmyadmin/shapefile/phpstan-baseline.neon \
         vendor/phpmyadmin/shapefile/phpstan.neon.dist \
         vendor/phpmyadmin/shapefile/codecov.yml \
+        vendor/slim/psr7/tests/ \
+        vendor/slim/psr7/phpunit.xml.dist \
         vendor/symfony/cache/Tests/ \
         vendor/symfony/expression-language/Tests/ \
         vendor/tecnickcom/tcpdf/examples/ \
@@ -242,6 +244,7 @@ cleanup_composer_vendors() {
         vendor/bacon/bacon-qr-code/test/ \
         vendor/brick/math/psalm-baseline.xml \
         vendor/brick/math/psalm.xml \
+        vendor/brick/math/CHANGELOG.md \
         vendor/williamdes/mariadb-mysql-kbs/schemas/ \
         vendor/williamdes/mariadb-mysql-kbs/dist/merged-raw.json \
         vendor/williamdes/mariadb-mysql-kbs/dist/merged-raw.md \
