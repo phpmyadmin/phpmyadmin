@@ -97,6 +97,11 @@ class ReplaceControllerTest extends AbstractTestCase
         $replaceController = $containerBuilder->get(ReplaceController::class);
         $this->dummyDbi->addSelectDb('my_db');
         $this->dummyDbi->addSelectDb('my_db');
+        $this->dummyDbi->addResult(
+            'SELECT `PRIVILEGE_TYPE` FROM `INFORMATION_SCHEMA`.`USER_PRIVILEGES`'
+            . " WHERE GRANTEE='''pma_test''@''localhost''' AND PRIVILEGE_TYPE='SELECT'",
+            [['SELECT']]
+        );
         $replaceController();
         $this->assertAllSelectsConsumed();
         self::assertStringContainsString(
