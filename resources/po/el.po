@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-22 00:26+0000\n"
+"POT-Creation-Date: 2026-11-29 00:26+0000\n"
 "PO-Revision-Date: 2026-01-03 06:36+0000\n"
 "Last-Translator: liviuconcioiu <liviu.concioiu@gmail.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/phpmyadmin/master/"
@@ -585,7 +585,7 @@ msgstr "Κόμβος ομάδας"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
 #: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
@@ -920,7 +920,7 @@ msgstr "Απενεργοποιημένη"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
 #: src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
@@ -956,8 +956,8 @@ msgstr "Ναι"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
@@ -1089,7 +1089,7 @@ msgstr "Ιστορικό"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "Επιλογές"
 
@@ -2801,7 +2801,7 @@ msgstr "σε χρήση"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "Εγγραφές"
 
@@ -3097,7 +3097,7 @@ msgstr "Μετατροπή σε Kana"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:414 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "Σφάλμα"
 
@@ -12127,7 +12127,7 @@ msgstr "Σύνθεση σύνδεσης διακομιστή"
 msgid "Missing data for %s"
 msgstr "Απολεσθέντα δεδομένα για %s"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "Εσφαλμένη τιμή!"
@@ -12397,6 +12397,10 @@ msgstr "Καρτέλες επιπέδου βάσης δεδομένων"
 msgid "Table-level tabs"
 msgstr "Καρτέλες επιπέδου πίνακα"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "Αδύνατος ο ορισμός σύνδεσης ρυθμισμένης σύνθεσης!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "Αδύνατη η αποθήκευση ρυθμίσεων"
@@ -12406,21 +12410,21 @@ msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr ""
 "Η βάση δεδομένων αποθήκευσης ρυθμίσεων του phpMyAdmin δεν ήταν προσβάσιμη."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "Αδύνατη η σύνδεση με τον διακομιστή βάσης δεδομένων!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "Μη έγκυρος τύπος επικύρωσης!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr ""
 "Άδειασμα ονόματος χρήστη ενώ χρησιμοποιείτε μέθοδο επικύρωσης [kbd]config[/"
 "kbd]!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
@@ -12428,20 +12432,20 @@ msgstr ""
 "Άδειασμα ονομασίας συνεδρίας σύνδεσης ενώ χρησιμοποιείτε μέθοδο επικύρωσης "
 "[kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr ""
 "Άδειασμα διεύθυνση URL σύνδεσης ενώ χρησιμοποιείτε μέθοδο επικύρωσης "
 "[kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr ""
 "Άδειασμα ελέγχου χρήστη του phpMyAdmin ενώ χρησιμοποιείτε phpMyAdmin "
 "configuration storage!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
@@ -12449,31 +12453,31 @@ msgstr ""
 "Άδειασμα ελέγχου κωδικού πρόσβασης του phpMyAdmin ενώ χρησιμοποιείτε την "
 "αποθήκευση ρυθμίσεων του phpMyAdmin!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "Εσφαλμένη τιμή:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "Εσφαλμένη διεύθυνση IP: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "Μη έγκυρος αριθμός θύρας!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "Δεν είναι θετικός αριθμός!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "Δεν είναι μη αρνητικός αριθμός!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -12615,7 +12619,7 @@ msgstr "Δεν έχετε τα δικαιώματα για να διαχειρι
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -12820,7 +12824,7 @@ msgstr ""
 "Έχετε αποσυνδεθεί από έναν διακομιστή, για να αποσυνθεθείτε πλήρως από το "
 "phpMyAdmin, πρέπει να αποσυνδεθείτε από όλους του διακομιστές."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -12829,14 +12833,14 @@ msgstr ""
 "Η αποθήκευση ρυθμίσεων του phpMyAdmin δεν έχει ρυθμιστεί πλήρως. Μερικά "
 "εκτεταμένα χαρακτηριστικά έχουν απενεργοποιηθεί. %sΜάθετε γιατί%s. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr ""
 "Ή εναλλακτικά μεταβείτε στην καρτέλα «Λειτουργίες» οποιασδήποτε βάσης "
 "δεδομένων για να το ορίσετε εκεί."
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
 "Your PHP parameter [a@https://www.php.net/manual/en/"
 "session.configuration.php#ini.session.gc-"
@@ -12850,7 +12854,7 @@ msgstr ""
 "ρυθμισμένη εγκυρότητα cookie στο phpMyAdmin. Εξαιτίας αυτού, η σύνδεσή σας "
 "ίσως λήξει νωρίτερα από ό,τι ρυθμίστηκε στο phpMyAdmin."
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12859,7 +12863,7 @@ msgstr ""
 "που ορίστηκε στο phpMyAdmin, για αυτό, η σύνδεσή σας θα λήξει συντομότερα "
 "από τη ρύθμιση του phpMyAdmin."
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12870,14 +12874,14 @@ msgstr ""
 "Θα πρέπει οπωσδήποτε να διορθώσετε αυτό το κενό ασφαλείας αλλάζοντας τον "
 "κωδικό πρόσβασης για τον controluser «pma»."
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
 "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12885,14 +12889,14 @@ msgid ""
 "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
@@ -12900,7 +12904,7 @@ msgid ""
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12913,7 +12917,7 @@ msgstr ""
 "του διακομιστή σας μπορεί να προσβηθεί από μη αδειοδοτημένους χρήστες που "
 "μπορούν να λάβουν τη ρύθμισή σας."
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12922,14 +12926,14 @@ msgstr ""
 "Το $cfg['TempDir'] (%s) δεν είναι προσβάσιμο. Το phpMyAdmin δεν μπορεί να "
 "βάλει στη λανθάνουσα μνήμη πρότυπα και θα είναι αργό εξαιτίας αυτού."
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
 "possible issues."
 msgstr ""
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12940,7 +12944,7 @@ msgstr ""
 "μπορεί να χωρίσει συμβολοσειρές σωστά και ίσως προκύψουν μη αναμενόμενα "
 "αποτελέσματα."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12949,7 +12953,7 @@ msgstr ""
 "Εξαιτίας αυτού ορισμένα χαρακτηριστικά όπως αναφορές σφαλμάτων ή έλεγχοι "
 "εκδόσης είναι απενεργοποιημένα."
 
-#: src/Controllers/Import/ImportController.php:169
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12958,27 +12962,27 @@ msgstr ""
 "Πιθανόν προσπαθήσατε να αποστείλετε πολύ μεγάλο αρχείο. Λεπτομέρειες στην "
 "%sτεκμηρίωση%s για τρόπους αντιμετώπισης αυτού του περιορισμού."
 
-#: src/Controllers/Import/ImportController.php:194
+#: src/Controllers/Import/ImportController.php:195
 #, fuzzy
 #| msgid "Incorrect form specified!"
 msgid "Incorrect format parameter"
 msgstr "Ορίστηκε λάθος φόρμα!"
 
-#: src/Controllers/Import/ImportController.php:257
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr ""
 
-#: src/Controllers/Import/ImportController.php:302
-#: src/Controllers/Import/ImportController.php:513
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "Εμφάνιση σελιδοδείκτη"
 
-#: src/Controllers/Import/ImportController.php:322
-#: src/Controllers/Import/ImportController.php:509
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "Η ετικέτα διεγράφη."
 
-#: src/Controllers/Import/ImportController.php:431
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12988,14 +12992,20 @@ msgstr ""
 "μέγεθος του αρχείου υπερβαίνει το μέγιστο επιτρεπτό μέγεθος από τη ρύθμιση "
 "της ΡΗΡ. Δείτε τις [doc@faq1-16]ΣΑΕ 1.16[/doc]."
 
-#: src/Controllers/Import/ImportController.php:521
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "Αύτος ο διακομιστής MySQL δεν υποστηρίζει τη μηχανή αποθήκευσης %s."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "Η εισαγωγή ολοκληρώθηκε επιτυχώς, %d ερώτημα εκτελέστηκε."
 msgstr[1] "Η εισαγωγή ολοκληρώθηκε επιτυχώς, %d ερωτήματα εκτελέστηκαν."
 
-#: src/Controllers/Import/ImportController.php:558
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -13004,7 +13014,7 @@ msgstr ""
 "Το χρονικό όριο του κώδικα εξαντλήθηκε, οπότε αν θέλετε να τελειώσετε την "
 "εισαγωγή, %sεπανυποβάλτε το ίδιο αρχείο%s και η εισαγωγή θα συνεχίσει."
 
-#: src/Controllers/Import/ImportController.php:568
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -13013,12 +13023,12 @@ msgstr ""
 "σημαίνει ότι το phpMyAdmin δεν θα μπορέσει να τελειώσει την εισαγωγή εκτός "
 "και αν αυξήσετε τα χρονικά όρια της php."
 
-#: src/Controllers/Import/ImportController.php:639
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "Οι εντολές «DROP DATABASE» έχουν απενεργοποιηθεί."
 
-#: src/Controllers/Import/ImportController.php:702 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[συνέβει ROLLBACK.]"
 
@@ -15138,11 +15148,11 @@ msgstr "Επικολλήστε το στο config.inc.php"
 msgid "Could not import configuration"
 msgstr "Αδύνατη η εισαγωγή ρυθμίσεων"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "Η πιστοποίηση δύο-παραγόντων έχει αφαιρεθεί."
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "Η πιστοποίηση δύο-παραγόντων έχει ρυθμιστεί."
 
@@ -16089,7 +16099,7 @@ msgid "There is an issue with your request."
 msgstr "Υπάρχουν κάποιο θέμα με το αίτημα σας."
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
+#: src/Database/Routines.php:997 src/Import/Import.php:138
 #: src/InsertEdit.php:165 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr ""
@@ -16228,7 +16238,7 @@ msgstr "Δεν έχετε αρκετά δικαιώματα να είσαστε 
 msgid "View name can not be empty!"
 msgstr "Όνομα προβολής δεν μπορεί να είναι άδειο!"
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "Η επέκταση %s λείπει. Δείτε τις ρυθμίσεις της PHP."
@@ -16432,11 +16442,7 @@ msgstr ""
 "το phpMyAdmin χρησιμοποιεί την προεπιλεγμένη ζώνη ώρας του διακομιστή της "
 "βάσης δεδομένων."
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "Αδύνατος ο ορισμός σύνδεσης ρυθμισμένης σύνθεσης!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -16474,6 +16480,11 @@ msgstr "%d συνολικά"
 #: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "Δεν βρέθηκε η σύνδεση!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -17108,7 +17119,13 @@ msgstr "Εισάγετε όχι περισσότερους από {0} χαρακ
 msgid "The trigger name cannot end with a space character."
 msgstr "Οι λέξεις χωρίζονται από τον χαρακτήρα διαστήματος (« »)."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "This type of clause is not valid in Multi-table queries."
+msgid "The file is not valid in the character set %s."
+msgstr "Αυτός ο τύπος ρύτρας δεν είναι έγκυρος σε ερωτήματα πολλαπλών πινάκων."
+
+#: src/Import/Import.php:957
 #, fuzzy
 #| msgid ""
 #| "Only INSERT, UPDATE, DELETE and REPLACE SQL queries containing "
@@ -17120,50 +17137,50 @@ msgstr ""
 "Μόνο ερωτήματα SQL INSERT, UPDATE, DELETE και REPLACE που περιέχουν πίνακες "
 "με μηχανή συναλλαγής μπορούν να επανέλθουν."
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "Μετάβαση στον πίνακα: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "Δομή του %s"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "Επεξεργασία ρυθμίσεων για %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "Μετάβαση στην προβολή: %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr "Οι ακόλουθες δομές δημιουργήθηκαν ή αλλάχτηκαν. Εδώ μπορείτε να:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "Προβολή των περιεχομένων δομής πατώντας στο όνομά της."
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr "Αλλάξτε τις ρυθμίσεις πατώντας τον αντίστοιχο σύνδεσμο «Επιλογές»."
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "Επεξεργαστείτε τη δομή πατώντας τον σύνδεσμο «Δομή»."
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "Μετάβαση στη βάση δεδομένων: %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -17746,7 +17763,7 @@ msgstr "Αδύνατη η εύρεση του κώδικα πιστοποίησ�
 msgid "Invalid authentication method set in configuration:"
 msgstr "Ορίστηκε εσφαλμένη μέθοδος πιστοποίησης στη ρύθμιση:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr ""
 "Ενεργοποιήσατε την πιστοποίηση δύο παραγόντων, παρακαλώ επιβεβαιώστε τη "
@@ -20682,10 +20699,6 @@ msgstr "Δεν βρέθηκαν αρχεία στο συμπιεσμένο αρ�
 
 #~ msgid "A \"RETURNS\" keyword was expected."
 #~ msgstr "Αναμενόταν μια λέξη-κλειδί «RETURNS»."
-
-#~ msgid "This type of clause is not valid in Multi-table queries."
-#~ msgstr ""
-#~ "Αυτός ο τύπος ρύτρας δεν είναι έγκυρος σε ερωτήματα πολλαπλών πινάκων."
 
 #~ msgid "error #1"
 #~ msgstr "σφάλμα #1"

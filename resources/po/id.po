@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-22 00:26+0000\n"
+"POT-Creation-Date: 2026-11-29 00:26+0000\n"
 "PO-Revision-Date: 2026-10-28 00:51+0000\n"
 "Last-Translator: Zahid Rizky Fakhri "
 "<zahidrf@users.noreply.hosted.weblate.org>\n"
@@ -584,7 +584,7 @@ msgstr "Grup simpul"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
 #: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
@@ -920,7 +920,7 @@ msgstr "Tidak aktif"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
 #: src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
@@ -956,8 +956,8 @@ msgstr "Ya"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
@@ -1089,7 +1089,7 @@ msgstr "Riwayat"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "Opsi"
 
@@ -2790,7 +2790,7 @@ msgstr "sedang digunakan"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "Baris"
 
@@ -3083,7 +3083,7 @@ msgstr "Mengonversi ke Kana"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:414 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "Galat"
 
@@ -11697,7 +11697,7 @@ msgstr "Penyortiran koneksi server"
 msgid "Missing data for %s"
 msgstr "Data hilang untuk %s"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "Nilai yang salah!"
@@ -11965,6 +11965,10 @@ msgstr "Tab tingkat basis data"
 msgid "Table-level tabs"
 msgstr "Tab tingkat tabel"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "Gagal untuk menyetel pemeriksaan koneksi yang telah terkonfigurasi!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "Konfigurasi tidak dapat disimpan"
@@ -11973,21 +11977,21 @@ msgstr "Konfigurasi tidak dapat disimpan"
 msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr "Basis data penyimpanan konfigurasi phpMyAdmin tidak dapat diakses."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "Tidak dapat terhubung ke server sumber data!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "Jenis autentikasi yang tidak benar!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr ""
 "Kosongkan nama pengguna sewaktu menggunakan metode autentikasi [kbd]config[/"
 "kbd]!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
@@ -11995,20 +11999,20 @@ msgstr ""
 "Kosongkan nama sesi signon sewaktu menggunakan metode autentikasi "
 "[kbd]signon[/kbd] !"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr ""
 "Kosongkan URL signon sewaktu menggunakan metode autentikasi [kbd]signon[/"
 "kbd]!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr ""
 "Kosongkan pengendali pengguna phpMyAdmin sewaktu menggunakan gudang "
 "konfigurasi phpMyAdmin!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
@@ -12016,31 +12020,31 @@ msgstr ""
 "Kosongkan kata sandi pengguna pengendali phpMyAdmin sewaktu menggunakan "
 "phpMyAdmin configuration storage!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "Nilai yang salah:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "Alamat IP tidak tepat: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "Bukan angka port yang sah!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "Bukan angka positif!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "Bukan angka non-negatif!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -12174,7 +12178,7 @@ msgstr "Anda tidak memiliki hak istimewa untuk mengelola pengguna!"
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -12379,7 +12383,7 @@ msgstr ""
 "Anda keluar dari satu server, untuk keluar sepenuhnya dari phpMyAdmin, Anda "
 "perlu keluar dari semua server."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -12388,14 +12392,14 @@ msgstr ""
 "Penyimpanan konfigurasi phpMyAdmin belum ditata secara lengkap, beberapa "
 "fitur untuk sementara dimatikan. %sCari tahu mengapa%s. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr ""
 "Sebagai alternatif pergilah ke tab 'Operations' dari database lain untuk "
 "mengaturnya."
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
 "Your PHP parameter [a@https://www.php.net/manual/en/"
 "session.configuration.php#ini.session.gc-"
@@ -12409,7 +12413,7 @@ msgstr ""
 "validitas cookie di phpMyAdmin, oleh karena itu login Anda mungkin "
 "kedaluwarsa lebih cepat daripada yang dikonfigurasi dalam phpMyAdmin."
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12418,7 +12422,7 @@ msgstr ""
 "phpMyAdmin, karenanya, login Anda lebih cepat kedaluwarsa daripada yang "
 "dikonfigurasi dalam phpMyAdmin."
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12429,7 +12433,7 @@ msgstr ""
 "kelemahan keamanan ini dengan mengubah kata sandi untuk pengguna kontrol "
 "'pma'."
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
@@ -12439,7 +12443,7 @@ msgstr ""
 "sementara dibuat secara otomatis untuk Anda. Silakan lihat dokumentasi "
 "[doc@cfg_blowfish_secret][/doc]."
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12450,7 +12454,7 @@ msgstr ""
 "diperlukan. Panjangnya seharusnya hanya %d byte. Silakan lihat dokumentasi "
 "[doc@cfg_blowfish_secret][/doc]."
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 #, fuzzy
 #| msgid ""
 #| "The configuration file needs a valid key for query encryption. A "
@@ -12465,7 +12469,7 @@ msgstr ""
 "sementara telah dihasilkan secara otomatis untuk Anda. Silakan lihat "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentasi[/doc]."
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
 #| msgid ""
 #| "The query encryption key in the configuration file is longer than "
@@ -12480,7 +12484,7 @@ msgstr ""
 "diperlukan. Seharusnya hanya sepanjang %d byte. Silakan lihat "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentasi[/doc]."
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12492,7 +12496,7 @@ msgstr ""
 "phpMyAdmin dikonfigurasi. Jika tidak, keamanan server Anda bisa dirusak oleh "
 "orang yang tidak berhak yang mengunduh konfigurasi Anda."
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12501,7 +12505,7 @@ msgstr ""
 "$cfg['TempDir'] (%s) tidak dapat diakses. phpMyAdmin tidak bisa meng-cache "
 "templat-templat dan akan lambat karena ini."
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
@@ -12511,7 +12515,7 @@ msgstr ""
 "tidak berfungsi dengan baik. Silakan merujuk ke [doc@faq1-46]dokumentasi[/"
 "doc] untuk kemungkinan masalah."
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12522,7 +12526,7 @@ msgstr ""
 "baris-baris dengan benar. Hal ini mampu mengakibatkan hasil yang tidak "
 "diinginkan."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12531,7 +12535,7 @@ msgstr ""
 "Sehingga menyebabkan beberapa fitur seperti laporan kesalahan atau "
 "pengecekan versi tidak aktif."
 
-#: src/Controllers/Import/ImportController.php:169
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12540,25 +12544,25 @@ msgstr ""
 "Anda mungkin mencoba mengunggah berkas yang terlalu besar. Silakan lihat "
 "%sdokumentasi%s untuk mendapatkan solusi tentang batasan ini."
 
-#: src/Controllers/Import/ImportController.php:194
+#: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
 msgstr "Parameter format salah"
 
-#: src/Controllers/Import/ImportController.php:257
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr "Maaf terjadi galat yang tidak terduga!"
 
-#: src/Controllers/Import/ImportController.php:302
-#: src/Controllers/Import/ImportController.php:513
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "Menampilkan markah"
 
-#: src/Controllers/Import/ImportController.php:322
-#: src/Controllers/Import/ImportController.php:509
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "Markah telah dihapus."
 
-#: src/Controllers/Import/ImportController.php:431
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12568,13 +12572,19 @@ msgstr ""
 "nama berkas yang diberikan, atau ukuran berkas melebihi ukuran maksimum yang "
 "diizinkan oleh konfigurasi PHP Anda. Lihat [doc@faq1-16]FAQ 1.16[/doc]."
 
-#: src/Controllers/Import/ImportController.php:521
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "Server MySQL ini tidak mendukung mesin penyimpanan %s."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "Impor telah selesai, %d kueri dilakukan."
 
-#: src/Controllers/Import/ImportController.php:558
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12583,7 +12593,7 @@ msgstr ""
 "Masa waktu skrip telah habis, jika Anda ingin menyelesaikan mengimpor, "
 "%skirim kembali berkas yang sama%s dan impor akan berlanjut."
 
-#: src/Controllers/Import/ImportController.php:568
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12592,12 +12602,12 @@ msgstr ""
 "phpMyAdmin tidak bisa menyelesaikan proses impor kecuali Anda menambah batas "
 "waktu eksekusi php."
 
-#: src/Controllers/Import/ImportController.php:639
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "Perintah \"DROP DATABASE\" dinonaktifkan."
 
-#: src/Controllers/Import/ImportController.php:702 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[Terjadi ROLLBACK.]"
 
@@ -14575,11 +14585,11 @@ msgstr "Pastel di config.inc.php anda"
 msgid "Could not import configuration"
 msgstr "Tidak dapat mengimpor konfigurasi"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "Autentikasi dua faktor telah dihapus."
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "Autentikasi dua faktor telah dikonfigurasi."
 
@@ -15467,7 +15477,7 @@ msgid "There is an issue with your request."
 msgstr "Ada masalah dengan permintaan Anda."
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
+#: src/Database/Routines.php:997 src/Import/Import.php:138
 #: src/InsertEdit.php:165 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL memberikan hasil kosong (atau nol baris)."
@@ -15592,7 +15602,7 @@ msgstr "Hak Akses Anda untuk melanjut tidak cukup!"
 msgid "View name can not be empty!"
 msgstr "Nama tampilan tidak boleh kosong!"
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "Ekstensi %s tidak ditemukan. Harap periksa konfigurasi PHP Anda."
@@ -15785,11 +15795,7 @@ msgstr ""
 "['SessionTimeZone'][/em]. phpMyAdmin saat ini menggunakan zona waktu default "
 "server basis data."
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "Gagal untuk menyetel pemeriksaan koneksi yang telah terkonfigurasi!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -15825,6 +15831,11 @@ msgstr "Jumlah total %s"
 #: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "Tautan tidak ditemukan!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16425,7 +16436,12 @@ msgstr "Nama pemicu tidak boleh lebih panjang dari %d karakter."
 msgid "The trigger name cannot end with a space character."
 msgstr "Nama pemicu tidak dapat diakhiri dengan karakter spasi."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+msgid "The file is not valid in the character set %s."
+msgstr "Jenis klausa sebelumnya diurai."
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -16433,50 +16449,50 @@ msgstr ""
 "Hanya kueri SQL INSERT, UPDATE, DELETE, REPLACE dan SET (tanpa opsi seperti "
 "GLOBAL) yang memuat tabel mesin transaksi yang dapat dibatalkan."
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "Menuju ke tabel: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "Struktur %s"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "Edit pengaturan %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "Menuju ke view: %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr "Struktur berikut telah dibuat atau diubah. Di sini Anda dapat:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "Lihat isi suatu struktur dengan mengklik namanya."
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr "Ubah pengaturan apa pun dengan mengklik tautan \"Opsi\" yang sesuai."
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "Edit struktur dengan mengikuti link \"Struktur\"."
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "Menuju ke database : %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -17054,7 +17070,7 @@ msgstr "Tidak dapat menemukan skrip autentikasi masuk: %s"
 msgid "Invalid authentication method set in configuration:"
 msgstr "Metode autentikasi dalam konfigurasi tidak sah:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr ""
 "Anda mengaktifkan otentikasi 2 langkah, silahkan konfirmasi login anda."
@@ -19966,10 +19982,6 @@ msgstr "Tidak ada berkas ditemukan dalam arsip ZIP!"
 #, fuzzy
 #~ msgid "A \"RETURNS\" keyword was expected."
 #~ msgstr "kunci \"RETURN\" yang Belum Diakui."
-
-#, fuzzy
-#~ msgid "This type of clause is not valid in Multi-table queries."
-#~ msgstr "Jenis klausa sebelumnya diurai."
 
 #, fuzzy
 #~ msgid "error #1"

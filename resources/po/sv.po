@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-22 00:26+0000\n"
+"POT-Creation-Date: 2026-11-29 00:26+0000\n"
 "PO-Revision-Date: 2026-11-24 14:51+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -584,7 +584,7 @@ msgstr "Nodgrupp"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
 #: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
@@ -919,7 +919,7 @@ msgstr "Inaktiverad"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
 #: src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
@@ -955,8 +955,8 @@ msgstr "Ja"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
@@ -1088,7 +1088,7 @@ msgstr "Historik"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "Alternativ"
 
@@ -2789,7 +2789,7 @@ msgstr "används"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "Rader"
 
@@ -3080,7 +3080,7 @@ msgstr "Konvertera till Kana"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:414 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "Fel"
 
@@ -11624,7 +11624,7 @@ msgstr "Serveranslutning kollationering"
 msgid "Missing data for %s"
 msgstr "Saknar data för %s"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "Felaktigt värde!"
@@ -11887,6 +11887,10 @@ msgstr "Flikar på databasnivå"
 msgid "Table-level tabs"
 msgstr "Flikar på tabellnivå"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "Kunde inte applicera den konfigurerade sorteringsanslutningen!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "Kunde inte spara konfigurationen"
@@ -11896,19 +11900,19 @@ msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr ""
 "Det gick inte att komma åt phpMyAdmins databas för konfigurationslagring."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "Kunde inte ansluta till databasservern!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "Ogiltig autentiseringstyp!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr "Tomt användarnamn vid användning av [kbd]config[/kbd]-autentisering!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
@@ -11916,18 +11920,18 @@ msgstr ""
 "Tomt sessionsnamn för signon vid användning av [kbd]signon[/kbd]-"
 "autentisering!"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr "Tom URL för signon vid användning av [kbd]signon[/kbd]-autentisering!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr ""
 "Tom phpMyAdmin-kontrollanvändare vid användning av konfigurationslagring för "
 "phpMyAdmin!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
@@ -11935,31 +11939,31 @@ msgstr ""
 "Tomt lösenord för phpMyAdmin-kontrollanvändare vid användning av "
 "konfigurationslagring för phpMyAdmin!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "Felaktigt värde:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "Felaktig IP-adress: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "Inte ett giltigt portnummer!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "Inte ett positivt tal!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "Inte ett icke-negativt tal!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -12096,7 +12100,7 @@ msgstr "Du har inte behörighet att administrera användare!"
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -12295,7 +12299,7 @@ msgstr ""
 "Du blev utloggad från en av servrarna, för att logga ut fullständigt from "
 "phpMyAdmin så måste du logga ut från alla servrar."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -12304,14 +12308,14 @@ msgstr ""
 "phpMyAdmin-konfigurationen är inte fullständigt konfigurerad, vissa utökade "
 "funktioner har inaktiverats. För att ta reda på varför klicka %shär%s. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr ""
 "Eller alternativt gå till \"Drift\" fliken i någon databas till sätta den "
 "upp där."
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
 "Your PHP parameter [a@https://www.php.net/manual/en/"
 "session.configuration.php#ini.session.gc-"
@@ -12325,7 +12329,7 @@ msgstr ""
 "konfigurerad i phpMyAdmin. På grund av detta kommer din inloggning upphöra "
 "tidigare än vad som är konfigurerat i phpMyAdmin."
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12334,7 +12338,7 @@ msgstr ""
 "phpMyAdmin, på grund av detta kommer dina inloggningsuppgifter upphöra att "
 "gälla tidigare än konfigurerats i phpMyAdmin."
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12344,7 +12348,7 @@ msgstr ""
 "(controlpass) och är öppen för intrång. Du bör åtgärda denna säkerhetsbrist "
 "genom att ändra lösenordet för kontrollanvändaren ”pma”."
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
@@ -12354,7 +12358,7 @@ msgstr ""
 "tillfällig nyckel skapades automatiskt åt dig. Se "
 "[doc@cfg_blowfish_secret]dokumentationen[/doc]."
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12365,7 +12369,7 @@ msgstr ""
 "bör bara vara %d byte lång. Se [doc@cfg_blowfish_secret]dokumentationen[/"
 "doc]."
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 #, fuzzy
 #| msgid ""
 #| "The configuration file needs a valid key for query encryption. A "
@@ -12380,7 +12384,7 @@ msgstr ""
 "tillfällig nyckel skapades automatiskt åt dig. Se "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentationen[/doc]."
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
 #| msgid ""
 #| "The query encryption key in the configuration file is longer than "
@@ -12395,7 +12399,7 @@ msgstr ""
 "bör bara vara %d byte lång. Se "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentationen[/doc]."
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12407,7 +12411,7 @@ msgstr ""
 "den när phpMyAdmin har konfigurerats. I annat fall kan din servers säkerhet "
 "hotas av obehöriga som laddar ner din konfiguration."
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12416,7 +12420,7 @@ msgstr ""
 "$cfg['TempDir'] (%s) är inte åtkomlig. phpMyAdmin kan inte mellanlagra "
 "mallar och kommer därför att vara långsamt."
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
@@ -12425,7 +12429,7 @@ msgstr ""
 "Variabeln [code]HTTP_HOST[/code] saknas, vilket kan göra att phpMyAdmin inte "
 "fungerar korrekt. Se [doc@faq1-46]dokumentationen[/doc] om möjliga problem."
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12435,7 +12439,7 @@ msgstr ""
 "flerbitars teckenuppsättning. phpMyAdmin kan inte dela upp strängar korrekt "
 "utan tillägget mbstring, vilket kan resultera i oväntade resultat."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12444,7 +12448,7 @@ msgstr ""
 "av detta är vissa funktioner, som felrapportering och versionskontroll, "
 "avstängda."
 
-#: src/Controllers/Import/ImportController.php:169
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12453,25 +12457,25 @@ msgstr ""
 "Du försökte ladda upp en fil som är för stor. Se %sdocumentation%s för att "
 "gå runt denna begränsning."
 
-#: src/Controllers/Import/ImportController.php:194
+#: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
 msgstr "Felaktig formatparameter"
 
-#: src/Controllers/Import/ImportController.php:257
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr "Ett oväntat fel inträffade."
 
-#: src/Controllers/Import/ImportController.php:302
-#: src/Controllers/Import/ImportController.php:513
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "Visar bokmärke"
 
-#: src/Controllers/Import/ImportController.php:322
-#: src/Controllers/Import/ImportController.php:509
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "Bokmärket har tagits bort."
 
-#: src/Controllers/Import/ImportController.php:431
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12481,14 +12485,20 @@ msgstr ""
 "översteg filens storlek den maximalt tillåtna storleken i din PHP-"
 "konfiguration. Se [doc@faq1-16]FAQ 1.16[/doc]."
 
-#: src/Controllers/Import/ImportController.php:521
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "Denna MySQL-server stödjer inte lagringsmotorn %s."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "Importen har slutförts korrekt, %d förfrågan genomförd."
 msgstr[1] "Importen har slutförts korrekt, %d förfrågningar genomförda."
 
-#: src/Controllers/Import/ImportController.php:558
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12497,7 +12507,7 @@ msgstr ""
 "Timeout för skript passerade, om du vill avsluta import, vänligen %sresubmit "
 "samma fil%s och import kommer att återupptas."
 
-#: src/Controllers/Import/ImportController.php:568
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12506,12 +12516,12 @@ msgstr ""
 "att phpMyAdmin inte kan slutföra denna import såvida du inte ökar PHP:s "
 "tidsbegränsningar."
 
-#: src/Controllers/Import/ImportController.php:639
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\"-satser är inaktiverade."
 
-#: src/Controllers/Import/ImportController.php:702 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[ÅTERTOG tidigare version]"
 
@@ -14489,11 +14499,11 @@ msgstr "Klistra in den i din config.inc.php"
 msgid "Could not import configuration"
 msgstr "Kan inte importera konfiguration"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "Tvåfaktorsautentisering har tagits bort."
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "Tvåfaktorsautentisering har konfigurerats."
 
@@ -15377,7 +15387,7 @@ msgid "There is an issue with your request."
 msgstr "Det är ett problem med din begäran."
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
+#: src/Database/Routines.php:997 src/Import/Import.php:138
 #: src/InsertEdit.php:165 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL returnerade ett tomt resultat (dvs inga rader)."
@@ -15502,7 +15512,7 @@ msgstr "Du har inte tillräcklig behörighet för att vara här nu!"
 msgid "View name can not be empty!"
 msgstr "Vynamnet får inte vara tomt."
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "Tillägget %s saknas. Vänligen kontrollera din PHP-konfiguration."
@@ -15699,11 +15709,7 @@ msgstr ""
 "konfigurationsinställningen för [em]$cfg['Servers'][%3$d]['SessionTimeZone']"
 "[/em]. phpMyAdmin använder för närvarande databasserverns standardtidszon."
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "Kunde inte applicera den konfigurerade sorteringsanslutningen!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -15739,6 +15745,11 @@ msgstr "%s totalt"
 #: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "Länken hittades inte!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16333,7 +16344,13 @@ msgstr "Triggernamnet får inte vara längre än %d tecken."
 msgid "The trigger name cannot end with a space character."
 msgstr "Triggernamnet får inte sluta med ett blanksteg."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "The table name cannot end with a space character."
+msgid "The file is not valid in the character set %s."
+msgstr "Tabellnamnet får inte sluta med ett blanksteg."
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -16342,52 +16359,52 @@ msgstr ""
 "alternativ som GLOBAL) som innehåller tabeller med transaktionsmotor kan "
 "återställas."
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "Gå till tabell: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "Struktur för %s"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "Redigera inställningar för %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "Gå till vy: %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr "Följande strukturer har antingen skapats eller ändrats. Du kan:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "Visa en strukturs innehåll genom att klicka på namnet."
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr ""
 "Ändra någon av dess inställningar genom att klicka på motsvarande "
 "\"Alternativ\"-länk."
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "Redigera strukturen genom att följa länken \"Struktur\"."
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "Gå till databas: %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -16956,7 +16973,7 @@ msgstr "Det går inte att hitta skriptet för signon-autentisering: %s"
 msgid "Invalid authentication method set in configuration:"
 msgstr "Ogiltig metod för verifiering angiven i konfiguration:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr "Du har aktiverat tvåfaktorsautentisering. Bekräfta inloggningen."
 

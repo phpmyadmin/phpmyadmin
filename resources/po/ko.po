@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-22 00:26+0000\n"
+"POT-Creation-Date: 2026-11-29 00:26+0000\n"
 "PO-Revision-Date: 2026-10-26 07:34+0000\n"
 "Last-Translator: kim8ccf3a4116ec4691 "
 "<kim8ccf3a4116ec4691@users.noreply.hosted.weblate.org>\n"
@@ -584,7 +584,7 @@ msgstr "노드 그룹"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
 #: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
@@ -913,7 +913,7 @@ msgstr "사용불가"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
 #: src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
@@ -949,8 +949,8 @@ msgstr "예"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
@@ -1082,7 +1082,7 @@ msgstr "최근 기록"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "옵션"
 
@@ -2775,7 +2775,7 @@ msgstr "사용중"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "행"
 
@@ -3065,7 +3065,7 @@ msgstr "전각 가나로 변환"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:414 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "오류"
 
@@ -11468,7 +11468,7 @@ msgstr "서버 연결의 문자정렬순서"
 msgid "Missing data for %s"
 msgstr "%s 데이터 누락"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "잘못된 값!"
@@ -11722,6 +11722,10 @@ msgstr "데이터베이스 단위 탭"
 msgid "Table-level tabs"
 msgstr "테이블 단위 탭"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "문자정렬순서 연결을 설정하는데 실패했습니다!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "설정을 저장할 수 없습니다"
@@ -11730,36 +11734,36 @@ msgstr "설정을 저장할 수 없습니다"
 msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr "phpMyAdmin 설정 저장소 데이터베이스에 접근할 수 없습니다."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "데이터베이스 서버에 접속할 수 없습니다!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "잘못된 인증 방식!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr "[kbd]config[/kbd] 권한 기능을 사용하지만 사용자명이 빈 값입니다!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
 msgstr ""
 "[kbd]signon[/kbd] 권한 기능을 사용하지만 signon 세션 이름이 빈 값입니다!"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr "[kbd]signon[/kbd] 권한 기능을 사용하지만 signon URL 값이 빈 값입니다!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr ""
 "phpMyAdmin 설정 저장공간을 사용하는 동안 phpMyAdmin 관리 사용자를 비웁니다!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
@@ -11767,31 +11771,31 @@ msgstr ""
 "phpMyAdmin 설정 저장공간을 사용하는 동안 phpMyAdmin 관리 사용자 비밀번호를 비"
 "웁니다!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "부정확한 값:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "잘못된 IP 주소: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "유효한 포트번호가 아닙니다!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "양수가 아닙니다!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "0 또는 양수가 아닙니다!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -11929,7 +11933,7 @@ msgstr "사용자를 관리할 권한이 없습니다!"
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -12125,7 +12129,7 @@ msgstr ""
 "한 서버에서만 로그아웃 되었습니다. phpMyAdmin에서 완전히 로그아웃 하시려면 모"
 "든 서버에서 로그아웃 하셔야 합니다."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -12134,12 +12138,12 @@ msgstr ""
 "phpMyAdmin 설정 스토리지가 완전히 설정되지 않아, 일부 확장 기능들이 비활성화 "
 "된 상태입니다. 원인을 확인하려면 %s여기%s를 클릭하세요. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr "대신 데이터베이스 작업 탭을 사용하여 설정할 수도 있습니다."
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
 "Your PHP parameter [a@https://www.php.net/manual/en/"
 "session.configuration.php#ini.session.gc-"
@@ -12153,7 +12157,7 @@ msgstr ""
 "간보다 작게 설정되어 있어, 로그인이 phpMyAdmin 설정값보다 빨리 만료될 수 있습"
 "니다."
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12161,7 +12165,7 @@ msgstr ""
 "로그인 쿠키의 저장 시간이 phpMyAdmin에서 설정한 쿠키 유효 시간보다 짧게 설정"
 "되어 있어, 로그인이 설정한 것보다 일찍 만료됩니다."
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12171,7 +12175,7 @@ msgstr ""
 "침입할 수 있으므로, 제어 사용자 'pma'의 암호를 변경하여 이러한 보안 취약점을 "
 "해결하십시오."
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
@@ -12180,7 +12184,7 @@ msgstr ""
 "설정 파일에는 쿠키 암호화를 위한 유효한 키가 필요합니다. 임시 키가 자동으로 "
 "생성됩니다. 이 [doc@cfg_blowfish_secret]문서[/doc]를 참조하세요."
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12190,7 +12194,7 @@ msgstr ""
 "구성 파일의 쿠키 암호화 키가 필요 이상으로 깁니다. 이 키는 %d 바이트 길이 여"
 "야합니다. 이 [doc@cfg_blowfish_secret]문서[/doc]를 참조하세요."
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 #, fuzzy
 #| msgid ""
 #| "The configuration file needs a valid key for query encryption. A "
@@ -12204,7 +12208,7 @@ msgstr ""
 "설정 파일에는 쿼리 암호화를 위한 유효한 키가 필요합니다. 임시 키가 자동으로 "
 "생성됩니다. 이 [doc@cfg_URLQueryEncryptionSecretKey]문서[/doc]를 참조하세요."
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
 #| msgid ""
 #| "The query encryption key in the configuration file is longer than "
@@ -12218,7 +12222,7 @@ msgstr ""
 "설정 파일의 쿼리 암호화 키가 필요 이상으로 깁니다. 이 키는 %d 바이트 길이 여"
 "야합니다. 이 [doc@cfg_URLQueryEncryptionSecretKey]문서[/doc]를 참조하세요."
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12229,7 +12233,7 @@ msgstr ""
 "도 존재합니다. phpMyAdmin 설정 완료후 꼭 삭제하세요. 그렇지 않으며 보안에 취"
 "약해 집니다."
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12238,7 +12242,7 @@ msgstr ""
 "$cfg['TempDir'] (%s) 에 접근할 수 없습니다. 이로 인해 phpMyAdmin이 템플릿을 "
 "캐싱할 수 없어 느려질 수 있습니다."
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
@@ -12248,7 +12252,7 @@ msgstr ""
 "을 수 있습니다. 발생할 수 있는 이슈는 [doc@faq1-46]documentation[/doc]를 참고"
 "해 주십시오."
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12258,7 +12262,7 @@ msgstr ""
 "니다. mbstring PHP extension 이 없다면 phpMyAdmin 에서 문자열을 정확하게 나"
 "눌 수 없으며 이로 인해 예상하지 못한 결과가 발생 할 수 있습니다."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12266,7 +12270,7 @@ msgstr ""
 "curl 확장 기능이 발견되지 않았고 allow_url_fopen 이 비활성화 되어있습니다. 이"
 "로 인해 오류 보고나 버전 체크와 같은 기능들이 제한됩니다."
 
-#: src/Controllers/Import/ImportController.php:169
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12275,25 +12279,25 @@ msgstr ""
 "너무 큰 파일을 업로드하려고 시도했습니다. 제한을 해결하기 위해서는 "
 "%sdocumentation%s를 참조하여 주십시오."
 
-#: src/Controllers/Import/ImportController.php:194
+#: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
 msgstr "잘못된 포맷 파라미터"
 
-#: src/Controllers/Import/ImportController.php:257
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr "유감스럽게도 예기치 못한 오류가 발생했습니다!"
 
-#: src/Controllers/Import/ImportController.php:302
-#: src/Controllers/Import/ImportController.php:513
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "북마크 표시"
 
-#: src/Controllers/Import/ImportController.php:322
-#: src/Controllers/Import/ImportController.php:509
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "북마크가 삭제되었습니다."
 
-#: src/Controllers/Import/ImportController.php:431
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12302,13 +12306,19 @@ msgstr ""
 "가져올 데이터가 없습니다. 파일이 지정되지 않았거나 파일 크기가 PHP 설정의 최"
 "대 파일 크기를 초과했을 수 있습니다. [doc@faq1-16]FAQ 1.16[/doc] 참조."
 
-#: src/Controllers/Import/ImportController.php:521
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "이 MySQL 서버는 %s 스토리지 엔진을 지원하지 않습니다."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "가져오기가 정상적으로 완료되었습니다, %d 쿼리가 실행되었습니다."
 
-#: src/Controllers/Import/ImportController.php:558
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12317,7 +12327,7 @@ msgstr ""
 "스크립트 시간 제한이 초과되었습니다. 이어서 하시려면 같은 파일을 다시 전송해 "
 "주세요 (%s, %s)."
 
-#: src/Controllers/Import/ImportController.php:568
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12325,12 +12335,12 @@ msgstr ""
 "파싱된 데이터가 없지만, 이것은 보통 phpMyAdmin이 php 시간 제한을 늘리지 않고"
 "는 이 가져오기를 마칠 수 없음을 뜻합니다."
 
-#: src/Controllers/Import/ImportController.php:639
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\" 구문은 허락되지 않습니다."
 
-#: src/Controllers/Import/ImportController.php:702 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[ROLLBACK이 발생했습니다.]"
 
@@ -14278,11 +14288,11 @@ msgstr "config.inc.php 에 붙여넣으십시오"
 msgid "Could not import configuration"
 msgstr "설정을 가져올 수 없습니다"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "2단계 인증이 제거되었습니다."
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "2단계 인증이 설정되었습니다."
 
@@ -15134,7 +15144,7 @@ msgid "There is an issue with your request."
 msgstr "요청에 문제가 있습니다."
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
+#: src/Database/Routines.php:997 src/Import/Import.php:138
 #: src/InsertEdit.php:165 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "결과값이 없습니다. (빈 레코드 리턴)."
@@ -15258,7 +15268,7 @@ msgstr "어떻게 들어오셨어요? 지금 여기 있을 권한이 없습니�
 msgid "View name can not be empty!"
 msgstr "뷰 이름은 비워둘 수 없습니다!"
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "%s 확장기능이 설치되지 않았습니다. PHP의 설정을 확인하십시오."
@@ -15448,11 +15458,7 @@ msgstr ""
 "[%3$d]['SessionTimeZone'][/em]에 대한 구성 설정을 확인하십시오. phpMyAdmin은 "
 "현재 데이터베이스 서버의 기본 시간대를 사용하고 있습니다."
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "문자정렬순서 연결을 설정하는데 실패했습니다!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -15488,6 +15494,11 @@ msgstr "합계 %s"
 #: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "링크를 찾을 수 없습니다!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16073,7 +16084,13 @@ msgstr "트리거 이름의 길이는 %d자 이하여야 합니다."
 msgid "The trigger name cannot end with a space character."
 msgstr "트리거 이름은 공백 문자로 끝날 수 없습니다."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "The table name cannot end with a space character."
+msgid "The file is not valid in the character set %s."
+msgstr "테이블 이름은 공백 문자로 끝날 수 없습니다."
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -16081,50 +16098,50 @@ msgstr ""
 "트랜잭션 엔진 테이블이 포함된 INSERT, UPDATE, DELETE, REPLACE SQL 쿼리만 롤백"
 "할 수 있습니다."
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "테이블 이동: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "%s 의 구조"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "%s 에 대한 설정 변경"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "뷰로 이동: %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr "다음 구조가 생성되었거나 변경되었습니다. 다음 기능이 가능합니다:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "이름을 클릭하면 구조의 내용을 볼 수 있습니다."
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr "해당 '옵션' 링크를 클릭하여 설정을 변경합니다."
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "\"구조\" 링크를 따라 구조를 편집합니다."
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "데이터베이스 이동: %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -16675,7 +16692,7 @@ msgstr "로그인 인증 스크립트를 찾을 수 없습니다: %s"
 msgid "Invalid authentication method set in configuration:"
 msgstr "설정 파일에 잘못된 인증 방식 설정되어 있습니다.:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr "2단계 인증을 사용 설정하셨으니 로그인을 확인해 주세요."
 

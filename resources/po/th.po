@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-22 00:26+0000\n"
+"POT-Creation-Date: 2026-11-29 00:26+0000\n"
 "PO-Revision-Date: 2026-09-26 09:51+0000\n"
 "Last-Translator: Anusuk Sangubon <jaideejung007@gmail.com>\n"
 "Language-Team: Thai <https://hosted.weblate.org/projects/phpmyadmin/master/"
@@ -581,7 +581,7 @@ msgstr "กลุ่มโหนด"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
 #: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
@@ -912,7 +912,7 @@ msgstr "ปิดการใช้อยู่"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
 #: src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
@@ -948,8 +948,8 @@ msgstr "ใช่"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
@@ -1081,7 +1081,7 @@ msgstr "ประวัติ"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "ตัวเลือก"
 
@@ -2773,7 +2773,7 @@ msgstr "ใช้อยู่"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "แถว"
 
@@ -3063,7 +3063,7 @@ msgstr "แปลงเป็นอักษรคะนะ"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:414 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "ผิดพลาด"
 
@@ -11424,7 +11424,7 @@ msgstr "ชุดเทียบเคียงการเชื่อมต่
 msgid "Missing data for %s"
 msgstr "ข้อมูลที่หายไปสำหรับ %s"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "ค่าไม่ถูกต้อง"
@@ -11678,6 +11678,10 @@ msgstr "แท็บระดับฐานข้อมูล"
 msgid "Table-level tabs"
 msgstr "แท็บระดับตาราง"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "ไม่สามารถกำหนดค่าการเชื่อมต่อการเรียงลำดับที่กำหนดค่าไว้ได้!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "ไม่สามารถบันทึกการกำหนดค่าได้"
@@ -11686,64 +11690,64 @@ msgstr "ไม่สามารถบันทึกการกำหนดค
 msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr "ไม่สามารถเข้าถึงฐานข้อมูลจัดเก็บการตั้งค่า phpMyAdmin ได้"
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "ไม่สามารถเชื่อมต่อไปยังเซิร์ฟเวอร์ฐานข้อมูลได้!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "ประเภทการตรวจสอบสิทธิ์ไม่ถูกต้อง!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr "เว้นชื่อผู้ใช้ให้ว่างขณะใช้วิธี [kbd]config[/kbd] การตรวจสอบสิทธิ์!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
 msgstr "ล้างชื่อเซสชัน signon การเข้าสู่ระบบขณะใช้วิธีการตรวจสอบสิทธิ์ [kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr "ล้าง URL signon ขณะใช้วิธีการตรวจสอบสิทธิ์ [kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr "ล้างข้อมูลผู้ใช้ควบคุม phpMyAdmin ในขณะที่ใช้พื้นที่จัดเก็บการกำหนดค่า phpMyAdmin!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
 msgstr "ล้างรหัสผ่านผู้ใช้ควบคุม phpMyAdmin ขณะใช้งานพื้นที่จัดเก็บการกำหนดค่า phpMyAdmin!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "ค่าไม่ถูกต้อง:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "ที่อยู่ IP ไม่ถูกต้อง: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "ไม่ใช่หมายเลขพอร์ตที่ถูกต้อง!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "ไม่ใช่จำนวนเต็มบวก!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "ไม่ใช่จำนวนที่ไม่ติดลบ!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -11876,7 +11880,7 @@ msgstr "คุณไม่มีสิทธิ์ในการจัดกา
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -12066,7 +12070,7 @@ msgstr ""
 "คุณได้ลงชื่อออกจากเซิร์ฟเวอร์ หากต้องการลงชื่อออกจาก phpMyAdmin โดยสมบูรณ์ "
 "คุณต้องลงชื่อออกจากเซิร์ฟเวอร์ทั้งหมด"
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -12075,12 +12079,12 @@ msgstr ""
 "พื้นที่จัดเก็บการกำหนดค่า phpMyAdmin ยังตั้งค่าไม่เสร็จสมบูรณ์ "
 "คุณลักษณะเพิ่มเติมบางอย่างได้ถูกปิดใช้งานแล้ว %sค้นหาสาเหตุ%s "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr "หรือไปที่แท็บ 'การดำเนินการ' ของฐานข้อมูลใด ๆ เพื่อตั้งค่าที่นั่น"
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
 "Your PHP parameter [a@https://www.php.net/manual/en/"
 "session.configuration.php#ini.session.gc-"
@@ -12094,7 +12098,7 @@ msgstr ""
 "ของคุณต่ำกว่าระยะเวลามีผลของคุกกี้ที่ได้กำหนดไว้ใน phpMyAdmin "
 "สิ่งนี้จะทำให้การเข้าสู่ระบบของคุณอาจหมดอายุเร็วกว่าที่กำหนดไว้ใน phpMyAdmin"
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12102,7 +12106,7 @@ msgstr ""
 "การจัดเก็บคุกกี้สำหรับการเข้าสู่ระบบนั้นต่ำกว่าความถูกต้องของคุกกี้ที่กำหนดค่าไว้ใน phpMyAdmin "
 "ด้วยสาเหตุนี้การเข้าสู่ระบบของคุณจะหมดอายุเร็วกว่าที่กำหนดค่าไว้ใน phpMyAdmin"
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12112,7 +12116,7 @@ msgstr ""
 "ซึ่งมีความเสี่ยงต่อการถูกบุกรุก; "
 "คุณควรแก้ไขช่องโหว่ด้านความปลอดภัยนี้โดยการเปลี่ยนรหัสผ่านสำหรับผู้ใช้ควบคุม 'pma'"
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
@@ -12121,7 +12125,7 @@ msgstr ""
 "ไฟล์การกำหนดค่าต้องการคีย์ที่ถูกต้องสำหรับการเข้ารหัสคุกกี้ ระบบได้สร้างคีย์ชั่วคราวให้คุณโดยอัตโนมัติ "
 "โปรดดูเอกสารประกอบ [doc@cfg_blowfish_secret]documentation[/doc]"
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12131,7 +12135,7 @@ msgstr ""
 "คีย์เข้ารหัสคุกกี้ในไฟล์การกำหนดค่ามีความยาวเกินความจำเป็น ควรมีความยาวเพียง %d ไบต์เท่านั้น "
 "โปรดดูอ้างอิง [doc@cfg_blowfish_secret]เอกสารประกอบ[/doc]"
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 #, fuzzy
 #| msgid ""
 #| "The configuration file needs a valid key for cookie encryption. A "
@@ -12145,7 +12149,7 @@ msgstr ""
 "ไฟล์การกำหนดค่าต้องการคีย์ที่ถูกต้องสำหรับการเข้ารหัสคุกกี้ ระบบได้สร้างคีย์ชั่วคราวให้คุณโดยอัตโนมัติ "
 "โปรดดูเอกสารประกอบ [doc@cfg_blowfish_secret]documentation[/doc]"
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
 #| msgid ""
 #| "The cookie encryption key in the configuration file is longer than "
@@ -12159,7 +12163,7 @@ msgstr ""
 "คีย์เข้ารหัสคุกกี้ในไฟล์การกำหนดค่ามีความยาวเกินความจำเป็น ควรมีความยาวเพียง %d ไบต์เท่านั้น "
 "โปรดดูอ้างอิง [doc@cfg_blowfish_secret]เอกสารประกอบ[/doc]"
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12170,7 +12174,7 @@ msgstr ""
 "ของคุณ ขอแนะนำอย่างยิ่งให้ลบไดเรกทอรีนี้ออกเมื่อกำหนดค่า phpMyAdmin เรียบร้อยแล้ว มิฉะนั้น "
 "ความปลอดภัยของเซิร์ฟเวอร์ของคุณอาจถูกบุกรุกโดยผู้ที่ไม่ได้รับอนุญาตที่ดาวน์โหลดการกำหนดค่าของคุณ"
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12179,7 +12183,7 @@ msgstr ""
 "ไม่สามารถเข้าถึง $cfg['TempDir'] (%s) ได้ phpMyAdmin "
 "จึงไม่สามารถทำการแคชแม่แบบได้และจะทำงานช้าลงเพราะสาเหตุนี้"
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
@@ -12188,7 +12192,7 @@ msgstr ""
 "ตัวแปร [code]HTTP_HOST[/code] หายไป ซึ่งอาจทำให้ phpMyAdmin ทำงานไม่ถูกต้อง โปรดดู "
 "[doc@faq1-46]เอกสารประกอบ[/doc] สำหรับปัญหาที่อาจเกิดขึ้น"
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12198,7 +12202,7 @@ msgstr ""
 "เมื่อปราศจากส่วนขยาย mbstring ของ phpMyAdmin ซึ่งไม่สามารถแยกอักขระได้อย่างถูกต้อง "
 "และอาจส่งผลให้เกิดผลลัพธ์ที่ไม่คาดคิดได้"
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12206,7 +12210,7 @@ msgstr ""
 "ไม่พบส่วนขยาย curl และ allow_url_fopen ถูกปิดการใช้งานอยู่ ทำให้บางคุณลักษณะ เช่น "
 "การรายงานข้อผิดพลาดหรือตรวจสอบเวอร์ชันจะถูกปิดไว้"
 
-#: src/Controllers/Import/ImportController.php:169
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12215,25 +12219,25 @@ msgstr ""
 "อาจเป็นเพราะคุณพยายามอัปโหลดไฟล์ที่มีขนาดใหญ่เกินไป กรุณาดูที่ %sdocumentation%s "
 "เพื่อแนวทางแก้ปัญหาสำหรับข้อจำกัดนี้"
 
-#: src/Controllers/Import/ImportController.php:194
+#: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
 msgstr "พารามิเตอร์รูปแบบไม่ถูกต้อง"
 
-#: src/Controllers/Import/ImportController.php:257
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr ""
 
-#: src/Controllers/Import/ImportController.php:302
-#: src/Controllers/Import/ImportController.php:513
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "แสดงบุ๊กมาร์ก"
 
-#: src/Controllers/Import/ImportController.php:322
-#: src/Controllers/Import/ImportController.php:509
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "บุ๊กมาร์กถูกลบแล้ว"
 
-#: src/Controllers/Import/ImportController.php:431
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12243,13 +12247,19 @@ msgstr ""
 "หรือไฟล์มีขนาดใหญ่เกินกว่าการอนุญาตสูงสุดตามการกำหนดค่า PHP ของคุณ ดู [doc@faq1-16]FAQ "
 "1.16[/doc]"
 
-#: src/Controllers/Import/ImportController.php:521
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "เซิร์ฟเวอร์ MySQL นี้ไม่รองรับระบบจัดเก็บข้อมูล %s"
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "การนำเข้าเรียบร้อย %d การเรียกดูดำเนินการแล้ว"
 
-#: src/Controllers/Import/ImportController.php:558
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12258,7 +12268,7 @@ msgstr ""
 "สคริปต์หมดเวลาแล้ว หากคุณต้องการนำเข้าให้เสร็จ กรุณา %sresubmit the same file%s "
 "และการนำเข้าจะดำเนินการต่อให้"
 
-#: src/Controllers/Import/ImportController.php:568
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12266,12 +12276,12 @@ msgstr ""
 "อย่างไรก็ตามจากการรันครั้งล่าสุดไม่มีการแยกวิเคราะห์ข้อมูล ซึ่งโดยปกติจะหมายความว่า "
 "phpMyAdmin จะไม่สามารถดำเนินการนำเข้านี้ให้เสร็จสิ้นได้ เว้นแต่คุณจะเพิ่มขีดจำกัดเวลาของ php"
 
-#: src/Controllers/Import/ImportController.php:639
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "คำสั่ง \"DROP DATABASE\" ถูกปิดไว้"
 
-#: src/Controllers/Import/ImportController.php:702 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[เกิดการย้อนกลับ]"
 
@@ -14205,11 +14215,11 @@ msgstr "วางโค้ดนี้ลงในไฟล์ config.inc.php �
 msgid "Could not import configuration"
 msgstr "ไม่สามารถนำเข้าการกำหนดค่าได้"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "ระบบตรวจสอบสิทธิ์แบบสองขั้นตอนถูกยกเลิกแล้ว"
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "การตรวจสอบสิทธิ์แบบสองขั้นตอนได้รับการกำหนดค่าเรียบร้อยแล้ว"
 
@@ -15055,7 +15065,7 @@ msgid "There is an issue with your request."
 msgstr "มีปัญหาเกี่ยวกับคำขอของคุณ"
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
+#: src/Database/Routines.php:997 src/Import/Import.php:138
 #: src/InsertEdit.php:165 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL ส่งคืนชุดผลลัพธ์ว่างเปล่า (กล่าวคือ ศูนย์แถว)"
@@ -15181,7 +15191,7 @@ msgstr "คุณไม่มีสิทธิ์เพียงพอที่
 msgid "View name can not be empty!"
 msgstr "ชื่อมุมมองต้องไม่เป็นค่าว่าง!"
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "ส่วนขยาย %s ขาดหายไป กรุณาตรวจสอบการกำหนดค่าของ PHP"
@@ -15369,11 +15379,7 @@ msgstr ""
 "[em]$cfg['Servers'][%3$d]['SessionTimeZone'][/em] ขณะนี้ phpMyAdmin "
 "กำลังใช้เขตเวลาเริ่มต้นของเซิร์ฟเวอร์ฐานข้อมูล"
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "ไม่สามารถกำหนดค่าการเชื่อมต่อการเรียงลำดับที่กำหนดค่าไว้ได้!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -15409,6 +15415,11 @@ msgstr "ทั้งหมด %s"
 #: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "ไม่พบลิงก์!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -15990,7 +16001,13 @@ msgstr "ชื่อทริกเกอร์ไม่สามารถมี
 msgid "The trigger name cannot end with a space character."
 msgstr "ชื่อทริกเกอร์ไม่สามารถลงท้ายด้วยตัวอักษรเว้นวรรค"
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "The table name cannot end with a space character."
+msgid "The file is not valid in the character set %s."
+msgstr "ชื่อตารางไม่สามารถลงท้ายด้วยช่องว่าง"
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -15998,50 +16015,50 @@ msgstr ""
 "เฉพาะคำสั่ง SQL ประเภท INSERT, UPDATE, DELETE, REPLACE และ SET (โดยไม่มีตัวเลือก "
 "เช่น GLOBAL) ที่มีตารางของระบบธุรกรรมเท่านั้นที่สามารถย้อนกลับได้"
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "ไปที่ตาราง: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "โครงสร้างของ %s"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "แก้ไขการตั้งค่าสำหรับ %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "ไปที่มุมมอง: %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr "โครงสร้างต่อไปนี้ได้รับการสร้างขึ้นหรือดัดแปลงแล้ว คุณสามารถ:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "ดูรายละเอียดของโครงสร้างได้โดยคลิกที่ชื่อของโครงสร้างนั้น"
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr "คุณสามารถเปลี่ยนแปลงการตั้งค่าใด ๆ ได้โดยคลิกที่ลิงก์ \"ตัวเลือก\" ที่เกี่ยวข้อง"
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "แก้ไขโครงสร้างโดยคลิกที่ลิงก์ \"โครงสร้าง\""
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "ไปยังฐานข้อมูล: %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -16581,7 +16598,7 @@ msgstr "ไม่พบสคริปต์การตรวจสอบสิ
 msgid "Invalid authentication method set in configuration:"
 msgstr "วิธีการตรวจสอบสิทธิ์ที่ตั้งค่าไว้ในไฟล์การกำหนดค่าไม่ถูกต้อง:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr "คุณได้เปิดใช้งานการตรวจสอบสิทธิ์แบบสองขั้นตอนแล้ว โปรดยืนยันการเข้าสู่ระบบของคุณ"
 

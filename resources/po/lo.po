@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-22 00:26+0000\n"
+"POT-Creation-Date: 2026-11-29 00:26+0000\n"
 "PO-Revision-Date: 2026-08-01 23:19+0000\n"
 "Last-Translator: BoneNI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/phpmyadmin/master/lo/"
@@ -585,7 +585,7 @@ msgstr "ກຸ່ມ Node"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
 #: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
@@ -916,7 +916,7 @@ msgstr "ປິດໃຊ້ງານ"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
 #: src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
@@ -952,8 +952,8 @@ msgstr "ແມ່ນ"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
 #: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
 #: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
@@ -1085,7 +1085,7 @@ msgstr "ປະຫວັດ"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "ຕົວເລືອກ"
 
@@ -2777,7 +2777,7 @@ msgstr "ກຳລັງໃຊ້ງານ"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "ແຖວ"
 
@@ -3066,7 +3066,7 @@ msgstr "ແປງເປັນຄານະ (Kana)"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:414 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "ຂໍ້ຜິດພາດ"
 
@@ -11355,7 +11355,7 @@ msgstr "ການຈັດລຽງການເຊື່ອມຕໍ່ເຊີ
 msgid "Missing data for %s"
 msgstr "ຂໍ້ມູນຂອງ %s ຫາຍໄປ"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "ຄ່າບໍ່ຖືກຕ້ອງ!"
@@ -11600,6 +11600,10 @@ msgstr "ແຖບລະດັບຖານຂໍ້ມູນ"
 msgid "Table-level tabs"
 msgstr "ແຖບລະດັບຕາຕະລາງ"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "ກຳນົດຄ່າການສົມທຽບ (collation) ບໍ່ສຳເລັດ!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "ບໍ່ສາມາດບັນທຶກການກຳນົດຄ່າໄດ້"
@@ -11608,64 +11612,64 @@ msgstr "ບໍ່ສາມາດບັນທຶກການກຳນົດຄ່
 msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr "ບໍ່ສາມາດເຂົ້າເຖິງຖານຂໍ້ມູນທີ່ໃຊ້ເກັບການກຳນົດຄ່າຂອງ phpMyAdmin ໄດ້."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບເຊີເວີຖານຂໍ້ມູນໄດ້!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "ປະເພດການກວດສອບສິດບໍ່ຖືກຕ້ອງ!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr "ຊື່ຜູ້ໃຊ້ຫວ່າງເປົ່າໃນຂະນະທີ່ໃຊ້ວິທີການກວດສອບສິດແບບ [kbd]config[/kbd]!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
 msgstr "ຊື່ເຊດຊັນຫວ່າງເປົ່າໃນຂະນະທີ່ໃຊ້ວິທີການກວດສອບສິດແບບ [kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr "URL ສຳລັບເຂົ້າລະບົບຫວ່າງເປົ່າໃນຂະນະທີ່ໃຊ້ວິທີການກວດສອບສິດແບບ [kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr "ຊື່ຜູ້ຄວບຄຸມ phpMyAdmin ຫວ່າງເປົ່າ!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
 msgstr "ລະຫັດຜ່ານຜູ້ຄວບຄຸມ phpMyAdmin ຫວ່າງເປົ່າ!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "ຄ່າບໍ່ຖືກຕ້ອງ:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "ທີ່ຢູ່ IP ບໍ່ຖືກຕ້ອງ: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "ບໍ່ແມ່ນໝາຍເລກພອດທີ່ຖືກຕ້ອງ!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "ບໍ່ແມ່ນຕົວເລກບວກ!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "ບໍ່ແມ່ນຕົວເລກທີ່ບໍ່ແມ່ນຄ່າລົບ!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -11798,7 +11802,7 @@ msgstr "ທ່ານບໍ່ມີສິດໃນການບໍລິຫານ
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -11988,7 +11992,7 @@ msgstr ""
 "ທ່ານໄດ້ອອກຈາກລະບົບຂອງເຊີບເວີໜຶ່ງແລ້ວ, ເພື່ອອອກຈາກ phpMyAdmin ຢ່າງສົມບູນ "
 "ທ່ານຈຳເປັນຕ້ອງອອກຈາກລະບົບຂອງທຸກເຊີບເວີ."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -11997,12 +12001,12 @@ msgstr ""
 "ບ່ອນເກັບຂໍ້ມູນການຕັ້ງຄ່າ phpMyAdmin ຍັງຕັ້ງຄ່າບໍ່ຄົບຖ້ວນ, ຄຸນສົມບັດເພີ່ມເຕີມບາງຢ່າງຈຶ່ງຖືກປິດໄວ້. "
 "%sກວດສອບສາເຫດ%s. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr "ຫຼື ໄປທີ່ແຖບ 'ການຈັດການ (Operations)' ຂອງຖານຂໍ້ມູນໃດໜຶ່ງເພື່ອຕັ້ງຄ່າຢູ່ທີ່ນັ້ນ."
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
 "Your PHP parameter [a@https://www.php.net/manual/en/"
 "session.configuration.php#ini.session.gc-"
@@ -12015,7 +12019,7 @@ msgstr ""
 "maxlifetime@_blank]session.gc_maxlifetime[/a] ຕຳ່ກວ່າອາຍຸຂອງຄຸກກີ້ທີ່ຕັ້ງໄວ້ໃນ "
 "phpMyAdmin, ເຊິ່ງອາດເຮັດໃຫ້ການເຂົ້າລະບົບຂອງທ່ານໝົດອາຍຸໄວກວ່າທີ່ກຳນົດໄວ້."
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12023,7 +12027,7 @@ msgstr ""
 "ບ່ອນເກັບຄຸກກີ້ການເຂົ້າລະບົບມີຄ່າຕ່ຳກວ່າອາຍຸຄຸກກີ້ທີ່ຕັ້ງໄວ້ໃນ phpMyAdmin, "
 "ເຮັດໃຫ້ການເຂົ້າລະບົບຂອງທ່ານໝົດອາຍຸໄວກວ່າທີ່ກຳນົດໄວ້."
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12033,7 +12037,7 @@ msgstr ""
 "ເຊິ່ງມີຄວາມສ່ຽງຕໍ່ການຖືກບຸກລຸກ; ທ່ານຄວນແກ້ໄຂຈຸດອ່ອນນີ້ໂດຍການປ່ຽນລະຫັດຜ່ານສຳລັບ controluser "
 "'pma'."
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
@@ -12043,7 +12047,7 @@ msgstr ""
 "ຄີຊົ່ວຄາວໄດ້ຖືກສ້າງຂຶ້ນໃຫ້ທ່ານໂດຍອັດຕະໂນມັດແລ້ວ. ກະລຸນາເບິ່ງລາຍລະອຽດທີ່ "
 "[doc@cfg_blowfish_secret]ເອກະສານແນະນຳ[/doc]."
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12053,7 +12057,7 @@ msgstr ""
 "ຄີເຂົ້າລະຫັດຄຸກກີ້ໃນໄຟລ໌ຕັ້ງຄ່າມີຄວາມຍາວເກີນຄວາມຈຳເປັນ. ມັນຄວນຈະມີຄວາມຍາວພຽງ %d ໄບຕ໌. "
 "ກະລຸນາເບິ່ງລາຍລະອຽດທີ່ [doc@cfg_blowfish_secret]ເອກະສານແນະນຳ[/doc]."
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 #, fuzzy
 #| msgid ""
 #| "The configuration file needs a valid key for query encryption. A "
@@ -12068,7 +12072,7 @@ msgstr ""
 "ຄີຊົ່ວຄາວໄດ້ຖືກສ້າງຂຶ້ນໃຫ້ທ່ານໂດຍອັດຕະໂນມັດແລ້ວ. ກະລຸນາເບິ່ງລາຍລະອຽດທີ່ "
 "[doc@cfg_URLQueryEncryptionSecretKey]ເອກະສານແນະນຳ[/doc]."
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
 #| msgid ""
 #| "The query encryption key in the configuration file is longer than "
@@ -12082,7 +12086,7 @@ msgstr ""
 "ຄີເຂົ້າລະຫັດຄຳສັ່ງສອບຖາມໃນໄຟລ໌ຕັ້ງຄ່າມີຄວາມຍາວເກີນຄວາມຈຳເປັນ. ມັນຄວນຈະມີຄວາມຍາວພຽງ %d ໄບຕ໌. "
 "ກະລຸນາເບິ່ງລາຍລະອຽດທີ່ [doc@cfg_URLQueryEncryptionSecretKey]ເອກະສານແນະນຳ[/doc]."
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12092,7 +12096,7 @@ msgstr ""
 "ໂຟນເດີ [code]config[/code] ທີ່ໃຊ້ສຳລັບການຕິດຕັ້ງຍັງຄົງມີຢູ່ໃນໄດເຣັກທໍຣີ phpMyAdmin ຂອງທ່ານ. "
 "ແນະນຳໃຫ້ລຶບມັນອອກທັນທີຫຼັງຈາກຕັ້ງຄ່າສຳເລັດ ເພື່ອຄວາມປອດໄພຂອງເຊີບເວີ."
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12101,7 +12105,7 @@ msgstr ""
 "ບໍ່ສາມາດເຂົ້າເຖິງ $cfg['TempDir'] (%s) ໄດ້. phpMyAdmin ບໍ່ສາມາດເກັບ cache ຂອງແມ່ແບບ "
 "(templates) ໄດ້ ເຊິ່ງຈະເຮັດໃຫ້ການເຮັດວຽກຊ້າລົງ."
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
@@ -12110,7 +12114,7 @@ msgstr ""
 "ຕົວປ່ຽນ [code]HTTP_HOST[/code] ຂາດຫາຍໄປ, ເຊິ່ງອາດຈະເຮັດໃຫ້ phpMyAdmin "
 "ເຮັດວຽກບໍ່ຖືກຕ້ອງ. ກະລຸນາເບິ່ງ [doc@faq1-46]ເອກະສານແນະນຳ[/doc] ສຳລັບບັນຫາທີ່ອາດຈະເກີດຂຶ້ນ."
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12119,7 +12123,7 @@ msgstr ""
 "ບໍ່ພົບສ່ວນເສີມ mbstring ຂອງ PHP ແລະ ເບິ່ງຄືວ່າທ່ານກຳລັງໃຊ້ຊຸດຕົວອັກສອນແບບ multibyte. ຫາກບໍ່ມີ "
 "mbstring, phpMyAdmin ຈະບໍ່ສາມາດແຍກຂໍ້ຄວາມໄດ້ຢ່າງຖືກຕ້ອງ ແລະ ອາດເຮັດໃຫ້ເກີດຜົນລັບທີ່ບໍ່ຄາດຄິດ."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12127,7 +12131,7 @@ msgstr ""
 "ບໍ່ພົບສ່ວນເສີມ curl ແລະ allow_url_fopen ຖືກປິດໃຊ້ງານ. ຍ້ອນແນວນັ້ນ ບາງຄຸນສົມບັດເຊັ່ນ "
 "ການລາຍງານຂໍ້ຜິດພາດ ຫຼື ການກວດສອບເວີຊັນຈະຖືກປິດນຳ."
 
-#: src/Controllers/Import/ImportController.php:169
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12136,25 +12140,25 @@ msgstr ""
 "ທ່ານອາດຈະພະຍາຍາມອັບໂຫຼດໄຟລ໌ທີ່ມີຂະໜາດໃຫຍ່ເກີນໄປ. ກະລຸນາເບິ່ງ %sເອກະສານອ້າງອີງ%s "
 "ເພື່ອຫາວິທີແກ້ໄຂຂໍ້ຈຳກັດນີ້."
 
-#: src/Controllers/Import/ImportController.php:194
+#: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
 msgstr "ພາຣາມີເຕີຮູບແບບບໍ່ຖືກຕ້ອງ"
 
-#: src/Controllers/Import/ImportController.php:257
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr "ຂໍອະໄພ ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ!"
 
-#: src/Controllers/Import/ImportController.php:302
-#: src/Controllers/Import/ImportController.php:513
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "ກຳລັງສະແດງ Bookmark"
 
-#: src/Controllers/Import/ImportController.php:322
-#: src/Controllers/Import/ImportController.php:509
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "Bookmark ຖືກລຶບແລ້ວ."
 
-#: src/Controllers/Import/ImportController.php:431
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12163,13 +12167,19 @@ msgstr ""
 "ບໍ່ໄດ້ຮັບຂໍ້ມູນເພື່ອການນຳເຂົ້າ. ອາດເປັນຍ້ອນບໍ່ໄດ້ລະບຸຊື່ໄຟລ໌ ຫຼື ຂະໜາດໄຟລ໌ເກີນຂີດຈຳກັດທີ່ກຳນົດໄວ້ໃນ PHP. "
 "ເບິ່ງ [doc@faq1-16]FAQ 1.16[/doc]."
 
-#: src/Controllers/Import/ImportController.php:521
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "ເຊີເວີ MySQL ນີ້ບໍ່ຮອງຮັບເຄື່ອງຈັກຈັດເກັບຂໍ້ມູນ %s."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "ນຳເຂົ້າສຳເລັດແລ້ວ, ປະມວນຜົນໄປ %d ຄຳສັ່ງ."
 
-#: src/Controllers/Import/ImportController.php:558
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12178,7 +12188,7 @@ msgstr ""
 "ໝົດເວລາການເຮັດວຽກຂອງສະຄຣິບ, ຫາກທ່ານຕ້ອງການນຳເຂົ້າໃຫ້ສຳເລັດ, ກະລຸນາ %sສົ່ງໄຟລ໌ເດີມອີກຄັ້ງ%s "
 "ເພື່ອເຮັດວຽກຕໍ່."
 
-#: src/Controllers/Import/ImportController.php:568
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12186,12 +12196,12 @@ msgstr ""
 "ແນວໃດກໍຕາມ ໃນການເຮັດວຽກຄັ້ງຫຼ້າສຸດບໍ່ມີຂໍ້ມູນໃດຖືກປະມວນຜົນ, ເຊິ່ງໝາຍຄວາມວ່າ phpMyAdmin "
 "ຈະບໍ່ສາມາດນຳເຂົ້າຂໍ້ມູນໃຫ້ສຳເລັດໄດ້ ນອກຈາກທ່ານຈະເພີ່ມກຳນົດເວລາຂອງ php."
 
-#: src/Controllers/Import/ImportController.php:639
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "ຄຳສັ່ງ \"DROP DATABASE\" ຖືກປິດການໃຊ້ງານ."
 
-#: src/Controllers/Import/ImportController.php:702 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[ເກີດການ ROLLBACK.]"
 
@@ -14115,11 +14125,11 @@ msgstr "ວາງມັນລົງໃນ config.inc.php ຂອງທ່ານ"
 msgid "Could not import configuration"
 msgstr "ບໍ່ສາມາດນຳເຂົ້າການກຳນົດຄ່າໄດ້"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "ການຢືນຢັນຕົວຕົນສອງຊັ້ນຖືກຍົກເລີກແລ້ວ."
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "ການຢືນຢັນຕົວຕົນສອງຊັ້ນຖືກຕັ້ງຄ່າແລ້ວ."
 
@@ -14915,7 +14925,7 @@ msgid "There is an issue with your request."
 msgstr "ມີບັນຫາກັບການຮ້ອງຂໍຂອງທ່ານ."
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
+#: src/Database/Routines.php:997 src/Import/Import.php:138
 #: src/InsertEdit.php:165 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL ສົ່ງຄ່າຜົນລັດຫວ່າງເປົ່າ (ຄື: ສູນແຖວ)."
@@ -15039,7 +15049,7 @@ msgstr "ທ່ານບໍ່ມີສິດພຽງພໍທີ່ຈະເຂ
 msgid "View name can not be empty!"
 msgstr "ຊື່ຂອງ View ບໍ່ສາມາດຫວ່າງເປົ່າໄດ້!"
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "ສ່ວນເສີມ %s ຫາຍໄປ. ກະລຸນາກວດສອບການຕັ້ງຄ່າ PHP ຂອງທ່ານ."
@@ -15228,11 +15238,7 @@ msgstr ""
 "$cfg['Servers'][%3$d]['SessionTimeZone'][/em]. ປັດຈຸບັນ phpMyAdmin "
 "ແມ່ນກຳລັງໃຊ້ເຂດເວລາເລີ່ມຕົ້ນຂອງຖານຂໍ້ມູນເຊີເວີ."
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "ກຳນົດຄ່າການສົມທຽບ (collation) ບໍ່ສຳເລັດ!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -15266,6 +15272,11 @@ msgstr "ທັງໝົດ %s"
 #: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "ບໍ່ພົບລິ້ງ!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -15808,7 +15819,13 @@ msgstr "ຊື່ທຣິກເກີບໍ່ສາມາດຍາວກວ່
 msgid "The trigger name cannot end with a space character."
 msgstr "ຊື່ທຣິກເກີບໍ່ສາມາດລົງທ້າຍດ້ວຍຕົວອັກສອນຫວ່າງ (space)."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "The table name cannot end with a space character."
+msgid "The file is not valid in the character set %s."
+msgstr "ຊື່ຕາຕະລາງບໍ່ສາມາດລົງທ້າຍດ້ວຍຕົວອັກສອນຫວ່າງ (space)."
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -15817,50 +15834,50 @@ msgstr ""
 "GLOBAL) ທີ່ໃຊ້ຕາຕະລາງແບບ transactional engine ເທົ່ານັ້ນທີ່ສາມາດຍົກເລີກການປ່ຽນແປງ (roll "
 "back) ໄດ້."
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "ໄປທີ່ຕາຕະລາງ: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "ໂຄງສ້າງຂອງ %s"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "ແກ້ໄຂການຕັ້ງຄ່າສຳລັບ %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "ໄປທີ່ວິວ (View): %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr "ໂຄງສ້າງຕໍ່ໄປນີ້ໄດ້ຖືກສ້າງຂຶ້ນ ຫຼື ປ່ຽນແປງແລ້ວ. ຢູ່ທີ່ນີ້ເຈົ້າສາມາດ:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "ເບິ່ງເນື້ອໃນຂອງໂຄງສ້າງໂດຍການຄລິກໃສ່ຊື່ຂອງມັນ."
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr "ປ່ຽນແປງການຕັ້ງຄ່າຕ່າງໆໂດຍການຄລິກລິ້ງ \"ຕົວເລືອກ\" ທີ່ກ່ຽວຂ້ອງ."
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "ແກ້ໄຂໂຄງສ້າງໂດຍການໄປຕາມລິ້ງ \"ໂຄງສ້າງ\"."
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "ໄປທີ່ຖານຂໍ້ມູນ: %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -16397,7 +16414,7 @@ msgstr "ບໍ່ພົບສະຄຣິບຢືນຢັນຕົວຕົນ
 msgid "Invalid authentication method set in configuration:"
 msgstr "ວິທີການຢືນຢັນຕົວຕົນທີ່ຕັ້ງໄວ້ໃນການກຳນົດຄ່າບໍ່ຖືກຕ້ອງ:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr "ເຈົ້າໄດ້ເປີດໃຊ້ງານການຢືນຢັນຕົວຕົນສອງຊັ້ນ, ກະລຸນາຢືນຢັນການເຂົ້າສູ່ລະບົບຂອງເຈົ້າ."
 
