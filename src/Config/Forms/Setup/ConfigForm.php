@@ -11,7 +11,7 @@ use PhpMyAdmin\Config\Forms\BaseForm;
 
 class ConfigForm extends BaseForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         return ['Config' => ['DefaultLang', 'ServerDefault']];

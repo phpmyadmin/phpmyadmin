@@ -13,7 +13,7 @@ use function __;
 
 class NaviForm extends BaseForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         return [
