@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-29 00:26+0000\n"
-"PO-Revision-Date: 2026-11-19 19:30+0000\n"
+"PO-Revision-Date: 2026-11-30 02:51+0000\n"
 "Last-Translator: Hotripak <hotr1pak@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/phpmyadmin/"
 "master/uk/>\n"
@@ -12552,10 +12552,9 @@ msgstr ""
 "1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:453
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "Цей MySQL сервер не підтримує %s кодування."
+msgstr "Сервер не підтримує набір символів %s."
 
 #: src/Controllers/Import/ImportController.php:524
 #, php-format
@@ -15829,7 +15828,7 @@ msgstr "Посилання не знайдено!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "Текст не вдалося перетворити з %s у %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16426,10 +16425,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "Назва тригера не може закінчуватися пробілом."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "The table name cannot end with a space character."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Назва таблиці не може закінчуватися символом пробілу."
+msgstr "Файл є недійсним у наборі символів %s."
 
 #: src/Import/Import.php:957
 msgid ""
