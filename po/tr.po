@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-11-19 19:30+0000\n"
+"PO-Revision-Date: 2026-11-30 06:42+0000\n"
 "Last-Translator: Burak Yavuz <bourock@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
 "tr/>\n"
@@ -11580,7 +11580,7 @@ msgstr "Sütun adları: "
 
 #: libraries/classes/Plugins/Import/ImportLdi.php:106
 msgid "This plugin does not support compressed imports!"
-msgstr "Bu eklenti sıkıştırılmış içe aktarım dosyalarını desteklemez!"
+msgstr "Bu eklenti sıkıştırılmış içe aktarmaları desteklemiyor!"
 
 #: libraries/classes/Plugins/Import/ImportMediawiki.php:56
 msgid "MediaWiki Table"
@@ -11626,7 +11626,7 @@ msgstr "ESRI şekil dosyasının içe aktarılmasında hata var: \"%s\"."
 #: libraries/classes/Plugins/Import/ImportShp.php:193
 #, php-format
 msgid "MySQL Spatial Extension does not support ESRI type \"%s\"."
-msgstr "MySQL Uzaysal Uzantısı ESRI türü \"%s\" desteklemiyor."
+msgstr "MySQL Uzaysal Uzantısı, \"%s\" ESRI türünü desteklemiyor."
 
 #: libraries/classes/Plugins/Import/ImportShp.php:242
 msgid "The imported file does not contain any data!"
@@ -12804,7 +12804,7 @@ msgstr "%s bu MySQL sunucusu için etkisizleştirildi."
 #: libraries/classes/StorageEngine.php:480
 #, php-format
 msgid "This MySQL server does not support the %s storage engine."
-msgstr "Bu MySQL sunucusu %s depolama motorunu desteklemez."
+msgstr "Bu MySQL sunucusu, %s depolama motorunu desteklemiyor."
 
 #: libraries/classes/Table/Indexes.php:58 libraries/classes/Table.php:2134
 msgid "The name of the primary key must be \"PRIMARY\"!"
@@ -16585,7 +16585,7 @@ msgstr "Kaydedilmiş ayarlarınız yok!"
 #: templates/preferences/manage/main.twig:40
 #: templates/preferences/manage/main.twig:104
 msgid "This feature is not supported by your web browser"
-msgstr "Bu özellik web tarayıcınız tarafından desteklenmez"
+msgstr "Bu özellik web tarayıcınız tarafından desteklenmiyor"
 
 #: templates/preferences/manage/main.twig:44
 msgid "Merge with current configuration"
