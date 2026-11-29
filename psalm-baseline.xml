@@ -5510,10 +5510,6 @@
             'origin' => $clientData['origin'],
         ]]]></code>
     </LessSpecificReturnStatement>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[$decoded]]></code>
-      <code><![CDATA[array{fmt: string, attStmt: mixed[], authData: string}]]></code>
-    </MixedReturnTypeCoercion>
     <MoreSpecificReturnType>
       <code><![CDATA[array{
      *   type: 'webauthn.create'|'webauthn.get',
