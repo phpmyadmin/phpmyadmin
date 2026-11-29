@@ -492,7 +492,11 @@ final readonly class CustomServer implements Server
         Assert::keyExists($decoded, 'authData');
         Assert::string($decoded['authData']);
 
-        return $decoded;
+        return [
+            'fmt' => $decoded['fmt'],
+            'attStmt' => $decoded['attStmt'],
+            'authData' => $decoded['authData'],
+        ];
     }
 
     /** @return array<array-key, mixed>|null */
