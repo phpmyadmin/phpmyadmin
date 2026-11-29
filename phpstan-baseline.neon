@@ -628,46 +628,10 @@ parameters:
 			path: src/Config/FormDisplayTemplate.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Method PhpMyAdmin\\Config\\Forms\\BaseForm\:\:getFields\(\) should return list\<string\> but returns list\<mixed\>\.$#'
+			message: '#^Method PhpMyAdmin\\Config\\Forms\\BaseForm\:\:getFields\(\) should return list\<string\> but returns list\<array\<int, array\<int\|string, int\|string\>\>\|string\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Parameter \#1 \$formName of method PhpMyAdmin\\Config\\FormDisplay\:\:registerForm\(\) expects string, \(int\|string\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Parameter \#2 \$form of method PhpMyAdmin\\Config\\FormDisplay\:\:registerForm\(\) expects array\<mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_diff expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Forms/Setup/FeaturesForm.php
-
-		-
-			message: '#^Cannot access an offset on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/Config/Forms/Setup/MainForm.php
-
-		-
-			message: '#^Cannot access an offset on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/Config/Forms/Setup/SqlForm.php
 
 		-
 			message: '''
