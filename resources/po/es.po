@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-29 00:26+0000\n"
-"PO-Revision-Date: 2026-11-19 19:30+0000\n"
+"PO-Revision-Date: 2026-11-30 02:51+0000\n"
 "Last-Translator: Salvador Peña <sal@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/phpmyadmin/"
 "master/es/>\n"
@@ -12711,11 +12711,9 @@ msgstr ""
 "Ver [doc@faq1-16]FAQ 1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:453
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr ""
-"Este servidor MySQL no es compatible con el motor de almacenamiento %s."
+msgstr "El servidor no es compatible con conjunto de caracteres %s."
 
 #: src/Controllers/Import/ImportController.php:524
 #, php-format
@@ -16030,7 +16028,7 @@ msgstr "¡No se encontró el enlace!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "El texto no puede convertirse de %s a %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16642,10 +16640,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "El nombre del disparador no puede terminar con un carácter de espacio."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "This type of clause is not valid in Multi-table queries."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Este tipo de cláusula no es válida en consultas multi-tabla."
+msgstr "Este archivo no es válido para el conjunto de caracteres %s."
 
 #: src/Import/Import.php:957
 msgid ""
