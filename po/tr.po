@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 4.9.7-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2020-10-10 13:32-0300\n"
-"PO-Revision-Date: 2026-10-19 01:51+0000\n"
+"PO-Revision-Date: 2026-11-30 06:42+0000\n"
 "Last-Translator: Burak Yavuz <bourock@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/phpmyadmin/4-9/"
 "tr/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: ajax.php:21 ajax.php:50 export.php:196 libraries/classes/Export.php:1095
 msgid "Bad type!"
@@ -9785,7 +9785,7 @@ msgstr "CSV girdisinde %d. satırda geçersiz sütun sayısı."
 
 #: libraries/classes/Plugins/Import/ImportLdi.php:113
 msgid "This plugin does not support compressed imports!"
-msgstr "Bu eklenti sıkıştırılmış içe aktarım dosyalarını desteklemez!"
+msgstr "Bu eklenti sıkıştırılmış içe aktarmaları desteklemiyor!"
 
 #: libraries/classes/Plugins/Import/ImportMediawiki.php:53
 msgid "MediaWiki Table"
@@ -9831,7 +9831,7 @@ msgstr "ESRI şekil dosyasının içe aktarılmasında hata var: \"%s\"."
 #: libraries/classes/Plugins/Import/ImportShp.php:191
 #, php-format
 msgid "MySQL Spatial Extension does not support ESRI type \"%s\"."
-msgstr "MySQL Uzaysal Uzantısı ESRI türü \"%s\" desteklemiyor."
+msgstr "MySQL Uzaysal Uzantısı, \"%s\" ESRI türünü desteklemiyor."
 
 #: libraries/classes/Plugins/Import/ImportShp.php:238
 msgid "The imported file does not contain any data!"
@@ -13191,7 +13191,7 @@ msgstr "%s bu MySQL sunucusu için etkisizleştirildi."
 #: libraries/classes/StorageEngine.php:394
 #, php-format
 msgid "This MySQL server does not support the %s storage engine."
-msgstr "Bu MySQL sunucusu %s depolama motorunu desteklemez."
+msgstr "Bu MySQL sunucusu, %s depolama motorunu desteklemiyor."
 
 #: libraries/classes/Table.php:338
 msgid "Unknown table status:"
@@ -14080,7 +14080,7 @@ msgstr "Kaydedilmiş ayarlarınız yok!"
 
 #: prefs_manage.php:258 prefs_manage.php:343
 msgid "This feature is not supported by your web browser"
-msgstr "Bu özellik web tarayıcınız tarafından desteklenmez"
+msgstr "Bu özellik web tarayıcınız tarafından desteklenmiyor"
 
 #: prefs_manage.php:264
 msgid "Merge with current configuration"
