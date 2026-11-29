@@ -13,7 +13,7 @@ use function __;
 
 class MainForm extends BaseForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         return [

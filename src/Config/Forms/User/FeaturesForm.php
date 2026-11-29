@@ -15,7 +15,7 @@ use function __;
 
 class FeaturesForm extends BaseForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         $result = [

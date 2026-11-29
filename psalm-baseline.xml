@@ -306,40 +306,12 @@
     </MixedAssignment>
   </file>
   <file src="src/Config/Forms/BaseForm.php">
-    <MixedArgument>
-      <code><![CDATA[$form]]></code>
-    </MixedArgument>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$formName]]></code>
-    </MixedArgumentTypeCoercion>
-    <MixedAssignment>
-      <code><![CDATA[$form]]></code>
-      <code><![CDATA[$form]]></code>
-      <code><![CDATA[$k]]></code>
-      <code><![CDATA[$names[]]]></code>
-      <code><![CDATA[$v]]></code>
-    </MixedAssignment>
-    <MixedReturnTypeCoercion>
+    <InvalidReturnStatement>
       <code><![CDATA[$names]]></code>
+    </InvalidReturnStatement>
+    <InvalidReturnType>
       <code><![CDATA[list<string>]]></code>
-    </MixedReturnTypeCoercion>
-  </file>
-  <file src="src/Config/Forms/Setup/FeaturesForm.php">
-    <MixedArgument>
-      <code><![CDATA[$result['Databases']]]></code>
-    </MixedArgument>
-  </file>
-  <file src="src/Config/Forms/Setup/MainForm.php">
-    <MixedArrayAssignment>
-      <code><![CDATA[$result['Startup'][]]]></code>
-      <code><![CDATA[$result['Startup'][]]]></code>
-    </MixedArrayAssignment>
-  </file>
-  <file src="src/Config/Forms/Setup/SqlForm.php">
-    <MixedArrayAssignment>
-      <code><![CDATA[$result['Sql_queries'][]]]></code>
-      <code><![CDATA[$result['Sql_queries'][]]]></code>
-    </MixedArrayAssignment>
+    </InvalidReturnType>
   </file>
   <file src="src/Config/Forms/User/FeaturesForm.php">
     <DeprecatedMethod>

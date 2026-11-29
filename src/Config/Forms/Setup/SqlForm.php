@@ -9,7 +9,7 @@ namespace PhpMyAdmin\Config\Forms\Setup;
 
 class SqlForm extends \PhpMyAdmin\Config\Forms\User\SqlForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         $result = parent::getForms();
