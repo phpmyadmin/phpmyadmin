@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-29 00:26+0000\n"
-"PO-Revision-Date: 2026-11-19 19:30+0000\n"
+"PO-Revision-Date: 2026-11-30 02:51+0000\n"
 "Last-Translator: Burak Yavuz <bourock@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/phpmyadmin/"
 "master/tr/>\n"
@@ -4122,7 +4122,7 @@ msgstr "Kaydedilmiş ayarlarınız yok!"
 #: resources/templates/preferences/manage/main.twig:39
 #: resources/templates/preferences/manage/main.twig:103
 msgid "This feature is not supported by your web browser"
-msgstr "Bu özellik web tarayıcınız tarafından desteklenmez"
+msgstr "Bu özellik web tarayıcınız tarafından desteklenmiyor"
 
 #: resources/templates/preferences/manage/main.twig:43
 msgid "Merge with current configuration"
@@ -12556,10 +12556,9 @@ msgstr ""
 "[doc@faq1-16]SSS 1.16[/doc]'ya bakın."
 
 #: src/Controllers/Import/ImportController.php:453
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "Bu MySQL sunucusu %s depolama motorunu desteklemez."
+msgstr "Sunucu %s karakter kümesini desteklemiyor."
 
 #: src/Controllers/Import/ImportController.php:524
 #, php-format
@@ -15827,7 +15826,7 @@ msgstr "Bağlantı bulunamadı!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "Metin, %s karakter kümesinden %s karakter kümesine dönüştürülemedi."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16427,10 +16426,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "Tetikleyici adı bir boşluk karakteriyle bitemez."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "This type of clause is not valid in Multi-table queries."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Bu tür yan tümce Çoklu tablo sorgularında geçerli değil."
+msgstr "Dosya %s karakter kümesinde geçerli değil."
 
 #: src/Import/Import.php:957
 msgid ""
@@ -17571,7 +17569,7 @@ msgstr "Sütun adları: "
 
 #: src/Plugins/Import/ImportLdi.php:122
 msgid "This plugin does not support compressed imports!"
-msgstr "Bu eklenti sıkıştırılmış içe aktarım dosyalarını desteklemez!"
+msgstr "Bu eklenti sıkıştırılmış içe aktarmaları desteklemiyor!"
 
 #: src/Plugins/Import/ImportMediawiki.php:58
 msgid "MediaWiki Table"
@@ -17610,7 +17608,7 @@ msgstr "ESRI şekil dosyasının içe aktarılmasında hata var: \"%s\"."
 #: src/Plugins/Import/ImportShp.php:201
 #, php-format
 msgid "MySQL Spatial Extension does not support ESRI type \"%s\"."
-msgstr "MySQL Uzaysal Uzantısı ESRI türü \"%s\" desteklemiyor."
+msgstr "MySQL Uzaysal Uzantısı, \"%s\" ESRI türünü desteklemiyor."
 
 #: src/Plugins/Import/ImportShp.php:246
 msgid "The imported file does not contain any data!"
@@ -18387,7 +18385,7 @@ msgstr "%s bu MySQL sunucusu için etkisizleştirildi."
 #: src/StorageEngine.php:411
 #, php-format
 msgid "This MySQL server does not support the %s storage engine."
-msgstr "Bu MySQL sunucusu %s depolama motorunu desteklemez."
+msgstr "Bu MySQL sunucusu, %s depolama motorunu desteklemiyor."
 
 #: src/Table/Indexes.php:71 src/Table/Indexes.php:170
 msgid "The name of the primary key must be \"PRIMARY\"!"
