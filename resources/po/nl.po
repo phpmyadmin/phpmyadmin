@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-29 00:26+0000\n"
-"PO-Revision-Date: 2026-10-20 14:45+0000\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: dingo thirteen <dingo13@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "nl/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -12657,10 +12657,9 @@ msgstr ""
 "1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:453
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "Deze MySQL-server ondersteund de %s opslag-engine niet."
+msgstr "De server ondersteund de tekenset %s niet."
 
 #: src/Controllers/Import/ImportController.php:524
 #, php-format
@@ -15978,7 +15977,7 @@ msgstr "Link niet gevonden!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "De tekst kon niet worden geconverteerd van %s naar %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16589,10 +16588,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "De triggernaam kan niet eindigen op een spatie."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "This type of clause is not valid in Multi-table queries."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Dit type van voorwaarde is niet bruikbaar in multi-tabel queries."
+msgstr "Het bestand is niet valide voor de tekenset %s."
 
 #: src/Import/Import.php:957
 msgid ""
