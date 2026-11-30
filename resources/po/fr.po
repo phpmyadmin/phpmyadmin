@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs 4.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-29 00:26+0000\n"
-"PO-Revision-Date: 2026-11-24 14:51+0000\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: kjo-sdds <kjo-sdds@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "fr/>\n"
@@ -12695,10 +12695,9 @@ msgstr ""
 "configuration de PHP. Voir [doc@faq1-16]FAQ 1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:453
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "Ce serveur MySQL ne prend pas en charge le moteur de stockage %s."
+msgstr "Le serveur ne prend pas en charge le jeu de caractères %s."
 
 #: src/Controllers/Import/ImportController.php:524
 #, php-format
@@ -16012,7 +16011,7 @@ msgstr "Lien absent !"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "Le texte n'a pas pu être converti de %s vers %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16624,10 +16623,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "Le nom du déclencheur ne peut pas se terminer par une espace."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "This type of clause is not valid in Multi-table queries."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Ce type de clause a été analysé précédemment."
+msgstr "Le fichier n'est pas valide dans le jeu de caractères %s."
 
 #: src/Import/Import.php:957
 msgid ""
