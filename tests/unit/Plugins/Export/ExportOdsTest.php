@@ -23,6 +23,7 @@ use PhpMyAdmin\Tests\FieldHelper;
 use PhpMyAdmin\Tests\Stubs\DummyResult;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use ReflectionMethod;
@@ -220,7 +221,7 @@ final class ExportOdsTest extends AbstractTestCase
         $resultStub->expects(self::exactly(2))
             ->method('fetchRow')
             ->willReturn(
-                [null, '01-01-2000', '01-01-2000', '01-01-2000 10:00:00', '01-01-2014 10:02:00', 't>s', 'a&b', '<'],
+                [null, '01-01-2000', '01-01-2000', '10:00:00', '01-01-2014 10:02:00', 't>s', 'a&b', '<'],
                 [],
             );
 
@@ -240,7 +241,7 @@ final class ExportOdsTest extends AbstractTestCase
             'date-value="2000-01-01" table:style-name="DateCell"><text:p>01-01' .
             '-2000</text:p></table:table-cell><table:table-cell office:value-type=' .
             '"time" office:time-value="PT10H00M00S" table:style-name="TimeCell">' .
-            '<text:p>01-01-2000 10:00:00</text:p></table:table-cell><table:table-' .
+            '<text:p>10:00:00</text:p></table:table-cell><table:table-' .
             'cell office:value-type="date" office:date-value="2014-01-01T10:02:00"' .
             ' table:style-name="DateTimeCell"><text:p>01-01-2014 10:02:00' .
             '</text:p></table:table-cell><table:table-cell office:value-type=' .
@@ -251,6 +252,52 @@ final class ExportOdsTest extends AbstractTestCase
             '</table:table-cell></table:table-row></table:table>',
             $exportOds->buffer,
         );
+    }
+
+    #[DataProvider('providerForTestExportDataTime')]
+    public function testExportDataTime(string $time, string $expectedCell): void
+    {
+        $dbi = $this->createMock(DatabaseInterface::class);
+        $resultStub = $this->createMock(DummyResult::class);
+        $dbi->method('query')->willReturn($resultStub);
+        $dbi->method('getFieldsMeta')->willReturn([FieldHelper::fromArray(['type' => MYSQLI_TYPE_TIME])]);
+        $resultStub->method('fetchRow')->willReturn([$time], []);
+
+        $exportOds = $this->getExportOds($dbi);
+        $exportOds->exportData('db', 'table', 'SELECT');
+
+        self::assertSame(
+            '<table:table table:name="table"><table:table-row>' . $expectedCell
+            . '</table:table-row></table:table>',
+            $exportOds->buffer,
+        );
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function providerForTestExportDataTime(): iterable
+    {
+        foreach (
+            [
+                'time of day' => ['12:34:56', 'PT12H34M56S'],
+                'midnight' => ['00:00:00', 'PT00H00M00S'],
+                'over 24 hours' => ['25:00:00', 'PT25H00M00S'],
+                'maximum' => ['838:59:59', 'PT838H59M59S'],
+                'negative' => ['-01:00:00', '-PT01H00M00S'],
+                'minimum' => ['-838:59:59', '-PT838H59M59S'],
+                'fractional seconds' => ['12:34:56.500000', 'PT12H34M56.500000S'],
+            ] as $name => [$time, $duration]
+        ) {
+            yield $name => [
+                $time,
+                '<table:table-cell office:value-type="time" office:time-value="' . $duration
+                . '" table:style-name="TimeCell"><text:p>' . $time . '</text:p></table:table-cell>',
+            ];
+        }
+
+        yield 'not a TIME value' => [
+            '10:00',
+            '<table:table-cell office:value-type="string"><text:p>10:00</text:p></table:table-cell>',
+        ];
     }
 
     public function testExportDataWithFieldNames(): void
