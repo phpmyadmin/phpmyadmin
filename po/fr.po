@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs 4.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2022-04-21 15:39-0300\n"
-"PO-Revision-Date: 2026-01-01 18:01+0000\n"
-"Last-Translator: tmtisfree <tmtisfree@free.fr>\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
+"Last-Translator: kjo-sdds <kjo-sdds@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/phpmyadmin/5-1/"
 "fr/>\n"
 "Language: fr\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -7665,7 +7665,7 @@ msgstr ""
 
 #: libraries/classes/Controllers/Server/PrivilegesController.php:418
 msgid "User has been added."
-msgstr "La vue %s a été supprimée."
+msgstr "L'utilisateur a été ajouté."
 
 #: libraries/classes/Controllers/Server/Status/ProcessesController.php:112
 #, php-format
