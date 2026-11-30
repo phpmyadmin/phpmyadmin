@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs 4.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-11-24 14:51+0000\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: kjo-sdds <kjo-sdds@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
 "fr/>\n"
@@ -7810,7 +7810,7 @@ msgstr ""
 
 #: libraries/classes/Controllers/Server/PrivilegesController.php:406
 msgid "User has been added."
-msgstr "La vue %s a été supprimée."
+msgstr "L'utilisateur a été ajouté."
 
 #: libraries/classes/Controllers/Server/Status/Processes/KillController.php:42
 #, php-format
