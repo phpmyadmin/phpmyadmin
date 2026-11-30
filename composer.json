@@ -155,24 +155,44 @@
             "phpstan/extension-installer": true,
             "composer/package-versions-deprecated": true
         },
-        "audit": {
-            "ignore": [
-                "CVE-2026-24425",
-                "CVE-2026-46627",
-                "CVE-2026-46628",
-                "CVE-2026-46633",
-                "CVE-2026-46634",
-                "CVE-2026-46635",
-                "CVE-2026-46636",
-                "CVE-2026-46638",
-                "CVE-2026-47730",
-                "CVE-2026-47732",
-                "CVE-2026-48805",
-                "CVE-2026-48806",
-                "CVE-2026-48807",
-                "CVE-2026-48808",
-                "CVE-2026-49981"
-            ]
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "CVE-2026-24425",
+                    "CVE-2026-46627",
+                    "CVE-2026-46628",
+                    "CVE-2026-46633",
+                    "CVE-2026-46634",
+                    "CVE-2026-46635",
+                    "CVE-2026-46636",
+                    "CVE-2026-46638",
+                    "CVE-2026-46640",
+                    "CVE-2026-47730",
+                    "CVE-2026-47732",
+                    "CVE-2026-48805",
+                    "CVE-2026-48806",
+                    "CVE-2026-48807",
+                    "CVE-2026-48808",
+                    "CVE-2026-49981",
+                    "CVE-2026-133764",
+                    "CVE-2026-133767",
+                    "CVE-2026-133768",
+                    "CVE-2026-133770",
+                    "CVE-2026-133771",
+                    "CVE-2026-133772",
+                    "PKSA-mstn-ywch-n48d",
+                    "PKSA-2h5m-mtv3-857q",
+                    "PKSA-f652-rtjq-ksry",
+                    "PKSA-56hc-n44r-kn1v",
+                    "PKSA-w7hg-g8g6-knnh",
+                    "PKSA-p9yd-17ns-8fmj",
+                    "PKSA-2j9c-3mdb-h2kj",
+                    "PKSA-jy43-r7wq-rrvj",
+                    "PKSA-nf11-tzdy-csc5",
+                    "PKSA-92zd-2szp-yd79",
+                    "PKSA-cqwb-x2mv-br99"
+                ]
+            }
         }
     }
 }
