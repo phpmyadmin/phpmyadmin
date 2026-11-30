@@ -15,12 +15,14 @@ use PhpMyAdmin\FileListing;
 use PhpMyAdmin\Message;
 use PhpMyAdmin\Plugins\ImportPlugin;
 use PhpMyAdmin\ResponseRenderer;
+use PhpMyAdmin\SqlParser\Lexer;
 use PhpMyAdmin\SqlParser\Parser;
 use PhpMyAdmin\SqlParser\Statements\DeleteStatement;
 use PhpMyAdmin\SqlParser\Statements\InsertStatement;
 use PhpMyAdmin\SqlParser\Statements\ReplaceStatement;
 use PhpMyAdmin\SqlParser\Statements\SetStatement;
 use PhpMyAdmin\SqlParser\Statements\UpdateStatement;
+use PhpMyAdmin\SqlParser\TokenType;
 use PhpMyAdmin\SqlParser\Utils\Query;
 use PhpMyAdmin\Table\Table;
 use PhpMyAdmin\Url;
@@ -52,6 +54,7 @@ use function preg_replace;
 use function rtrim;
 use function sprintf;
 use function str_contains;
+use function str_ends_with;
 use function str_starts_with;
 use function substr;
 use function time;
@@ -177,7 +180,7 @@ final class Import
         ImportSettings::$readMultiply = 1;
         if ($this->importRunBuffer === null) {
             // Do we have something to push into buffer?
-            $this->importRunBuffer = $sql !== '' ? $sql . ';' : null;
+            $this->importRunBuffer = $sql !== '' ? $this->prepareQueryForBuffer($sql) : null;
 
             return;
         }
@@ -186,7 +189,7 @@ final class Import
         if (ImportSettings::$skipQueries > 0) {
             ImportSettings::$skipQueries--;
             // Do we have something to push into buffer?
-            $this->importRunBuffer = $sql !== '' ? $sql . ';' : null;
+            $this->importRunBuffer = $sql !== '' ? $this->prepareQueryForBuffer($sql) : null;
 
             return;
         }
@@ -249,7 +252,43 @@ final class Import
         }
 
         // Do we have something to push into buffer?
-        $this->importRunBuffer = $sql !== '' ? $sql . ';' : null;
+        $this->importRunBuffer = $sql !== '' ? $this->prepareQueryForBuffer($sql) : null;
+    }
+
+    /**
+     * Formats a query to be stored in the execution buffer, ensuring proper termination
+     * without duplicating semicolons or appending them onto comments.
+     */
+    private function prepareQueryForBuffer(string $sql): string
+    {
+        $trimmed = trim($sql);
+        if ($trimmed === '') {
+            return $sql;
+        }
+
+        if (str_ends_with($trimmed, ';')) {
+            return $sql;
+        }
+
+        $lexer = new Lexer($sql);
+        for ($i = count($lexer->list->tokens) - 1; $i >= 0; $i--) {
+            $token = $lexer->list->tokens[$i] ?? null;
+            if ($token === null) {
+                continue;
+            }
+
+            if (trim($token->token) === '') {
+                continue;
+            }
+
+            if ($token->type === TokenType::Comment) {
+                return $sql;
+            }
+
+            break;
+        }
+
+        return $sql . ';';
     }
 
     /**

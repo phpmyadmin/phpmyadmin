@@ -356,6 +356,58 @@ final class ImportTest extends AbstractTestCase
     }
 
     /**
+     * Test for runQuery with SQL ending in a comment on repeated executions
+     */
+    public function testRunQueryEndingWithComment(): void
+    {
+        ImportSettings::$runQuery = true;
+        $sqlData = [];
+
+        // First execution of a query ending in a comment
+        $this->import->runQuery('SELECT 1 -- foobar', $sqlData);
+        $this->import->runQuery('', $sqlData);
+
+        self::assertSame(['SELECT 1 -- foobar'], $sqlData);
+        self::assertSame('SELECT 1 -- foobar', Current::$sqlQuery);
+
+        // Repeated edit and execution of the query
+        $this->import->runQuery(Current::$sqlQuery, $sqlData);
+        $this->import->runQuery('', $sqlData);
+
+        self::assertSame(['SELECT 1 -- foobar', 'SELECT 1 -- foobar'], $sqlData);
+        self::assertSame('SELECT 1 -- foobar', Current::$sqlQuery);
+    }
+
+    /**
+     * Test for runQuery with SQL ending in various comment types or semicolons
+     */
+    public function testRunQueryEndingWithVariousComments(): void
+    {
+        ImportSettings::$runQuery = true;
+
+        // Hash comment
+        $sqlData = [];
+        $this->import->runQuery('SELECT 1 # hash comment', $sqlData);
+        $this->import->runQuery('', $sqlData);
+        self::assertSame(['SELECT 1 # hash comment'], $sqlData);
+        self::assertSame('SELECT 1 # hash comment', Current::$sqlQuery);
+
+        // Block comment
+        $sqlData = [];
+        $this->import->runQuery('SELECT 1 /* block comment */', $sqlData);
+        $this->import->runQuery('', $sqlData);
+        self::assertSame(['SELECT 1 /* block comment */'], $sqlData);
+        self::assertSame('SELECT 1 /* block comment */', Current::$sqlQuery);
+
+        // Query already ending with semicolon
+        $sqlData = [];
+        $this->import->runQuery('SELECT 1;', $sqlData);
+        $this->import->runQuery('', $sqlData);
+        self::assertSame(['SELECT 1;'], $sqlData);
+        self::assertSame('SELECT 1;', Current::$sqlQuery);
+    }
+
+    /**
      * @param list<string>                             $columns
      * @param list<list<mixed>>                        $rows
      * @param list<array{ColumnType, DecimalSize|int}> $expected
