@@ -82,9 +82,13 @@ span {
 
 .autocomplete-column-hint {
   display: inline-block;
-  float: right;
+  margin-left: auto;
+  padding-left: 1em;
   color: #666;
-  margin-left: 1em;
+}
+
+.CodeMirror-hints .CodeMirror-hint {
+  display: flex;
 }
 
 .CodeMirror-hints {
