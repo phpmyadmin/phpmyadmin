@@ -52,26 +52,4 @@ final class TableStructureFormTest extends AbstractTestCase
             $form->fields,
         );
     }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'HideStructureActions',
-                'ShowColumnComments',
-                ':group:Default transformations',
-                'DefaultTransformations/Hex',
-                'DefaultTransformations/Substring',
-                'DefaultTransformations/Bool2Text',
-                'DefaultTransformations/External',
-                'DefaultTransformations/PreApPend',
-                'DefaultTransformations/DateFormat',
-                'DefaultTransformations/Inline',
-                'DefaultTransformations/TextImageLink',
-                'DefaultTransformations/TextLink',
-                ':group:end',
-            ],
-            TableStructureForm::getFields(),
-        );
-    }
 }

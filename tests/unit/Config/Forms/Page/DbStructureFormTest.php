@@ -44,18 +44,4 @@ final class DbStructureFormTest extends AbstractTestCase
             $form->fields,
         );
     }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'ShowDbStructureCharset',
-                'ShowDbStructureComment',
-                'ShowDbStructureCreation',
-                'ShowDbStructureLastUpdate',
-                'ShowDbStructureLastCheck',
-            ],
-            DbStructureForm::getFields(),
-        );
-    }
 }

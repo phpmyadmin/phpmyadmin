@@ -305,14 +305,6 @@
       <code><![CDATA[$validator]]></code>
     </MixedAssignment>
   </file>
-  <file src="src/Config/Forms/BaseForm.php">
-    <InvalidReturnStatement>
-      <code><![CDATA[$names]]></code>
-    </InvalidReturnStatement>
-    <InvalidReturnType>
-      <code><![CDATA[list<string>]]></code>
-    </InvalidReturnType>
-  </file>
   <file src="src/Config/Forms/User/FeaturesForm.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>

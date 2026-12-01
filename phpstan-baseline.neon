@@ -628,12 +628,6 @@ parameters:
 			path: src/Config/FormDisplayTemplate.php
 
 		-
-			message: '#^Method PhpMyAdmin\\Config\\Forms\\BaseForm\:\:getFields\(\) should return list\<string\> but returns list\<array\<int, array\<int\|string, int\|string\>\>\|string\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
 			message: '''
 				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
 				Use dependency injection instead\.$#

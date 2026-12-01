@@ -65,27 +65,4 @@ final class EditFormTest extends AbstractTestCase
             $form->fields,
         );
     }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'ProtectBinary',
-                'ShowFunctionFields',
-                'ShowFieldTypesInDataEditView',
-                'InsertRows',
-                'ForeignKeyDropdownOrder',
-                'ForeignKeyMaxLimit',
-                'CharEditing',
-                'MinSizeForInputField',
-                'MaxSizeForInputField',
-                'CharTextareaCols',
-                'CharTextareaRows',
-                'TextareaCols',
-                'TextareaRows',
-                'LongtextDoubleTextarea',
-            ],
-            EditForm::getFields(),
-        );
-    }
 }

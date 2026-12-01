@@ -12,14 +12,10 @@ use PhpMyAdmin\Config\ConfigFile;
 use function array_key_exists;
 use function array_keys;
 
-class BaseFormList
+abstract class BaseFormList
 {
-    /**
-     * List of all forms
-     *
-     * @var array<string, class-string<BaseForm>>
-     */
-    protected static array $all = [];
+    /** @return array<string, class-string<BaseForm>> */
+    abstract protected static function getAllForms(): array;
 
     /** @var BaseForm[] */
     private array $forms = [];
@@ -27,13 +23,13 @@ class BaseFormList
     /** @return string[] */
     public static function getAllFormNames(): array
     {
-        return array_keys(static::$all);
+        return array_keys(static::getAllForms());
     }
 
     /** @param string $name Name */
     public static function isValid(string $name): bool
     {
-        return array_key_exists($name, static::$all);
+        return array_key_exists($name, static::getAllForms());
     }
 
     /**
@@ -44,7 +40,7 @@ class BaseFormList
     public static function get(string $name): string|null
     {
         if (static::isValid($name)) {
-            return static::$all[$name];
+            return static::getAllForms()[$name];
         }
 
         return null;
@@ -53,7 +49,7 @@ class BaseFormList
     /** @param ConfigFile $configFile Config file instance */
     final public function __construct(ConfigFile $configFile)
     {
-        foreach (static::$all as $class) {
+        foreach (static::getAllForms() as $class) {
             $this->forms[] = new $class($configFile);
         }
     }

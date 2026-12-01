@@ -35,9 +35,4 @@ final class ConfigFormTest extends AbstractTestCase
         self::assertSame([], $form->default);
         self::assertSame(['DefaultLang' => 'DefaultLang', 'ServerDefault' => 'ServerDefault'], $form->fields);
     }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(['DefaultLang', 'ServerDefault'], ConfigForm::getFields());
-    }
 }
