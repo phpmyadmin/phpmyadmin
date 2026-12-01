@@ -108,7 +108,7 @@ final class SearchController implements InvocableController
         /**
          * Selection criteria have been submitted -> do the work
          */
-        $sqlQuery = $this->search->buildSqlQuery();
+        $sqlQuery = $this->search->buildSqlQuery($request);
 
         /**
          * Add this to ensure following procedures included running correctly.

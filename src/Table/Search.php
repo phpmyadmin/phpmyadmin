@@ -5,21 +5,24 @@ declare(strict_types=1);
 namespace PhpMyAdmin\Table;
 
 use PhpMyAdmin\Dbal\DatabaseInterface;
+use PhpMyAdmin\Http\ServerRequest;
 use PhpMyAdmin\Util;
 use PhpMyAdmin\Utils\Gis;
 
+use function array_filter;
 use function count;
 use function explode;
 use function implode;
 use function in_array;
 use function is_array;
+use function is_string;
 use function preg_match;
 use function str_contains;
 use function str_replace;
 use function strncasecmp;
 use function trim;
 
-final class Search
+final readonly class Search
 {
     public function __construct(private DatabaseInterface $dbi)
     {
@@ -30,41 +33,38 @@ final class Search
      *
      * @return string the generated SQL query
      */
-    public function buildSqlQuery(): string
+    public function buildSqlQuery(ServerRequest $request): string
     {
         $sqlQuery = 'SELECT ';
 
         // If only distinct values are needed
-        $isDistinct = isset($_POST['distinct']) ? 'true' : 'false';
-        if ($isDistinct === 'true') {
+        if ($request->hasBodyParam('distinct')) {
             $sqlQuery .= 'DISTINCT ';
         }
 
         // if all column names were selected to display, we do a 'SELECT *'
         // (more efficient and this helps prevent a problem in IE
         // if one of the rows is edited and we come back to the Select results)
-        if (isset($_POST['zoom_submit']) || ! empty($_POST['displayAllColumns'])) {
+        if ($request->hasBodyParam('zoom_submit') || $request->hasBodyParam('displayAllColumns')) {
             $sqlQuery .= '*';
         } else {
-            $columnsToDisplay = $_POST['columnsToDisplay'];
+            $columnsToDisplay = $this->getArrayOfStrings($request->getParsedBodyParam('columnsToDisplay'));
             $quotedColumns = [];
-            foreach ($columnsToDisplay as $column) {
+            foreach ($columnsToDisplay ?? [] as $column) {
                 $quotedColumns[] = Util::backquote($column);
             }
 
             $sqlQuery .= implode(', ', $quotedColumns);
         }
 
-        $sqlQuery .= ' FROM '
-            . Util::backquote($_POST['table']);
-        $whereClause = $this->generateWhereClause();
-        $sqlQuery .= $whereClause;
+        $sqlQuery .= ' FROM ' . Util::backquote($request->getParsedBodyParamAsString('table'));
+        $sqlQuery .= $this->generateWhereClause($request);
 
         // if the search results are to be ordered
-        if (isset($_POST['orderByColumn']) && $_POST['orderByColumn'] !== '--nil--') {
-            $sqlQuery .= ' ORDER BY '
-                . Util::backquote($_POST['orderByColumn'])
-                . ' ' . $_POST['order'];
+        $orderByColumn = $request->getParsedBodyParamAsStringOrNull('orderByColumn');
+        if ($orderByColumn !== null && $orderByColumn !== '' && $orderByColumn !== '--nil--') {
+            $order = $request->getParsedBodyParam('order') === 'DESC' ? 'DESC' : 'ASC';
+            $sqlQuery .= ' ORDER BY ' . Util::backquote($orderByColumn) . ' ' . $order;
         }
 
         return $sqlQuery;
@@ -75,33 +75,38 @@ final class Search
      *
      * @return string the generated where clause
      */
-    private function generateWhereClause(): string
+    private function generateWhereClause(ServerRequest $request): string
     {
-        if (isset($_POST['customWhereClause']) && trim($_POST['customWhereClause']) !== '') {
-            return ' WHERE ' . $_POST['customWhereClause'];
+        $customWhereClause = $request->getParsedBodyParamAsStringOrNull('customWhereClause');
+        if ($customWhereClause !== null && trim($customWhereClause) !== '') {
+            return ' WHERE ' . $customWhereClause;
         }
 
+        $criteriaColumnOperators = $this->getArrayOfStrings($request->getParsedBodyParam('criteriaColumnOperators'));
+        $criteriaValues = $this->getArrayOfStrings($request->getParsedBodyParam('criteriaValues'));
+        $criteriaColumnNames = $this->getArrayOfStrings($request->getParsedBodyParam('criteriaColumnNames'));
+        $criteriaColumnTypes = $this->getArrayOfStrings($request->getParsedBodyParam('criteriaColumnTypes'));
         if (
-            ! isset(
-                $_POST['criteriaColumnOperators'],
-                $_POST['criteriaValues'],
-                $_POST['criteriaColumnNames'],
-                $_POST['criteriaColumnTypes'],
-            )
+            $criteriaColumnOperators === null
+            || $criteriaValues === null
+            || $criteriaColumnNames === null
+            || $criteriaColumnTypes === null
         ) {
             return '';
         }
 
+        $geomFunc = $this->getArrayOfStrings($request->getParsedBodyParam('geom_func')) ?? [];
+
         // else continue to form the where clause from column criteria values
         $fullWhereClause = [];
-        foreach ($_POST['criteriaColumnOperators'] as $columnIndex => $operator) {
+        foreach ($criteriaColumnOperators as $columnIndex => $operator) {
             $unaryFlag = $this->dbi->types->isUnaryOperator($operator);
-            $tmpGeomFunc = $_POST['geom_func'][$columnIndex] ?? null;
+            $tmpGeomFunc = $geomFunc[$columnIndex] ?? null;
 
             $whereClause = $this->getWhereClause(
-                $_POST['criteriaValues'][$columnIndex],
-                $_POST['criteriaColumnNames'][$columnIndex],
-                $_POST['criteriaColumnTypes'][$columnIndex],
+                $criteriaValues[$columnIndex],
+                $criteriaColumnNames[$columnIndex],
+                $criteriaColumnTypes[$columnIndex],
                 $operator,
                 $unaryFlag,
                 $tmpGeomFunc,
@@ -330,5 +335,11 @@ final class Search
 
         return ' ' . $funcType . ' ' . $parensOpen
             . $enumWhere . $parensClose;
+    }
+
+    /** @return array<array-key, string>|null */
+    private function getArrayOfStrings(mixed $param): array|null
+    {
+        return is_array($param) ? array_filter($param, is_string(...)) : null;
     }
 }

@@ -6151,9 +6151,6 @@
   </file>
   <file src="src/Table/Search.php">
     <MixedArgument>
-      <code><![CDATA[$_POST['criteriaColumnNames'][$columnIndex]]]></code>
-      <code><![CDATA[$_POST['criteriaColumnTypes'][$columnIndex]]]></code>
-      <code><![CDATA[$column]]></code>
       <code><![CDATA[$criteriaValues]]></code>
       <code><![CDATA[$criteriaValues]]></code>
       <code><![CDATA[$criteriaValues]]></code>
@@ -6162,16 +6159,12 @@
       <code><![CDATA[$criteriaValues]]></code>
       <code><![CDATA[$criteriaValues[$e]]]></code>
       <code><![CDATA[$criteriaValues[0]]]></code>
-      <code><![CDATA[$operator]]></code>
-      <code><![CDATA[$operator]]></code>
       <code><![CDATA[$value]]></code>
     </MixedArgument>
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$values]]></code>
     </MixedArgumentTypeCoercion>
     <MixedAssignment>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$operator]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
     <MixedOperand>
@@ -6183,29 +6176,6 @@
       <code><![CDATA[$values[0] ?? '']]></code>
       <code><![CDATA[$values[1] ?? '']]></code>
     </MixedOperand>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST['criteriaColumnNames'][$columnIndex]]]></code>
-      <code><![CDATA[$_POST['customWhereClause']]]></code>
-      <code><![CDATA[$_POST['orderByColumn']]]></code>
-      <code><![CDATA[$_POST['table']]]></code>
-      <code><![CDATA[$column]]></code>
-      <code><![CDATA[$operator]]></code>
-      <code><![CDATA[$operator]]></code>
-      <code><![CDATA[$tmpGeomFunc]]></code>
-    </PossiblyInvalidArgument>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$_POST['criteriaColumnNames'][$columnIndex]]]></code>
-      <code><![CDATA[$_POST['criteriaColumnTypes'][$columnIndex]]]></code>
-      <code><![CDATA[$_POST['criteriaValues'][$columnIndex]]]></code>
-    </PossiblyInvalidArrayOffset>
-    <PossiblyInvalidIterator>
-      <code><![CDATA[$_POST['criteriaColumnOperators']]]></code>
-      <code><![CDATA[$columnsToDisplay]]></code>
-    </PossiblyInvalidIterator>
-    <PossiblyInvalidOperand>
-      <code><![CDATA[$_POST['customWhereClause']]]></code>
-      <code><![CDATA[$_POST['order']]]></code>
-    </PossiblyInvalidOperand>
     <PossiblyNullArrayOffset>
       <code><![CDATA[$geomFuncs]]></code>
       <code><![CDATA[$geomUnaryFunctions]]></code>
@@ -6214,9 +6184,6 @@
       <code><![CDATA[$geomFunc]]></code>
       <code><![CDATA[$geomFunc]]></code>
     </PossiblyNullOperand>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($_POST['displayAllColumns'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Table/SearchForm.php">
     <WeakHash>
@@ -8457,11 +8424,6 @@
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
-  </file>
-  <file src="tests/unit/Table/SearchTest.php">
-    <DeprecatedMethod>
-      <code><![CDATA[DatabaseInterface::getInstance()]]></code>
-    </DeprecatedMethod>
   </file>
   <file src="tests/unit/Table/TableTest.php">
     <DeprecatedMethod>
