@@ -97,17 +97,13 @@ class FormDisplay
 
     private FormDisplayTemplate $formDisplayTemplate;
 
-    private bool $isSetupScript;
-
     private static bool $hasCheckPageRefresh = false;
 
     private Validator $validator;
 
-    public function __construct(private ConfigFile $configFile)
+    public function __construct(private ConfigFile $configFile, private Config $config)
     {
-        $config = Config::getInstance();
-        $this->formDisplayTemplate = new FormDisplayTemplate($config);
-        $this->isSetupScript = $config->isSetup();
+        $this->formDisplayTemplate = new FormDisplayTemplate($this->config);
         $this->validator = new Validator($this->configFile);
     }
 
@@ -547,7 +543,7 @@ class FormDisplay
         $result = true;
         $values = [];
         $toSave = [];
-        $isSetupScript = Config::getInstance()->isSetup();
+        $isSetupScript = $this->config->isSetup();
         if ($isSetupScript) {
             $this->loadUserprefsInfo();
         }
@@ -721,7 +717,7 @@ class FormDisplay
         return MySQLDocumentation::getDocumentationLink(
             'config',
             'cfg_' . $this->getOptName($path),
-            $this->isSetupScript ? '../' : './',
+            $this->config->isSetup() ? '../' : './',
         );
     }
 
@@ -746,10 +742,9 @@ class FormDisplay
 
         $this->userprefsKeys = array_flip(UserFormList::getFields());
         // read real config for user preferences display
-        $config = Config::getInstance();
-        $userPrefsDisallow = $config->isSetup()
+        $userPrefsDisallow = $this->config->isSetup()
             ? $this->configFile->get('UserprefsDisallow', [])
-            : $config->config->UserprefsDisallow;
+            : $this->config->config->UserprefsDisallow;
         $this->userprefsDisallow = array_flip($userPrefsDisallow ?? []);
     }
 
@@ -808,15 +803,14 @@ class FormDisplay
             $opts['comment_warning'] = true;
         }
 
-        $config = Config::getInstance();
-        if ($config->isSetup()) {
+        if ($this->config->isSetup()) {
             return;
         }
 
         match ($systemPath) {
-            'MaxDbList' => $opts['comment'] = sprintf(__('maximum %s'), $config->config->MaxDbList),
-            'MaxTableList' => $opts['comment'] = sprintf(__('maximum %s'), $config->config->MaxTableList),
-            'QueryHistoryMax' => $opts['comment'] = sprintf(__('maximum %s'), $config->config->QueryHistoryMax),
+            'MaxDbList' => $opts['comment'] = sprintf(__('maximum %s'), $this->config->config->MaxDbList),
+            'MaxTableList' => $opts['comment'] = sprintf(__('maximum %s'), $this->config->config->MaxTableList),
+            'QueryHistoryMax' => $opts['comment'] = sprintf(__('maximum %s'), $this->config->config->QueryHistoryMax),
             default => null,
         };
     }

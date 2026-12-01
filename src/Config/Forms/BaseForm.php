@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\FormDisplay;
 
@@ -19,9 +20,9 @@ abstract class BaseForm extends FormDisplay
      * @param ConfigFile $configFile Config file instance
      * @param int|null   $serverId   0 if new server, validation; >= 1 if editing a server
      */
-    final public function __construct(ConfigFile $configFile, int|null $serverId = null)
+    final public function __construct(ConfigFile $configFile, Config $config, int|null $serverId = null)
     {
-        parent::__construct($configFile);
+        parent::__construct($configFile, $config);
 
         foreach (static::getForms() as $formName => $form) {
             $this->registerForm($formName, $form, $serverId);
