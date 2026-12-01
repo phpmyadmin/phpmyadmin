@@ -261,9 +261,6 @@
       <code><![CDATA[$workPath]]></code>
       <code><![CDATA[$workPath]]></code>
     </PossiblyFalseArgument>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST[$key]]]></code>
-    </PossiblyInvalidArgument>
     <PossiblyInvalidArrayOffset>
       <code><![CDATA[$this->errors[$workPath]]]></code>
       <code><![CDATA[$this->translatedPaths[$workPath]]]></code>
@@ -6771,6 +6768,7 @@
       <code><![CDATA[$opts['comment_warning']]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
+      <code><![CDATA[$_POST['MaxRows']]]></code>
       <code><![CDATA[$forms]]></code>
     </MixedAssignment>
   </file>
