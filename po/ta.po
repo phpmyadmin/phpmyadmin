@@ -7,16 +7,17 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-07-28 04:01+0000\n"
-"Last-Translator: Rajkumar Ramadoss <lionrajkumar@gmail.com>\n"
-"Language-Team: Tamil <https://hosted.weblate.org/projects/phpmyadmin/5-2/ta/"
-">\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
+"Last-Translator: Rajkumar Ramadoss "
+"<lionrajkumar@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/phpmyadmin/5-2/ta/>"
+"\n"
 "Language: ta\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -879,7 +880,7 @@ msgid ""
 msgstr ""
 "இணைப்புகள் பொதுவாக அங்கீகரிக்க முடியாதபோது கைவிடப்படுகின்றன. <a href=\"https://"
 "www.percona.com/blog/2008/08/23/how-to-to-track-down-the-source-of-"
-"aborted_connects/\"> இந்தக் கட்டுரை உங்களுக்கு உதவக்கூடும் மூலத்தைக் கண்காணிக்கவும்."
+"aborted_connects/\"> இந்தக் கட்டுரை</a> உங்களுக்கு உதவக்கூடும் மூலத்தைக் கண்காணிக்கவும்."
 
 #: libraries/advisory_rules_generic.php:551
 #, php-format
@@ -5289,26 +5290,17 @@ msgstr ""
 "பார்க்கவும் [/doc]."
 
 #: libraries/classes/Controllers/HomeController.php:363
-#, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for query encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"வினவல் குறியாக்கத்திற்கு உள்ளமைவு கோப்பிற்கு சரியான விசை தேவை. உங்களுக்காக ஒரு "
-"தற்காலிக விசை தானாகவே உருவாக்கப்பட்டது. தயவுசெய்து "
-"[doc@cfg_URLQueryEncryptionSecretKey]ஆவணத்தைப்[/doc] பார்."
+"உள்ளமைவு கோப்பிற்கு URL வினவல் மறையாக்கத்திற்கான செல்லுபடியாகும் திறவுகோல் தேவைப்படுகிறது. "
+"உங்களுக்காக ஒரு தற்காலிக திறவுகோல் தானாகவே உருவாக்கப்பட்டுள்ளது. தயவுசெய்து இதைப் "
+"[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc] பார்க்கவும்."
 
 #: libraries/classes/Controllers/HomeController.php:373
-#, fuzzy, php-format
-#| msgid ""
-#| "The query encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
+#, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
@@ -5442,8 +5434,9 @@ msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
 msgstr ""
-"முந்தைய செயலாக்கம் எந்த தரவையும் தரவில்லை, பொதுவாக இது நீங்கள் PHPயின் செயலாக்க "
-"காலவரையை மாற்றாமல் PHPMyAdmin னால் இந்த தரவிறக்கத்தை முடிக்கவியலாததை குறிக்கிறது."
+"இருப்பினும், கடைசி ஓட்டத்தில் எந்தத் தரவும் பகுப்பாய்வு செய்யப்படவில்லை. இதன் பொருள், நீங்கள் "
+"php நேர வரம்புகளை அதிகரிக்காவிட்டால், phpMyAdmin-ஆல் இந்த இறக்குமதியை முடிக்க முடியாது "
+"என்பதாகும்."
 
 #: libraries/classes/Controllers/Import/ImportController.php:736
 #: libraries/classes/Controllers/Sql/SqlController.php:169
@@ -5666,7 +5659,7 @@ msgstr "தயவுசெய்து ஒரு சரியான நீளத
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:106
 msgid "Add index"
-msgstr "சுட்டுதொகுப்புக்குறி சேர்க்க"
+msgstr "குறியீட்டைச் சேர்க்கவும்"
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:107
 msgid "Edit index"
@@ -9085,22 +9078,17 @@ msgstr ""
 "செயலாக்க கோரிக்கையில் பிழை: தரவுத்தள %2$s இல் %1$s என்ற பெயருடன் தூண்டுதல் இல்லை."
 
 #: libraries/classes/Dbal/DatabaseName.php:41
-#, fuzzy
-#| msgid "The database name is empty!"
 msgid "The database name must be a non-empty string."
-msgstr "தரவுத்தளத்தின் பெயர் வெறுமையாக உள்ளது!"
+msgstr "தரவுத்தளத்தின் பெயர் காலியாக இல்லாத ஒரு சரமாக இருக்க வேண்டும்."
 
 #: libraries/classes/Dbal/DatabaseName.php:49
-#, fuzzy, php-format
-#| msgid "Please enter no more than {0} characters"
+#, php-format
 msgid "The database name cannot be longer than %d characters."
-msgstr "தயவுசெய்து {0} எழுத்துக்களை விட அதிகமாக உள்ளிட வேண்டாம்"
+msgstr "தரவுத்தளத்தின் பெயர் %d எழுத்துகளுக்கு மேல் நீளமாக இருக்கக்கூடாது."
 
 #: libraries/classes/Dbal/DatabaseName.php:57
-#, fuzzy
-#| msgid "Words are separated by a space character (\" \")."
 msgid "The database name cannot end with a space character."
-msgstr "சொற்கள் ஓர் இடைவெளி எழுத்தால் (\" \") பிரிக்கப்பட்டிருக்கும்."
+msgstr "தரவுத்தளப் பெயர் இடைவெளி குறியுடன் முடிவடையக் கூடாது."
 
 #: libraries/classes/Dbal/DbiMysqli.php:154
 msgid "SSL connection enforced by server, automatically enabling it."
@@ -9116,22 +9104,17 @@ msgstr ""
 "%s உள்ளமைவு கட்டளை மூலம் மறைக்கப்படுகிறது."
 
 #: libraries/classes/Dbal/TableName.php:41
-#, fuzzy
-#| msgid "The table name is empty!"
 msgid "The table name must be a non-empty string."
-msgstr "அட்டவணை பெயர் காலியாக உள்ளது!"
+msgstr "அட்டவணைப் பெயர் காலியாக இல்லாத ஒரு சரமாக இருக்க வேண்டும்."
 
 #: libraries/classes/Dbal/TableName.php:49
-#, fuzzy, php-format
-#| msgid "Please enter no more than {0} characters"
+#, php-format
 msgid "The table name cannot be longer than %d characters."
-msgstr "தயவுசெய்து {0} எழுத்துக்களை விட அதிகமாக உள்ளிட வேண்டாம்"
+msgstr "அட்டவணைப் பெயர் %d எழுத்துகளுக்கு மேல் நீளமாக இருக்கக்கூடாது."
 
 #: libraries/classes/Dbal/TableName.php:57
-#, fuzzy
-#| msgid "Words are separated by a space character (\" \")."
 msgid "The table name cannot end with a space character."
-msgstr "சொற்கள் ஓர் இடைவெளி எழுத்தால் (\" \") பிரிக்கப்பட்டிருக்கும்."
+msgstr "அட்டவணைப் பெயர் இடைவெளி குறியுடன் முடிவடையக் கூடாது."
 
 #: libraries/classes/Display/Results.php:914 templates/list_navigator.twig:8
 #: templates/list_navigator.twig:13
@@ -10207,7 +10190,7 @@ msgstr "புதியது"
 #: templates/table/zoom_search/index.twig:36
 #: templates/table/zoom_search/result_form.twig:35
 msgid "Column"
-msgstr "நிரல்வரிசை"
+msgstr "நிரல்வரிசை, நெடுவரிசை"
 
 #: libraries/classes/Navigation/Nodes/NodeDatabaseContainer.php:38
 msgctxt "Create new database"
@@ -11156,7 +11139,7 @@ msgstr ""
 
 #: libraries/classes/Plugins/Export/ExportSql.php:142
 msgid "Additional custom header comment (\\n splits lines):"
-msgstr "கூடுதல் தனிப்பயன் தலைப்புக் கருத்து (\\பிளவு வரிகளில்):"
+msgstr "கூடுதல் தனிப்பயன் தலைப்புக் குறிப்பு (\\n வரிகளைப் பிரிக்கிறது):"
 
 #: libraries/classes/Plugins/Export/ExportSql.php:148
 msgid ""
@@ -13211,10 +13194,8 @@ msgstr ""
 "செயல்படுத்துகிறது"
 
 #: libraries/classes/Types.php:441
-#, fuzzy
-#| msgid "Intended for storage of XML data"
 msgid "Intended for storage of IPv4 addresses"
-msgstr "XML தரவைச் சேமிப்பதற்காக வடிவமைக்கப்பட்டது"
+msgstr "IPv4 முகவரிகளைச் சேமிப்பதற்காக வடிவமைக்கப்பட்டது"
 
 #: libraries/classes/Types.php:444
 msgid ""
@@ -14542,10 +14523,8 @@ msgid "OFF"
 msgstr "அணை"
 
 #: templates/database/events/index.twig:158
-#, fuzzy
-#| msgid "The slow query log is disabled."
 msgid "The event scheduler is disabled."
-msgstr "மெதுவான வினவல் பதிவு முடக்கப்பட்டுள்ளது."
+msgstr "நிகழ்வு திட்டமிடுபவர் முடக்கப்பட்டுள்ளது."
 
 #: templates/database/export/index.twig:61
 msgid ""
