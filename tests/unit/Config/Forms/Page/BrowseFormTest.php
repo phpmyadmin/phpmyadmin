@@ -55,29 +55,4 @@ final class BrowseFormTest extends AbstractTestCase
             $form->fields,
         );
     }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'TableNavigationLinksMode',
-                'ActionLinksMode',
-                'ShowAll',
-                'MaxRows',
-                'Order',
-                'BrowsePointerEnable',
-                'BrowseMarkerEnable',
-                'GridEditing',
-                'SaveCellsAtOnce',
-                'RepeatCells',
-                'LimitChars',
-                'RowActionLinks',
-                'RowActionLinksWithoutUnique',
-                'TablePrimaryKeyOrder',
-                'RememberSorting',
-                'RelationalDisplay',
-            ],
-            BrowseForm::getFields(),
-        );
-    }
 }

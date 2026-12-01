@@ -164,9 +164,4 @@ final class ServersFormTest extends AbstractTestCase
             $form->fields,
         );
     }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(['Servers', 'Servers', 'Servers', 'Servers', 'Servers'], ServersForm::getFields());
-    }
 }

@@ -7,11 +7,9 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms\User;
 
-use PhpMyAdmin\Config\Forms\BaseForm;
-
 use function __;
 
-class ImportForm extends BaseForm
+class ImportForm extends UserPreferencesForm
 {
     /** @return array<string, string[]> */
     public static function getForms(): array
