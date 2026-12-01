@@ -48,13 +48,8 @@ abstract class BaseForm extends FormDisplay
      * ':group:end'
      *
      * @return array<string, string[]|array{Servers: array<int, array<int|string, string|int>>}>
-     *
-     * @todo This should be abstract, but that does not work in PHP 5
      */
-    public static function getForms(): array
-    {
-        return [];
-    }
+    abstract public static function getForms(): array;
 
     /**
      * Returns list of fields used in the form.
@@ -73,13 +68,5 @@ abstract class BaseForm extends FormDisplay
         return $names;
     }
 
-    /**
-     * Returns name of the form
-     *
-     * @todo This should be abstract, but that does not work in PHP 5
-     */
-    public static function getName(): string
-    {
-        return '';
-    }
+    abstract public static function getName(): string;
 }

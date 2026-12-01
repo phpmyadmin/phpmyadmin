@@ -18,4 +18,9 @@ class EditForm extends BaseForm
     {
         return ['Edit' => MainForm::getForms()['Edit'], 'Text_fields' => FeaturesForm::getForms()['Text_fields']];
     }
+
+    public static function getName(): string
+    {
+        return '';
+    }
 }

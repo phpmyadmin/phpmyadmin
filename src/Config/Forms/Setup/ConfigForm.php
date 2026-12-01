@@ -16,4 +16,9 @@ class ConfigForm extends BaseForm
     {
         return ['Config' => ['DefaultLang', 'ServerDefault']];
     }
+
+    public static function getName(): string
+    {
+        return '';
+    }
 }
