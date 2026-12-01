@@ -46,8 +46,6 @@ class FormListTest extends AbstractTestCase
             self::assertNotNull($formClass::getName());
         }
 
-        self::assertContains('Export/texytext_columns', $class::getFields());
-
         /* Instance handling */
         $forms = new $class($cf);
         self::assertInstanceOf(BaseFormList::class, $forms);
@@ -65,5 +63,10 @@ class FormListTest extends AbstractTestCase
             [Page\PageFormList::class, Page\ExportForm::class],
             [Setup\SetupFormList::class, Setup\ExportForm::class],
         ];
+    }
+
+    public function testGetFields(): void
+    {
+        self::assertContains('Export/texytext_columns', User\UserFormList::getFields());
     }
 }

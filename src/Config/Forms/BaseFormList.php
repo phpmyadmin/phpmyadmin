@@ -11,7 +11,6 @@ use PhpMyAdmin\Config\ConfigFile;
 
 use function array_key_exists;
 use function array_keys;
-use function array_merge;
 
 class BaseFormList
 {
@@ -112,20 +111,5 @@ class BaseFormList
         }
 
         return $ret;
-    }
-
-    /**
-     * Returns list of fields used in the form.
-     *
-     * @return list<string>
-     */
-    public static function getFields(): array
-    {
-        $names = [];
-        foreach (static::$all as $class) {
-            $names = array_merge($names, $class::getFields());
-        }
-
-        return $names;
     }
 }
