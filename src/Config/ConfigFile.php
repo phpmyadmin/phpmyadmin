@@ -15,6 +15,7 @@ use function __;
 use function _pgettext;
 use function array_diff;
 use function array_flip;
+use function array_key_exists;
 use function array_keys;
 use function array_merge;
 use function count;
@@ -228,7 +229,7 @@ class ConfigFile
     {
         $result = [];
         foreach ($array as $key => $value) {
-            if (is_array($value) && ! isset($value[0])) {
+            if (is_array($value) && $value !== [] && ! array_key_exists(0, $value)) {
                 $result += $this->getFlatArray($value, $prefix . $key . '/');
             } else {
                 $result[$prefix . $key] = $value;

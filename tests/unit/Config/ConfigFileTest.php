@@ -277,6 +277,15 @@ class ConfigFileTest extends AbstractTestCase
         $localhostValue = $this->object->getDefault('Servers/1/host');
         self::assertSame($localhostValue, $flatDefaultConfig['Servers/1/host']);
 
+        self::assertSame([null, 100, 50], $flatDefaultConfig['DefaultTransformations/TextImageLink']);
+        self::assertSame([null, null, null], $flatDefaultConfig['DefaultTransformations/TextLink']);
+        self::assertSame(
+            [100, 100, 'wrapper_link' => null, 'wrapper_params' => []],
+            $flatDefaultConfig['DefaultTransformations/Inline'],
+        );
+        self::assertSame([], $flatDefaultConfig['TrustedProxies']);
+        self::assertArrayNotHasKey('DefaultTransformations/TextLink/0', $flatDefaultConfig);
+
         $settings = new Settings([]);
         $cfg = $settings->asArray();
 
