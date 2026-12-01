@@ -11,6 +11,7 @@ use PhpMyAdmin\Config\FormDisplay;
 use PhpMyAdmin\Current;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
 use ReflectionClass;
 use ReflectionMethod;
@@ -212,6 +213,27 @@ class FormDisplayTest extends AbstractTestCase
                 [&$value, $arr],
             ),
         );
+    }
+
+    #[DataProvider('providerSaveSelectValue')]
+    public function testSaveSelectValue(mixed $postValue, bool $expectedResult, int|null $expectedValue): void
+    {
+        $_POST['MaxRows'] = $postValue;
+        $configFile = new ConfigFile();
+        $formDisplay = new FormDisplay($configFile, $this->config);
+        $formDisplay->registerForm('pma_testform', ['MaxRows']);
+
+        self::assertSame($expectedResult, $formDisplay->save(['pma_testform']));
+        self::assertSame($expectedValue, $configFile->get('MaxRows'));
+    }
+
+    /** @return iterable<string, array{mixed, bool, int|null}> */
+    public static function providerSaveSelectValue(): iterable
+    {
+        yield 'string' => ['50', true, 50];
+        yield 'int' => [50, true, 50];
+        yield 'array' => [['50'], true, 50];
+        yield 'not allowed' => ['51', false, null];
     }
 
     /**
