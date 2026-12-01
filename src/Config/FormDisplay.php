@@ -21,6 +21,8 @@ use PhpMyAdmin\Html\MySQLDocumentation;
 use PhpMyAdmin\Util;
 
 use function __;
+use function array_fill_keys;
+use function array_filter;
 use function array_flip;
 use function array_keys;
 use function array_search;
@@ -31,6 +33,7 @@ use function implode;
 use function is_array;
 use function is_bool;
 use function is_numeric;
+use function is_string;
 use function mb_substr;
 use function preg_match;
 use function settype;
@@ -91,7 +94,7 @@ class FormDisplay
     /**
      * Dictionary with disallowed user preferences keys
      *
-     * @var mixed[]
+     * @var array<string, true>
      */
     private array $userprefsDisallow = [];
 
@@ -732,7 +735,7 @@ class FormDisplay
     }
 
     /**
-     * Fills out {@link userprefs_keys} and {@link userprefs_disallow}
+     * Fills out {@link userprefsKeys} and {@link userprefsDisallow}
      */
     private function loadUserprefsInfo(): void
     {
@@ -742,10 +745,13 @@ class FormDisplay
 
         $this->userprefsKeys = array_flip(UserFormList::getFields());
         // read real config for user preferences display
-        $userPrefsDisallow = $this->config->isSetup()
-            ? $this->configFile->get('UserprefsDisallow', [])
-            : $this->config->config->UserprefsDisallow;
-        $this->userprefsDisallow = array_flip($userPrefsDisallow ?? []);
+        $userPrefsDisallow = $this->config->config->UserprefsDisallow;
+        if ($this->config->isSetup()) {
+            $setupValue = $this->configFile->get('UserprefsDisallow', []);
+            $userPrefsDisallow = is_array($setupValue) ? array_filter($setupValue, is_string(...)) : [];
+        }
+
+        $this->userprefsDisallow = array_fill_keys($userPrefsDisallow, true);
     }
 
     /**
