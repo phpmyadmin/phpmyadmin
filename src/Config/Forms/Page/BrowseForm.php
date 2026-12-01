@@ -17,4 +17,9 @@ class BrowseForm extends BaseForm
     {
         return ['Browse' => MainForm::getForms()['Browse']];
     }
+
+    public static function getName(): string
+    {
+        return '';
+    }
 }

@@ -17,4 +17,9 @@ class TableStructureForm extends BaseForm
     {
         return ['TableStructure' => MainForm::getForms()['TableStructure']];
     }
+
+    public static function getName(): string
+    {
+        return '';
+    }
 }

@@ -17,4 +17,9 @@ class DbStructureForm extends BaseForm
     {
         return ['DbStructure' => MainForm::getForms()['DbStructure']];
     }
+
+    public static function getName(): string
+    {
+        return '';
+    }
 }
