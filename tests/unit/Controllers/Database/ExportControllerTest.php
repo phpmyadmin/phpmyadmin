@@ -83,7 +83,7 @@ final class ExportControllerTest extends AbstractTestCase
             $responseRenderer,
             new Export($dbi, new OutputHandler(), $pluginFactory, new IniReader()),
             new Options($relation, new TemplateModel($dbi), $userPreferencesHandler),
-            new PageSettings($userPreferences, $responseRenderer),
+            new PageSettings($userPreferences, $responseRenderer, $config),
             new DbTableExists($dbi),
             $pluginFactory,
         );

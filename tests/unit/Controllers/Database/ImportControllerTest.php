@@ -68,7 +68,7 @@ final class ImportControllerTest extends AbstractTestCase
 
         return new ImportController(
             $responseRenderer,
-            new PageSettings($userPreferences, $responseRenderer),
+            new PageSettings($userPreferences, $responseRenderer, $config),
             new DbTableExists($dbi),
             new ImportForm(
                 $dbi,

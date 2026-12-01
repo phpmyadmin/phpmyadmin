@@ -35,7 +35,8 @@ class FormListTest extends AbstractTestCase
     #[DataProvider('formObjects')]
     public function testForms(string $class, string $prefix): void
     {
-        $cf = new ConfigFile(Config::getInstance()->baseSettings);
+        $config = Config::getInstance();
+        $cf = new ConfigFile($config->baseSettings);
 
         /* Static API */
         self::assertTrue($class::isValid('Export'));
@@ -47,7 +48,7 @@ class FormListTest extends AbstractTestCase
         }
 
         /* Instance handling */
-        $forms = new $class($cf);
+        $forms = new $class($cf, $config);
         self::assertInstanceOf(BaseFormList::class, $forms);
         self::assertFalse($forms->process());
         $forms->fixErrors();

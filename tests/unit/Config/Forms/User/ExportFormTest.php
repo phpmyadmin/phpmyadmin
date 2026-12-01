@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\User;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class ExportFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $exportForm = new ExportForm(new ConfigFile([]), 1);
+        $exportForm = new ExportForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('Export', ExportForm::getName());
 
         $forms = $exportForm->getRegisteredForms();
