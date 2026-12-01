@@ -214,7 +214,6 @@
     <MixedArgument>
       <code><![CDATA[$errorList]]></code>
       <code><![CDATA[$ip]]></code>
-      <code><![CDATA[$userPrefsDisallow ?? []]]></code>
       <code><![CDATA[$val]]></code>
       <code><![CDATA[$value]]></code>
     </MixedArgument>
@@ -240,7 +239,7 @@
       <code><![CDATA[$opts['errors']]]></code>
       <code><![CDATA[$postValue]]></code>
       <code><![CDATA[$proxies['-' . $i]]]></code>
-      <code><![CDATA[$userPrefsDisallow]]></code>
+      <code><![CDATA[$setupValue]]></code>
       <code><![CDATA[$v]]></code>
       <code><![CDATA[$val]]></code>
       <code><![CDATA[$value]]></code>
