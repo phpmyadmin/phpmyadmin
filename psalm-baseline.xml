@@ -211,12 +211,6 @@
     </ReferenceReusedFromConfusingScope>
   </file>
   <file src="src/Config/FormDisplay.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
     <MixedArgument>
       <code><![CDATA[$errorList]]></code>
       <code><![CDATA[$ip]]></code>
@@ -314,9 +308,6 @@
     <ArgumentTypeCoercion>
       <code><![CDATA[$this->responseRenderer->getSelfUrl()]]></code>
     </ArgumentTypeCoercion>
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$_REQUEST['printview']]]></code>
     </RiskyTruthyFalsyComparison>
@@ -6768,9 +6759,6 @@
     </PossiblyNullIterator>
   </file>
   <file src="tests/unit/Config/FormDisplayTest.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
     <MixedArrayAccess>
       <code><![CDATA[$forms['pma_testform']]]></code>
       <code><![CDATA[$opts['comment']]]></code>

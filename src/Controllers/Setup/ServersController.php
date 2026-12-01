@@ -63,7 +63,7 @@ final readonly class ServersController implements InvocableController
             $id = 0;
         }
 
-        $formDisplay = new ServersForm($configFile, $id);
+        $formDisplay = new ServersForm($configFile, $this->config, $id);
 
         if ($mode === 'revert') {
             // revert erroneous fields to their default values

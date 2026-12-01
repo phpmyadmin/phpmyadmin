@@ -24,6 +24,8 @@ class FormDisplayTest extends AbstractTestCase
 {
     protected FormDisplay $object;
 
+    private Config $config;
+
     /**
      * Configures global environment.
      */
@@ -32,7 +34,8 @@ class FormDisplayTest extends AbstractTestCase
         parent::setUp();
 
         Current::$server = 2;
-        $this->object = new FormDisplay(new ConfigFile());
+        $this->config = new Config();
+        $this->object = new FormDisplay(new ConfigFile(), $this->config);
         Form::resetGroupCounter();
     }
 
@@ -371,12 +374,11 @@ class FormDisplayTest extends AbstractTestCase
 
         self::assertTrue($opts['comment_warning']);
 
-        $config = Config::getInstance();
-        $config->setSetup(false);
+        $this->config->setSetup(false);
 
-        $config->set('MaxDbList', 10);
-        $config->set('MaxTableList', 10);
-        $config->set('QueryHistoryMax', 10);
+        $this->config->set('MaxDbList', 10);
+        $this->config->set('MaxTableList', 10);
+        $this->config->set('QueryHistoryMax', 10);
 
         $method->invokeArgs(
             $this->object,

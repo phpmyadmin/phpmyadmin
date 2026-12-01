@@ -79,7 +79,11 @@ final class AddPrefixTableControllerTest extends AbstractTestCase
             new Replication($dbi),
             $dbi,
             new TrackingChecker($dbi, $relation),
-            new PageSettings(new UserPreferences($dbi, $relation, $template, $config, new Clock()), $responseRenderer),
+            new PageSettings(
+                new UserPreferences($dbi, $relation, $template, $config, new Clock()),
+                $responseRenderer,
+                $config,
+            ),
             new DbTableExists($dbi),
             $config,
         );

@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 
 use function array_key_exists;
@@ -47,10 +48,10 @@ abstract class BaseFormList
     }
 
     /** @param ConfigFile $configFile Config file instance */
-    final public function __construct(ConfigFile $configFile)
+    final public function __construct(ConfigFile $configFile, Config $config)
     {
         foreach (static::getAllForms() as $class) {
-            $this->forms[] = new $class($configFile);
+            $this->forms[] = new $class($configFile, $config);
         }
     }
 

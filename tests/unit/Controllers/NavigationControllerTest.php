@@ -129,6 +129,7 @@ class NavigationControllerTest extends AbstractTestCase
             new PageSettings(
                 new UserPreferences($this->dbi, $relation, $template, $config, new Clock()),
                 $responseRenderer,
+                $config,
             ),
         );
 
@@ -282,6 +283,7 @@ class NavigationControllerTest extends AbstractTestCase
             new PageSettings(
                 new UserPreferences($this->dbi, $relation, $template, $config, new Clock()),
                 $responseRenderer,
+                $config,
             ),
         );
 

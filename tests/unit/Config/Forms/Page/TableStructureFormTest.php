@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Page;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class TableStructureFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $tableStructureForm = new TableStructureForm(new ConfigFile([]), 1);
+        $tableStructureForm = new TableStructureForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', TableStructureForm::getName());
 
         $forms = $tableStructureForm->getRegisteredForms();

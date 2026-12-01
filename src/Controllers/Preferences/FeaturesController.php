@@ -40,7 +40,7 @@ final readonly class FeaturesController implements InvocableController
         $configFile = new ConfigFile($this->config->baseSettings);
         $this->userPreferences->pageInit($configFile);
 
-        $formDisplay = new FeaturesForm($configFile, 1);
+        $formDisplay = new FeaturesForm($configFile, $this->config, 1);
 
         if ($request->hasBodyParam('revert')) {
             // revert erroneous fields to their default values
