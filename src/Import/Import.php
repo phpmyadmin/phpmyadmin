@@ -22,6 +22,7 @@ use PhpMyAdmin\SqlParser\Statements\InsertStatement;
 use PhpMyAdmin\SqlParser\Statements\ReplaceStatement;
 use PhpMyAdmin\SqlParser\Statements\SetStatement;
 use PhpMyAdmin\SqlParser\Statements\UpdateStatement;
+use PhpMyAdmin\SqlParser\Token;
 use PhpMyAdmin\SqlParser\TokenType;
 use PhpMyAdmin\SqlParser\Utils\Query;
 use PhpMyAdmin\Table\Table;
@@ -56,6 +57,7 @@ use function sprintf;
 use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
+use function strlen;
 use function substr;
 use function time;
 use function trim;
@@ -256,36 +258,76 @@ final class Import
     }
 
     /**
-     * Formats a query to be stored in the execution buffer, ensuring proper termination
-     * without duplicating semicolons or appending them onto comments.
+     * Formats a query to be stored in the execution buffer, ensuring proper
+     * statement termination based on SQL tokenization.
      */
     private function prepareQueryForBuffer(string $sql): string
     {
-        $trimmed = trim($sql);
-        if ($trimmed === '') {
-            return $sql;
-        }
+        $lexer = new Lexer($sql, false, ';');
+        $tokens = $lexer->list->tokens;
 
-        if (str_ends_with($trimmed, ';')) {
-            return $sql;
-        }
+        $lastSignificantToken = null;
+        $lastNonWhitespaceToken = null;
+        $trailingWhitespaceHasNewline = false;
 
-        $lexer = new Lexer($sql);
-        for ($i = count($lexer->list->tokens) - 1; $i >= 0; $i--) {
-            $token = $lexer->list->tokens[$i] ?? null;
-            if ($token === null) {
+        for ($i = count($tokens) - 1; $i >= 0; $i--) {
+            $token = $tokens[$i];
+
+            // Lexer always appends a synthetic empty delimiter token at EOF.
+            if ($token->type === TokenType::Delimiter && $token->token === '') {
                 continue;
             }
 
-            if (trim($token->token) === '') {
+            if ($token->type === TokenType::Whitespace) {
+                if ($lastNonWhitespaceToken === null && str_contains($token->token, "\n")) {
+                    $trailingWhitespaceHasNewline = true;
+                }
+
                 continue;
             }
+
+            $lastNonWhitespaceToken ??= $token;
 
             if ($token->type === TokenType::Comment) {
-                return $sql;
+                continue;
             }
 
+            $lastSignificantToken = $token;
             break;
+        }
+
+        // Whitespace-only or comment-only input has no executable statement to terminate.
+        if ($lastSignificantToken === null) {
+            return $sql;
+        }
+
+        $endsInUnterminatedLineComment = $lastNonWhitespaceToken !== null
+            && $lastNonWhitespaceToken->type === TokenType::Comment
+            && ($lastNonWhitespaceToken->flags & (Token::FLAG_COMMENT_SQL | Token::FLAG_COMMENT_BASH)) !== 0
+            && ! $trailingWhitespaceHasNewline
+            && ! str_ends_with($lastNonWhitespaceToken->token, "\n");
+
+        // Statement already ends with a real delimiter token (even if followed by comments/whitespace).
+        if ($lastSignificantToken->type === TokenType::Delimiter) {
+            return $endsInUnterminatedLineComment ? $sql . "\n" : $sql;
+        }
+
+        if ($endsInUnterminatedLineComment) {
+            return $sql . "\n;";
+        }
+
+        // Unclosed C-style block comment (e.g. `/* unclosed` or `/*/`):
+        // appending `;` would place it inside the comment and accumulate on re-runs.
+        if (
+            $lastNonWhitespaceToken !== null
+            && $lastNonWhitespaceToken->type === TokenType::Comment
+            && ($lastNonWhitespaceToken->flags & Token::FLAG_COMMENT_C) !== 0
+            && ! (
+                $lastNonWhitespaceToken->token === '*/'
+                || (strlen($lastNonWhitespaceToken->token) >= 4 && str_ends_with($lastNonWhitespaceToken->token, '*/'))
+            )
+        ) {
+            return $sql;
         }
 
         return $sql . ';';
