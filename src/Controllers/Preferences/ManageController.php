@@ -155,7 +155,7 @@ final readonly class ManageController implements InvocableController
                 }
 
                 $configFile->resetConfigData();
-                $allOk = $formDisplay->process(true, false);
+                $allOk = $formDisplay->process();
                 $allOk = $allOk && ! $formDisplay->hasErrors();
                 $_POST = $postParamBackup;
 

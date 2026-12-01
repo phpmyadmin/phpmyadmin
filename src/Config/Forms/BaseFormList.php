@@ -36,7 +36,7 @@ abstract class BaseFormList
     /**
      * @param string $name Name
      *
-     * @psalm-return class-string<BaseForm>|null
+     * @return class-string<BaseForm>|null
      */
     public static function get(string $name): string|null
     {
@@ -55,18 +55,11 @@ abstract class BaseFormList
         }
     }
 
-    /**
-     * Processes forms, returns true on successful save
-     *
-     * @param bool $allowPartialSave allows for partial form saving
-     *                               on failed validation
-     * @param bool $checkFormSubmit  whether check for $_POST['submit_save']
-     */
-    public function process(bool $allowPartialSave = true, bool $checkFormSubmit = true): bool
+    public function process(): bool
     {
         $ret = true;
         foreach ($this->forms as $form) {
-            $ret = $ret && $form->process($allowPartialSave, $checkFormSubmit);
+            $ret = $form->process(true, false) && $ret;
         }
 
         return $ret;
