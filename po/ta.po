@@ -7,8 +7,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 4.9.7-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2020-10-10 13:32-0300\n"
-"PO-Revision-Date: 2026-07-28 04:01+0000\n"
-"Last-Translator: Rajkumar Ramadoss <lionrajkumar@gmail.com>\n"
+"PO-Revision-Date: 2026-12-01 10:51+0000\n"
+"Last-Translator: Rajkumar Ramadoss "
+"<lionrajkumar@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/phpmyadmin/4-9/ta/>"
 "\n"
 "Language: ta\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: ajax.php:21 ajax.php:50 export.php:196 libraries/classes/Export.php:1095
 msgid "Bad type!"
@@ -81,7 +82,7 @@ msgstr "அட்டவணைக் கருத்துரைகள்:"
 #: templates/table/relation/common_form.twig:34
 #: templates/table/relation/common_form.twig:109
 msgid "Column"
-msgstr "நிரல்வரிசை"
+msgstr "நிரல்வரிசை, நெடுவரிசை"
 
 #: db_datadict.php:118 libraries/classes/CentralColumns.php:744
 #: libraries/classes/CentralColumns.php:1428 libraries/classes/Index.php:720
@@ -618,8 +619,9 @@ msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
 msgstr ""
-"முந்தைய செயலாக்கம் எந்த தரவையும் தரவில்லை, பொதுவாக இது நீங்கள் PHPயின் செயலாக்க "
-"காலவரையை மாற்றாமல் PHPMyAdmin னால் இந்த தரவிறக்கத்தை முடிக்கவியலாததை குறிக்கிறது."
+"இருப்பினும், கடைசி ஓட்டத்தில் எந்தத் தரவும் பகுப்பாய்வு செய்யப்படவில்லை. இதன் பொருள், நீங்கள் "
+"php நேர வரம்புகளை அதிகரிக்காவிட்டால், phpMyAdmin-ஆல் இந்த இறக்குமதியை முடிக்க முடியாது "
+"என்பதாகும்."
 
 #: import.php:706 sql.php:164
 msgid "\"DROP DATABASE\" statements are disabled."
@@ -1063,7 +1065,7 @@ msgstr "தயவுசெய்து ஒரு சரியான நீளத
 
 #: js/messages.php:121
 msgid "Add index"
-msgstr "அட்டவணை சேர்க்க"
+msgstr "குறியீட்டைச் சேர்க்கவும்"
 
 #: js/messages.php:122
 msgid "Edit index"
@@ -8866,7 +8868,7 @@ msgstr "(ஒற்றை)"
 
 #: libraries/classes/Operations.php:843
 msgid "Move table to (database<b>.</b>table)"
-msgstr "அட்டவணையை (database.table) க்கு நகர்த்தவும்"
+msgstr "அட்டவணையை (database<b>.</b>table) க்கு நகர்த்தவும்"
 
 #: libraries/classes/Operations.php:948
 msgid "Rename table to"
@@ -9416,7 +9418,7 @@ msgstr ""
 
 #: libraries/classes/Plugins/Export/ExportSql.php:111
 msgid "Additional custom header comment (\\n splits lines):"
-msgstr "கூடுதல் தனிப்பயன் தலைப்புக் கருத்து (\\பிளவு வரிகளில்):"
+msgstr "கூடுதல் தனிப்பயன் தலைப்புக் குறிப்பு (\\n வரிகளைப் பிரிக்கிறது):"
 
 #: libraries/classes/Plugins/Export/ExportSql.php:117
 msgid ""
@@ -17179,7 +17181,7 @@ msgid ""
 msgstr ""
 "இணைப்புகள் பொதுவாக அங்கீகரிக்க முடியாதபோது கைவிடப்படுகின்றன. <a href=\"https://"
 "www.percona.com/blog/2008/08/23/how-to-to-track-down-the-source-of-"
-"aborted_connects/\"> இந்தக் கட்டுரை உங்களுக்கு உதவக்கூடும் மூலத்தைக் கண்காணிக்கவும்."
+"aborted_connects/\"> இந்தக் கட்டுரை</a> உங்களுக்கு உதவக்கூடும் மூலத்தைக் கண்காணிக்கவும்."
 
 #: libraries/advisory_rules_generic.txt:336
 #, php-format
