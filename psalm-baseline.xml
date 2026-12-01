@@ -6736,11 +6736,6 @@
       <code><![CDATA[$forms]]></code>
     </MixedAssignment>
   </file>
-  <file src="tests/unit/Config/Forms/FormListTest.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
-  </file>
   <file src="tests/unit/Config/PageSettingsTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
