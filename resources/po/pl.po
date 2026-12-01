@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-29 00:26+0000\n"
-"PO-Revision-Date: 2025-10-27 19:02+0000\n"
-"Last-Translator: Janusz Duda <janusz.duda.niewiem@gmail.com>\n"
+"PO-Revision-Date: 2026-12-02 20:51+0000\n"
+"Last-Translator: Miłosz Kuc <mk57@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "pl/>\n"
 "Language: pl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.14.1-dev\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -18908,6 +18908,7 @@ msgid "A type that can store a geometry of any type"
 msgstr "Typy, które mogą przechowywać geometrię dowolnego typu"
 
 #: src/Types.php:282
+#, fuzzy
 msgid "A point in 2-dimensional space"
 msgstr "Punkt w przestrzeni 2-wymiarowej"
 
@@ -18916,6 +18917,7 @@ msgid "A curve with linear interpolation between points"
 msgstr "Krzywa z interpolacji liniowej pomiędzy punktami"
 
 #: src/Types.php:284
+#, fuzzy
 msgid "A polygon"
 msgstr "Wielokąt"
 
@@ -18944,10 +18946,8 @@ msgstr ""
 "(ang. JavaScript Object Notation)"
 
 #: src/Types.php:290
-#, fuzzy
-#| msgid "Intended for storage of XML data"
 msgid "Intended for storage of IPv4 addresses"
-msgstr "Przeznaczone dla przetrzymywania danych w formacie XML"
+msgstr "Przeznaczony do przechowywania adresów IPv4"
 
 #: src/Types.php:291
 msgid ""
@@ -18966,10 +18966,12 @@ msgid ""
 "Stores vector data optimized for operations such as similarity search and "
 "machine learning applications"
 msgstr ""
+"Przechowuje dane wektorowe zoptymalizowane pod kątem takich operacji jak "
+"wyszukiwanie podobieństw oraz zastosowania uczenia maszynowego"
 
 #: src/Types.php:297
 msgid "Intended for storage of XML data"
-msgstr "Przeznaczone dla przetrzymywania danych w formacie XML"
+msgstr "Przeznaczony do przechowywania danych w formacie XML"
 
 #: src/Types.php:615
 msgctxt "numeric types"
