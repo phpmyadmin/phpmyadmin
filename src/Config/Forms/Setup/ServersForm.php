@@ -97,4 +97,9 @@ class ServersForm extends BaseForm
 
         // phpcs:enable
     }
+
+    public static function getName(): string
+    {
+        return '';
+    }
 }
