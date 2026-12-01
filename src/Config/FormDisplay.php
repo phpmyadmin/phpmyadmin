@@ -613,6 +613,10 @@ class FormDisplay
 
                         break;
                     case 'select':
+                        if (! is_bool($_POST[$key])) {
+                            $_POST[$key] = Util::requestString($_POST[$key]);
+                        }
+
                         $successfullyValidated = $this->validateSelect(
                             $_POST[$key],
                             $form->getOptionValueList($systemPath),
