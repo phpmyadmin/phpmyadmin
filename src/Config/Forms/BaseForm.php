@@ -10,8 +10,6 @@ namespace PhpMyAdmin\Config\Forms;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\FormDisplay;
 
-use function is_int;
-
 /**
  * Base form for user preferences
  */
@@ -50,23 +48,6 @@ abstract class BaseForm extends FormDisplay
      * @return array<string, string[]|array{Servers: array<int, array<int|string, string|int>>}>
      */
     abstract public static function getForms(): array;
-
-    /**
-     * Returns list of fields used in the form.
-     *
-     * @return list<string>
-     */
-    public static function getFields(): array
-    {
-        $names = [];
-        foreach (static::getForms() as $form) {
-            foreach ($form as $k => $v) {
-                $names[] = is_int($k) ? $v : $k;
-            }
-        }
-
-        return $names;
-    }
 
     abstract public static function getName(): string;
 }
