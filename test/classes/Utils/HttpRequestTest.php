@@ -13,11 +13,19 @@ use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 use function curl_version;
+use function dirname;
+use function error_reporting;
 use function ini_get;
+use function ini_set;
+use function restore_error_handler;
+use function set_error_handler;
 use function stripos;
+use function sys_get_temp_dir;
 
 use const CURLOPT_CAINFO;
 use const CURLOPT_CAPATH;
+use const DIRECTORY_SEPARATOR;
+use const PATH_SEPARATOR;
 
 /**
  * @covers \PhpMyAdmin\Utils\HttpRequest
@@ -29,6 +37,9 @@ class HttpRequestTest extends AbstractTestCase
 {
     /** @var HttpRequest */
     private $httpRequest;
+
+    /** @var list<string> */
+    private $unsilencedWarnings = [];
 
     protected function setUp(): void
     {
@@ -193,6 +204,33 @@ class HttpRequestTest extends AbstractTestCase
 
         $result = $this->httpRequest->create($url, $method, $return_only_status);
         $this->validateHttp($result, $expected);
+    }
+
+    /**
+     * Test that an inaccessible CA bundle falls back to the system default.
+     *
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testInaccessibleCaBundleFallsBackToSystemDefault(): void
+    {
+        $openBasedir = sys_get_temp_dir() . PATH_SEPARATOR . dirname(__DIR__, 3);
+        self::assertNotFalse(ini_set('open_basedir', $openBasedir));
+        $caPathOrFile = dirname(sys_get_temp_dir()) . DIRECTORY_SEPARATOR . 'phpmyadmin-cacert.pem';
+
+        set_error_handler(function (int $errno, string $errstr): bool {
+            if ((error_reporting() & $errno) !== 0) {
+                $this->unsilencedWarnings[] = $errstr;
+            }
+
+            return true;
+        });
+
+        $caInfo = $this->callFunction($this->httpRequest, HttpRequest::class, 'getCaInfo', [$caPathOrFile]);
+        restore_error_handler();
+
+        self::assertSame([], $this->unsilencedWarnings);
+        self::assertSame([], $caInfo);
     }
 
     /**
