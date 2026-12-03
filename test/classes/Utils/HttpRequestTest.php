@@ -12,9 +12,9 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
+use function basename;
 use function curl_version;
 use function dirname;
-use function error_reporting;
 use function ini_get;
 use function ini_set;
 use function restore_error_handler;
@@ -26,6 +26,7 @@ use const CURLOPT_CAINFO;
 use const CURLOPT_CAPATH;
 use const DIRECTORY_SEPARATOR;
 use const PATH_SEPARATOR;
+use const PHP_BINARY;
 
 /**
  * @covers \PhpMyAdmin\Utils\HttpRequest
@@ -39,7 +40,7 @@ class HttpRequestTest extends AbstractTestCase
     private $httpRequest;
 
     /** @var list<string> */
-    private $unsilencedWarnings = [];
+    private $warnings = [];
 
     protected function setUp(): void
     {
@@ -207,6 +208,46 @@ class HttpRequestTest extends AbstractTestCase
     }
 
     /**
+     * Test CA bundle configuration without open_basedir restrictions.
+     */
+    public function testCaInfoWithoutOpenBasedir(): void
+    {
+        if (ini_get('open_basedir') !== '') {
+            self::markTestSkipped('Configuration directive open_basedir is enabled.');
+        }
+
+        self::assertSame(
+            ['cafile' => __FILE__],
+            $this->callFunction($this->httpRequest, HttpRequest::class, 'getCaInfo', [__FILE__])
+        );
+        self::assertSame(
+            ['capath' => __DIR__],
+            $this->callFunction($this->httpRequest, HttpRequest::class, 'getCaInfo', [__DIR__])
+        );
+    }
+
+    /**
+     * Test CA bundle configuration inside open_basedir restrictions.
+     *
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testCaInfoInsideOpenBasedir(): void
+    {
+        $openBasedir = sys_get_temp_dir() . PATH_SEPARATOR . dirname(__DIR__, 3);
+        self::assertNotFalse(ini_set('open_basedir', $openBasedir));
+
+        self::assertSame(
+            ['cafile' => __FILE__],
+            $this->callFunction($this->httpRequest, HttpRequest::class, 'getCaInfo', [__FILE__])
+        );
+        self::assertSame(
+            ['capath' => __DIR__],
+            $this->callFunction($this->httpRequest, HttpRequest::class, 'getCaInfo', [__DIR__])
+        );
+    }
+
+    /**
      * Test that an inaccessible CA bundle falls back to the system default.
      *
      * @runInSeparateProcess
@@ -216,12 +257,12 @@ class HttpRequestTest extends AbstractTestCase
     {
         $openBasedir = sys_get_temp_dir() . PATH_SEPARATOR . dirname(__DIR__, 3);
         self::assertNotFalse(ini_set('open_basedir', $openBasedir));
-        $caPathOrFile = dirname(sys_get_temp_dir()) . DIRECTORY_SEPARATOR . 'phpmyadmin-cacert.pem';
+        $binaryDir = dirname(PHP_BINARY);
+        $caPathOrFile = $binaryDir . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR
+            . basename($binaryDir) . DIRECTORY_SEPARATOR . basename(PHP_BINARY);
 
-        set_error_handler(function (int $errno, string $errstr): bool {
-            if ((error_reporting() & $errno) !== 0) {
-                $this->unsilencedWarnings[] = $errstr;
-            }
+        set_error_handler(function (int $_errno, string $errstr): bool {
+            $this->warnings[] = $errstr;
 
             return true;
         });
@@ -229,7 +270,7 @@ class HttpRequestTest extends AbstractTestCase
         $caInfo = $this->callFunction($this->httpRequest, HttpRequest::class, 'getCaInfo', [$caPathOrFile]);
         restore_error_handler();
 
-        self::assertSame([], $this->unsilencedWarnings);
+        self::assertSame([], $this->warnings);
         self::assertSame([], $caInfo);
     }
 
