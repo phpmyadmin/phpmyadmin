@@ -18,6 +18,7 @@ use function ini_get;
 use function intval;
 use function is_array;
 use function is_dir;
+use function is_file;
 use function parse_url;
 use function preg_match;
 use function stream_context_create;
@@ -107,6 +108,28 @@ class HttpRequest
     }
 
     /**
+     * Returns the CA bundle configuration if it is accessible.
+     *
+     * @param string $caPathOrFile CA bundle file or directory path
+     *
+     * @return array{capath?: string, cafile?: string}
+     */
+    private function getCaInfo(string $caPathOrFile): array
+    {
+        // suppress warnings from being displayed, but not from being logged
+        // any file access outside of open_basedir will issue a warning
+        if (@is_dir($caPathOrFile)) {
+            return ['capath' => $caPathOrFile];
+        }
+
+        if (@is_file($caPathOrFile)) {
+            return ['cafile' => $caPathOrFile];
+        }
+
+        return [];
+    }
+
+    /**
      * Creates HTTP request using curl
      *
      * @param mixed $response         HTTP response
@@ -187,11 +210,11 @@ class HttpRequest
         $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_SSL_VERIFYHOST, 2);
         $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, true);
 
-        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
-        if (is_dir($caPathOrFile)) {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAPATH, $caPathOrFile);
-        } else {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAINFO, $caPathOrFile);
+        $caInfo = $this->getCaInfo(CaBundle::getSystemCaRootBundlePath());
+        if (isset($caInfo['capath'])) {
+            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAPATH, $caInfo['capath']);
+        } elseif (isset($caInfo['cafile'])) {
+            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAINFO, $caInfo['cafile']);
         }
 
         $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
@@ -253,12 +276,7 @@ class HttpRequest
             $context['http']['content'] = $content;
         }
 
-        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
-        if (is_dir($caPathOrFile)) {
-            $context['ssl']['capath'] = $caPathOrFile;
-        } else {
-            $context['ssl']['cafile'] = $caPathOrFile;
-        }
+        $context['ssl'] += $this->getCaInfo(CaBundle::getSystemCaRootBundlePath());
 
         $context = $this->handleContext($context);
         $response = @file_get_contents(
