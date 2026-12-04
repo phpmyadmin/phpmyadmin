@@ -15,11 +15,6 @@ use function sleep;
 class ServerSettingsTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
      * setUp function
      */
     protected function setUp(): void

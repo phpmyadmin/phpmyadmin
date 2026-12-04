@@ -20,6 +20,8 @@ class BrowseTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         $this->dbQuery(
             'USE `' . $this->databaseName . '`;'
             . 'CREATE TABLE `test_table` ('

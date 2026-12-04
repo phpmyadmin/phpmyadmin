@@ -67,7 +67,7 @@ abstract class TestBase extends TestCase
     /**
      * Name of database for the test
      */
-    public string $databaseName;
+    protected string $databaseName = '';
 
     /**
      * The session Id (Browserstack)
@@ -80,11 +80,6 @@ abstract class TestBase extends TestCase
     private string|null $sqlWindowHandle = null;
 
     private const SESSION_REST_URL = 'https://api.browserstack.com/automate/sessions/';
-
-    /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = true;
 
     /**
      * Login before starting this test
@@ -140,28 +135,19 @@ abstract class TestBase extends TestCase
         $this->navigateTo('');
         $this->webDriver->manage()->window()->maximize();
 
-        if ($this->login) {
-            $this->login();
-        }
-
-        if (! $this->createDatabase) {
-            // Stop here, we where not asked to create a database
+        if (! $this->login) {
             return;
         }
 
-        $this->createDatabase();
+        $this->login();
     }
 
-    /**
-     * Create a test database
-     */
     protected function createDatabase(): void
     {
         $this->databaseName = $this->getDbPrefix() . bin2hex(random_bytes(4));
         $this->dbQuery(
             'CREATE DATABASE IF NOT EXISTS `' . $this->databaseName . '`; USE `' . $this->databaseName . '`;',
         );
-        $this->createDatabase = true;
     }
 
     public function getDbPrefix(): string
@@ -1096,7 +1082,7 @@ abstract class TestBase extends TestCase
      */
     protected function tearDown(): void
     {
-        if ($this->createDatabase) {
+        if ($this->databaseName !== '') {
             $this->dbQuery('DROP DATABASE IF EXISTS `' . $this->databaseName . '`;');
         }
 

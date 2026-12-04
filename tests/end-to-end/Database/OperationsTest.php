@@ -12,6 +12,13 @@ use PHPUnit\Framework\Attributes\Large;
 #[Large]
 class OperationsTest extends TestBase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createDatabase();
+    }
+
     private function getToDBOperations(): void
     {
         $this->gotoHomepage();
