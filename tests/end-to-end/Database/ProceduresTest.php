@@ -27,6 +27,8 @@ class ProceduresTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         if ($this->originalSqlMode === '') {
             $this->originalSqlMode = $this->getSqlMode();
             $this->dbQuery(
