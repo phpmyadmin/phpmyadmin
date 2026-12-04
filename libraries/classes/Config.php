@@ -21,6 +21,7 @@ use function fclose;
 use function file_exists;
 use function filemtime;
 use function fileperms;
+use function filter_var;
 use function fopen;
 use function fread;
 use function function_exists;
@@ -64,6 +65,7 @@ use const ARRAY_FILTER_USE_KEY;
 use const DIRECTORY_SEPARATOR;
 use const E_USER_ERROR;
 use const E_USER_WARNING;
+use const FILTER_VALIDATE_INT;
 use const PHP_OS;
 use const PHP_URL_PATH;
 use const PHP_URL_SCHEME;
@@ -444,6 +446,7 @@ class Config
             return;
         }
 
+        $this->getLoginCookieValidityFromCache((int) $server);
         $config_data = $_SESSION['cache'][$cache_key]['userprefs'];
         // type is 'db' or 'session'
         $this->set('user_preferences', $_SESSION['cache'][$cache_key]['userprefs_type']);
@@ -1369,7 +1372,18 @@ class Config
             return;
         }
 
-        $value = $_SESSION['cache'][$cacheKey]['userprefs']['LoginCookieValidity'];
+        $value = filter_var(
+            $_SESSION['cache'][$cacheKey]['userprefs']['LoginCookieValidity'],
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($value === false) {
+            unset($_SESSION['cache'][$cacheKey]['userprefs']['LoginCookieValidity']);
+
+            return;
+        }
+
+        $_SESSION['cache'][$cacheKey]['userprefs']['LoginCookieValidity'] = $value;
         $this->set('LoginCookieValidity', $value);
         $cfg['LoginCookieValidity'] = $value;
     }
