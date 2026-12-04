@@ -11,6 +11,7 @@ use function curl_exec;
 use function curl_getinfo;
 use function curl_init;
 use function curl_setopt;
+use function explode;
 use function file_get_contents;
 use function function_exists;
 use function getenv;
@@ -18,10 +19,16 @@ use function ini_get;
 use function intval;
 use function is_array;
 use function is_dir;
+use function is_file;
 use function parse_url;
 use function preg_match;
+use function rtrim;
+use function str_replace;
 use function stream_context_create;
+use function stream_resolve_include_path;
 use function strlen;
+use function strpos;
+use function strtolower;
 
 use const CURL_IPRESOLVE_V4;
 use const CURLINFO_HTTP_CODE;
@@ -40,6 +47,8 @@ use const CURLOPT_SSL_VERIFYHOST;
 use const CURLOPT_SSL_VERIFYPEER;
 use const CURLOPT_TIMEOUT;
 use const CURLOPT_USERAGENT;
+use const DIRECTORY_SEPARATOR;
+use const PATH_SEPARATOR;
 use const PHP_SAPI;
 
 /**
@@ -104,6 +113,87 @@ class HttpRequest
         }
 
         return $context;
+    }
+
+    /**
+     * Checks whether a path is accessible within open_basedir restrictions.
+     *
+     * @param string $path File or directory path
+     */
+    private function isPathWithinOpenBasedir(string $path): bool
+    {
+        $openBasedir = (string) ini_get('open_basedir');
+        if ($openBasedir === '') {
+            return true;
+        }
+
+        // Resolve the path without triggering open_basedir warnings.
+        $resolvedPath = stream_resolve_include_path($path);
+        if ($resolvedPath === false) {
+            return false;
+        }
+
+        foreach (explode(PATH_SEPARATOR, $openBasedir) as $baseDir) {
+            if ($baseDir === '') {
+                continue;
+            }
+
+            $resolvedBaseDir = stream_resolve_include_path($baseDir);
+            if ($resolvedBaseDir === false) {
+                continue;
+            }
+
+            if ($this->isPathWithinDirectory($resolvedPath, $resolvedBaseDir)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Checks whether a path is equal to or inside a directory.
+     *
+     * @param string $path      File or directory path
+     * @param string $directory Directory path
+     */
+    private function isPathWithinDirectory(string $path, string $directory): bool
+    {
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $path = str_replace('/', DIRECTORY_SEPARATOR, strtolower($path));
+            $directory = str_replace('/', DIRECTORY_SEPARATOR, strtolower($directory));
+        }
+
+        $directory = rtrim($directory, DIRECTORY_SEPARATOR);
+        if ($directory === '') {
+            return true;
+        }
+
+        return $path === $directory || strpos($path, $directory . DIRECTORY_SEPARATOR) === 0;
+    }
+
+    /**
+     * Returns the CA bundle configuration if it is accessible.
+     *
+     * @param string $caPathOrFile CA bundle file or directory path
+     *
+     * @return array{capath?: string, cafile?: string}
+     */
+    private function getCaInfo(string $caPathOrFile): array
+    {
+        if (! $this->isPathWithinOpenBasedir($caPathOrFile)) {
+            return [];
+        }
+
+        if (is_dir($caPathOrFile)) {
+            return ['capath' => $caPathOrFile];
+        }
+
+        if (is_file($caPathOrFile)) {
+            return ['cafile' => $caPathOrFile];
+        }
+
+        return [];
     }
 
     /**
@@ -187,11 +277,11 @@ class HttpRequest
         $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_SSL_VERIFYHOST, 2);
         $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, true);
 
-        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
-        if (is_dir($caPathOrFile)) {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAPATH, $caPathOrFile);
-        } else {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAINFO, $caPathOrFile);
+        $caInfo = $this->getCaInfo(CaBundle::getSystemCaRootBundlePath());
+        if (isset($caInfo['capath'])) {
+            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAPATH, $caInfo['capath']);
+        } elseif (isset($caInfo['cafile'])) {
+            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAINFO, $caInfo['cafile']);
         }
 
         $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
@@ -253,12 +343,7 @@ class HttpRequest
             $context['http']['content'] = $content;
         }
 
-        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
-        if (is_dir($caPathOrFile)) {
-            $context['ssl']['capath'] = $caPathOrFile;
-        } else {
-            $context['ssl']['cafile'] = $caPathOrFile;
-        }
+        $context['ssl'] += $this->getCaInfo(CaBundle::getSystemCaRootBundlePath());
 
         $context = $this->handleContext($context);
         $response = @file_get_contents(
