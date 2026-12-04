@@ -877,12 +877,6 @@ parameters:
 			path: src/Config/UserPreferences.php
 
 		-
-			message: '#^Cannot access offset ''LoginCookieValidity'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Config/UserPreferencesHandler.php
-
-		-
 			message: '#^Cannot access offset ''config_mtime'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
@@ -891,7 +885,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''userprefs'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 5
+			count: 4
 			path: src/Config/UserPreferencesHandler.php
 
 		-

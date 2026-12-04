@@ -16,7 +16,10 @@ use PhpMyAdmin\Utils\NestedArray;
 
 use function __;
 use function array_replace_recursive;
+use function filter_var;
 use function is_array;
+
+use const FILTER_VALIDATE_INT;
 
 class UserPreferencesHandler
 {
@@ -61,10 +64,11 @@ class UserPreferencesHandler
             return;
         }
 
-        /** @var mixed[] $configData */
-        $configData = $_SESSION['cache'][$cacheKey]['userprefs'];
         // type is 'db' or 'session'
         $this->storageType = $_SESSION['cache'][$cacheKey]['userprefs_type'];
+        $this->getLoginCookieValidityFromCache(Current::$server);
+        /** @var mixed[] $configData */
+        $configData = $_SESSION['cache'][$cacheKey]['userprefs'];
 
         if (isset($configData['Server']) && is_array($configData['Server'])) {
             $serverConfig = array_replace_recursive($this->config->selectedServer, $configData['Server']);
@@ -139,12 +143,41 @@ class UserPreferencesHandler
     public function getLoginCookieValidityFromCache(int $server): void
     {
         $cacheKey = 'server_' . $server;
-
-        if (! isset($_SESSION['cache'][$cacheKey]['userprefs']['LoginCookieValidity'])) {
+        $cache = $_SESSION['cache'] ?? null;
+        if (! is_array($cache)) {
             return;
         }
 
-        $value = $_SESSION['cache'][$cacheKey]['userprefs']['LoginCookieValidity'];
+        $serverCache = $cache[$cacheKey] ?? null;
+        if (! is_array($serverCache)) {
+            return;
+        }
+
+        $userprefs = $serverCache['userprefs'] ?? null;
+        if (! is_array($userprefs) || ! isset($userprefs['LoginCookieValidity'])) {
+            return;
+        }
+
+        $value = filter_var(
+            $userprefs['LoginCookieValidity'],
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]],
+        );
+        if ($value === false) {
+            unset($userprefs['LoginCookieValidity']);
+        }
+
+        if ($value !== false) {
+            $userprefs['LoginCookieValidity'] = $value;
+        }
+
+        $serverCache['userprefs'] = $userprefs;
+        $cache[$cacheKey] = $serverCache;
+        $_SESSION['cache'] = $cache;
+        if ($value === false) {
+            return;
+        }
+
         $this->config->set('LoginCookieValidity', $value);
     }
 
