@@ -446,7 +446,11 @@ class Config
             return;
         }
 
-        $this->getLoginCookieValidityFromCache((int) $server);
+        $serverId = filter_var($server, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($serverId !== false) {
+            $this->getLoginCookieValidityFromCache($serverId);
+        }
+
         $config_data = $_SESSION['cache'][$cache_key]['userprefs'];
         // type is 'db' or 'session'
         $this->set('user_preferences', $_SESSION['cache'][$cache_key]['userprefs_type']);

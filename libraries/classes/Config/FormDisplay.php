@@ -25,6 +25,7 @@ use function array_keys;
 use function array_search;
 use function count;
 use function explode;
+use function filter_var;
 use function function_exists;
 use function gettype;
 use function implode;
@@ -40,6 +41,7 @@ use function trigger_error;
 use function trim;
 
 use const E_USER_WARNING;
+use const FILTER_VALIDATE_INT;
 
 /**
  * Form management class, displays and processes forms
@@ -610,6 +612,21 @@ class FormDisplay
                     }
 
                     $_POST[$key] = false;
+                }
+
+                if (
+                    $systemPath === 'LoginCookieValidity'
+                    && filter_var($_POST[$key], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false
+                ) {
+                    $errors = $this->errors[$workPath] ?? [];
+                    if (! is_array($errors)) {
+                        $errors = [];
+                    }
+
+                    $errors[] = __('Not a positive number!');
+                    $this->errors[$workPath] = $errors;
+                    $result = false;
+                    continue;
                 }
 
                 // user preferences allow/disallow
