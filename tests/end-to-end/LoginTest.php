@@ -12,11 +12,6 @@ use PHPUnit\Framework\Attributes\Large;
 class LoginTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
      * Login before starting this test
      */
     protected bool $login = false;

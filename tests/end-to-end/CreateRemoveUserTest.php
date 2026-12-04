@@ -15,11 +15,6 @@ use function random_bytes;
 class CreateRemoveUserTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
      * Username for the user
      */
     private string $txtUsername;
