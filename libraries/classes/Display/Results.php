@@ -51,7 +51,9 @@ use function implode;
 use function in_array;
 use function intval;
 use function is_array;
+use function is_int;
 use function is_numeric;
+use function is_string;
 use function json_encode;
 use function max;
 use function mb_check_encoding;
@@ -758,11 +760,21 @@ class Results
             'pos' => $pos,
             'is_browse_distinct' => $this->properties['is_browse_distinct'],
             'goto' => $this->properties['goto'],
+            'session_max_rows' => $this->getSessionMaxRows(),
             'input_for_real_end' => $inputForRealEnd,
             'caption_output' => $captionOutput,
             'title' => $title,
             'onsubmit' => $onsubmit,
         ]);
+    }
+
+    /** @return int|string|null */
+    private function getSessionMaxRows()
+    {
+        $tmpval = (array) ($_SESSION['tmpval'] ?? []);
+        $maxRows = $tmpval['max_rows'] ?? null;
+
+        return is_int($maxRows) || is_string($maxRows) ? $maxRows : null;
     }
 
     /**
@@ -784,6 +796,7 @@ class Results
                 'sql_query' => $this->properties['sql_query'],
                 'goto' => $this->properties['goto'],
                 'is_browse_distinct' => $this->properties['is_browse_distinct'],
+                'session_max_rows' => $this->getSessionMaxRows(),
             ];
 
             $output = $this->template->render('display/results/page_selector', [
