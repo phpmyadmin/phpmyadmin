@@ -21,6 +21,8 @@ use PhpMyAdmin\Html\MySQLDocumentation;
 use PhpMyAdmin\Util;
 
 use function __;
+use function array_fill_keys;
+use function array_filter;
 use function array_flip;
 use function array_keys;
 use function array_search;
@@ -31,6 +33,7 @@ use function implode;
 use function is_array;
 use function is_bool;
 use function is_numeric;
+use function is_string;
 use function mb_substr;
 use function preg_match;
 use function settype;
@@ -91,23 +94,19 @@ class FormDisplay
     /**
      * Dictionary with disallowed user preferences keys
      *
-     * @var mixed[]
+     * @var array<string, true>
      */
     private array $userprefsDisallow = [];
 
     private FormDisplayTemplate $formDisplayTemplate;
 
-    private bool $isSetupScript;
-
     private static bool $hasCheckPageRefresh = false;
 
     private Validator $validator;
 
-    public function __construct(private ConfigFile $configFile)
+    public function __construct(private ConfigFile $configFile, private Config $config)
     {
-        $config = Config::getInstance();
-        $this->formDisplayTemplate = new FormDisplayTemplate($config);
-        $this->isSetupScript = $config->isSetup();
+        $this->formDisplayTemplate = new FormDisplayTemplate($this->config);
         $this->validator = new Validator($this->configFile);
     }
 
@@ -547,7 +546,7 @@ class FormDisplay
         $result = true;
         $values = [];
         $toSave = [];
-        $isSetupScript = Config::getInstance()->isSetup();
+        $isSetupScript = $this->config->isSetup();
         if ($isSetupScript) {
             $this->loadUserprefsInfo();
         }
@@ -614,6 +613,10 @@ class FormDisplay
 
                         break;
                     case 'select':
+                        if (! is_bool($_POST[$key])) {
+                            $_POST[$key] = Util::requestString($_POST[$key]);
+                        }
+
                         $successfullyValidated = $this->validateSelect(
                             $_POST[$key],
                             $form->getOptionValueList($systemPath),
@@ -721,7 +724,7 @@ class FormDisplay
         return MySQLDocumentation::getDocumentationLink(
             'config',
             'cfg_' . $this->getOptName($path),
-            $this->isSetupScript ? '../' : './',
+            $this->config->isSetup() ? '../' : './',
         );
     }
 
@@ -736,7 +739,7 @@ class FormDisplay
     }
 
     /**
-     * Fills out {@link userprefs_keys} and {@link userprefs_disallow}
+     * Fills out {@link userprefsKeys} and {@link userprefsDisallow}
      */
     private function loadUserprefsInfo(): void
     {
@@ -746,11 +749,13 @@ class FormDisplay
 
         $this->userprefsKeys = array_flip(UserFormList::getFields());
         // read real config for user preferences display
-        $config = Config::getInstance();
-        $userPrefsDisallow = $config->isSetup()
-            ? $this->configFile->get('UserprefsDisallow', [])
-            : $config->config->UserprefsDisallow;
-        $this->userprefsDisallow = array_flip($userPrefsDisallow ?? []);
+        $userPrefsDisallow = $this->config->config->UserprefsDisallow;
+        if ($this->config->isSetup()) {
+            $setupValue = $this->configFile->get('UserprefsDisallow', []);
+            $userPrefsDisallow = is_array($setupValue) ? array_filter($setupValue, is_string(...)) : [];
+        }
+
+        $this->userprefsDisallow = array_fill_keys($userPrefsDisallow, true);
     }
 
     /**
@@ -808,15 +813,14 @@ class FormDisplay
             $opts['comment_warning'] = true;
         }
 
-        $config = Config::getInstance();
-        if ($config->isSetup()) {
+        if ($this->config->isSetup()) {
             return;
         }
 
         match ($systemPath) {
-            'MaxDbList' => $opts['comment'] = sprintf(__('maximum %s'), $config->config->MaxDbList),
-            'MaxTableList' => $opts['comment'] = sprintf(__('maximum %s'), $config->config->MaxTableList),
-            'QueryHistoryMax' => $opts['comment'] = sprintf(__('maximum %s'), $config->config->QueryHistoryMax),
+            'MaxDbList' => $opts['comment'] = sprintf(__('maximum %s'), $this->config->config->MaxDbList),
+            'MaxTableList' => $opts['comment'] = sprintf(__('maximum %s'), $this->config->config->MaxTableList),
+            'QueryHistoryMax' => $opts['comment'] = sprintf(__('maximum %s'), $this->config->config->QueryHistoryMax),
             default => null,
         };
     }

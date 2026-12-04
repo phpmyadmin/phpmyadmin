@@ -487,15 +487,6 @@ parameters:
 			path: src/Config/FormDisplay.php
 
 		-
-			message: '''
-				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
-				Use dependency injection instead\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 4
-			path: src/Config/FormDisplay.php
-
-		-
 			message: '#^Cannot access an offset on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 3
@@ -538,12 +529,6 @@ parameters:
 			path: src/Config/FormDisplay.php
 
 		-
-			message: '#^Parameter \#1 \$array of function array_flip expects array\<int\|string\>, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/FormDisplay.php
-
-		-
 			message: '#^Parameter \#1 \$optionName of method PhpMyAdmin\\Config\\Form\:\:getOptionType\(\) expects string, \(int\|string\) given\.$#'
 			identifier: argument.type
 			count: 1
@@ -563,12 +548,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$path of method PhpMyAdmin\\Config\\ConfigFile\:\:set\(\) expects string, int\|string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/FormDisplay.php
-
-		-
-			message: '#^Parameter \#1 \$value of method PhpMyAdmin\\Config\\FormDisplay\:\:validateSelect\(\) expects bool\|string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Config/FormDisplay.php
@@ -628,48 +607,6 @@ parameters:
 			path: src/Config/FormDisplayTemplate.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Method PhpMyAdmin\\Config\\Forms\\BaseForm\:\:getFields\(\) should return list\<string\> but returns list\<mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Parameter \#1 \$formName of method PhpMyAdmin\\Config\\FormDisplay\:\:registerForm\(\) expects string, \(int\|string\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Parameter \#2 \$form of method PhpMyAdmin\\Config\\FormDisplay\:\:registerForm\(\) expects array\<mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Forms/BaseForm.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_diff expects array, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Config/Forms/Setup/FeaturesForm.php
-
-		-
-			message: '#^Cannot access an offset on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/Config/Forms/Setup/MainForm.php
-
-		-
-			message: '#^Cannot access an offset on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: src/Config/Forms/Setup/SqlForm.php
-
-		-
 			message: '''
 				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
 				Use dependency injection instead\.$#
@@ -677,15 +614,6 @@ parameters:
 			identifier: staticMethod.deprecated
 			count: 1
 			path: src/Config/Forms/User/FeaturesForm.php
-
-		-
-			message: '''
-				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
-				Use dependency injection instead\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: src/Config/PageSettings.php
 
 		-
 			message: '#^Only booleans are allowed in &&, mixed given on the right side\.$#'
@@ -13702,15 +13630,6 @@ parameters:
 			path: tests/unit/Config/DescriptionTest.php
 
 		-
-			message: '''
-				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
-				Use dependency injection instead\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: tests/unit/Config/FormDisplayTest.php
-
-		-
 			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertIsString\(\) with '''' will always evaluate to true\.$#'
 			identifier: staticMethod.alreadyNarrowedType
 			count: 1
@@ -13733,27 +13652,6 @@ parameters:
 			identifier: offsetAccess.notFound
 			count: 1
 			path: tests/unit/Config/FormTest.php
-
-		-
-			message: '''
-				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
-				Use dependency injection instead\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: tests/unit/Config/Forms/FormListTest.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''PhpMyAdmin\\\\Config\\\\Forms\\\\BaseFormList'' and PhpMyAdmin\\Config\\Forms\\BaseFormList will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: tests/unit/Config/Forms/FormListTest.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertNotNull\(\) with string will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: tests/unit/Config/Forms/FormListTest.php
 
 		-
 			message: '''

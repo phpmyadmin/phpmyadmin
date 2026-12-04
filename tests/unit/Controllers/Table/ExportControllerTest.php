@@ -57,7 +57,7 @@ class ExportControllerTest extends AbstractTestCase
         $relation = new Relation($dbi, $config);
         $template = new Template($config);
         $userPreferences = new UserPreferences($dbi, $relation, $template, $config, new Clock());
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('Export');
         $pluginFactory = $this->createPluginFactory($dbi, $config);
         $exportList = $pluginFactory->getAllExportPlugins(ExportType::Table, true);
@@ -144,7 +144,7 @@ class ExportControllerTest extends AbstractTestCase
         $relation = new Relation($dbi, $config);
         $template = new Template($config);
         $userPreferences = new UserPreferences($dbi, $relation, $template, $config, new Clock());
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
 
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,

@@ -107,7 +107,7 @@ class Navigation
                     $this->config,
                     new Clock(),
                 );
-                $pageSettings = new PageSettings($userPreferences, $responseRenderer);
+                $pageSettings = new PageSettings($userPreferences, $responseRenderer, $this->config);
                 $pageSettings->init('Navi', 'pma_navigation_settings');
                 $responseRenderer->addHTML($pageSettings->getErrorHTML());
                 $navigationSettings = $pageSettings->getHTML();

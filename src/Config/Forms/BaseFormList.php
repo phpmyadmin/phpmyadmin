@@ -7,20 +7,16 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 
 use function array_key_exists;
 use function array_keys;
-use function array_merge;
 
-class BaseFormList
+abstract class BaseFormList
 {
-    /**
-     * List of all forms
-     *
-     * @var array<string, class-string<BaseForm>>
-     */
-    protected static array $all = [];
+    /** @return array<string, class-string<BaseForm>> */
+    abstract protected static function getAllForms(): array;
 
     /** @var BaseForm[] */
     private array $forms = [];
@@ -28,49 +24,42 @@ class BaseFormList
     /** @return string[] */
     public static function getAllFormNames(): array
     {
-        return array_keys(static::$all);
+        return array_keys(static::getAllForms());
     }
 
     /** @param string $name Name */
     public static function isValid(string $name): bool
     {
-        return array_key_exists($name, static::$all);
+        return array_key_exists($name, static::getAllForms());
     }
 
     /**
      * @param string $name Name
      *
-     * @psalm-return class-string<BaseForm>|null
+     * @return class-string<BaseForm>|null
      */
     public static function get(string $name): string|null
     {
         if (static::isValid($name)) {
-            return static::$all[$name];
+            return static::getAllForms()[$name];
         }
 
         return null;
     }
 
     /** @param ConfigFile $configFile Config file instance */
-    final public function __construct(ConfigFile $configFile)
+    final public function __construct(ConfigFile $configFile, Config $config)
     {
-        foreach (static::$all as $class) {
-            $this->forms[] = new $class($configFile);
+        foreach (static::getAllForms() as $class) {
+            $this->forms[] = new $class($configFile, $config);
         }
     }
 
-    /**
-     * Processes forms, returns true on successful save
-     *
-     * @param bool $allowPartialSave allows for partial form saving
-     *                               on failed validation
-     * @param bool $checkFormSubmit  whether check for $_POST['submit_save']
-     */
-    public function process(bool $allowPartialSave = true, bool $checkFormSubmit = true): bool
+    public function process(): bool
     {
         $ret = true;
         foreach ($this->forms as $form) {
-            $ret = $ret && $form->process($allowPartialSave, $checkFormSubmit);
+            $ret = $form->process(true, false) && $ret;
         }
 
         return $ret;
@@ -112,20 +101,5 @@ class BaseFormList
         }
 
         return $ret;
-    }
-
-    /**
-     * Returns list of fields used in the form.
-     *
-     * @return list<string>
-     */
-    public static function getFields(): array
-    {
-        $names = [];
-        foreach (static::$all as $class) {
-            $names = array_merge($names, $class::getFields());
-        }
-
-        return $names;
     }
 }

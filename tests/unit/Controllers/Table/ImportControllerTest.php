@@ -59,7 +59,7 @@ class ImportControllerTest extends AbstractTestCase
         $template = new Template($config);
         $userPreferences = new UserPreferences($dbi, new Relation($dbi, $config), $template, $config, new Clock());
         $response = new ResponseRenderer();
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('Import');
         $expected = $template->render('table/import/index', [
             'page_settings_error_html' => $pageSettings->getErrorHTML(),

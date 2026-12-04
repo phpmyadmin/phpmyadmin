@@ -86,7 +86,7 @@ class StructureControllerTest extends AbstractTestCase
         $template = new Template($config);
         $userPreferences = new UserPreferences($this->dbi, $relation, $template, $config, new Clock());
         $response = new ResponseRenderer();
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('TableStructure');
         $fields = $this->dbi->getColumns(Current::$database, Current::$table);
 

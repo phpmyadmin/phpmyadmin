@@ -9,13 +9,12 @@ declare(strict_types=1);
 namespace PhpMyAdmin\Config\Forms\User;
 
 use PhpMyAdmin\Config;
-use PhpMyAdmin\Config\Forms\BaseForm;
 
 use function __;
 
-class FeaturesForm extends BaseForm
+class FeaturesForm extends UserPreferencesForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         $result = [

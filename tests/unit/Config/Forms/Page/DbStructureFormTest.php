@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Page;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class DbStructureFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $dbStructureForm = new DbStructureForm(new ConfigFile([]), 1);
+        $dbStructureForm = new DbStructureForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', DbStructureForm::getName());
 
         $forms = $dbStructureForm->getRegisteredForms();
@@ -42,20 +43,6 @@ final class DbStructureFormTest extends AbstractTestCase
                 'ShowDbStructureLastCheck' => 'ShowDbStructureLastCheck',
             ],
             $form->fields,
-        );
-    }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'ShowDbStructureCharset',
-                'ShowDbStructureComment',
-                'ShowDbStructureCreation',
-                'ShowDbStructureLastUpdate',
-                'ShowDbStructureLastCheck',
-            ],
-            DbStructureForm::getFields(),
         );
     }
 }
