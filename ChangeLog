@@ -103,6 +103,7 @@ phpMyAdmin - ChangeLog
 - issue #20594 Fix double escaped table name in the visual query builder
 - issue #20638 Add support for webmozart/assert v2
 - issue #20596 Fix warning when an image transformation gets invalid image data
+- issue #20540 Fix SQL export of zero-length geometry values
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table
