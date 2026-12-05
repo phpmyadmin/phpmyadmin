@@ -6780,15 +6780,9 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedArgument>
-      <code><![CDATA[$filesFound]]></code>
-      <code><![CDATA[$filesInfos]]></code>
-    </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$context]]></code>
       <code><![CDATA[$context]]></code>
-      <code><![CDATA[$filesFound]]></code>
-      <code><![CDATA[$filesInfos]]></code>
     </MixedAssignment>
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$filesFound[1]['exception']]]></code>

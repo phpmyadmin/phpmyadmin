@@ -13648,12 +13648,6 @@ parameters:
 			path: tests/unit/Command/TwigLintCommandTest.php
 
 		-
-			message: '#^Parameter \#1 \$array of function sort expects array\<mixed\>, mixed given\.$#'
-			identifier: argument.type
-			count: 2
-			path: tests/unit/Command/TwigLintCommandTest.php
-
-		-
 			message: '#^Binary operation "\." between mixed and ''\.abc'' results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 1
