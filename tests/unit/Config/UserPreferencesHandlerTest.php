@@ -166,12 +166,7 @@ final class UserPreferencesHandlerTest extends AbstractTestCase
         $config->set('LoginCookieValidity', 3600);
         $config->baseSettings['LoginCookieValidity'] = 3600;
         $dbi = $this->createDatabaseInterface();
-        $_SESSION['cache'] = [
-            'server_1' => [
-                'userprefs' => ['LoginCookieValidity' => ''],
-                'userprefs_type' => 'session',
-            ],
-        ];
+        self::cacheLoginCookieValidity('');
 
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
@@ -186,13 +181,10 @@ final class UserPreferencesHandlerTest extends AbstractTestCase
 
         self::assertSame(3600, $config->config->LoginCookieValidity);
         self::assertSame(3600, $config->settings['LoginCookieValidity']);
-        $cache = $_SESSION['cache'] ?? null;
-        self::assertIsArray($cache);
-        $serverCache = $cache['server_1'] ?? null;
-        self::assertIsArray($serverCache);
-        $userprefs = $serverCache['userprefs'] ?? null;
-        self::assertIsArray($userprefs);
-        self::assertArrayNotHasKey('LoginCookieValidity', $userprefs);
+        self::assertSame(
+            ['server_1' => ['userprefs' => [], 'userprefs_type' => 'session']],
+            $_SESSION['cache'],
+        );
     }
 
     public function testValidLoginCookieValidityIsNormalizedInCache(): void
@@ -200,12 +192,7 @@ final class UserPreferencesHandlerTest extends AbstractTestCase
         Current::$server = 1;
         $config = new Config();
         $dbi = $this->createDatabaseInterface();
-        $_SESSION['cache'] = [
-            'server_1' => [
-                'userprefs' => ['LoginCookieValidity' => '1800'],
-                'userprefs_type' => 'session',
-            ],
-        ];
+        self::cacheLoginCookieValidity('1800');
 
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
@@ -220,12 +207,19 @@ final class UserPreferencesHandlerTest extends AbstractTestCase
 
         self::assertSame(1800, $config->config->LoginCookieValidity);
         self::assertSame(1800, $config->settings['LoginCookieValidity']);
-        $cache = $_SESSION['cache'] ?? null;
-        self::assertIsArray($cache);
-        $serverCache = $cache['server_1'] ?? null;
-        self::assertIsArray($serverCache);
-        $userprefs = $serverCache['userprefs'] ?? null;
-        self::assertIsArray($userprefs);
-        self::assertSame(1800, $userprefs['LoginCookieValidity'] ?? null);
+        self::assertSame(
+            ['server_1' => ['userprefs' => ['LoginCookieValidity' => 1800], 'userprefs_type' => 'session']],
+            $_SESSION['cache'],
+        );
+    }
+
+    private static function cacheLoginCookieValidity(string $value): void
+    {
+        $_SESSION['cache'] = [
+            'server_1' => [
+                'userprefs' => ['LoginCookieValidity' => $value],
+                'userprefs_type' => 'session',
+            ],
+        ];
     }
 }

@@ -596,13 +596,7 @@ class FormDisplay
                     $systemPath === 'LoginCookieValidity'
                     && filter_var($_POST[$key], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false
                 ) {
-                    $errors = $this->errors[$workPath] ?? [];
-                    if (! is_array($errors)) {
-                        $errors = [];
-                    }
-
-                    $errors[] = __('Not a positive number!');
-                    $this->errors[$workPath] = $errors;
+                    $this->errors[$systemPath] = [__('Not a positive number!')];
                     $result = false;
                     continue;
                 }
