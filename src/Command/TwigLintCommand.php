@@ -144,18 +144,10 @@ class TwigLintCommand extends Command
         $filesInfo = [];
         $filesFound = $this->findFiles($templatesPath);
         foreach ($filesFound as $file) {
-            $filesInfo[] = $this->validate($this->getTemplateContents($file), $file);
+            $filesInfo[] = $this->validate((string) file_get_contents($file), $file);
         }
 
         return $filesInfo;
-    }
-
-    /**
-     * Allows easier testing
-     */
-    protected function getTemplateContents(string $filePath): string
-    {
-        return (string) file_get_contents($filePath);
     }
 
     /** @return array{template: string, file: string, exception?:Error} */
