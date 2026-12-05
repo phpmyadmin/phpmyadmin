@@ -310,7 +310,7 @@ class Tracker
      * @param string $dbName    name of database
      * @param string $tableName name of table
      * @param string $version   version
-     * @param int    $newState  the new state of tracking
+     * @param 0|1    $newState  the new state of tracking
      */
     private static function changeTracking(
         string $dbName,
