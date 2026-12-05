@@ -3370,12 +3370,6 @@ parameters:
 			path: src/Controllers/Table/ZoomSearchController.php
 
 		-
-			message: '#^Parameter \#1 \$dataLabel of method PhpMyAdmin\\Controllers\\Table\\ZoomSearchController\:\:zoomSubmitAction\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Controllers/Table/ZoomSearchController.php
-
-		-
 			message: '#^Parameter \#1 \$identifier of static method PhpMyAdmin\\Util\:\:backquote\(\) expects string\|Stringable\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 2
@@ -3383,6 +3377,12 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$sqlQuery of static method PhpMyAdmin\\Core\:\:checkSqlQuerySignature\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Controllers/Table/ZoomSearchController.php
+
+		-
+			message: '#^Parameter \#2 \$dataLabel of method PhpMyAdmin\\Controllers\\Table\\ZoomSearchController\:\:zoomSubmitAction\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Controllers/Table/ZoomSearchController.php
@@ -12274,18 +12274,6 @@ parameters:
 			path: src/Table/Indexes.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 2
-			path: src/Table/Search.php
-
-		-
-			message: '#^Binary operation "\." between '' WHERE '' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Table/Search.php
-
-		-
 			message: '#^Binary operation "\." between ''%%'' and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
 			count: 2
@@ -12300,19 +12288,13 @@ parameters:
 		-
 			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
-			count: 5
-			path: src/Table/Search.php
-
-		-
-			message: '#^Cannot access offset mixed on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
 			count: 4
 			path: src/Table/Search.php
 
 		-
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
 			identifier: empty.notAllowed
-			count: 3
+			count: 2
 			path: src/Table/Search.php
 
 		-
@@ -12328,21 +12310,9 @@ parameters:
 			path: src/Table/Search.php
 
 		-
-			message: '#^Parameter \#1 \$identifier of static method PhpMyAdmin\\Util\:\:backquote\(\) expects string\|Stringable\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/Table/Search.php
-
-		-
-			message: '#^Parameter \#1 \$op of method PhpMyAdmin\\Types\:\:isUnaryOperator\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Table/Search.php
-
-		-
 			message: '#^Parameter \#1 \$string of function trim expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 3
+			count: 2
 			path: src/Table/Search.php
 
 		-
@@ -12358,33 +12328,9 @@ parameters:
 			path: src/Table/Search.php
 
 		-
-			message: '#^Parameter \#2 \$names of method PhpMyAdmin\\Table\\Search\:\:getWhereClause\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Table/Search.php
-
-		-
 			message: '#^Parameter \#2 \$string of function explode expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 2
-			path: src/Table/Search.php
-
-		-
-			message: '#^Parameter \#3 \$types of method PhpMyAdmin\\Table\\Search\:\:getWhereClause\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Table/Search.php
-
-		-
-			message: '#^Parameter \#4 \$funcType of method PhpMyAdmin\\Table\\Search\:\:getWhereClause\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Table/Search.php
-
-		-
-			message: '#^Parameter \#6 \$geomFunc of method PhpMyAdmin\\Table\\Search\:\:getWhereClause\(\) expects string\|null, mixed given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Table/Search.php
 
 		-
@@ -16589,15 +16535,6 @@ parameters:
 			identifier: staticMethod.dynamicCall
 			count: 1
 			path: tests/unit/Table/IndexesTest.php
-
-		-
-			message: '''
-				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Dbal\\DatabaseInterface\:
-				Use dependency injection instead\.$#
-			'''
-			identifier: staticMethod.deprecated
-			count: 1
-			path: tests/unit/Table/SearchTest.php
 
 		-
 			message: '#^Attribute class PHPUnit\\Framework\\Attributes\\AllowMockObjectsWithoutExpectations does not exist\.$#'

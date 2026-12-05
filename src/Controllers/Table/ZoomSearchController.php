@@ -138,7 +138,7 @@ final class ZoomSearchController implements InvocableController
             UrlParams::$goto = Url::getFromRoute($this->config->config->DefaultTabTable);
         }
 
-        $this->zoomSubmitAction($dataLabel, UrlParams::$goto, $columns);
+        $this->zoomSubmitAction($request, $dataLabel, UrlParams::$goto, $columns);
 
         return $this->response->response();
     }
@@ -254,10 +254,14 @@ final class ZoomSearchController implements InvocableController
      * @param string $dataLabel Data label
      * @param string $goto      Goto
      */
-    private function zoomSubmitAction(string $dataLabel, string $goto, SearchColumns $columns): void
-    {
+    private function zoomSubmitAction(
+        ServerRequest $request,
+        string $dataLabel,
+        string $goto,
+        SearchColumns $columns,
+    ): void {
         //Query generation part
-        $sqlQuery = $this->search->buildSqlQuery();
+        $sqlQuery = $this->search->buildSqlQuery($request);
         $sqlQuery .= ' LIMIT ' . $_POST['maxPlotLimit'];
 
         //Query execution part
