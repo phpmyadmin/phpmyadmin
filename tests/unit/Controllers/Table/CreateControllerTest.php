@@ -69,7 +69,7 @@ class CreateControllerTest extends AbstractTestCase
             'length' => '',
             'extracted_columnspec' => [],
             'submit_attribute' => null,
-            'comments_map' => [],
+            'comment' => '',
             'fields_meta' => null,
             'is_backup' => false,
             'move_columns' => [],
@@ -187,7 +187,7 @@ class CreateControllerTest extends AbstractTestCase
                     'Text_Plain_Substring\\.php',
                 ],
             ],
-            'mime_map' => [],
+            'mime' => [],
         ];
 
         $relation = new Relation($dbi);
