@@ -26,7 +26,6 @@ use PhpMyAdmin\Properties\Options\Items\RadioPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\SelectPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\TextPropertyItem;
 use PhpMyAdmin\Properties\Options\OptionsPropertyGroup;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Table\Table;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\FieldHelper;
@@ -68,11 +67,8 @@ final class ExportSqlTest extends AbstractTestCase
     {
         // test with hide structure and hide sql as true
 
-        $method = new ReflectionMethod(ExportSql::class, 'setProperties');
         $exportSql = $this->getExportSql();
-        $properties = $method->invoke($exportSql, null);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportSql->getProperties();
         self::assertSame('SQL', $properties->getText());
         self::assertNull($properties->getOptions());
     }
@@ -82,7 +78,7 @@ final class ExportSqlTest extends AbstractTestCase
         // test with hide structure and hide sql as false
         $dbi = $this->createMock(DatabaseInterface::class);
 
-        $dbi->expects(self::exactly(2))
+        $dbi->expects(self::once())
             ->method('getCompatibilities')
             ->willReturn(['v1', 'v2']);
 
@@ -95,11 +91,8 @@ final class ExportSqlTest extends AbstractTestCase
         ]);
         (new ReflectionProperty(Relation::class, 'cache'))->setValue(null, $relationParameters);
 
-        $method = new ReflectionMethod(ExportSql::class, 'setProperties');
         $exportSql = $this->getExportSql($dbi, ExportType::Server);
-        $properties = $method->invoke($exportSql, null);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportSql->getProperties();
         self::assertSame('SQL', $properties->getText());
 
         $options = $properties->getOptions();
