@@ -28,6 +28,7 @@ use function set_error_handler;
 use function stristr;
 use function sys_get_temp_dir;
 use function tempnam;
+use function time;
 use function unlink;
 
 use const DIRECTORY_SEPARATOR;
@@ -894,6 +895,52 @@ class ConfigTest extends AbstractTestCase
     public function testLoadUserPreferences(): void
     {
         $this->object->loadUserPreferences();
+    }
+
+    public function testInvalidLoginCookieValidityInCachedPreferencesIsIgnored(): void
+    {
+        $this->object->set('LoginCookieValidity', 3600);
+        $GLOBALS['cfg']['LoginCookieValidity'] = 3600;
+        $_SESSION['cache']['server_1']['userprefs']['LoginCookieValidity'] = '';
+
+        $this->object->getLoginCookieValidityFromCache(1);
+
+        self::assertIsInt(time() - $GLOBALS['cfg']['LoginCookieValidity']);
+        self::assertSame(3600, $this->object->get('LoginCookieValidity'));
+        self::assertSame(3600, $GLOBALS['cfg']['LoginCookieValidity']);
+        self::assertArrayNotHasKey('LoginCookieValidity', $_SESSION['cache']['server_1']['userprefs']);
+    }
+
+    public function testNumericLoginCookieValidityInCachedPreferencesIsNormalized(): void
+    {
+        $_SESSION['cache']['server_1']['userprefs']['LoginCookieValidity'] = '3600';
+
+        $this->object->getLoginCookieValidityFromCache(1);
+
+        self::assertSame(3600, $this->object->get('LoginCookieValidity'));
+        self::assertSame(3600, $GLOBALS['cfg']['LoginCookieValidity']);
+        self::assertSame(3600, $_SESSION['cache']['server_1']['userprefs']['LoginCookieValidity']);
+    }
+
+    public function testLoadUserPreferencesIgnoresInvalidLoginCookieValidity(): void
+    {
+        $GLOBALS['server'] = 1;
+        $GLOBALS['isMinimumCommon'] = true;
+        $this->object->set('LoginCookieValidity', 3600);
+        $GLOBALS['cfg']['LoginCookieValidity'] = 3600;
+        $_SESSION['cache']['server_1']['userprefs'] = ['LoginCookieValidity' => ''];
+        $_SESSION['cache']['server_1']['userprefs_type'] = 'session';
+        $_SESSION['cache']['server_1']['userprefs_mtime'] = 0;
+
+        try {
+            $this->object->loadUserPreferences();
+
+            self::assertSame(3600, $this->object->get('LoginCookieValidity'));
+            self::assertSame(3600, $GLOBALS['cfg']['LoginCookieValidity']);
+            self::assertArrayNotHasKey('LoginCookieValidity', $_SESSION['cache']['server_1']['userprefs']);
+        } finally {
+            unset($GLOBALS['isMinimumCommon']);
+        }
     }
 
     /**

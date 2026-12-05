@@ -129,6 +129,40 @@ class FormDisplayTest extends AbstractTestCase
         self::assertFalse($this->object->process(false, false));
     }
 
+    public function testEmptyLoginCookieValidityCannotBeSaved(): void
+    {
+        $configFile = new ConfigFile($GLOBALS['config']->baseSettings);
+        $this->object = new FormDisplay($configFile);
+        $this->object->registerForm('General', ['LoginCookieValidity', 'MaxDbList']);
+        $_POST = [
+            'submit_save' => 'Apply',
+            'LoginCookieValidity' => '',
+            'MaxDbList' => '50',
+        ];
+
+        self::assertFalse($this->object->process(false));
+        self::assertTrue($this->object->hasErrors());
+        self::assertArrayNotHasKey('LoginCookieValidity', $configFile->getConfigArray());
+        self::assertArrayNotHasKey('MaxDbList', $configFile->getConfigArray());
+    }
+
+    public function testValidLoginCookieValidityAllowsOtherPreferenceToBeSaved(): void
+    {
+        $configFile = new ConfigFile($GLOBALS['config']->baseSettings);
+        $this->object = new FormDisplay($configFile);
+        $this->object->registerForm('General', ['LoginCookieValidity', 'MaxDbList']);
+        $_POST = [
+            'submit_save' => 'Apply',
+            'LoginCookieValidity' => '1440',
+            'MaxDbList' => '50',
+        ];
+
+        self::assertTrue($this->object->process(false));
+        self::assertFalse($this->object->hasErrors());
+        self::assertArrayNotHasKey('LoginCookieValidity', $configFile->getConfigArray());
+        self::assertSame(50, $configFile->getConfigArray()['MaxDbList']);
+    }
+
     /**
      * Test for FormDisplay::displayErrors
      */
