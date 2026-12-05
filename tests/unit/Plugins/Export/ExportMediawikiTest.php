@@ -19,14 +19,11 @@ use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertySubgroup;
 use PhpMyAdmin\Properties\Options\Items\BoolPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\RadioPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PhpMyAdmin\Utils\IniReader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use function __;
 use function ob_get_clean;
@@ -50,13 +47,7 @@ final class ExportMediawikiTest extends AbstractTestCase
     {
         $exportMediawiki = $this->getExportMediawiki();
 
-        $method = new ReflectionMethod(ExportMediawiki::class, 'setProperties');
-        $method->invoke($exportMediawiki, null);
-
-        $attrProperties = new ReflectionProperty(ExportMediawiki::class, 'properties');
-        $properties = $attrProperties->getValue($exportMediawiki);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportMediawiki->getProperties();
 
         self::assertSame(
             'MediaWiki Table',
