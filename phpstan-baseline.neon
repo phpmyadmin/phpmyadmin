@@ -498,7 +498,7 @@ parameters:
 		-
 			message: '#^Cannot access an offset on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
+			count: 1
 			path: src/Config/FormDisplay.php
 
 		-
@@ -2251,12 +2251,6 @@ parameters:
 			path: src/Controllers/Server/Status/VariablesController.php
 
 		-
-			message: '#^Cannot access an offset on bool\|float\|int\|list\<array\<string, array\<string, string\>\|string\>\>\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Controllers/Server/Status/VariablesController.php
-
-		-
 			message: '#^Parameter \#1 \$flush of method PhpMyAdmin\\Controllers\\Server\\Status\\VariablesController\:\:flush\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
@@ -2581,6 +2575,15 @@ parameters:
 			path: src/Controllers/Table/GetFieldController.php
 
 		-
+			message: '''
+				#^Access to constant on deprecated class TCPDF\:
+				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
+			'''
+			identifier: classConstant.deprecatedClass
+			count: 1
+			path: src/Controllers/Table/GisVisualizationController.php
+
+		-
 			message: '#^Cannot access offset ''max_rows'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -2596,15 +2599,6 @@ parameters:
 			message: '#^Cannot cast mixed to int\.$#'
 			identifier: cast.int
 			count: 4
-			path: src/Controllers/Table/GisVisualizationController.php
-
-		-
-			message: '''
-				#^Fetching class constant class of deprecated class TCPDF\:
-				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
-			'''
-			identifier: classConstant.deprecatedClass
-			count: 1
 			path: src/Controllers/Table/GisVisualizationController.php
 
 		-
@@ -4099,12 +4093,6 @@ parameters:
 			path: src/Database/Routines.php
 
 		-
-			message: '#^Cannot assign new offset to list\<string\|null\>\|string\.$#'
-			identifier: offsetAssign.dimType
-			count: 1
-			path: src/Database/Routines.php
-
-		-
 			message: '#^Cannot call method get\(\) on PhpMyAdmin\\SqlParser\\Components\\OptionsArray\|null\.$#'
 			identifier: method.nonObject
 			count: 2
@@ -4141,7 +4129,7 @@ parameters:
 			path: src/Database/Routines.php
 
 		-
-			message: '#^Method PhpMyAdmin\\Database\\Routines\:\:getParameters\(\) should return array\{item_num_params\: int, item_param_dir\: array\<string\>, item_param_name\: array\<string\>, item_param_type\: array\<string\>, item_param_length\: array\<string\>, item_param_length_arr\: array\<array\<string\>\>, item_param_opts_num\: array\<string\>\} but returns array\{item_num_params\: int\<0, max\>, item_param_dir\: array\{\}, item_param_name\: array\{\}, item_param_type\: array\{\}, item_param_length\: array\{\}, item_param_length_arr\: array\{\}, item_param_opts_num\: array\{\}\}\|array\{item_num_params\: int\<0, max\>, item_param_dir\: non\-empty\-array\<int\<0, max\>, string\|null\>, item_param_name\: non\-empty\-array\<int\<0, max\>, string\|null\>, item_param_type\: non\-empty\-array\<int\<0, max\>, string\|null\>, item_param_length\: non\-empty\-array\<int\<0, max\>, string\>, item_param_length_arr\: non\-empty\-array\<int\<0, max\>, array\<int\|string\>\>, item_param_opts_num\: non\-empty\-array\<int\<0, max\>, list\<string\|null\>\|string\>\}\.$#'
+			message: '#^Method PhpMyAdmin\\Database\\Routines\:\:getParameters\(\) should return array\{item_num_params\: int, item_param_dir\: array\<string\>, item_param_name\: array\<string\>, item_param_type\: array\<string\>, item_param_length\: array\<string\>, item_param_length_arr\: array\<array\<string\>\>, item_param_opts_num\: array\<string\>\} but returns array\{item_num_params\: int\<0, max\>, item_param_dir\: array\{\}, item_param_name\: array\{\}, item_param_type\: array\{\}, item_param_length\: array\{\}, item_param_length_arr\: array\{\}, item_param_opts_num\: array\{\}\}\|array\{item_num_params\: int\<0, max\>, item_param_dir\: non\-empty\-array\<int\<0, max\>, string\|null\>, item_param_name\: non\-empty\-array\<int\<0, max\>, string\|null\>, item_param_type\: non\-empty\-array\<int\<0, max\>, string\|null\>, item_param_length\: non\-empty\-array\<int\<0, max\>, string\>, item_param_length_arr\: non\-empty\-array\<int\<0, max\>, array\<int\|string\>\>, item_param_opts_num\: non\-empty\-array\<int\<0, max\>, string\>\}\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Database/Routines.php
@@ -4264,7 +4252,7 @@ parameters:
 			path: src/Dbal/DatabaseInterface.php
 
 		-
-			message: '#^Binary operation "\+\=" between mixed and mixed results in an error\.$#'
+			message: '#^Binary operation "\+\=" between \(float\|int\) and mixed results in an error\.$#'
 			identifier: assignOp.invalid
 			count: 1
 			path: src/Dbal/DatabaseInterface.php
@@ -4293,12 +4281,6 @@ parameters:
 		-
 			message: '#^Cannot assign offset string\|null to array\<string\|null\>\|string\|null\.$#'
 			identifier: offsetAssign.dimType
-			count: 1
-			path: src/Dbal/DatabaseInterface.php
-
-		-
-			message: '#^Cannot use \+\+ on mixed\.$#'
-			identifier: postInc.type
 			count: 1
 			path: src/Dbal/DatabaseInterface.php
 
@@ -5641,12 +5623,6 @@ parameters:
 			path: src/Gis/GisMultiLineString.php
 
 		-
-			message: '#^Cannot access offset int\<0, max\> on array\<''data_length''\|int\<0, max\>, array\{x\: float, y\: float\}\|int\<0, max\>\>\|int\<1, max\>\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Gis/GisMultiLineString.php
-
-		-
 			message: '#^Cannot access offset int\<0, max\> on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 4
@@ -5895,7 +5871,7 @@ parameters:
 		-
 			message: '#^Cannot access offset int\<0, max\> on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 8
+			count: 6
 			path: src/Gis/GisMultiPolygon.php
 
 		-
@@ -6094,12 +6070,6 @@ parameters:
 			message: '#^Cannot access offset ''data_length'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
-			path: src/Gis/GisPolygon.php
-
-		-
-			message: '#^Cannot access offset int\<0, max\> on array\<''data_length''\|int\<0, max\>, array\{x\: float, y\: float\}\|int\<0, max\>\>\|int\<1, max\>\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
 			path: src/Gis/GisPolygon.php
 
 		-
@@ -7036,12 +7006,6 @@ parameters:
 			path: src/InsertEdit.php
 
 		-
-			message: '#^Possibly impure call to function preg_match\(\) in pure method PhpMyAdmin\\InsertEdit\:\:isWhereClauseNumeric\(\)\.$#'
-			identifier: possiblyImpure.functionCall
-			count: 1
-			path: src/InsertEdit.php
-
-		-
 			message: '#^Method PhpMyAdmin\\InsertEditColumn\:\:getDisplayType\(\) should return string but returns string\|null\.$#'
 			identifier: return.type
 			count: 1
@@ -7098,7 +7062,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''icon'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 22
+			count: 23
 			path: src/Menu.php
 
 		-
@@ -8351,6 +8315,15 @@ parameters:
 
 		-
 			message: '''
+				#^Access to constant on deprecated class TCPDF\:
+				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
+			'''
+			identifier: classConstant.deprecatedClass
+			count: 1
+			path: src/Plugins/Export/ExportPdf.php
+
+		-
+			message: '''
 				#^Call to method Open\(\) of deprecated class TCPDF\:
 				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
 			'''
@@ -8370,15 +8343,6 @@ parameters:
 		-
 			message: '#^Class PhpMyAdmin\\Plugins\\Export\\ExportPdf has an uninitialized property \$pdf\. Give it default value or assign it in the constructor\.$#'
 			identifier: property.uninitialized
-			count: 1
-			path: src/Plugins/Export/ExportPdf.php
-
-		-
-			message: '''
-				#^Fetching class constant class of deprecated class TCPDF\:
-				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
-			'''
-			identifier: classConstant.deprecatedClass
 			count: 1
 			path: src/Plugins/Export/ExportPdf.php
 
@@ -10343,19 +10307,19 @@ parameters:
 
 		-
 			message: '''
-				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Dbal\\DatabaseInterface\:
-				Use dependency injection instead\.$#
+				#^Access to constant on deprecated class TCPDF\:
+				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
 			'''
-			identifier: staticMethod.deprecated
+			identifier: classConstant.deprecatedClass
 			count: 1
 			path: src/Plugins/Schema/SchemaPdf.php
 
 		-
 			message: '''
-				#^Fetching class constant class of deprecated class TCPDF\:
-				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
+				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Dbal\\DatabaseInterface\:
+				Use dependency injection instead\.$#
 			'''
-			identifier: classConstant.deprecatedClass
+			identifier: staticMethod.deprecated
 			count: 1
 			path: src/Plugins/Schema/SchemaPdf.php
 
@@ -11512,6 +11476,12 @@ parameters:
 			path: src/Server/Privileges.php
 
 		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/Server/Privileges.php
+
+		-
 			message: '''
 				#^Call to deprecated method getInstance\(\) of class PhpMyAdmin\\Config\:
 				Use dependency injection instead\.$#
@@ -12376,7 +12346,7 @@ parameters:
 			path: src/Table/Search.php
 
 		-
-			message: '#^Binary operation "\.\=" between string and mixed results in an error\.$#'
+			message: '#^Binary operation "\.\=" between ''''\|non\-falsy\-string and mixed results in an error\.$#'
 			identifier: assignOp.invalid
 			count: 1
 			path: src/Table/Table.php
@@ -13273,7 +13243,7 @@ parameters:
 			path: src/ZipExtension.php
 
 		-
-			message: '#^Method PhpMyAdmin\\ZipExtension\:\:getContents\(\) should return array\{error\: string, data\: string\} but returns array\{error\: string, data\: string\|false\}\.$#'
+			message: '#^Method PhpMyAdmin\\ZipExtension\:\:getContents\(\) should return array\{error\: string, data\: string\} but returns array\{error\: ''''\|non\-falsy\-string, data\: string\|false\}\.$#'
 			identifier: return.type
 			count: 1
 			path: src/ZipExtension.php
@@ -13335,6 +13305,12 @@ parameters:
 		-
 			message: '#^Cannot access property \$public_url on mixed\.$#'
 			identifier: property.nonObject
+			count: 1
+			path: tests/end-to-end/TestBase.php
+
+		-
+			message: '#^Class PhpMyAdmin\\Tests\\Selenium\\TestBase has an uninitialized property \$databaseName\. Give it default value or assign it in the constructor\.$#'
+			identifier: property.uninitialized
 			count: 1
 			path: tests/end-to-end/TestBase.php
 
@@ -13650,6 +13626,12 @@ parameters:
 		-
 			message: '#^Binary operation "\." between mixed and ''suffix'' results in an error\.$#'
 			identifier: binaryOp.invalid
+			count: 1
+			path: tests/unit/Config/ConfigFileTest.php
+
+		-
+			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertGreaterThanOrEqual\(\) with 100 and 191 will always evaluate to true\.$#'
+			identifier: staticMethod.alreadyNarrowedType
 			count: 1
 			path: tests/unit/Config/ConfigFileTest.php
 
@@ -13997,6 +13979,12 @@ parameters:
 			identifier: assign.propertyType
 			count: 5
 			path: tests/unit/ConfigStorage/RelationTest.php
+
+		-
+			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertGreaterThanOrEqual\(\) with 0 and int\<0, max\> will always evaluate to true\.$#'
+			identifier: staticMethod.alreadyNarrowedType
+			count: 1
+			path: tests/unit/ConfigTest.php
 
 		-
 			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertIsArray\(\) with array\<int\<1, max\>, array\{host\: string, port\: string, socket\: string, ssl\: bool, ssl_key\: string\|null, ssl_cert\: string\|null, ssl_ca\: string\|null, ssl_ca_path\: string\|null, \.\.\.\}\> will always evaluate to true\.$#'
@@ -15338,6 +15326,15 @@ parameters:
 
 		-
 			message: '''
+				#^Access to constant on deprecated class TCPDF_STATIC\:
+				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
+			'''
+			identifier: classConstant.deprecatedClass
+			count: 2
+			path: tests/unit/Gis/GisVisualizationTest.php
+
+		-
+			message: '''
 				#^Call to method Output\(\) of deprecated class TCPDF\:
 				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
 			'''
@@ -15370,15 +15367,6 @@ parameters:
 			'''
 			identifier: method.deprecatedClass
 			count: 1
-			path: tests/unit/Gis/GisVisualizationTest.php
-
-		-
-			message: '''
-				#^Fetching class constant class of deprecated class TCPDF_STATIC\:
-				TCPDF is deprecated\: migrate to tecnickcom/tc\-lib\-pdf\.$#
-			'''
-			identifier: classConstant.deprecatedClass
-			count: 2
 			path: tests/unit/Gis/GisVisualizationTest.php
 
 		-
@@ -16607,6 +16595,12 @@ parameters:
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: tests/unit/Table/TableTest.php
+
+		-
+			message: '#^Property PhpMyAdmin\\Theme\\Theme\:\:\$mtimeInfo \(int\) does not accept int\<0, max\>\|false\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/unit/Theme/ThemeTest.php
 
 		-
 			message: '''
