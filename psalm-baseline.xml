@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.1@c3909231356b5fce30739ff0cf62bf50e6b5e7c7">
+<files psalm-version="7.23.0@c966ac090b283e6650535cb0029ad62ece4535bb">
   <file src="src/Advisory/Advisor.php">
     <ArgumentTypeCoercion>
       <code><![CDATA[$pattern]]></code>
@@ -54,6 +54,9 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[string]]></code>
+    </UnnecessaryVarAnnotation>
     <UnusedClass>
       <code><![CDATA[CacheWarmupCommand]]></code>
     </UnusedClass>
@@ -78,8 +81,13 @@
       <code><![CDATA[FixPoTwigCommand]]></code>
     </UnusedClass>
   </file>
+  <file src="src/Command/SetVersionCommand.php">
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[string]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
   <file src="src/Command/TwigLintCommand.php">
-    <MixedArgument>
+    <MixedArgumentTypeCoercion>
       <code><![CDATA[static function (int $level, string $message, string $file, int $line) use (&$prevErrorHandler) {
                     if ($level === E_USER_DEPRECATED) {
                         $templateLine = 0;
@@ -92,13 +100,10 @@
 
                     return $prevErrorHandler ? $prevErrorHandler($level, $message, $file, $line) : false;
                 }]]></code>
-    </MixedArgument>
-    <MixedAssignment>
-      <code><![CDATA[$showDeprecations]]></code>
-    </MixedAssignment>
-    <UndefinedVariable>
-      <code><![CDATA[$prevErrorHandler]]></code>
-    </UndefinedVariable>
+    </MixedArgumentTypeCoercion>
+    <MixedFunctionCall>
+      <code><![CDATA[$prevErrorHandler($level, $message, $file, $line)]]></code>
+    </MixedFunctionCall>
     <UnusedVariable>
       <code><![CDATA[$prevErrorHandler]]></code>
     </UnusedVariable>
@@ -113,6 +118,9 @@
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($path)]]></code>
     </RiskyTruthyFalsyComparison>
+    <WeakHash>
+      <code><![CDATA[md5($verboseToLower)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Config/ConfigFile.php">
     <DeprecatedMethod>
@@ -231,10 +239,6 @@
     <MixedArrayAssignment>
       <code><![CDATA[$opts['values']['iconv']]]></code>
     </MixedArrayAssignment>
-    <MixedArrayTypeCoercion>
-      <code><![CDATA[$this->translatedPaths[$workPath]]]></code>
-      <code><![CDATA[$this->translatedPaths[$workPath]]]></code>
-    </MixedArrayTypeCoercion>
     <MixedAssignment>
       <code><![CDATA[$errorList]]></code>
       <code><![CDATA[$errorList]]></code>
@@ -251,6 +255,7 @@
       <code><![CDATA[$valueDefault]]></code>
       <code><![CDATA[$valueDefaultJs]]></code>
       <code><![CDATA[$values[$path]]]></code>
+      <code><![CDATA[$values[$systemPath]]]></code>
     </MixedAssignment>
     <MixedOperand>
       <code><![CDATA[$ip]]></code>
@@ -266,6 +271,12 @@
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST[$key]]]></code>
     </PossiblyInvalidArgument>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$this->errors[$workPath]]]></code>
+      <code><![CDATA[$this->translatedPaths[$workPath]]]></code>
+      <code><![CDATA[$this->translatedPaths[$workPath]]]></code>
+      <code><![CDATA[$toSave[$workPath]]]></code>
+    </PossiblyInvalidArrayOffset>
     <PossiblyInvalidCast>
       <code><![CDATA[$valueDefault]]></code>
     </PossiblyInvalidCast>
@@ -351,14 +362,6 @@
       <code><![CDATA[$loginCookieValidity]]></code>
     </MixedAssignment>
   </file>
-  <file src="src/Config/Settings.php">
-    <LessSpecificReturnStatement>
-      <code><![CDATA[strtoupper($settings['TablePrimaryKeyOrder'])]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA['NONE'|'ASC'|'DESC']]></code>
-    </MoreSpecificReturnType>
-  </file>
   <file src="src/Config/SpecialSchemaLinks.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
@@ -388,9 +391,6 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Config/UserPreferencesHandler.php">
-    <InvalidPropertyAssignmentValue>
-      <code><![CDATA[array_replace_recursive($this->config->settings, $configData)]]></code>
-    </InvalidPropertyAssignmentValue>
     <MixedArgument>
       <code><![CDATA[$configData['lang']]]></code>
       <code><![CDATA[$defaultValue]]></code>
@@ -414,6 +414,9 @@
       <code><![CDATA[$this->storageType]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
+    <MixedPropertyTypeCoercion>
+      <code><![CDATA[array_replace_recursive($this->config->settings, $configData)]]></code>
+    </MixedPropertyTypeCoercion>
     <PossiblyInvalidArgument>
       <code><![CDATA[$defaultValue]]></code>
     </PossiblyInvalidArgument>
@@ -446,7 +449,6 @@
       <code><![CDATA[$args]]></code>
       <code><![CDATA[$ip]]></code>
       <code><![CDATA[$password]]></code>
-      <code><![CDATA[$uv[$i]]]></code>
       <code><![CDATA[$uv[$i]]]></code>
       <code><![CDATA[$values[$path]]]></code>
       <code><![CDATA[empty($values['Servers/1/controlpass']) ? '' : $values['Servers/1/controlpass']]]></code>
@@ -489,32 +491,13 @@
     <MixedOperand>
       <code><![CDATA[$ip]]></code>
     </MixedOperand>
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$uv[$i]]]></code>
+    </PossiblyInvalidArgument>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($errorList)]]></code>
       <code><![CDATA[mb_strpos($k2, '/')]]></code>
     </RiskyTruthyFalsyComparison>
-    <TooFewArguments>
-      <code><![CDATA[validateByRegex]]></code>
-      <code><![CDATA[validateByRegex]]></code>
-      <code><![CDATA[validateByRegex]]></code>
-      <code><![CDATA[validateNonNegativeNumber]]></code>
-      <code><![CDATA[validateNonNegativeNumber]]></code>
-      <code><![CDATA[validatePMAStorage]]></code>
-      <code><![CDATA[validatePMAStorage]]></code>
-      <code><![CDATA[validatePortNumber]]></code>
-      <code><![CDATA[validatePortNumber]]></code>
-      <code><![CDATA[validatePositiveNumber]]></code>
-      <code><![CDATA[validatePositiveNumber]]></code>
-      <code><![CDATA[validateRegex]]></code>
-      <code><![CDATA[validateRegex]]></code>
-      <code><![CDATA[validateServer]]></code>
-      <code><![CDATA[validateServer]]></code>
-      <code><![CDATA[validateTrustedProxies]]></code>
-      <code><![CDATA[validateTrustedProxies]]></code>
-      <code><![CDATA[validateUpperBound]]></code>
-      <code><![CDATA[validateUpperBound]]></code>
-      <code><![CDATA[validateUpperBound]]></code>
-    </TooFewArguments>
   </file>
   <file src="src/ConfigStorage/Relation.php">
     <DeprecatedMethod>
@@ -530,10 +513,8 @@
       <code><![CDATA[$columns['table_name']]]></code>
       <code><![CDATA[$columns['table_schema']]]></code>
       <code><![CDATA[$foreignDb]]></code>
-      <code><![CDATA[$foreignDb]]></code>
       <code><![CDATA[$foreignField]]></code>
       <code><![CDATA[$foreignField]]></code>
-      <code><![CDATA[$foreignTable]]></code>
       <code><![CDATA[$foreignTable]]></code>
     </MixedArgument>
     <MixedArgumentTypeCoercion>
@@ -658,18 +639,6 @@
       <code><![CDATA[$tableStructure]]></code>
     </MixedAssignment>
   </file>
-  <file src="src/Controllers/Database/ImportController.php">
-    <MixedArrayAccess>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$idKey]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']::getIdKey()]]></code>
-    </MixedMethodCall>
-  </file>
   <file src="src/Controllers/Database/RoutinesController.php">
     <PossiblyInvalidArgument>
       <code><![CDATA[$_GET['item_name']]]></code>
@@ -775,6 +744,11 @@
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>
     </PossiblyUnusedMethod>
+    <WeakHash>
+      <code><![CDATA[hash('sha1', $this->config->selectedServer['user'])]]></code>
+      <code><![CDATA[md5($favoriteTableName)]]></code>
+      <code><![CDATA[md5(Current::$database . '.' . $favoriteTableName)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Controllers/Database/Structure/RealRowCountController.php">
     <PossiblyInvalidCast>
@@ -786,15 +760,9 @@
       <code><![CDATA[__construct]]></code>
     </PossiblyUnusedMethod>
   </file>
-  <file src="src/Controllers/Database/Structure/ShowCreateController.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[__construct]]></code>
-    </PossiblyUnusedMethod>
-  </file>
   <file src="src/Controllers/Database/StructureController.php">
     <InvalidOperand>
       <code><![CDATA[$currentTable['Data_free']]]></code>
-      <code><![CDATA[$currentTable['TABLE_ROWS']]]></code>
     </InvalidOperand>
     <InvalidReturnStatement>
       <code><![CDATA[[$currentTable, $formattedSize, $unit, $sumSize]]]></code>
@@ -838,16 +806,12 @@
       <code><![CDATA[$_SESSION['tmpval']['table_limit_offset_db']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$charset]]></code>
       <code><![CDATA[$dbTable]]></code>
       <code><![CDATA[$searchDb]]></code>
       <code><![CDATA[$searchDoDBInDB]]></code>
       <code><![CDATA[$searchDoDBInTruename]]></code>
       <code><![CDATA[$searchTable]]></code>
     </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[getCharset]]></code>
-    </MixedMethodCall>
     <MixedReturnStatement>
       <code><![CDATA[$_SESSION['tmpval']['table_limit_offset']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['table_limit_offset']]]></code>
@@ -881,6 +845,7 @@
       <code><![CDATA[$currentTable['Index_length']]]></code>
       <code><![CDATA[$currentTable['Index_length']]]></code>
       <code><![CDATA[$currentTable['Index_length']]]></code>
+      <code><![CDATA[$currentTable['TABLE_ROWS']]]></code>
       <code><![CDATA[$this->config->config->NavigationTreeTableSeparator]]></code>
       <code><![CDATA[$this->config->config->NavigationTreeTableSeparator]]></code>
     </PossiblyInvalidOperand>
@@ -908,6 +873,10 @@
       <code><![CDATA[int]]></code>
       <code><![CDATA[int]]></code>
     </UnnecessaryVarAnnotation>
+    <WeakHash>
+      <code><![CDATA[md5($currentTable['TABLE_NAME'])]]></code>
+      <code><![CDATA[md5(Current::$database . '.' . $currentTable['TABLE_NAME'])]]></code>
+    </WeakHash>
   </file>
   <file src="src/Controllers/Database/TrackingController.php">
     <MixedArgument>
@@ -982,13 +951,9 @@
   <file src="src/Controllers/HomeController.php">
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($_REQUEST['access_time'])]]></code>
-      <code><![CDATA[empty($this->config->selectedServer['verbose'])]]></code>
       <code><![CDATA[empty($this->config->settings['Servers'][Current::$server]['pmadb'])]]></code>
       <code><![CDATA[ini_get('allow_url_fopen')]]></code>
     </RiskyTruthyFalsyComparison>
-    <UnusedVariable>
-      <code><![CDATA[$collationsList]]></code>
-    </UnusedVariable>
   </file>
   <file src="src/Controllers/Import/ImportController.php">
     <MixedArrayAssignment>
@@ -997,20 +962,43 @@
       <code><![CDATA[$_SESSION['Import_message']['go_back_url']]]></code>
       <code><![CDATA[$_SESSION['Import_message']['message']]]></code>
       <code><![CDATA[$_SESSION['Import_message']['message']]]></code>
+      <code><![CDATA[$_SESSION['Import_message']['message']]]></code>
+      <code><![CDATA[$_SESSION['Import_message']['message']]]></code>
+      <code><![CDATA[$_SESSION['Import_message']['message']]]></code>
+      <code><![CDATA[$_SESSION['Import_message']['message']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
       <code><![CDATA[$bookmarkVariables]]></code>
       <code><![CDATA[$consoleMessageId]]></code>
     </MixedAssignment>
-    <PossiblyInvalidPropertyAssignmentValue>
-      <code><![CDATA[$memoryLimit / 8]]></code>
-    </PossiblyInvalidPropertyAssignmentValue>
     <PropertyTypeCoercion>
       <code><![CDATA[$request->getParsedBodyParamAsString('import_type', '')]]></code>
     </PropertyTypeCoercion>
-    <UnusedProperty>
-      <code><![CDATA[$sql]]></code>
-    </UnusedProperty>
+    <RedundantCondition>
+      <code><![CDATA[is_array($_FILES['import_file'])]]></code>
+      <code><![CDATA[is_array($_FILES['import_file'])]]></code>
+      <code><![CDATA[is_string($_FILES['import_file']['name'])]]></code>
+      <code><![CDATA[is_string($_FILES['import_file']['name'])]]></code>
+      <code><![CDATA[is_string($_FILES['import_file']['tmp_name'])]]></code>
+      <code><![CDATA[isset($_FILES['import_file'])
+                    && is_array($_FILES['import_file'])]]></code>
+      <code><![CDATA[isset($_FILES['import_file'])
+                    && is_array($_FILES['import_file'])
+                    && isset($_FILES['import_file']['name'])
+                    && is_string($_FILES['import_file']['name'])]]></code>
+      <code><![CDATA[isset($_FILES['import_file'])
+            && is_array($_FILES['import_file'])]]></code>
+      <code><![CDATA[isset($_FILES['import_file'])
+            && is_array($_FILES['import_file'])
+            && isset($_FILES['import_file']['name'], $_FILES['import_file']['tmp_name'])
+            && is_string($_FILES['import_file']['name'])]]></code>
+    </RedundantCondition>
+    <TypeDoesNotContainType>
+      <code><![CDATA[Import::$result]]></code>
+      <code><![CDATA[Import::$result]]></code>
+      <code><![CDATA[ImportSettings::$timeoutPassed]]></code>
+      <code><![CDATA[ImportSettings::$timeoutPassed]]></code>
+    </TypeDoesNotContainType>
   </file>
   <file src="src/Controllers/Import/StatusController.php">
     <MixedArgument>
@@ -1216,6 +1204,9 @@
       <code><![CDATA[$key]]></code>
       <code><![CDATA[$key]]></code>
     </MixedAssignment>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[self::SORT_BY_ALLOWED_LIST[array_search($sortBy, self::SORT_BY_ALLOWED_LIST, true)]]]></code>
+    </PossiblyInvalidArrayOffset>
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$primaryInfo['Do_DB']]]></code>
       <code><![CDATA[$primaryInfo['Ignore_DB']]]></code>
@@ -1227,16 +1218,6 @@
     </PossiblyUnusedMethod>
   </file>
   <file src="src/Controllers/Server/ImportController.php">
-    <MixedArrayAccess>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$idKey]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']::getIdKey()]]></code>
-    </MixedMethodCall>
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>
     </PossiblyUnusedMethod>
@@ -1244,8 +1225,6 @@
   <file src="src/Controllers/Server/PrivilegesController.php">
     <MixedArgument>
       <code><![CDATA[$request->getQueryParam('initial')]]></code>
-      <code><![CDATA[$urlDbname ?? '']]></code>
-      <code><![CDATA[$urlDbname ?? '']]></code>
     </MixedArgument>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($_REQUEST['ajax_page_request'])]]></code>
@@ -1329,7 +1308,6 @@
     <MixedAssignment>
       <code><![CDATA[$dontFormat]]></code>
       <code><![CDATA[$filterAlert]]></code>
-      <code><![CDATA[$filterCategory]]></code>
       <code><![CDATA[$filterText]]></code>
       <code><![CDATA[$flush]]></code>
     </MixedAssignment>
@@ -1338,14 +1316,6 @@
       <code><![CDATA[$this->data->status['Key_write_requests']]]></code>
       <code><![CDATA[$this->data->status['Qcache_total_blocks']]]></code>
     </PossiblyInvalidOperand>
-    <UnusedForeachValue>
-      <code><![CDATA[$linkUrl]]></code>
-      <code><![CDATA[$sectionLinks]]></code>
-      <code><![CDATA[$sectionName]]></code>
-    </UnusedForeachValue>
-    <UnusedVariable>
-      <code><![CDATA[$linkName]]></code>
-    </UnusedVariable>
   </file>
   <file src="src/Controllers/Server/UserGroupsController.php">
     <PossiblyUnusedMethod>
@@ -1369,9 +1339,6 @@
     <PossiblyInvalidArgument>
       <code><![CDATA[$formattedValue]]></code>
     </PossiblyInvalidArgument>
-    <PossiblyNullArgument>
-      <code><![CDATA[$varValue[1]]]></code>
-    </PossiblyNullArgument>
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>
     </PossiblyUnusedMethod>
@@ -1446,6 +1413,9 @@
       <code><![CDATA[$favoriteTables]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
+    <WeakHash>
+      <code><![CDATA[hash('sha1', $this->config->selectedServer['user'])]]></code>
+    </WeakHash>
   </file>
   <file src="src/Controllers/Table/AddFieldController.php">
     <MixedArgument>
@@ -1537,15 +1507,10 @@
   <file src="src/Controllers/Table/DropColumnController.php">
     <MixedArgument>
       <code><![CDATA[$field]]></code>
-      <code><![CDATA[$message->getMessage()]]></code>
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$field]]></code>
     </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[getMessage]]></code>
-      <code><![CDATA[isError]]></code>
-    </MixedMethodCall>
     <PossiblyInvalidArgument>
       <code><![CDATA[$selected]]></code>
     </PossiblyInvalidArgument>
@@ -1562,9 +1527,6 @@
     <InvalidPropertyAssignmentValue>
       <code><![CDATA[array_values($_POST['rows_to_delete'])]]></code>
     </InvalidPropertyAssignmentValue>
-    <UnusedProperty>
-      <code><![CDATA[$exportController]]></code>
-    </UnusedProperty>
   </file>
   <file src="src/Controllers/Table/FindReplaceController.php">
     <MixedArgument>
@@ -1593,24 +1555,17 @@
     <MixedAssignment>
       <code><![CDATA[$pos]]></code>
     </MixedAssignment>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$spatialCandidates[array_search(
+            $settingsIn['spatialColumn'] ?? null,
+            $spatialCandidates,
+            true,
+        )]]]></code>
+    </PossiblyInvalidArrayOffset>
     <RiskyCast>
       <code><![CDATA[$_POST['pos'] ?? $_GET['pos'] ?? $_SESSION['tmpval']['pos']]]></code>
       <code><![CDATA[$_POST['session_max_rows'] ?? $_GET['session_max_rows']]]></code>
     </RiskyCast>
-  </file>
-  <file src="src/Controllers/Table/ImportController.php">
-    <MixedArrayAccess>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$idKey]]></code>
-      <code><![CDATA[$localImportFile]]></code>
-      <code><![CDATA[$timeoutPassed]]></code>
-    </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']::getIdKey()]]></code>
-    </MixedMethodCall>
   </file>
   <file src="src/Controllers/Table/IndexesController.php">
     <MixedArgument>
@@ -1631,6 +1586,12 @@
       <code><![CDATA[$_POST['added_fields']]]></code>
       <code><![CDATA[$addFields]]></code>
     </PossiblyInvalidOperand>
+    <PossiblyNullArrayAccess>
+      <code><![CDATA[$_POST['index']['Index_choice']]]></code>
+    </PossiblyNullArrayAccess>
+    <PossiblyUndefinedArrayOffset>
+      <code><![CDATA[$_POST['index']]]></code>
+    </PossiblyUndefinedArrayOffset>
   </file>
   <file src="src/Controllers/Table/RelationController.php">
     <InvalidArgument>
@@ -1650,6 +1611,9 @@
       <code><![CDATA[$foreignTable]]></code>
       <code><![CDATA[$foreignTable]]></code>
     </PossiblyInvalidArgument>
+    <WeakHash>
+      <code><![CDATA[md5($column->field)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Controllers/Table/ReplaceController.php">
     <InvalidPropertyAssignmentValue>
@@ -1709,21 +1673,11 @@
     <PossiblyInvalidArrayAssignment>
       <code><![CDATA[UrlParams::$params['where_clause'][]]]></code>
     </PossiblyInvalidArrayAssignment>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($mimeMap[$columnName]['input_transformation'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Controllers/Table/SearchController.php">
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['column']]]></code>
-      <code><![CDATA[$selectedOperator]]></code>
     </PossiblyInvalidArgument>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[$foreigners]]></code>
-    </PropertyNotSetInConstructor>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($row->collation)]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Controllers/Table/SqlController.php">
     <MixedArgument>
@@ -1819,9 +1773,6 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Controllers/Table/Structure/SaveController.php">
-    <InvalidArgument>
-      <code><![CDATA[$adjustPrivileges]]></code>
-    </InvalidArgument>
     <MixedArgument>
       <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
@@ -1848,7 +1799,6 @@
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$newCol]]></code>
-      <code><![CDATA[$sortedCol]]></code>
     </MixedAssignment>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['field_attribute'][$i]]]></code>
@@ -1878,6 +1828,7 @@
       <code><![CDATA[$_POST['field_name'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_transformation'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_transformation_options'][$fieldindex]]]></code>
+      <code><![CDATA[$adjustPrivileges[$_POST['field_orig'][$i]]]]></code>
     </PossiblyInvalidArrayOffset>
     <PossiblyInvalidOperand>
       <code><![CDATA[$_POST['field_expression'][$i]]]></code>
@@ -1938,9 +1889,6 @@
       <code><![CDATA[$row[$_POST['criteriaColumnNames'][0]]]]></code>
       <code><![CDATA[$row[$_POST['criteriaColumnNames'][1]]]]></code>
     </InvalidArrayOffset>
-    <PossiblyFalseArgument>
-      <code><![CDATA[$key]]></code>
-    </PossiblyFalseArgument>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['db']]]></code>
       <code><![CDATA[$_POST['table']]]></code>
@@ -1948,23 +1896,21 @@
       <code><![CDATA[$_POST['where_clause_sign']]]></code>
       <code><![CDATA[$dataLabel]]></code>
       <code><![CDATA[$dataLabel]]></code>
-      <code><![CDATA[$selectedOperator]]></code>
     </PossiblyInvalidArgument>
     <PossiblyInvalidOperand>
       <code><![CDATA[$_POST['maxPlotLimit']]]></code>
       <code><![CDATA[$_POST['where_clause']]]></code>
     </PossiblyInvalidOperand>
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[$foreigners]]></code>
-    </PropertyNotSetInConstructor>
     <RiskyCast>
       <code><![CDATA[$_POST['maxPlotLimit']]]></code>
     </RiskyCast>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$_POST['get_data_row']]]></code>
       <code><![CDATA[empty($_POST['maxPlotLimit'])]]></code>
-      <code><![CDATA[empty($row->collation)]]></code>
     </RiskyTruthyFalsyComparison>
+    <WeakHash>
+      <code><![CDATA[md5($columnName)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Controllers/TableController.php">
     <PossiblyUnusedMethod>
@@ -1988,33 +1934,6 @@
       <code><![CDATA[empty($mediaTypeMap[$transformKey]['mimetype'])]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
-  <file src="src/Controllers/Triggers/IndexController.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST['item_name']]]></code>
-      <code><![CDATA[$_POST['item_name']]]></code>
-      <code><![CDATA[$_REQUEST['item_name']]]></code>
-      <code><![CDATA[$_REQUEST['item_name']]]></code>
-    </PossiblyInvalidArgument>
-    <PossiblyNullArgument>
-      <code><![CDATA[$this->triggers->getTriggerByName(
-                            Current::$database,
-                            Current::$table,
-                            $_REQUEST['item_name'],
-                        )]]></code>
-    </PossiblyNullArgument>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($_POST['editor_process_add'])]]></code>
-      <code><![CDATA[empty($_POST['editor_process_add'])]]></code>
-      <code><![CDATA[empty($_POST['editor_process_edit'])]]></code>
-      <code><![CDATA[empty($_POST['editor_process_edit'])]]></code>
-      <code><![CDATA[empty($_POST['editor_process_edit'])]]></code>
-      <code><![CDATA[empty($_REQUEST['add_item'])]]></code>
-      <code><![CDATA[empty($_REQUEST['add_item'])]]></code>
-      <code><![CDATA[empty($_REQUEST['edit_item'])]]></code>
-      <code><![CDATA[empty($_REQUEST['edit_item'])]]></code>
-      <code><![CDATA[empty($_REQUEST['item_name'])]]></code>
-    </RiskyTruthyFalsyComparison>
-  </file>
   <file src="src/Controllers/UserPasswordController.php">
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>
@@ -2026,7 +1945,6 @@
       <code><![CDATA[$table]]></code>
       <code><![CDATA[$view['as']]]></code>
       <code><![CDATA[$view['column_names']]]></code>
-      <code><![CDATA[$view['definer']]]></code>
       <code><![CDATA[$view['definer']]]></code>
       <code><![CDATA[$view['definer']]]></code>
       <code><![CDATA[$view['name']]]></code>
@@ -2057,26 +1975,11 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedArgument>
-      <code><![CDATA[$path[$depth + 1]]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$a[$key]]]></code>
-      <code><![CDATA[$path[$depth - 1][$key]]]></code>
-      <code><![CDATA[$path[$depth][$keysLast]]]></code>
-      <code><![CDATA[$path[$depth][$keys[$depth]]]]></code>
-    </MixedArrayAccess>
-    <MixedArrayAssignment>
-      <code><![CDATA[$a[$key]]]></code>
-      <code><![CDATA[$a[$lastKey]]]></code>
-    </MixedArrayAssignment>
     <MixedAssignment>
       <code><![CDATA[$_GET[$urlQueryParamKey]]]></code>
       <code><![CDATA[$_POST[$urlQueryParamKey]]]></code>
       <code><![CDATA[$_REQUEST[$urlQueryParamKey]]]></code>
-      <code><![CDATA[$a[$lastKey]]]></code>
       <code><![CDATA[$parsedBody[$urlQueryParamKey]]]></code>
-      <code><![CDATA[$path[$depth]]]></code>
       <code><![CDATA[$queryParams[$urlQueryParamKey]]]></code>
       <code><![CDATA[$secret]]></code>
       <code><![CDATA[$secret]]></code>
@@ -2086,21 +1989,12 @@
       <code><![CDATA[$secret]]></code>
       <code><![CDATA[$secret]]></code>
     </MixedOperand>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$path[$depth - 1]]]></code>
-    </PossiblyInvalidArrayOffset>
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$_SERVER['SERVER_NAME']]]></code>
     </PossiblyUndefinedArrayOffset>
-    <PossiblyUnusedParam>
-      <code><![CDATA[$array]]></code>
-    </PossiblyUnusedParam>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($_SERVER['REMOTE_ADDR'])]]></code>
     </RiskyTruthyFalsyComparison>
-    <UnsupportedReferenceUsage>
-      <code><![CDATA[$path[$depth] =& $path[$depth - 1][$key]]]></code>
-    </UnsupportedReferenceUsage>
   </file>
   <file src="src/CreateAddField.php">
     <MixedArgument>
@@ -2202,9 +2096,6 @@
       <code><![CDATA[$_POST['subpartition_expr']]]></code>
       <code><![CDATA[$_POST['tbl_storage_engine']]]></code>
     </PossiblyInvalidOperand>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$index['Index_choice']]]></code>
-    </PossiblyUndefinedArrayOffset>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($_POST['after_field'])]]></code>
       <code><![CDATA[empty($_POST['comment'])]]></code>
@@ -2349,6 +2240,15 @@
       <code><![CDATA[$value['foreign_db']]]></code>
       <code><![CDATA[$value['foreign_table']]]></code>
     </PossiblyNullOperand>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[string]]></code>
+      <code><![CDATA[string]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/Database/MultiTableQuery.php">
+    <WeakHash>
+      <code><![CDATA[md5($table)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Database/Routine.php">
     <PossiblyUnusedProperty>
@@ -2391,17 +2291,13 @@
     </InvalidReturnType>
     <MixedArgument>
       <code><![CDATA[$_POST['funcs'][$routine->paramName[$i]]]]></code>
-      <code><![CDATA[$itemParamDir ?? []]]></code>
       <code><![CDATA[$value]]></code>
       <code><![CDATA[$value]]></code>
     </MixedArgument>
     <MixedArgumentTypeCoercion>
-      <code><![CDATA[$retval['item_param_opts_num'][$idx]]]></code>
+      <code><![CDATA[$itemParamDir ?? []]]></code>
       <code><![CDATA[$value]]></code>
     </MixedArgumentTypeCoercion>
-    <MixedArrayAccess>
-      <code><![CDATA[$opt['value']]]></code>
-    </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$itemParamLength]]></code>
       <code><![CDATA[$itemParamLength]]></code>
@@ -2411,8 +2307,6 @@
       <code><![CDATA[$itemParamOptsText]]></code>
       <code><![CDATA[$itemParamType]]></code>
       <code><![CDATA[$itemParamType]]></code>
-      <code><![CDATA[$opt]]></code>
-      <code><![CDATA[$retval['item_param_opts_num'][$idx][]]]></code>
       <code><![CDATA[$value]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
@@ -2442,7 +2336,6 @@
       <code><![CDATA[$_POST['params'][$routine->paramName[$i]]]]></code>
     </PossiblyInvalidArrayOffset>
     <PossiblyInvalidOperand>
-      <code><![CDATA[$_POST['item_original_type']]]></code>
       <code><![CDATA[$_POST['item_returnlength']]]></code>
     </PossiblyInvalidOperand>
     <PossiblyNullArgument>
@@ -2453,9 +2346,6 @@
     <PossiblyNullIterator>
       <code><![CDATA[$param->type->options->options]]></code>
     </PossiblyNullIterator>
-    <PossiblyNullOperand>
-      <code><![CDATA[$_POST['item_original_type']]]></code>
-    </PossiblyNullOperand>
     <PossiblyNullPropertyFetch>
       <code><![CDATA[$param->type->name]]></code>
       <code><![CDATA[$param->type->options]]></code>
@@ -2466,7 +2356,7 @@
       <code><![CDATA[has]]></code>
     </PossiblyNullReference>
     <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$_POST['item_original_type']]]></code>
+      <code><![CDATA[$arr[1]]]></code>
     </PossiblyUndefinedArrayOffset>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($_POST['editor_process_edit'])]]></code>
@@ -2514,8 +2404,6 @@
       <code><![CDATA[array<mixed>]]></code>
     </InvalidReturnType>
     <MixedArgument>
-      <code><![CDATA[$a]]></code>
-      <code><![CDATA[$b]]></code>
       <code><![CDATA[$this->versionComment]]></code>
       <code><![CDATA[$this->versionString]]></code>
     </MixedArgument>
@@ -2532,10 +2420,6 @@
       <code><![CDATA[$this->versionComment]]></code>
       <code><![CDATA[$this->versionString]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$a['Data_length']]]></code>
-      <code><![CDATA[$b['Data_length']]]></code>
-    </MixedOperand>
     <MixedReturnStatement>
       <code><![CDATA[SessionCache::get('mysql_cur_role')]]></code>
       <code><![CDATA[SessionCache::get('mysql_cur_user')]]></code>
@@ -2570,13 +2454,16 @@
       <code><![CDATA[$resultTarget[$row[$keyIndex]]]]></code>
       <code><![CDATA[$resultTarget[$row[$keyIndex]]]]></code>
     </PossiblyInvalidArrayOffset>
+    <PossiblyInvalidOperand>
+      <code><![CDATA[$a['Data_length']]]></code>
+      <code><![CDATA[$a['Index_length']]]></code>
+      <code><![CDATA[$b['Data_length']]]></code>
+      <code><![CDATA[$b['Index_length']]]></code>
+    </PossiblyInvalidOperand>
     <PossiblyNullArgument>
       <code><![CDATA[$_SERVER['SCRIPT_NAME']]]></code>
       <code><![CDATA[$version['@@sql_mode']]]></code>
     </PossiblyNullArgument>
-    <PossiblyNullArrayAccess>
-      <code><![CDATA[$resultTarget[]]]></code>
-    </PossiblyNullArrayAccess>
     <PossiblyNullArrayOffset>
       <code><![CDATA[$resultRows]]></code>
       <code><![CDATA[$resultTarget]]></code>
@@ -2584,6 +2471,10 @@
       <code><![CDATA[$resultTarget]]></code>
     </PossiblyNullArrayOffset>
     <PossiblyNullOperand>
+      <code><![CDATA[$a['Data_length']]]></code>
+      <code><![CDATA[$a['Index_length']]]></code>
+      <code><![CDATA[$b['Data_length']]]></code>
+      <code><![CDATA[$b['Index_length']]]></code>
       <code><![CDATA[$row['Data_free']]]></code>
       <code><![CDATA[$row['Data_length']]]></code>
       <code><![CDATA[$row['Data_length']]]></code>
@@ -2616,6 +2507,9 @@
     <MixedReturnStatement>
       <code><![CDATA[$mysqli->quote_string($string)]]></code>
     </MixedReturnStatement>
+    <RedundantConditionGivenDocblockType>
+      <code><![CDATA[method_exists($mysqli, 'quote_string')]]></code>
+    </RedundantConditionGivenDocblockType>
   </file>
   <file src="src/Dbal/MysqliResult.php">
     <InvalidReturnStatement>
@@ -2645,10 +2539,6 @@
       <code><![CDATA[$_SESSION['tmpval']['pos'] / $_SESSION['tmpval']['max_rows']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['query']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['query']]]></code>
-      <code><![CDATA[$colOrder]]></code>
-      <code><![CDATA[$colVisib]]></code>
-      <code><![CDATA[$colVisib]]></code>
-      <code><![CDATA[$colVisibCurrent]]></code>
       <code><![CDATA[$lastShownRec]]></code>
       <code><![CDATA[(int) $this->unlimNumRows / $_SESSION['tmpval']['max_rows']]]></code>
       <code><![CDATA[(int) $this->unlimNumRows / $_SESSION['tmpval']['max_rows']]]></code>
@@ -2697,8 +2587,6 @@
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['repeat_cells']]]></code>
-      <code><![CDATA[$colOrder[$j]]]></code>
-      <code><![CDATA[$colVisib[$j]]]></code>
       <code><![CDATA[$query['display_binary']]]></code>
       <code><![CDATA[$query['display_blob']]]></code>
       <code><![CDATA[$query['geoOption']]]></code>
@@ -2741,24 +2629,8 @@
       <code><![CDATA[$query['sql']]]></code>
     </MixedArrayAssignment>
     <MixedArrayOffset>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$this->fieldsMeta[$i]]]></code>
-      <code><![CDATA[$this->fieldsMeta[$i]]]></code>
       <code><![CDATA[$this->highlightColumns[$identifier]]]></code>
     </MixedArrayOffset>
-    <MixedArrayTypeCoercion>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$row[$i]]]></code>
-      <code><![CDATA[$this->fieldsMeta[$i]]]></code>
-      <code><![CDATA[$this->fieldsMeta[$i]]]></code>
-    </MixedArrayTypeCoercion>
     <MixedAssignment>
       <code><![CDATA[$_SESSION['tmpval']['geoOption']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
@@ -2767,15 +2639,10 @@
       <code><![CDATA[$_SESSION['tmpval']['query'][$sqlMd5]]]></code>
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['repeat_cells']]]></code>
-      <code><![CDATA[$colOrder]]></code>
-      <code><![CDATA[$colVisib]]></code>
-      <code><![CDATA[$colVisibCurrent]]></code>
       <code><![CDATA[$firstShownRec]]></code>
       <code><![CDATA[$firstShownRec]]></code>
       <code><![CDATA[$geoOption]]></code>
       <code><![CDATA[$hiddenFields['session_max_rows']]]></code>
-      <code><![CDATA[$i]]></code>
-      <code><![CDATA[$i]]></code>
       <code><![CDATA[$identifier]]></code>
       <code><![CDATA[$lastShownRec]]></code>
       <code><![CDATA[$meta->name]]></code>
@@ -2785,7 +2652,6 @@
       <code><![CDATA[$relationalDisplay]]></code>
       <code><![CDATA[$relationalDisplay]]></code>
       <code><![CDATA[$sessionMaxRows]]></code>
-      <code><![CDATA[$value]]></code>
     </MixedAssignment>
     <MixedOperand>
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
@@ -2794,10 +2660,6 @@
       <code><![CDATA[$_SESSION['tmpval']['repeat_cells']]]></code>
       <code><![CDATA[$firstShownRec]]></code>
     </MixedOperand>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[[$singleSortOrder, implode(', ', $sortOrderColumns), $orderImg ?? '']]]></code>
-      <code><![CDATA[string[]]]></code>
-    </MixedReturnTypeCoercion>
     <PossiblyInvalidArgument>
       <code><![CDATA[$this->numRows > 0 ? $this->numRows - 1 : 0]]></code>
       <code><![CDATA[$this->numRows > 0 ? $this->numRows - 1 : 0]]></code>
@@ -2819,9 +2681,6 @@
       <code><![CDATA[$statementInfo->parser->list]]></code>
       <code><![CDATA[$statementInfo->statement]]></code>
     </PossiblyNullArgument>
-    <PossiblyNullArrayAccess>
-      <code><![CDATA[$firstStatement->order[$key]]]></code>
-    </PossiblyNullArrayAccess>
     <PossiblyNullOperand>
       <code><![CDATA[$dispval]]></code>
     </PossiblyNullOperand>
@@ -2840,8 +2699,6 @@
       <code><![CDATA[$order->expr->column]]></code>
     </PossiblyNullPropertyFetch>
     <RiskyTruthyFalsyComparison>
-      <code><![CDATA[! $colVisibElement]]></code>
-      <code><![CDATA[$colVisib]]></code>
       <code><![CDATA[$posMimeOctetstream]]></code>
       <code><![CDATA[empty($expr->alias)]]></code>
       <code><![CDATA[empty($expr->column)]]></code>
@@ -2852,9 +2709,12 @@
       <code><![CDATA[empty($statement->order)]]></code>
       <code><![CDATA[empty($statementInfo->statement->from[0]->table)]]></code>
       <code><![CDATA[empty($this->mediaTypeMap[$orgFullColName]['input_transformation'])]]></code>
-      <code><![CDATA[empty($this->mediaTypeMap[$orgFullColName]['transformation'])]]></code>
       <code><![CDATA[strpos($linkRelations['default_page'], '?')]]></code>
     </RiskyTruthyFalsyComparison>
+    <WeakHash>
+      <code><![CDATA[md5($this->server . $this->db . $this->sqlQuery)]]></code>
+      <code><![CDATA[md5($this->server . $this->db . $this->sqlQuery)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Encoding.php">
     <DeprecatedMethod>
@@ -2926,6 +2786,15 @@
       <code><![CDATA[$step['function']]]></code>
       <code><![CDATA[$step['line']]]></code>
     </MixedOperand>
+    <WeakHash>
+      <code><![CDATA[md5(
+                $this->errorNumber .
+                $this->getMessage() .
+                $this->getFile() .
+                $this->getLine() .
+                $backtrace,
+            )]]></code>
+    </WeakHash>
   </file>
   <file src="src/Error/ErrorHandler.php">
     <DeprecatedMethod>
@@ -2984,11 +2853,6 @@
       <code><![CDATA[empty($_POST['exception'])]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
-  <file src="src/Events/Events.php">
-    <PossiblyNullArgument>
-      <code><![CDATA[$createItem]]></code>
-    </PossiblyNullArgument>
-  </file>
   <file src="src/Export/Export.php">
     <MixedArgument>
       <code><![CDATA[$dbAlias]]></code>
@@ -3039,9 +2903,6 @@
       <code><![CDATA[$val2]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$tmpSelect]]></code>
-    </MixedOperand>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($postParams['structure_or_data_forced'])]]></code>
     </RiskyTruthyFalsyComparison>
@@ -3121,6 +2982,9 @@
     <PossiblyUnusedReturnValue>
       <code><![CDATA[bool|Message]]></code>
     </PossiblyUnusedReturnValue>
+    <WeakHash>
+      <code><![CDATA[md5($table->db . '.' . $table->table)]]></code>
+    </WeakHash>
   </file>
   <file src="src/File.php">
     <DeprecatedMethod>
@@ -3157,6 +3021,9 @@
       <code><![CDATA[bool]]></code>
       <code><![CDATA[bool]]></code>
     </PossiblyUnusedReturnValue>
+    <PropertyNotSetInConstructor>
+      <code><![CDATA[$zipExtension]]></code>
+    </PropertyNotSetInConstructor>
   </file>
   <file src="src/FileListing.php">
     <DeprecatedMethod>
@@ -3186,26 +3053,6 @@
       <code><![CDATA[$subObject]]></code>
       <code><![CDATA[$subObject]]></code>
     </MixedAssignment>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[[
-            'is_minimal' => $this->isMinimal,
-            'self_url' => $url ?? null,
-            'error_messages' => $errorMessages ?? '',
-            'scripts' => $scripts ?? '',
-            'is_demo' => $this->config->config->debug->demo,
-            'git_revision_info' => $gitRevisionInfo ?? [],
-            'footer' => $footer ?? '',
-        ]]]></code>
-      <code><![CDATA[array{
-     *   is_minimal: bool,
-     *   self_url: string|null,
-     *   error_messages: string,
-     *   scripts: string,
-     *   is_demo: bool,
-     *   git_revision_info: array<mixed>,
-     *   footer: string
-     * }]]></code>
-    </MixedReturnTypeCoercion>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$object]]></code>
       <code><![CDATA[empty($_REQUEST['no_debug'])]]></code>
@@ -3215,9 +3062,6 @@
     <ImmutableDependency>
       <code><![CDATA[SplDoublyLinkedList]]></code>
     </ImmutableDependency>
-    <NullArgument>
-      <code><![CDATA[$polygon]]></code>
-    </NullArgument>
   </file>
   <file src="src/Gis/GisGeometry.php">
     <DeprecatedClass>
@@ -3319,19 +3163,11 @@
     </InvalidArgument>
     <MixedArgument>
       <code><![CDATA[$dataRow[$k][$i][$j] ?? null]]></code>
-      <code><![CDATA[$labelPoint[0]]]></code>
-      <code><![CDATA[$labelPoint[0]]]></code>
-      <code><![CDATA[$labelPoint[1]]]></code>
-      <code><![CDATA[$labelPoint[1]]]></code>
       <code><![CDATA[$ring['points']]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$innerPoint['x']]]></code>
       <code><![CDATA[$innerPoint['y']]]></code>
-      <code><![CDATA[$labelPoint[0]]]></code>
-      <code><![CDATA[$labelPoint[0]]]></code>
-      <code><![CDATA[$labelPoint[1]]]></code>
-      <code><![CDATA[$labelPoint[1]]]></code>
       <code><![CDATA[$point['x']]]></code>
       <code><![CDATA[$point['y']]]></code>
       <code><![CDATA[$ring1['isOuter']]]></code>
@@ -3393,6 +3229,10 @@
       <code><![CDATA[$black]]></code>
       <code><![CDATA[$fillColor]]></code>
     </PossiblyFalseArgument>
+    <TypeDoesNotContainNull>
+      <code><![CDATA[! isset($labelPoint)]]></code>
+      <code><![CDATA[! isset($labelPoint)]]></code>
+    </TypeDoesNotContainNull>
   </file>
   <file src="src/Gis/GisPoint.php">
     <DeprecatedClass>
@@ -3517,7 +3357,6 @@
     <PossiblyNullArgument>
       <code><![CDATA[$commit[1]]]></code>
       <code><![CDATA[$gitFolder]]></code>
-      <code><![CDATA[$user]]></code>
     </PossiblyNullArgument>
     <PossiblyNullOperand>
       <code><![CDATA[$gitFolder]]></code>
@@ -3590,7 +3429,6 @@
     </RiskyCast>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$suhosinGetMaxValueLength]]></code>
-      <code><![CDATA[empty($server['socket'])]]></code>
       <code><![CDATA[empty($server['ssl_ca'])]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
@@ -3706,15 +3544,9 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <DocblockTypeContradiction>
-      <code><![CDATA[$locales]]></code>
-    </DocblockTypeContradiction>
     <MixedAssignment>
       <code><![CDATA[$languageFromCookie]]></code>
     </MixedAssignment>
-    <RedundantConditionGivenDocblockType>
-      <code><![CDATA[$availableLocales !== false]]></code>
-    </RedundantConditionGivenDocblockType>
   </file>
   <file src="src/Identifiers/DatabaseName.php">
     <ImpureMethodCall>
@@ -3751,28 +3583,18 @@
     </PossiblyUnusedReturnValue>
   </file>
   <file src="src/Import/Ajax.php">
-    <MixedArrayAccess>
-      <code><![CDATA[$_SESSION[self::SESSION_KEY]['handler']]]></code>
-    </MixedArrayAccess>
     <MixedArrayAssignment>
       <code><![CDATA[$_SESSION[self::SESSION_KEY]['handler']]]></code>
       <code><![CDATA[$_SESSION[self::SESSION_KEY]['handler']]]></code>
     </MixedArrayAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[$_SESSION[self::SESSION_KEY]['handler']::getUploadStatus($id)]]></code>
-    </MixedMethodCall>
+    <MixedAssignment>
+      <code><![CDATA[$handler]]></code>
+    </MixedAssignment>
     <PossiblyUnusedMethod>
-      <code><![CDATA[progressCheck]]></code>
       <code><![CDATA[sessionCheck]]></code>
     </PossiblyUnusedMethod>
   </file>
   <file src="src/Import/Import.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$sqlDelimiter]]></code>
-    </ArgumentTypeCoercion>
-    <DocblockTypeContradiction>
-      <code><![CDATA[$nameArray === false]]></code>
-    </DocblockTypeContradiction>
     <MixedAssignment>
       <code><![CDATA[$cellValue]]></code>
     </MixedAssignment>
@@ -3889,9 +3711,6 @@
       <code><![CDATA[$defaultValue]]></code>
       <code><![CDATA[$whereClause]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$maxlength]]></code>
-    </MixedOperand>
     <MoreSpecificReturnType>
       <code><![CDATA[array{
      *     bool,
@@ -3915,6 +3734,11 @@
       <code><![CDATA[empty($columnMime['input_transformation'])]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
+  <file src="src/InsertEditColumn.php">
+    <WeakHash>
+      <code><![CDATA[md5($this->field)]]></code>
+    </WeakHash>
+  </file>
   <file src="src/IpAllowDeny.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
@@ -3922,9 +3746,9 @@
     <PossiblyInvalidArgument>
       <code><![CDATA[$remoteIp]]></code>
     </PossiblyInvalidArgument>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$ruleData[2]]]></code>
-    </PossiblyUndefinedArrayOffset>
+    <RedundantCondition>
+      <code><![CDATA[$isCidr]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Linter.php">
     <InvalidOperand>
@@ -3938,9 +3762,6 @@
     <ImmutableDependency>
       <code><![CDATA[ArrayObject]]></code>
     </ImmutableDependency>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($this->config->selectedServer['hide_db'])]]></code>
-    </RiskyTruthyFalsyComparison>
     <UnusedProperty>
       <code><![CDATA[$userPrivilegesFactory]]></code>
     </UnusedProperty>
@@ -3960,11 +3781,6 @@
     <PossiblyFalseOperand>
       <code><![CDATA[mb_strpos($tab, '_')]]></code>
     </PossiblyFalseOperand>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($this->config->selectedServer['host'])]]></code>
-      <code><![CDATA[empty($this->config->selectedServer['port'])]]></code>
-      <code><![CDATA[empty($this->config->selectedServer['verbose'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Message.php">
     <DeprecatedMethod>
@@ -3993,12 +3809,6 @@
       <code><![CDATA[$this->pos3Name]]></code>
       <code><![CDATA[$this->pos3Name]]></code>
     </InvalidPropertyAssignmentValue>
-    <InvalidReturnStatement>
-      <code><![CDATA[array_map(base64_decode(...), explode('.', $string))]]></code>
-    </InvalidReturnStatement>
-    <InvalidReturnType>
-      <code><![CDATA[non-empty-list<string>]]></code>
-    </InvalidReturnType>
     <MixedArgument>
       <code><![CDATA[$path]]></code>
       <code><![CDATA[$path[0]]]></code>
@@ -4056,9 +3866,9 @@
       <code><![CDATA[$_POST['pos2_value'] ?? 0]]></code>
       <code><![CDATA[$_POST['pos3_value']]]></code>
     </RiskyCast>
-    <TypeDoesNotContainType>
-      <code><![CDATA[$value > 500]]></code>
-    </TypeDoesNotContainType>
+    <UnsafeInstantiation>
+      <code><![CDATA[new $child($this->dbi, $this->config, mb_substr($child->name, $keySeparatorLength))]]></code>
+    </UnsafeInstantiation>
   </file>
   <file src="src/Navigation/Nodes/NodeColumn.php">
     <PossiblyNullArgument>
@@ -4105,27 +3915,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <InvalidReturnStatement>
-      <code><![CDATA[[
-            'legendText' => __('End of step'),
-            'headText' => $headText,
-            'queryError' => $error,
-            'extra' => $message,
-        ]]]></code>
-      <code><![CDATA[['legendText' => __('End of step'), 'headText' => $headText, 'queryError' => false]]]></code>
-    </InvalidReturnStatement>
-    <InvalidReturnType>
-      <code><![CDATA[array{legendText: string, headText: string, queryError: bool, extra: Message}]]></code>
-      <code><![CDATA[array{legendText: string, headText: string, queryError: string|false, extra?: string}]]></code>
-    </InvalidReturnType>
-    <LessSpecificReturnStatement>
-      <code><![CDATA[[
-            'legendText' => __('End of step'),
-            'headText' => $headText,
-            'queryError' => $error,
-            'extra' => $message,
-        ]]]></code>
-    </LessSpecificReturnStatement>
     <MixedArgument>
       <code><![CDATA[$arrDependson]]></code>
       <code><![CDATA[$col]]></code>
@@ -4374,9 +4163,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidCast>
-      <code><![CDATA[$config->settings[$pluginType->value][$opt]]]></code>
-    </PossiblyInvalidCast>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty(Config::getInstance()->settings[$pluginType->value][$opt])]]></code>
     </RiskyTruthyFalsyComparison>
@@ -4447,8 +4233,6 @@
     </PossiblyInvalidArgument>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$colon]]></code>
-      <code><![CDATA[empty($config->selectedServer['auth_http_realm'])]]></code>
-      <code><![CDATA[empty($config->selectedServer['verbose'])]]></code>
       <code><![CDATA[empty($oldUser)]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
@@ -4483,9 +4267,6 @@
       <code><![CDATA[$config->selectedServer]]></code>
       <code><![CDATA[array_merge($config->selectedServer, $singleSignonCfgUpdate)]]></code>
     </MixedPropertyTypeCoercion>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($config->selectedServer['SignonURL'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Plugins/AuthenticationPlugin.php">
     <ArgumentTypeCoercion>
@@ -4499,6 +4280,8 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
+      <code><![CDATA[Config::getInstance()]]></code>
+      <code><![CDATA[DatabaseInterface::getInstance($config)]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
     <MixedArrayAssignment>
@@ -4510,9 +4293,6 @@
     <RiskyCast>
       <code><![CDATA[$_REQUEST['access_time']]]></code>
     </RiskyCast>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($config->selectedServer['LogoutURL'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Plugins/AuthenticationPluginFactory.php">
     <DeprecatedMethod>
@@ -4525,54 +4305,16 @@
       <code><![CDATA[$row[0]]]></code>
     </PossiblyNullArgument>
   </file>
-  <file src="src/Plugins/Export/ExportHtmlword.php">
-    <MixedArgument>
-      <code><![CDATA[$comments[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$comments[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArrayAccess>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[str_replace('_', '/', $mimeMap[$fieldName]['mimetype'])]]></code>
-    </PossiblyInvalidArgument>
-    <PossiblyUndefinedVariable>
-      <code><![CDATA[$comments]]></code>
-      <code><![CDATA[$mimeMap]]></code>
-    </PossiblyUndefinedVariable>
-  </file>
   <file src="src/Plugins/Export/ExportJson.php">
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$aliases]]></code>
     </MixedArgumentTypeCoercion>
   </file>
   <file src="src/Plugins/Export/ExportLatex.php">
-    <MixedArgument>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArrayAccess>
-    <MixedOperand>
-      <code><![CDATA[$comments[$fieldName]]]></code>
-    </MixedOperand>
-    <PossiblyInvalidOperand>
-      <code><![CDATA[str_replace('_', '/', $mimeMap[$fieldName]['mimetype'])]]></code>
-    </PossiblyInvalidOperand>
     <PossiblyNullArgument>
       <code><![CDATA[$record[$columns[$i]]]]></code>
       <code><![CDATA[$record[$columns[$i]]]]></code>
     </PossiblyNullArgument>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($this->config->selectedServer['port'])]]></code>
-    </RiskyTruthyFalsyComparison>
-  </file>
-  <file src="src/Plugins/Export/ExportMediawiki.php">
-    <PossiblyNullOperand>
-      <code><![CDATA[$row[$i]]]></code>
-    </PossiblyNullOperand>
   </file>
   <file src="src/Plugins/Export/ExportOds.php">
     <PossiblyNullArgument>
@@ -4581,20 +4323,12 @@
   </file>
   <file src="src/Plugins/Export/ExportOdt.php">
     <MixedArgument>
-      <code><![CDATA[$comments[$fieldName]]]></code>
       <code><![CDATA[$foreigner['foreign_field']]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
       <code><![CDATA[$rtable]]></code>
     </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$rtable]]></code>
     </MixedAssignment>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[str_replace('_', '/', $mimeMap[$fieldName]['mimetype'])]]></code>
-    </PossiblyInvalidArgument>
     <PossiblyNullArgument>
       <code><![CDATA[$field]]></code>
     </PossiblyNullArgument>
@@ -4637,6 +4371,9 @@
     <MoreSpecificReturnType>
       <code><![CDATA[int<0, max>]]></code>
     </MoreSpecificReturnType>
+    <PossiblyFalsePropertyAssignmentValue>
+      <code><![CDATA[$this->dbi->fetchValue('SELECT @@session.time_zone')]]></code>
+    </PossiblyFalsePropertyAssignmentValue>
     <PossiblyNullArgument>
       <code><![CDATA[$createQuery]]></code>
       <code><![CDATA[$definition]]></code>
@@ -4659,6 +4396,9 @@
       <code><![CDATA[$statement->table]]></code>
       <code><![CDATA[$statement->table]]></code>
     </PossiblyNullPropertyAssignment>
+    <PossiblyNullPropertyAssignmentValue>
+      <code><![CDATA[$this->dbi->fetchValue('SELECT @@session.time_zone')]]></code>
+    </PossiblyNullPropertyAssignmentValue>
     <PossiblyNullPropertyFetch>
       <code><![CDATA[$field->references->table->table]]></code>
       <code><![CDATA[$statement->name->table]]></code>
@@ -4681,26 +4421,7 @@
       <code><![CDATA[empty($tableStatus['Check_time'])]]></code>
       <code><![CDATA[empty($tableStatus['Create_time'])]]></code>
       <code><![CDATA[empty($tableStatus['Update_time'])]]></code>
-      <code><![CDATA[empty($this->config->selectedServer['port'])]]></code>
     </RiskyTruthyFalsyComparison>
-  </file>
-  <file src="src/Plugins/Export/ExportTexytext.php">
-    <MixedArgument>
-      <code><![CDATA[$comments[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$comments[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
-    </MixedArrayAccess>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[str_replace('_', '/', $mimeMap[$fieldName]['mimetype'])]]></code>
-    </PossiblyInvalidArgument>
-    <PossiblyUndefinedVariable>
-      <code><![CDATA[$comments]]></code>
-      <code><![CDATA[$mimeMap]]></code>
-    </PossiblyUndefinedVariable>
   </file>
   <file src="src/Plugins/Export/ExportToon.php">
     <RedundantCondition>
@@ -4719,14 +4440,10 @@
     <PossiblyNullArgument>
       <code><![CDATA[$dbCharset]]></code>
       <code><![CDATA[$dbCollation]]></code>
-      <code><![CDATA[$record[$i]]]></code>
     </PossiblyNullArgument>
     <PossiblyNullOperand>
       <code><![CDATA[$charset]]></code>
     </PossiblyNullOperand>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($this->config->selectedServer['port'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Plugins/Export/Helpers/Pdf.php">
     <DeprecatedClass>
@@ -4989,29 +4706,15 @@
     <InvalidArgument>
       <code><![CDATA[$colNames]]></code>
     </InvalidArgument>
-    <InvalidArrayOffset>
+    <PossiblyInvalidArrayOffset>
       <code><![CDATA[$values[count($values) - 1]]]></code>
-      <code><![CDATA[$values[count($values) - 1]]]></code>
-    </InvalidArrayOffset>
+    </PossiblyInvalidArrayOffset>
     <PossiblyNullOperand>
       <code><![CDATA[$ch]]></code>
     </PossiblyNullOperand>
     <PossiblyNullReference>
       <code><![CDATA[getMessage]]></code>
     </PossiblyNullReference>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
-  </file>
-  <file src="src/Plugins/Import/ImportFormat.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getClassName]]></code>
-    </PossiblyUnusedMethod>
-  </file>
-  <file src="src/Plugins/Import/ImportLdi.php">
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
   </file>
   <file src="src/Plugins/Import/ImportMediawiki.php">
     <InvalidNullableReturnType>
@@ -5023,13 +4726,6 @@
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$cellData[1]]]></code>
     </PossiblyUndefinedArrayOffset>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
-    <RedundantCondition>
-      <code><![CDATA[! ImportSettings::$finished]]></code>
-      <code><![CDATA[ImportSettings::$finished]]></code>
-    </RedundantCondition>
   </file>
   <file src="src/Plugins/Import/ImportOds.php">
     <PossiblyNullArgument>
@@ -5043,16 +4739,11 @@
     </PossiblyNullArrayAccess>
     <PossiblyNullPropertyFetch>
       <code><![CDATA[$xml->children('office', true)->body]]></code>
+      <code><![CDATA[$xml->children('office', true)->body->spreadsheet]]></code>
     </PossiblyNullPropertyFetch>
     <PossiblyNullReference>
       <code><![CDATA[count]]></code>
     </PossiblyNullReference>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
-    <RedundantCondition>
-      <code><![CDATA[$paragraphValue === '' && isset($paragraph->a)]]></code>
-    </RedundantCondition>
   </file>
   <file src="src/Plugins/Import/ImportShp.php">
     <MixedArgument>
@@ -5081,20 +4772,24 @@
     <PossiblyNullIterator>
       <code><![CDATA[$shp->getDBFHeader()]]></code>
     </PossiblyNullIterator>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
+    <PossiblyNullOperand>
+      <code><![CDATA[$pathParts['dirname']]]></code>
+    </PossiblyNullOperand>
+    <PossiblyUndefinedArrayOffset>
+      <code><![CDATA[$pathParts['dirname']]]></code>
+    </PossiblyUndefinedArrayOffset>
   </file>
   <file src="src/Plugins/Import/ImportSql.php">
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['sql_delimiter']]]></code>
       <code><![CDATA[$_REQUEST['sql_compatibility'] ?? null]]></code>
     </PossiblyInvalidArgument>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
   </file>
   <file src="src/Plugins/Import/ImportXml.php">
+    <MixedArgument>
+      <code><![CDATA[$namespaces['pma']]]></code>
+      <code><![CDATA[$namespaces['pma'] ?? null]]></code>
+    </MixedArgument>
     <PossiblyNullArrayAccess>
       <code><![CDATA[$attrs['name']]]></code>
       <code><![CDATA[$dbAttr['charset']]]></code>
@@ -5102,18 +4797,17 @@
       <code><![CDATA[$dbAttr['name']]]></code>
       <code><![CDATA[$dbAttr['name']]]></code>
     </PossiblyNullArrayAccess>
+    <PossiblyNullIterator>
+      <code><![CDATA[$databaseXml->table]]></code>
+      <code><![CDATA[$tableRowXml->column]]></code>
+    </PossiblyNullIterator>
     <PossiblyNullPropertyFetch>
       <code><![CDATA[$xml->children($namespaces['pma'] ?? null)->structure_schemas]]></code>
+      <code><![CDATA[$xml->children($namespaces['pma'] ?? null)->structure_schemas->database]]></code>
     </PossiblyNullPropertyFetch>
     <PossiblyNullReference>
       <code><![CDATA[attributes]]></code>
     </PossiblyNullReference>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
-    <RedundantCondition>
-      <code><![CDATA[isset($xml->database)]]></code>
-    </RedundantCondition>
     <UnnecessaryVarAnnotation>
       <code><![CDATA[SimpleXMLElement]]></code>
       <code><![CDATA[SimpleXMLElement]]></code>
@@ -5197,7 +4891,8 @@
       <code><![CDATA[$status]]></code>
     </MixedAssignment>
     <MixedOperand>
-      <code><![CDATA[$ret['complete']]]></code>
+      <code><![CDATA[$ret['complete'] / $ret['total']]]></code>
+      <code><![CDATA[$ret['total']]]></code>
     </MixedOperand>
     <MixedReturnStatement>
       <code><![CDATA[$ret]]></code>
@@ -5208,11 +4903,6 @@
     <UnusedClass>
       <code><![CDATA[UploadSession]]></code>
     </UnusedClass>
-  </file>
-  <file src="src/Plugins/ImportPlugin.php">
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[string[]]]></code>
-    </PossiblyUnusedReturnValue>
   </file>
   <file src="src/Plugins/Schema/Dia/DiaRelationSchema.php">
     <MixedArgumentTypeCoercion>
@@ -5238,8 +4928,6 @@
       <code><![CDATA[$this->srcConnPointsRight]]></code>
     </MixedOperand>
     <PossiblyFalseOperand>
-      <code><![CDATA[$pos]]></code>
-      <code><![CDATA[$pos]]></code>
       <code><![CDATA[$pos]]></code>
       <code><![CDATA[$pos]]></code>
     </PossiblyFalseOperand>
@@ -5306,6 +4994,7 @@
       <code><![CDATA[$this->CurrentFont['cw']]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
+      <code><![CDATA[$cw]]></code>
       <code><![CDATA[$h]]></code>
       <code><![CDATA[$il]]></code>
       <code><![CDATA[$l]]></code>
@@ -5328,16 +5017,12 @@
       <code><![CDATA[Pdf]]></code>
       <code><![CDATA[Pdf]]></code>
     </PropertyNotSetInConstructor>
-    <UnsupportedPropertyReferenceUsage>
-      <code><![CDATA[$cw = &$this->CurrentFont['cw']]]></code>
-    </UnsupportedPropertyReferenceUsage>
   </file>
   <file src="src/Plugins/Schema/Pdf/PdfRelationSchema.php">
     <DeprecatedMethod>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
     <MixedArgument>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
       <code><![CDATA[$this->pdf->customLinks['RT']['-']]]></code>
       <code><![CDATA[$this->pdf->customLinks['doc'][$table][$fieldName]]]></code>
       <code><![CDATA[$this->pdf->customLinks['doc'][$table]['-']]]></code>
@@ -5347,8 +5032,6 @@
     </MixedArgumentTypeCoercion>
     <MixedArrayAccess>
       <code><![CDATA[$foreignTable[$foreigner['foreign_field']]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]]]></code>
-      <code><![CDATA[$mimeMap[$fieldName]['mimetype']]]></code>
       <code><![CDATA[$this->pdf->customLinks['RT']['-']]]></code>
       <code><![CDATA[$this->pdf->customLinks['doc'][$foreigner['foreign_table']]]]></code>
       <code><![CDATA[$this->pdf->customLinks['doc'][$table]]]></code>
@@ -5408,9 +5091,6 @@
     </UnusedProperty>
   </file>
   <file src="src/Plugins/Schema/Pdf/RelationStatsPdf.php">
-    <InvalidArrayOffset>
-      <code><![CDATA[$case[$d]]]></code>
-    </InvalidArrayOffset>
     <MixedArgument>
       <code><![CDATA[$a * 255 * $e]]></code>
       <code><![CDATA[$b * 255 * $e]]></code>
@@ -5429,6 +5109,9 @@
       <code><![CDATA[$b]]></code>
       <code><![CDATA[$c]]></code>
     </MixedOperand>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$case[$d]]]></code>
+    </PossiblyInvalidArrayOffset>
   </file>
   <file src="src/Plugins/Schema/Pdf/TableStatsPdf.php">
     <MixedArgument>
@@ -5561,19 +5244,15 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedArrayAccess>
-      <code><![CDATA[$allowedPrograms[0]]]></code>
-    </MixedArrayAccess>
     <MixedArrayOffset>
       <code><![CDATA[$allowedPrograms[$options[0]]]]></code>
     </MixedArrayOffset>
-    <MixedAssignment>
-      <code><![CDATA[$program]]></code>
-    </MixedAssignment>
     <MixedOperand>
       <code><![CDATA[$options[1]]]></code>
-      <code><![CDATA[$program]]></code>
     </MixedOperand>
+    <NoValue>
+      <code><![CDATA[$program]]></code>
+    </NoValue>
     <PossiblyFalseOperand>
       <code><![CDATA[fgets($pipes[1], 1024)]]></code>
     </PossiblyFalseOperand>
@@ -5771,12 +5450,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
   </file>
-  <file src="src/Plugins/UploadInterface.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[getIdKey]]></code>
-      <code><![CDATA[getUploadStatus]]></code>
-    </PossiblyUnusedMethod>
-  </file>
   <file src="src/Profiling.php">
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$dbi->fetchValue('SELECT @@have_profiling')]]></code>
@@ -5794,6 +5467,9 @@
     <MixedArrayAssignment>
       <code><![CDATA[$_SESSION['debug']['queries']]]></code>
     </MixedArrayAssignment>
+    <WeakHash>
+      <code><![CDATA[md5($query)]]></code>
+    </WeakHash>
   </file>
   <file src="src/Replication/Replication.php">
     <LessSpecificReturnStatement>
@@ -5906,6 +5582,43 @@
       <code><![CDATA[empty($found[3])]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
+  <file src="src/Scripts.php">
+    <WeakHash>
+      <code><![CDATA[md5($filename)]]></code>
+    </WeakHash>
+  </file>
+  <file src="src/Security/TwoFactor.php">
+    <UnsafeInstantiation>
+      <code><![CDATA[new $cls($this)]]></code>
+      <code><![CDATA[new $cls($this)]]></code>
+      <code><![CDATA[new $name($this)]]></code>
+    </UnsafeInstantiation>
+  </file>
+  <file src="src/Security/WebAuthn/CustomServer.php">
+    <LessSpecificReturnStatement>
+      <code><![CDATA[[
+            'type' => $clientData['type'],
+            'challenge' => $clientData['challenge'],
+            'origin' => $clientData['origin'],
+        ]]]></code>
+    </LessSpecificReturnStatement>
+    <MixedReturnTypeCoercion>
+      <code><![CDATA[$decoded]]></code>
+      <code><![CDATA[array{fmt: string, attStmt: mixed[], authData: string}]]></code>
+    </MixedReturnTypeCoercion>
+    <MoreSpecificReturnType>
+      <code><![CDATA[array{
+     *   type: 'webauthn.create'|'webauthn.get',
+     *   challenge: non-empty-string,
+     *   origin: non-empty-string
+     * }]]></code>
+    </MoreSpecificReturnType>
+  </file>
+  <file src="src/Security/WebAuthn/WebauthnLibServer.php">
+    <MixedArgument>
+      <code><![CDATA[$credential['userHandle']]]></code>
+    </MixedArgument>
+  </file>
   <file src="src/Server/Plugin.php">
     <MixedArgument>
       <code><![CDATA[$state['authVersion'] ?? null]]></code>
@@ -5966,7 +5679,6 @@
       <code><![CDATA[$row['Table_priv']]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
-      <code><![CDATA[$extraData['db_wildcard_privs']]]></code>
       <code><![CDATA[$foundRows[]]]></code>
       <code><![CDATA[$grantValue]]></code>
       <code><![CDATA[$name]]></code>
@@ -5978,13 +5690,8 @@
       <code><![CDATA[$paramTableName]]></code>
       <code><![CDATA[$row]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$origValue]]></code>
-    </MixedOperand>
     <MixedReturnTypeCoercion>
       <code><![CDATA[$dbname]]></code>
-      <code><![CDATA[$extraData]]></code>
-      <code><![CDATA[(string|bool)[]]]></code>
       <code><![CDATA[string|string[]|null]]></code>
     </MixedReturnTypeCoercion>
     <PossiblyFalseOperand>
@@ -6063,9 +5770,6 @@
       <code><![CDATA[$privilege['Host']]]></code>
       <code><![CDATA[$privilege['User']]]></code>
     </PossiblyNullOperand>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$row1[0]]]></code>
-    </PossiblyUndefinedArrayOffset>
     <RiskyCast>
       <code><![CDATA[$_POST['grant_count']]]></code>
       <code><![CDATA[$_POST['max_connections']]]></code>
@@ -6086,13 +5790,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($server['host'])]]></code>
-      <code><![CDATA[empty($server['only_db'])]]></code>
-      <code><![CDATA[empty($server['port'])]]></code>
-      <code><![CDATA[empty($server['user'])]]></code>
-      <code><![CDATA[empty($server['verbose'])]]></code>
-    </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Server/Status/Data.php">
     <InvalidOperand>
@@ -6202,9 +5899,6 @@
     </PossiblyNullOperand>
   </file>
   <file src="src/Server/Status/Processes.php">
-    <RedundantCondition>
-      <code><![CDATA[0 !== --$sortableColCount]]></code>
-    </RedundantCondition>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($process['info'])]]></code>
       <code><![CDATA[empty($process['progress'])]]></code>
@@ -6221,6 +5915,13 @@
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Session.php">
+    <DeprecatedFunction>
+      <code><![CDATA[ini_set('session.use_only_cookies', '1')]]></code>
+      <code><![CDATA[ini_set('session.use_trans_sid', '0')]]></code>
+    </DeprecatedFunction>
+    <InsecureCookie>
+      <code><![CDATA[setcookie($httpCookieName, '', 1)]]></code>
+    </InsecureCookie>
     <MixedArgument>
       <code><![CDATA[$config->getCookie('phpMyAdmin')]]></code>
     </MixedArgument>
@@ -6233,9 +5934,6 @@
     </UnusedFunctionCall>
   </file>
   <file src="src/Setup/ConfigGenerator.php">
-    <LessSpecificReturnStatement>
-      <code><![CDATA[$key]]></code>
-    </LessSpecificReturnStatement>
     <MixedArgument>
       <code><![CDATA[$conf['Servers']]]></code>
     </MixedArgument>
@@ -6253,9 +5951,6 @@
       <code><![CDATA[$v]]></code>
       <code><![CDATA[$v]]></code>
     </MixedAssignment>
-    <MoreSpecificReturnType>
-      <code><![CDATA[non-empty-string]]></code>
-    </MoreSpecificReturnType>
     <PossiblyNullOperand>
       <code><![CDATA[self::getServerPart($cf, $eol, $conf['Servers'])]]></code>
     </PossiblyNullOperand>
@@ -6294,7 +5989,6 @@
   <file src="src/Sql.php">
     <MixedArgument>
       <code><![CDATA[$request->getQueryParam('label')]]></code>
-      <code><![CDATA[$sortCol]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
@@ -6302,13 +5996,11 @@
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
-      <code><![CDATA[$statementInfo->statement->where[0]]]></code>
     </MixedArrayAccess>
     <MixedArrayAssignment>
       <code><![CDATA[$_SESSION['tmpval']['possible_as_geometry']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$sortCol]]></code>
       <code><![CDATA[$unlimNumRows]]></code>
     </MixedAssignment>
     <MixedOperand>
@@ -6316,16 +6008,10 @@
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
     </MixedOperand>
-    <MixedPropertyFetch>
-      <code><![CDATA[$statementInfo->statement->where[0]->expr]]></code>
-    </MixedPropertyFetch>
     <MixedReturnStatement>
       <code><![CDATA[$unlimNumRows]]></code>
       <code><![CDATA[$unlimNumRows]]></code>
     </MixedReturnStatement>
-    <NoValue>
-      <code><![CDATA[$statementInfo->statement->where]]></code>
-    </NoValue>
     <PossiblyInvalidArgument>
       <code><![CDATA[$numRows]]></code>
       <code><![CDATA[$numRows]]></code>
@@ -6334,7 +6020,6 @@
     </PossiblyInvalidArgument>
     <PossiblyInvalidOperand>
       <code><![CDATA[$numRows]]></code>
-      <code><![CDATA[$sortCol]]></code>
     </PossiblyInvalidOperand>
     <PossiblyInvalidPropertyFetch>
       <code><![CDATA[$statement->altered[0]->field->column]]></code>
@@ -6348,12 +6033,6 @@
     <PossiblyNullReference>
       <code><![CDATA[has]]></code>
     </PossiblyNullReference>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$row[0]]]></code>
-    </PossiblyUndefinedArrayOffset>
-    <RedundantCondition>
-      <code><![CDATA[empty($statementInfo->statement->where)]]></code>
-    </RedundantCondition>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[! $index->isUnique()]]></code>
       <code><![CDATA[$table]]></code>
@@ -6367,10 +6046,6 @@
     <PossiblyInvalidArgument>
       <code><![CDATA[$query]]></code>
     </PossiblyInvalidArgument>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$this->config->settings['Servers'][Current::$server]]]></code>
-      <code><![CDATA[$this->config->settings['Servers'][Current::$server]]]></code>
-    </PossiblyInvalidArrayOffset>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($this->config->settings['Servers'][Current::$server]['verbose'])]]></code>
     </RiskyTruthyFalsyComparison>
@@ -6453,10 +6128,10 @@
       <code><![CDATA[$oFldVal]]></code>
       <code><![CDATA[$submitAttribute]]></code>
     </MixedAssignment>
-    <PossiblyInvalidArgument>
+    <PossiblyFalseArgument>
       <code><![CDATA[$formParams['db']]]></code>
       <code><![CDATA[$formParams['table']]]></code>
-    </PossiblyInvalidArgument>
+    </PossiblyFalseArgument>
     <PossiblyInvalidCast>
       <code><![CDATA[$_POST['after_field']]]></code>
     </PossiblyInvalidCast>
@@ -6513,6 +6188,7 @@
       <code><![CDATA[$_POST['customWhereClause']]]></code>
       <code><![CDATA[$_POST['orderByColumn']]]></code>
       <code><![CDATA[$_POST['table']]]></code>
+      <code><![CDATA[$column]]></code>
       <code><![CDATA[$operator]]></code>
       <code><![CDATA[$operator]]></code>
       <code><![CDATA[$tmpGeomFunc]]></code>
@@ -6542,6 +6218,11 @@
       <code><![CDATA[empty($_POST['displayAllColumns'])]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
+  <file src="src/Table/SearchForm.php">
+    <WeakHash>
+      <code><![CDATA[md5($columnName)]]></code>
+    </WeakHash>
+  </file>
   <file src="src/Table/Table.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
@@ -6567,8 +6248,6 @@
       <code><![CDATA[$index]]></code>
       <code><![CDATA[$index[0]]]></code>
       <code><![CDATA[$options['expr']]]></code>
-      <code><![CDATA[$this->uiprefs[$property->value]]]></code>
-      <code><![CDATA[$this->uiprefs[$property->value]]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$_SESSION['tmpval']['table_uiprefs'][$serverId][$this->dbName][$this->name]]]></code>
@@ -6591,9 +6270,6 @@
     <MixedOperand>
       <code><![CDATA[$index[0]]]></code>
     </MixedOperand>
-    <MixedReturnStatement>
-      <code><![CDATA[json_decode($value, true)]]></code>
-    </MixedReturnStatement>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['constraint_name'][$masterFieldMd5]]]></code>
     </PossiblyInvalidArgument>
@@ -6610,36 +6286,16 @@
       <code><![CDATA[$column['Extra']]]></code>
       <code><![CDATA[$existrelForeign[$masterFieldMd5]->refTableName]]></code>
     </PossiblyNullArgument>
-    <PossiblyUnusedReturnValue>
-      <code><![CDATA[true|Message]]></code>
-    </PossiblyUnusedReturnValue>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($existrelForeign[$masterFieldMd5]->onDelete)]]></code>
       <code><![CDATA[empty($existrelForeign[$masterFieldMd5]->onUpdate)]]></code>
     </RiskyTruthyFalsyComparison>
-    <UnsupportedPropertyReferenceUsage>
-      <code><![CDATA[$this->uiprefs =& $_SESSION['tmpval']['table_uiprefs'][$serverId][$this->dbName][$this->name]]]></code>
-    </UnsupportedPropertyReferenceUsage>
   </file>
   <file src="src/Table/TableMover.php">
     <MixedAssignment>
-      <code><![CDATA[$altered]]></code>
-      <code><![CDATA[$altered]]></code>
       <code><![CDATA[$value]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <MixedMethodCall>
-      <code><![CDATA[has]]></code>
-      <code><![CDATA[has]]></code>
-    </MixedMethodCall>
-    <MixedPropertyAssignment>
-      <code><![CDATA[$altered]]></code>
-      <code><![CDATA[$altered]]></code>
-    </MixedPropertyAssignment>
-    <MixedPropertyFetch>
-      <code><![CDATA[$altered->options]]></code>
-      <code><![CDATA[$altered->options]]></code>
-    </MixedPropertyFetch>
     <PossiblyNullArgument>
       <code><![CDATA[$commentsCopyRow['column_name']]]></code>
       <code><![CDATA[$commentsCopyRow['comment']]]></code>
@@ -6652,6 +6308,10 @@
       <code><![CDATA[$statement->altered]]></code>
       <code><![CDATA[$statement->altered]]></code>
     </PossiblyNullIterator>
+    <PossiblyNullReference>
+      <code><![CDATA[has]]></code>
+      <code><![CDATA[has]]></code>
+    </PossiblyNullReference>
     <PossiblyUndefinedVariable>
       <code><![CDATA[$maintainRelations]]></code>
     </PossiblyUndefinedVariable>
@@ -6729,6 +6389,11 @@
       <code><![CDATA[$tokens[0]]]></code>
       <code><![CDATA[$tokens[2]]]></code>
     </PossiblyNullArrayAccess>
+    <PossiblyNullPropertyAssignmentValue>
+      <code><![CDATA[$statement->fields[0]->table]]></code>
+      <code><![CDATA[$statement->name?->database]]></code>
+      <code><![CDATA[$statement->table->table]]></code>
+    </PossiblyNullPropertyAssignmentValue>
     <PossiblyNullPropertyFetch>
       <code><![CDATA[$parser->list->tokens]]></code>
       <code><![CDATA[$statement->fields[0]->table]]></code>
@@ -6824,9 +6489,6 @@
     <LessSpecificReturnStatement>
       <code><![CDATA['PhpMyAdmin\\Plugins\\Transformations\\' . str_replace('/', '\\', explode('.php', $filename)[0])]]></code>
     </LessSpecificReturnStatement>
-    <MixedArgument>
-      <code><![CDATA[$updQuery]]></code>
-    </MixedArgument>
     <MoreSpecificReturnType>
       <code><![CDATA[class-string<TransformationsInterface>]]></code>
     </MoreSpecificReturnType>
@@ -6838,40 +6500,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST['item_definer']]]></code>
-      <code><![CDATA[$_POST['item_name']]]></code>
-      <code><![CDATA[$_POST['item_name']]]></code>
-      <code><![CDATA[$_POST['item_name']]]></code>
-      <code><![CDATA[$_POST['item_original_name']]]></code>
-    </PossiblyInvalidArgument>
-    <PossiblyInvalidOperand>
-      <code><![CDATA[$_POST['item_definition']]]></code>
-    </PossiblyInvalidOperand>
-    <PossiblyNullReference>
-      <code><![CDATA[getCreateSql]]></code>
-    </PossiblyNullReference>
-    <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($_POST['editor_process_edit'])]]></code>
-      <code><![CDATA[empty($_POST['item_definer'])]]></code>
-      <code><![CDATA[empty($_POST['item_definition'])]]></code>
-      <code><![CDATA[empty($_POST['item_event'])]]></code>
-      <code><![CDATA[empty($_POST['item_name'])]]></code>
-      <code><![CDATA[empty($_POST['item_table'])]]></code>
-      <code><![CDATA[empty($_POST['item_timing'])]]></code>
-    </RiskyTruthyFalsyComparison>
-  </file>
-  <file src="src/TwoFactor.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[DatabaseInterface::getInstance()]]></code>
-    </DeprecatedMethod>
-    <UnsafeInstantiation>
-      <code><![CDATA[new $cls($this)]]></code>
-      <code><![CDATA[new $cls($this)]]></code>
-      <code><![CDATA[new $name($this)]]></code>
-    </UnsafeInstantiation>
   </file>
   <file src="src/UniqueCondition.php">
     <DeprecatedMethod>
@@ -6921,6 +6549,10 @@
     </MixedArgument>
   </file>
   <file src="src/Util.php">
+    <DeprecatedFunction>
+      <code><![CDATA[strftime($date, $dateTime->getTimestamp())]]></code>
+      <code><![CDATA[strftime($string)]]></code>
+    </DeprecatedFunction>
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
@@ -6937,9 +6569,6 @@
       <code><![CDATA[$array]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$value]]></code>
-    </MixedOperand>
     <PossiblyFalseOperand>
       <code><![CDATA[mb_strpos($value, '.')]]></code>
       <code><![CDATA[mb_strrpos($columnSpecification, ')')]]></code>
@@ -6987,9 +6616,17 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <DeprecatedSyntax>
+      <code><![CDATA[$http_response_header]]></code>
+      <code><![CDATA[$http_response_header]]></code>
+    </DeprecatedSyntax>
     <MixedArgument>
       <code><![CDATA[$httpStatus]]></code>
+      <code><![CDATA[$http_response_header[0]]]></code>
     </MixedArgument>
+    <MixedArrayAccess>
+      <code><![CDATA[$http_response_header[0]]]></code>
+    </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$httpStatus]]></code>
       <code><![CDATA[$http_response_header]]></code>
@@ -6997,6 +6634,13 @@
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[ini_get('allow_url_fopen')]]></code>
     </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="src/Utils/NestedArray.php">
+    <MixedAssignment>
+      <code><![CDATA[$array[$key]]]></code>
+      <code><![CDATA[$child]]></code>
+      <code><![CDATA[$value]]></code>
+    </MixedAssignment>
   </file>
   <file src="src/Utils/SessionCache.php">
     <DeprecatedMethod>
@@ -7044,33 +6688,6 @@
       <code><![CDATA[$response]]></code>
     </PossiblyInvalidArgument>
   </file>
-  <file src="src/WebAuthn/CustomServer.php">
-    <InvalidReturnStatement>
-      <code><![CDATA[$decoded]]></code>
-    </InvalidReturnStatement>
-    <InvalidReturnType>
-      <code><![CDATA[array{fmt: string, attStmt: mixed[], authData: string}]]></code>
-    </InvalidReturnType>
-    <LessSpecificReturnStatement>
-      <code><![CDATA[[
-            'type' => $clientData['type'],
-            'challenge' => $clientData['challenge'],
-            'origin' => $clientData['origin'],
-        ]]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA[array{
-     *   type: 'webauthn.create'|'webauthn.get',
-     *   challenge: non-empty-string,
-     *   origin: non-empty-string
-     * }]]></code>
-    </MoreSpecificReturnType>
-  </file>
-  <file src="src/WebAuthn/WebauthnLibServer.php">
-    <MixedArgument>
-      <code><![CDATA[$credential['userHandle']]]></code>
-    </MixedArgument>
-  </file>
   <file src="src/ZipExtension.php">
     <ArgumentTypeCoercion>
       <code><![CDATA[$regex]]></code>
@@ -7081,10 +6698,6 @@
     <DeprecatedConstant>
       <code><![CDATA[ChromeOptions::CAPABILITY_W3C]]></code>
     </DeprecatedConstant>
-    <DocblockTypeContradiction>
-      <code><![CDATA['']]></code>
-      <code><![CDATA['']]></code>
-    </DocblockTypeContradiction>
     <InternalMethod>
       <code><![CDATA[asString]]></code>
       <code><![CDATA[name]]></code>
@@ -7144,10 +6757,6 @@
     <DeprecatedMethod>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testAdvisorBytime]]></code>
-      <code><![CDATA[testAdvisorBytime]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/BrowseForeignersTest.php">
     <MixedArgument>
@@ -7158,21 +6767,14 @@
     </MixedAssignment>
   </file>
   <file src="tests/unit/CacheTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testCacheGet]]></code>
-      <code><![CDATA[testCacheGetDefaultValue]]></code>
-      <code><![CDATA[testCacheHas]]></code>
-      <code><![CDATA[testCachePurge]]></code>
-      <code><![CDATA[testCacheRemove]]></code>
-      <code><![CDATA[testCacheSet]]></code>
-    </PossiblyInvalidArgument>
+    <MissingParentCall>
+      <code><![CDATA[setUp]]></code>
+    </MissingParentCall>
   </file>
   <file src="tests/unit/Command/SetVersionCommandTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testGetGeneratedClassInvalidVersion]]></code>
-      <code><![CDATA[testGetGeneratedClassValidVersion]]></code>
-      <code><![CDATA[testGetGeneratedClassValidVersion]]></code>
-    </PossiblyInvalidArgument>
+    <MissingParentCall>
+      <code><![CDATA[setUp]]></code>
+    </MissingParentCall>
   </file>
   <file src="tests/unit/Command/TwigLintCommandTest.php">
     <DeprecatedMethod>
@@ -7217,20 +6819,14 @@
   </file>
   <file src="tests/unit/Config/DescriptionTest.php">
     <MixedAssignment>
-      <code><![CDATA[$second]]></code>
       <code><![CDATA[$val2]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$second]]></code>
-    </MixedOperand>
+    <PossiblyInvalidIterator>
+      <code><![CDATA[$val]]></code>
+    </PossiblyInvalidIterator>
     <PossiblyNullIterator>
       <code><![CDATA[$val]]></code>
     </PossiblyNullIterator>
-  </file>
-  <file src="tests/unit/Config/FormDisplayTemplateTest.php">
-    <TypeDoesNotContainType>
-      <code><![CDATA[assertSame]]></code>
-    </TypeDoesNotContainType>
   </file>
   <file src="tests/unit/Config/FormDisplayTest.php">
     <DeprecatedMethod>
@@ -7297,11 +6893,6 @@
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
-  </file>
-  <file src="tests/unit/Config/SettingsTest.php">
-    <PossiblyUnusedMethod>
-      <code><![CDATA[valuesForOBGzipProvider]]></code>
-    </PossiblyUnusedMethod>
   </file>
   <file src="tests/unit/Config/UserPreferencesTest.php">
     <DeprecatedMethod>
@@ -7482,19 +7073,6 @@
     </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/ConfigTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-      <code><![CDATA[testIsHttps]]></code>
-    </PossiblyInvalidArgument>
     <RedundantConditionGivenDocblockType>
       <code><![CDATA[assertIsArray]]></code>
     </RedundantConditionGivenDocblockType>
@@ -7504,6 +7082,9 @@
       <code><![CDATA[stristr(PHP_OS, 'darwin')]]></code>
       <code><![CDATA[stristr(PHP_OS, 'win')]]></code>
     </RiskyTruthyFalsyComparison>
+    <WeakHash>
+      <code><![CDATA[md5('server 66')]]></code>
+    </WeakHash>
   </file>
   <file src="tests/unit/ConsoleTest.php">
     <DeprecatedMethod>
@@ -7527,11 +7108,15 @@
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
   </file>
-  <file src="tests/unit/Controllers/Console/UpdateConfigControllerTest.php">
-    <MixedReturnStatement>
-      <code><![CDATA[iterable<array{string, string, bool|int|string}>]]></code>
-      <code><![CDATA[iterable<array{string|string[], string|string[]}>]]></code>
-    </MixedReturnStatement>
+  <file src="tests/unit/Controllers/Database/DesignerControllerTest.php">
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
+  </file>
+  <file src="tests/unit/Controllers/Database/ImportControllerTest.php">
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/Controllers/Database/PrivilegesControllerTest.php">
     <DeprecatedMethod>
@@ -7647,21 +7232,17 @@
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
   </file>
-  <file src="tests/unit/Controllers/GisDataEditorControllerTest.php">
-    <MixedReturnStatement>
-      <code><![CDATA[iterable<array{0:mixed,1:string,2:string|null,3:string}>]]></code>
-    </MixedReturnStatement>
-  </file>
   <file src="tests/unit/Controllers/Import/ImportControllerTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
   </file>
-  <file src="tests/unit/Controllers/Navigation/UpdateNavWidthConfigControllerTest.php">
-    <MixedReturnStatement>
-      <code><![CDATA[iterable<array{string, int}>]]></code>
-      <code><![CDATA[iterable<array{string|string[]}>]]></code>
-    </MixedReturnStatement>
+  <file src="tests/unit/Controllers/Import/StatusControllerTest.php">
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+      <code><![CDATA[new Mt19937(42)]]></code>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/Controllers/NavigationControllerTest.php">
     <DeprecatedMethod>
@@ -7835,31 +7416,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedArrayAccess>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$formattedValue]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-      <code><![CDATA[$isHtmlFormatted]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-      <code><![CDATA[[$formattedValue, $isHtmlFormatted]]]></code>
-    </MixedAssignment>
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
@@ -7913,6 +7469,9 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/Controllers/Table/IndexRenameControllerTest.php">
     <DeprecatedMethod>
@@ -7997,9 +7556,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testWithoutTheme]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Controllers/Triggers/IndexControllerTest.php">
     <DeprecatedMethod>
@@ -8017,53 +7573,19 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <InvalidArgument>
-      <code><![CDATA[testPopulateRequestWithEncryptedQueryParamsWithInvalidParam]]></code>
-      <code><![CDATA[testPopulateRequestWithEncryptedQueryParamsWithInvalidParam]]></code>
-    </InvalidArgument>
-    <MixedArgument>
-      <code><![CDATA[$arr['arr']]]></code>
-      <code><![CDATA[$arr['arr']]]></code>
-      <code><![CDATA[$arr['sarr']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0][1]]]></code>
-      <code><![CDATA[$arr['sarr'][0][1]]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$arr['arr'][0]]]></code>
-      <code><![CDATA[$arr['arr'][1]]]></code>
-      <code><![CDATA[$arr['arr'][2]]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1']]]></code>
-      <code><![CDATA[$arr['sarr']['arr1'][0]]]></code>
-      <code><![CDATA[$arr['sarr']['arr1'][1]]]></code>
-      <code><![CDATA[$arr['sarr']['arr1'][2]]]></code>
-      <code><![CDATA[$arr['sarr']['not_existing']]]></code>
-      <code><![CDATA[$arr['sarr']['not_existing'][1]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0][1]]]></code>
-      <code><![CDATA[$arr['sarr'][0][1]]]></code>
-      <code><![CDATA[$arr['sarr'][0][1]]]></code>
-      <code><![CDATA[$arr['sarr'][0][1][0]]]></code>
-      <code><![CDATA[$arr['sarr'][0][2]]]></code>
-    </MixedArrayAccess>
     <TypeDoesNotContainType>
       <code><![CDATA[assertSame]]></code>
       <code><![CDATA[assertSame]]></code>
     </TypeDoesNotContainType>
+    <WeakHash>
+      <code><![CDATA[hash('sha1', '132654987gguieunofz')]]></code>
+      <code><![CDATA[hash('sha1', 'firstSession')]]></code>
+      <code><![CDATA[hash('sha1', 'firstSession')]]></code>
+      <code><![CDATA[hash('sha1', 'secondSession')]]></code>
+      <code><![CDATA[hash('sha1', 'test')]]></code>
+      <code><![CDATA[hash('sha1', 'test')]]></code>
+      <code><![CDATA[hash('sha1', 'test')]]></code>
+    </WeakHash>
   </file>
   <file src="tests/unit/CreateAddFieldTest.php">
     <DeprecatedMethod>
@@ -8130,15 +7652,6 @@
       <code><![CDATA[$config->config->debug->sql]]></code>
       <code><![CDATA[$config->config->debug->sql]]></code>
     </InaccessibleProperty>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testFormatError]]></code>
-      <code><![CDATA[testFormatError]]></code>
-      <code><![CDATA[testFormatError]]></code>
-      <code><![CDATA[testVersion]]></code>
-      <code><![CDATA[testVersion]]></code>
-      <code><![CDATA[testVersion]]></code>
-      <code><![CDATA[testVersion]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Dbal/DbiDummyTest.php">
     <DeprecatedMethod>
@@ -8159,6 +7672,10 @@
       <code><![CDATA[assertSame]]></code>
     </DocblockTypeContradiction>
     <MixedArgument>
+      <code><![CDATA[#[DataProvider('providerSetConfigParamsForDisplayTable')]]]></code>
+      <code><![CDATA[#[DataProvider('providerSetConfigParamsForDisplayTable')]]]></code>
+      <code><![CDATA[#[DataProvider('providerSetConfigParamsForDisplayTable')]]]></code>
+      <code><![CDATA[#[DataProvider('providerSetConfigParamsForDisplayTable')]]]></code>
       <code><![CDATA[$output]]></code>
       <code><![CDATA[$output]]></code>
     </MixedArgument>
@@ -8188,17 +7705,10 @@
     <MixedReturnStatement>
       <code><![CDATA[mixed[]]]></code>
     </MixedReturnStatement>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testGetSortOrderHiddenInputs]]></code>
-      <code><![CDATA[testGetSortOrderHiddenInputs]]></code>
-      <code><![CDATA[testGetSortOrderHiddenInputs]]></code>
-      <code><![CDATA[testGetSortOrderHiddenInputs]]></code>
-      <code><![CDATA[testGetSortOrderHiddenInputs]]></code>
-      <code><![CDATA[testSetConfigParamsForDisplayTable]]></code>
-      <code><![CDATA[testSetConfigParamsForDisplayTable]]></code>
-      <code><![CDATA[testSetConfigParamsForDisplayTable]]></code>
-      <code><![CDATA[testSetConfigParamsForDisplayTable]]></code>
-    </PossiblyInvalidArgument>
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/EncodingTest.php">
     <DeprecatedMethod>
@@ -8214,19 +7724,12 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <InvalidScalarArgument>
-      <code><![CDATA[$_SESSION]]></code>
-    </InvalidScalarArgument>
   </file>
   <file src="tests/unit/Error/ErrorReportTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testSanitizeUrl]]></code>
-      <code><![CDATA[testSanitizeUrl]]></code>
-    </PossiblyInvalidArgument>
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$_SERVER['SERVER_SOFTWARE']]]></code>
       <code><![CDATA[$_SERVER['SERVER_SOFTWARE']]]></code>
@@ -8273,9 +7776,6 @@
     <MixedArrayAssignment>
       <code><![CDATA[$_SESSION['debug']['queries']]]></code>
     </MixedArrayAssignment>
-    <MixedPropertyAssignment>
-      <code><![CDATA[$object->child]]></code>
-    </MixedPropertyAssignment>
     <PossiblyUnusedProperty>
       <code><![CDATA[$privates]]></code>
     </PossiblyUnusedProperty>
@@ -8289,14 +7789,6 @@
       <code><![CDATA[$temp['POLYGON'][0]['data_length']]]></code>
       <code><![CDATA[$temp['POLYGON'][1]['data_length']]]></code>
     </MixedArrayAccess>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testGetPointOnSurface]]></code>
-    </PossiblyInvalidArgument>
-  </file>
-  <file src="tests/unit/Gis/GisGeometryCollectionTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testGenerateWkt]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Gis/GisGeometryTest.php">
     <MixedAssignment>
@@ -8312,13 +7804,19 @@
       <code><![CDATA[$temp1[0]['POLYGON'][1][3]]]></code>
       <code><![CDATA[$temp1[0]['POLYGON'][1][3]['y']]]></code>
     </MixedArrayAccess>
+    <MixedArrayAssignment>
+      <code><![CDATA[$temp3[0]['POLYGON'][1]['data_length']]]></code>
+    </MixedArrayAssignment>
   </file>
   <file src="tests/unit/Gis/GisVisualizationTest.php">
     <DeprecatedClass>
-      <code><![CDATA[$pdf]]></code>
+      <code><![CDATA[TCPDF]]></code>
       <code><![CDATA[TCPDF_STATIC::class]]></code>
       <code><![CDATA[TCPDF_STATIC::class]]></code>
     </DeprecatedClass>
+    <WeakHash>
+      <code><![CDATA[md5($name)]]></code>
+    </WeakHash>
   </file>
   <file src="tests/unit/GitTest.php">
     <RedundantConditionGivenDocblockType>
@@ -8371,14 +7869,16 @@
       <code><![CDATA[['ssl' => true, 'ssl_verify' => false, 'host' => 'custom.host']]]></code>
       <code><![CDATA[['ssl' => true, 'ssl_verify' => true, 'host' => 'custom.host']]]></code>
     </InvalidPropertyAssignmentValue>
-    <MixedArgument>
+    <InvalidScalarArgument>
+      <code><![CDATA[$params]]></code>
+    </InvalidScalarArgument>
+    <PossiblyInvalidArgument>
       <code><![CDATA[$params]]></code>
       <code><![CDATA[$params]]></code>
       <code><![CDATA[$params]]></code>
       <code><![CDATA[$params]]></code>
       <code><![CDATA[$params]]></code>
-      <code><![CDATA[$params]]></code>
-    </MixedArgument>
+    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Http/Factory/ServerRequestFactoryTest.php">
     <PossiblyUndefinedArrayOffset>
@@ -8401,20 +7901,9 @@
     <MixedArrayAccess>
       <code><![CDATA[$_SESSION[Ajax::SESSION_KEY]['handler']]]></code>
     </MixedArrayAccess>
-  </file>
-  <file src="tests/unit/Import/ImportTest.php">
-    <DocblockTypeContradiction>
-      <code><![CDATA[assertSame]]></code>
-      <code><![CDATA[assertSame]]></code>
-      <code><![CDATA[assertSame]]></code>
-      <code><![CDATA[assertSame]]></code>
-      <code><![CDATA[assertSame]]></code>
-      <code><![CDATA[assertSame]]></code>
-    </DocblockTypeContradiction>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testSkipByteOrderMarksFromContents]]></code>
-      <code><![CDATA[testSkipByteOrderMarksFromContents]]></code>
-    </PossiblyInvalidArgument>
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/Indexes/IndexTest.php">
     <MixedArgument>
@@ -8472,7 +7961,6 @@
       <code><![CDATA[$result]]></code>
       <code><![CDATA[$result]]></code>
       <code><![CDATA[$result]]></code>
-      <code><![CDATA[$result]]></code>
     </MixedAssignment>
     <PossiblyInvalidCast>
       <code><![CDATA[$value]]></code>
@@ -8481,18 +7969,18 @@
       <code><![CDATA[assertSame]]></code>
       <code><![CDATA[assertSame]]></code>
     </TypeDoesNotContainType>
+    <WeakHash>
+      <code><![CDATA[hash('sha1', 'test')]]></code>
+      <code><![CDATA[hash('sha1', 'test')]]></code>
+      <code><![CDATA[md5('col')]]></code>
+      <code><![CDATA[md5('qwerty')]]></code>
+    </WeakHash>
   </file>
   <file src="tests/unit/IpAllowDenyTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testGetIp]]></code>
-      <code><![CDATA[testGetIp]]></code>
-      <code><![CDATA[testGetIp]]></code>
-      <code><![CDATA[testGetIp]]></code>
-    </PossiblyInvalidArgument>
     <PossiblyNullArrayOffset>
       <code><![CDATA[$config->settings['TrustedProxies']]]></code>
     </PossiblyNullArrayOffset>
@@ -8558,9 +8046,10 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <DocblockTypeContradiction>
-      <code><![CDATA[assertSame]]></code>
-    </DocblockTypeContradiction>
+    <PossiblyUndefinedArrayOffset>
+      <code><![CDATA[$result1['extra']]]></code>
+      <code><![CDATA[$result['extra']]]></code>
+    </PossiblyUndefinedArrayOffset>
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
@@ -8629,10 +8118,8 @@
     <MixedAssignment>
       <code><![CDATA[$result]]></code>
     </MixedAssignment>
-    <MixedPropertyTypeCoercion>
-      <code><![CDATA[$config->selectedServer]]></code>
-    </MixedPropertyTypeCoercion>
     <PropertyTypeCoercion>
+      <code><![CDATA[$config->selectedServer]]></code>
       <code><![CDATA[$config->settings]]></code>
     </PropertyTypeCoercion>
     <TypeDoesNotContainType>
@@ -8655,9 +8142,6 @@
       <code><![CDATA[['host' => 'a', 'user' => 'user2']]]></code>
       <code><![CDATA[['host' => 'a', 'user' => 'user2']]]></code>
     </InvalidPropertyAssignmentValue>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testAuthCheck]]></code>
-    </PossiblyInvalidArgument>
     <RedundantCondition>
       <code><![CDATA[assertSame]]></code>
       <code><![CDATA[assertSame]]></code>
@@ -8724,9 +8208,6 @@
       <code><![CDATA[$config->selectedServer]]></code>
       <code><![CDATA[$config->selectedServer]]></code>
     </InvalidPropertyAssignmentValue>
-    <MixedReturnStatement>
-      <code><![CDATA[iterable<array{string, string}>]]></code>
-    </MixedReturnStatement>
   </file>
   <file src="tests/unit/Plugins/Export/ExportOdtTest.php">
     <DeprecatedMethod>
@@ -8775,11 +8256,6 @@
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
   </file>
-  <file src="tests/unit/Plugins/Import/ImportShpTest.php">
-    <RedundantCondition>
-      <code><![CDATA[assertFalse]]></code>
-    </RedundantCondition>
-  </file>
   <file src="tests/unit/Plugins/Import/ImportXmlTest.php">
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
@@ -8805,13 +8281,10 @@
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
   </file>
-  <file src="tests/unit/Plugins/Transformations/TransformationPluginsTest.php">
-    <InvalidArgument>
-      <code><![CDATA[testTransformation]]></code>
-    </InvalidArgument>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testTransformation]]></code>
-    </PossiblyInvalidArgument>
+  <file src="tests/unit/Plugins/TwoFactor/WebAuthnTest.php">
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/PluginsTest.php">
     <DeprecatedMethod>
@@ -8848,6 +8321,31 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+  </file>
+  <file src="tests/unit/Security/TwoFactorTest.php">
+    <InaccessibleProperty>
+      <code><![CDATA[$config->config->debug->simple2fa]]></code>
+      <code><![CDATA[$config->config->debug->simple2fa]]></code>
+      <code><![CDATA[$config->config->debug->simple2fa]]></code>
+      <code><![CDATA[$config->config->debug->simple2fa]]></code>
+      <code><![CDATA[$config->config->debug->simple2fa]]></code>
+    </InaccessibleProperty>
+    <MixedArgument>
+      <code><![CDATA[$object->config['settings']['secret']]]></code>
+      <code><![CDATA[$object->config['settings']['secret']]]></code>
+    </MixedArgument>
+  </file>
+  <file src="tests/unit/Security/WebAuthn/CustomServerTest.php">
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
+  </file>
+  <file src="tests/unit/Security/WebAuthn/WebauthnLibServerTest.php">
+    <WeakRandom>
+      <code><![CDATA[new Mt19937(42)]]></code>
+      <code><![CDATA[new Mt19937(42)]]></code>
+    </WeakRandom>
   </file>
   <file src="tests/unit/Server/PluginsTest.php">
     <DeprecatedMethod>
@@ -8890,7 +8388,6 @@
     </InvalidPropertyAssignmentValue>
     <PossiblyInvalidArgument>
       <code><![CDATA[$server['only_db']]]></code>
-      <code><![CDATA[testRender]]></code>
     </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Setup/ConfigGeneratorTest.php">
@@ -8927,25 +8424,13 @@
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
     </MixedArrayAssignment>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testCountQueryResults]]></code>
-      <code><![CDATA[testCountQueryResults]]></code>
-      <code><![CDATA[testCountQueryResults]]></code>
-      <code><![CDATA[testCountQueryResults]]></code>
-      <code><![CDATA[testCountQueryResults]]></code>
-      <code><![CDATA[testCountQueryResults]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Stubs/DummyResult.php">
-    <InvalidReturnStatement>
-      <code><![CDATA[array_column($this->result, 1, 0)]]></code>
-    </InvalidReturnStatement>
-    <InvalidReturnType>
-      <code><![CDATA[array<array-key, string|null>]]></code>
-    </InvalidReturnType>
     <MixedReturnTypeCoercion>
+      <code><![CDATA[array<array-key, string|null>]]></code>
       <code><![CDATA[array_column($this->fetchAllAssoc(), $column)]]></code>
       <code><![CDATA[array_column($this->result, $column)]]></code>
+      <code><![CDATA[array_column($this->result, 1, 0)]]></code>
       <code><![CDATA[list<string|null>]]></code>
     </MixedReturnTypeCoercion>
   </file>
@@ -8954,9 +8439,6 @@
       <code><![CDATA[$json['error']]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
-    <PossiblyUnusedMethod>
-      <code><![CDATA[clear]]></code>
-    </PossiblyUnusedMethod>
   </file>
   <file src="tests/unit/SystemDatabaseTest.php">
     <DeprecatedMethod>
@@ -8987,7 +8469,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
     <MixedAssignment>
-      <code><![CDATA[$isDefineProperty]]></code>
       <code><![CDATA[$sql]]></code>
     </MixedAssignment>
     <UndefinedAttributeClass>
@@ -9008,11 +8489,6 @@
       <code><![CDATA[$config->selectedServer]]></code>
       <code><![CDATA[$config->selectedServer]]></code>
     </InvalidPropertyAssignmentValue>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testParseQuery]]></code>
-      <code><![CDATA[testParseQuery]]></code>
-      <code><![CDATA[testParseQuery]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Tracking/TrackingTest.php">
     <DeprecatedMethod>
@@ -9028,16 +8504,6 @@
     </MixedArrayAccess>
   </file>
   <file src="tests/unit/TransformationsTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testFixup]]></code>
-      <code><![CDATA[testFixup]]></code>
-      <code><![CDATA[testGetDescription]]></code>
-      <code><![CDATA[testGetDescription]]></code>
-      <code><![CDATA[testGetName]]></code>
-      <code><![CDATA[testGetName]]></code>
-      <code><![CDATA[testGetOptions]]></code>
-      <code><![CDATA[testGetOptions]]></code>
-    </PossiblyInvalidArgument>
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
@@ -9049,29 +8515,7 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
-  </file>
-  <file src="tests/unit/TwoFactorTest.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
-    <InaccessibleProperty>
-      <code><![CDATA[$config->config->debug->simple2fa]]></code>
-      <code><![CDATA[$config->config->debug->simple2fa]]></code>
-      <code><![CDATA[$config->config->debug->simple2fa]]></code>
-      <code><![CDATA[$config->config->debug->simple2fa]]></code>
-      <code><![CDATA[$config->config->debug->simple2fa]]></code>
-      <code><![CDATA[$config->config->debug->simple2fa]]></code>
-    </InaccessibleProperty>
-    <MixedArgument>
-      <code><![CDATA[$object->config['settings']['secret']]]></code>
-      <code><![CDATA[$object->config['settings']['secret']]]></code>
-    </MixedArgument>
   </file>
   <file src="tests/unit/TypesTest.php">
     <DeprecatedMethod>
@@ -9112,11 +8556,6 @@
       <code><![CDATA[$_SESSION['cache']['server_2_']['is_superuser']]]></code>
       <code><![CDATA[$_SESSION['cache']['server_2_']['mysql_cur_user']]]></code>
     </MixedArrayAccess>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testBackquote]]></code>
-      <code><![CDATA[testBackquote]]></code>
-      <code><![CDATA[testBackquote]]></code>
-    </PossiblyInvalidArgument>
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
@@ -9125,23 +8564,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testHandleDisableCheckCleanup]]></code>
-      <code><![CDATA[testHandleDisableCheckCleanup]]></code>
-      <code><![CDATA[testHandleDisableCheckInit]]></code>
-      <code><![CDATA[testHandleDisableCheckInit]]></code>
-      <code><![CDATA[testHandleDisableCheckInitVarFalse]]></code>
-      <code><![CDATA[testHandleDisableCheckInitVarFalse]]></code>
-    </PossiblyInvalidArgument>
-  </file>
-  <file src="tests/unit/Utils/GisTest.php">
-    <PossiblyInvalidArgument>
-      <code><![CDATA[testConvertToWellKnownText]]></code>
-      <code><![CDATA[testConvertToWellKnownText]]></code>
-      <code><![CDATA[testConvertToWellKnownText]]></code>
-      <code><![CDATA[testConvertToWellKnownText]]></code>
-      <code><![CDATA[testConvertToWellKnownText]]></code>
-    </PossiblyInvalidArgument>
   </file>
   <file src="tests/unit/Utils/HttpRequestTest.php">
     <MixedArgument>
@@ -9156,6 +8578,47 @@
       <code><![CDATA[! ini_get('allow_url_fopen')]]></code>
       <code><![CDATA[! ini_get('allow_url_fopen')]]></code>
     </RiskyTruthyFalsyComparison>
+  </file>
+  <file src="tests/unit/Utils/NestedArrayTest.php">
+    <MixedArgument>
+      <code><![CDATA[$arr['arr']]]></code>
+      <code><![CDATA[$arr['arr']]]></code>
+      <code><![CDATA[$arr['sarr']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0][1]]]></code>
+      <code><![CDATA[$arr['sarr'][0][1]]]></code>
+    </MixedArgument>
+    <MixedArrayAccess>
+      <code><![CDATA[$arr['arr'][0]]]></code>
+      <code><![CDATA[$arr['arr'][1]]]></code>
+      <code><![CDATA[$arr['arr'][2]]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1']]]></code>
+      <code><![CDATA[$arr['sarr']['arr1'][0]]]></code>
+      <code><![CDATA[$arr['sarr']['arr1'][1]]]></code>
+      <code><![CDATA[$arr['sarr']['arr1'][2]]]></code>
+      <code><![CDATA[$arr['sarr']['not_existing']]]></code>
+      <code><![CDATA[$arr['sarr']['not_existing'][1]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0][1]]]></code>
+      <code><![CDATA[$arr['sarr'][0][1]]]></code>
+      <code><![CDATA[$arr['sarr'][0][1]]]></code>
+      <code><![CDATA[$arr['sarr'][0][1][0]]]></code>
+      <code><![CDATA[$arr['sarr'][0][2]]]></code>
+    </MixedArrayAccess>
   </file>
   <file src="tests/unit/Utils/SessionCacheTest.php">
     <DeprecatedMethod>

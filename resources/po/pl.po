@@ -3,9 +3,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-01 00:29+0000\n"
-"PO-Revision-Date: 2025-10-27 19:02+0000\n"
-"Last-Translator: Janusz Duda <janusz.duda.niewiem@gmail.com>\n"
+"POT-Creation-Date: 2026-12-06 00:25+0000\n"
+"PO-Revision-Date: 2026-12-02 20:51+0000\n"
+"Last-Translator: Miłosz Kuc <mk57@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "pl/>\n"
 "Language: pl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.14.1-dev\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -58,7 +58,7 @@ msgstr "Ciemny"
 #: resources/templates/base.twig:99
 #: resources/templates/server/status/monitor/index.twig:8
 #: src/Controllers/JavaScriptMessagesController.php:220 src/Menu.php:479
-#: src/Util.php:1376
+#: src/Util.php:1371
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -203,7 +203,7 @@ msgstr "po %s"
 #: resources/templates/table/zoom_search/index.twig:120
 #: src/Config/ConfigFile.php:554
 #: src/Controllers/JavaScriptMessagesController.php:223
-#: src/Display/Results.php:921 src/Plugins/Export/ExportSql.php:1970
+#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1970
 #: src/Plugins/Schema/SchemaPdf.php:95
 msgid "None"
 msgstr "Żaden"
@@ -227,7 +227,7 @@ msgid "column(s)"
 msgstr "kolumna(y)"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:41
-#: resources/templates/database/designer/main.twig:1100
+#: resources/templates/database/designer/main.twig:1099
 #: resources/templates/database/operations/index.twig:20
 #: resources/templates/database/operations/index.twig:76
 #: resources/templates/database/operations/index.twig:186
@@ -353,9 +353,9 @@ msgstr ""
 "MySQL, chyba że definiujesz kolumnę TINYINT(1)"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:173
-#: resources/templates/database/designer/main.twig:1095
-#: resources/templates/database/designer/main.twig:1110
-#: resources/templates/database/designer/main.twig:1127
+#: resources/templates/database/designer/main.twig:1094
+#: resources/templates/database/designer/main.twig:1109
+#: resources/templates/database/designer/main.twig:1126
 #: resources/templates/export_modal.twig:5 resources/templates/export.twig:81
 #: resources/templates/modals/index_dialog_modal.twig:5
 #: resources/templates/modals/preview_sql_confirmation.twig:5
@@ -369,8 +369,8 @@ msgstr "Ładowanie"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:174
 #: resources/templates/columns_definitions/column_definitions_form.twig:179
-#: resources/templates/database/designer/main.twig:1128
-#: resources/templates/database/designer/main.twig:1138
+#: resources/templates/database/designer/main.twig:1127
+#: resources/templates/database/designer/main.twig:1137
 #: resources/templates/database/routines/index.twig:80
 #: resources/templates/database/routines/index.twig:88
 #: resources/templates/database/routines/index.twig:100
@@ -479,12 +479,12 @@ msgstr "Jest obcym kluczem."
 #: resources/templates/table/zoom_search/index.twig:36
 #: resources/templates/table/zoom_search/result_form.twig:33
 #: src/Navigation/Nodes/NodeColumn.php:33
-#: src/Plugins/Export/ExportHtmlword.php:223
-#: src/Plugins/Export/ExportHtmlword.php:294
-#: src/Plugins/Export/ExportLatex.php:462 src/Plugins/Export/ExportOdt.php:319
-#: src/Plugins/Export/ExportOdt.php:390
-#: src/Plugins/Export/ExportTexytext.php:240
-#: src/Plugins/Export/ExportTexytext.php:300
+#: src/Plugins/Export/ExportHtmlword.php:222
+#: src/Plugins/Export/ExportHtmlword.php:293
+#: src/Plugins/Export/ExportLatex.php:461 src/Plugins/Export/ExportOdt.php:318
+#: src/Plugins/Export/ExportOdt.php:389
+#: src/Plugins/Export/ExportTexytext.php:239
+#: src/Plugins/Export/ExportTexytext.php:299
 #: src/Plugins/Export/Helpers/Pdf.php:463
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:576
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:598
@@ -584,11 +584,11 @@ msgstr "Grupa węzłów"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
-#: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1063 src/Util.php:1385
-#: src/Util.php:1402
+#: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
+#: src/Util.php:1397
 msgid "Structure"
 msgstr "Struktura"
 
@@ -603,9 +603,9 @@ msgstr "Struktura"
 #: resources/templates/setup/home/index.twig:50
 #: resources/templates/table/structure/display_structure.twig:21
 #: resources/templates/triggers/list.twig:48
-#: src/Plugins/Export/ExportHtmlword.php:394
-#: src/Plugins/Export/ExportOdt.php:498
-#: src/Plugins/Export/ExportTexytext.php:369
+#: src/Plugins/Export/ExportHtmlword.php:393
+#: src/Plugins/Export/ExportOdt.php:497
+#: src/Plugins/Export/ExportTexytext.php:368
 #: src/Plugins/Export/Helpers/Pdf.php:308
 msgid "Name"
 msgstr "Nazwa"
@@ -629,13 +629,13 @@ msgstr "Nazwa"
 #: resources/templates/table/structure/display_structure.twig:473
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:9
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:11
-#: resources/templates/table/zoom_search/index.twig:37 src/InsertEdit.php:236
-#: src/Plugins/Export/ExportHtmlword.php:226
-#: src/Plugins/Export/ExportHtmlword.php:297
-#: src/Plugins/Export/ExportLatex.php:463 src/Plugins/Export/ExportOdt.php:322
-#: src/Plugins/Export/ExportOdt.php:393
-#: src/Plugins/Export/ExportTexytext.php:241
-#: src/Plugins/Export/ExportTexytext.php:301
+#: resources/templates/table/zoom_search/index.twig:37 src/InsertEdit.php:238
+#: src/Plugins/Export/ExportHtmlword.php:225
+#: src/Plugins/Export/ExportHtmlword.php:296
+#: src/Plugins/Export/ExportLatex.php:462 src/Plugins/Export/ExportOdt.php:321
+#: src/Plugins/Export/ExportOdt.php:392
+#: src/Plugins/Export/ExportTexytext.php:240
+#: src/Plugins/Export/ExportTexytext.php:300
 #: src/Plugins/Export/Helpers/Pdf.php:465
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:577
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:599
@@ -669,12 +669,12 @@ msgstr ""
 #: resources/templates/server/replication/replica_configuration.twig:9
 #: resources/templates/table/structure/display_structure.twig:26
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:12
-#: src/Plugins/Export/ExportHtmlword.php:232
-#: src/Plugins/Export/ExportHtmlword.php:303
-#: src/Plugins/Export/ExportLatex.php:465 src/Plugins/Export/ExportOdt.php:328
-#: src/Plugins/Export/ExportOdt.php:399
-#: src/Plugins/Export/ExportTexytext.php:243
-#: src/Plugins/Export/ExportTexytext.php:303
+#: src/Plugins/Export/ExportHtmlword.php:231
+#: src/Plugins/Export/ExportHtmlword.php:302
+#: src/Plugins/Export/ExportLatex.php:464 src/Plugins/Export/ExportOdt.php:327
+#: src/Plugins/Export/ExportOdt.php:398
+#: src/Plugins/Export/ExportTexytext.php:242
+#: src/Plugins/Export/ExportTexytext.php:302
 #: src/Plugins/Export/Helpers/Pdf.php:469
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:580
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:602
@@ -735,12 +735,12 @@ msgstr "Atrybuty"
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:11
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:17
 #: resources/templates/table/zoom_search/result_form.twig:34
-#: src/Plugins/Export/ExportHtmlword.php:229
-#: src/Plugins/Export/ExportHtmlword.php:300
-#: src/Plugins/Export/ExportLatex.php:464 src/Plugins/Export/ExportOdt.php:325
-#: src/Plugins/Export/ExportOdt.php:396
-#: src/Plugins/Export/ExportTexytext.php:242
-#: src/Plugins/Export/ExportTexytext.php:302
+#: src/Plugins/Export/ExportHtmlword.php:228
+#: src/Plugins/Export/ExportHtmlword.php:299
+#: src/Plugins/Export/ExportLatex.php:463 src/Plugins/Export/ExportOdt.php:324
+#: src/Plugins/Export/ExportOdt.php:395
+#: src/Plugins/Export/ExportTexytext.php:241
+#: src/Plugins/Export/ExportTexytext.php:301
 #: src/Plugins/Export/Helpers/Pdf.php:467
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:579
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:601
@@ -762,9 +762,9 @@ msgstr "Dostosuj uprawnienia"
 #: resources/templates/database/data_dictionary/index.twig:30
 #: resources/templates/table/structure/display_structure.twig:28
 #: src/Config/Descriptions.php:658 src/Config/Descriptions.php:673
-#: src/Config/Descriptions.php:709 src/Plugins/Export/ExportHtmlword.php:313
-#: src/Plugins/Export/ExportLatex.php:471 src/Plugins/Export/ExportOdt.php:409
-#: src/Plugins/Export/ExportTexytext.php:309
+#: src/Config/Descriptions.php:709 src/Plugins/Export/ExportHtmlword.php:312
+#: src/Plugins/Export/ExportLatex.php:470 src/Plugins/Export/ExportOdt.php:408
+#: src/Plugins/Export/ExportTexytext.php:308
 #: src/Plugins/Export/Helpers/Pdf.php:485
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:592
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:605
@@ -782,9 +782,9 @@ msgstr "Przenieść kolumnę"
 #: resources/templates/columns_definitions/table_fields_definitions.twig:83
 #: resources/templates/database/data_dictionary/index.twig:32
 #: src/Config/Descriptions.php:662 src/Config/Descriptions.php:674
-#: src/Config/Descriptions.php:712 src/Plugins/Export/ExportHtmlword.php:320
-#: src/Plugins/Export/ExportOdt.php:416
-#: src/Plugins/Export/ExportTexytext.php:314
+#: src/Config/Descriptions.php:712 src/Plugins/Export/ExportHtmlword.php:319
+#: src/Plugins/Export/ExportOdt.php:415
+#: src/Plugins/Export/ExportTexytext.php:313
 #: src/Plugins/Export/Helpers/Pdf.php:492
 msgid "Media type"
 msgstr "Typ mediów"
@@ -889,7 +889,7 @@ msgstr "Wyłączone"
 #: resources/templates/database/central_columns/main.twig:362
 #: resources/templates/database/data_dictionary/index.twig:48
 #: resources/templates/database/data_dictionary/index.twig:92
-#: resources/templates/database/designer/main.twig:1115
+#: resources/templates/database/designer/main.twig:1114
 #: resources/templates/database/privileges/index.twig:69
 #: resources/templates/database/structure/drop_form.twig:20
 #: resources/templates/database/structure/empty_form.twig:20
@@ -918,10 +918,10 @@ msgstr "Wyłączone"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
-#: src/Plugins/Export/ExportHtmlword.php:515
-#: src/Plugins/Export/ExportLatex.php:532 src/Plugins/Export/ExportOdt.php:623
-#: src/Plugins/Export/ExportTexytext.php:465
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
+#: src/Plugins/Export/ExportHtmlword.php:514
+#: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
+#: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
 msgid "Yes"
 msgstr "Tak"
@@ -930,7 +930,7 @@ msgstr "Tak"
 #: resources/templates/database/central_columns/main.twig:362
 #: resources/templates/database/data_dictionary/index.twig:48
 #: resources/templates/database/data_dictionary/index.twig:92
-#: resources/templates/database/designer/main.twig:1116
+#: resources/templates/database/designer/main.twig:1115
 #: resources/templates/database/privileges/index.twig:69
 #: resources/templates/database/structure/drop_form.twig:21
 #: resources/templates/database/structure/empty_form.twig:21
@@ -954,10 +954,10 @@ msgstr "Tak"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:515
-#: src/Plugins/Export/ExportLatex.php:532 src/Plugins/Export/ExportOdt.php:623
-#: src/Plugins/Export/ExportTexytext.php:465
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
+#: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
 msgid "No"
 msgstr "Nie"
@@ -1019,7 +1019,7 @@ msgstr "Wykonaj zapytanie ponownie"
 #: resources/templates/triggers/row.twig:31 src/Config/Descriptions.php:925
 #: src/ConfigStorage/UserGroups.php:113
 #: src/Controllers/JavaScriptMessagesController.php:384
-#: src/Display/Results.php:1832 src/Html/Generator.php:520
+#: src/Display/Results.php:1826 src/Html/Generator.php:520
 #: src/Html/Generator.php:777
 msgid "Edit"
 msgstr "Edytuj"
@@ -1038,7 +1038,7 @@ msgstr "Edytuj"
 #: resources/templates/setup/home/index.twig:69
 #: resources/templates/sql/query.twig:189
 #: src/Controllers/JavaScriptMessagesController.php:386
-#: src/Display/Results.php:2360 src/Tracking/Tracking.php:225
+#: src/Display/Results.php:2354 src/Tracking/Tracking.php:225
 msgid "Delete"
 msgstr "Usuń"
 
@@ -1057,9 +1057,9 @@ msgstr "Usuń"
 #: resources/templates/table/relation/common_form.twig:38
 #: resources/templates/table/relation/common_form.twig:95
 #: resources/templates/table/relation/foreign_key_row.twig:91
-#: src/Config/Descriptions.php:932 src/Plugins/Export/ExportHtmlword.php:145
-#: src/Plugins/Export/ExportOdt.php:182
-#: src/Plugins/Export/ExportTexytext.php:115 src/Server/Privileges.php:1557
+#: src/Config/Descriptions.php:932 src/Plugins/Export/ExportHtmlword.php:144
+#: src/Plugins/Export/ExportOdt.php:181
+#: src/Plugins/Export/ExportTexytext.php:114 src/Server/Privileges.php:1557
 #: src/Server/Privileges.php:1559 src/Server/Status/Processes.php:107
 msgid "Database"
 msgstr "Baza danych"
@@ -1087,7 +1087,7 @@ msgstr "Historia"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "Opcje"
 
@@ -1197,7 +1197,7 @@ msgstr "Zajęło to:"
 #: resources/templates/console/display.twig:133
 #: resources/templates/server/status/processes/index.twig:19
 #: resources/templates/server/status/variables/index.twig:42
-#: src/Config/Descriptions.php:927 src/Export/Export.php:698
+#: src/Config/Descriptions.php:927 src/Export/Export.php:699
 #: src/Html/Generator.php:576
 msgid "Refresh"
 msgstr "Odśwież"
@@ -1364,10 +1364,10 @@ msgstr "Działanie"
 #: resources/templates/database/designer/main.twig:871
 #: resources/templates/database/designer/main.twig:956
 #: resources/templates/database/designer/main.twig:1061
-#: resources/templates/database/designer/main.twig:1096
-#: resources/templates/database/designer/main.twig:1101
-#: resources/templates/database/designer/main.twig:1111
-#: resources/templates/database/designer/main.twig:1117
+#: resources/templates/database/designer/main.twig:1095
+#: resources/templates/database/designer/main.twig:1100
+#: resources/templates/database/designer/main.twig:1110
+#: resources/templates/database/designer/main.twig:1116
 #: resources/templates/database/structure/bulk_action_modal.twig:7
 #: resources/templates/database/structure/bulk_action_modal.twig:11
 #: resources/templates/database/structure/check_all_tables.twig:51
@@ -1414,9 +1414,9 @@ msgid "Print"
 msgstr "Drukuj"
 
 #: resources/templates/database/data_dictionary/index.twig:28
-#: src/Plugins/Export/ExportHtmlword.php:307
-#: src/Plugins/Export/ExportLatex.php:467 src/Plugins/Export/ExportOdt.php:403
-#: src/Plugins/Export/ExportTexytext.php:305
+#: src/Plugins/Export/ExportHtmlword.php:306
+#: src/Plugins/Export/ExportLatex.php:466 src/Plugins/Export/ExportOdt.php:402
+#: src/Plugins/Export/ExportTexytext.php:304
 #: src/Plugins/Export/Helpers/Pdf.php:478
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:582
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:604
@@ -1711,7 +1711,7 @@ msgstr "Operator"
 msgid "Active options"
 msgstr "Aktywne opcje"
 
-#: resources/templates/database/designer/main.twig:1139
+#: resources/templates/database/designer/main.twig:1138
 #: resources/templates/sql/query.twig:181
 #: src/Controllers/JavaScriptMessagesController.php:541
 msgid "Submit"
@@ -1833,7 +1833,7 @@ msgid "criteria"
 msgstr "Kryteria"
 
 #: resources/templates/database/multi_table_query/form.twig:56
-#: src/Util.php:1634
+#: src/Util.php:1629
 msgid "Sort"
 msgstr "Sortuj"
 
@@ -1844,8 +1844,8 @@ msgstr "Sortuj"
 #: resources/templates/server/status/processes/list.twig:14
 #: resources/templates/table/operations/index.twig:28
 #: resources/templates/table/search/index.twig:156
-#: src/Config/ConfigFile.php:554 src/Display/Results.php:1369
-#: src/Display/Results.php:1375 src/Util.php:1642 src/Util.php:1659
+#: src/Config/ConfigFile.php:554 src/Display/Results.php:1363
+#: src/Display/Results.php:1369 src/Util.php:1637 src/Util.php:1654
 msgid "Ascending"
 msgstr "Rosnąco"
 
@@ -1856,8 +1856,8 @@ msgstr "Rosnąco"
 #: resources/templates/server/status/processes/list.twig:12
 #: resources/templates/table/operations/index.twig:32
 #: resources/templates/table/search/index.twig:160
-#: src/Config/ConfigFile.php:554 src/Display/Results.php:1364
-#: src/Display/Results.php:1380 src/Util.php:1647 src/Util.php:1664
+#: src/Config/ConfigFile.php:554 src/Display/Results.php:1358
+#: src/Display/Results.php:1374 src/Util.php:1642 src/Util.php:1659
 msgid "Descending"
 msgstr "Malejąco"
 
@@ -2054,7 +2054,7 @@ msgstr "Nazwa hosta"
 #: resources/templates/table/privileges/index.twig:22
 #: src/Config/ConfigFile.php:582
 #: src/Controllers/Server/PrivilegesController.php:446 src/Menu.php:257
-#: src/Menu.php:369 src/Util.php:1392 src/Util.php:1408
+#: src/Menu.php:369 src/Util.php:1387 src/Util.php:1403
 msgid "Privileges"
 msgstr "Uprawnienia"
 
@@ -2132,7 +2132,7 @@ msgstr "Edytuj uprawnienia"
 #: src/Config/Forms/User/ExportForm.php:148
 #: src/Controllers/JavaScriptMessagesController.php:366 src/Menu.php:241
 #: src/Menu.php:347 src/Menu.php:469 src/Server/Privileges.php:1272
-#: src/Util.php:1374 src/Util.php:1389 src/Util.php:1406
+#: src/Util.php:1369 src/Util.php:1384 src/Util.php:1401
 msgid "Export"
 msgstr "Eksport"
 
@@ -2251,9 +2251,9 @@ msgstr "Kodowanie znaków"
 #: resources/templates/database/routines/editor_form.twig:118
 #: resources/templates/events/editor-form.twig:79
 #: resources/templates/triggers/editor_form.twig:61
-#: src/Plugins/Export/ExportHtmlword.php:397
-#: src/Plugins/Export/ExportOdt.php:507
-#: src/Plugins/Export/ExportTexytext.php:372
+#: src/Plugins/Export/ExportHtmlword.php:396
+#: src/Plugins/Export/ExportOdt.php:506
+#: src/Plugins/Export/ExportTexytext.php:371
 #: src/Plugins/Export/Helpers/Pdf.php:314
 msgid "Definition"
 msgstr "Określenie"
@@ -2302,7 +2302,7 @@ msgstr "Parametry procedury"
 
 #: resources/templates/database/routines/execute_form.twig:19
 #: resources/templates/table/search/index.twig:36
-#: resources/templates/table/zoom_search/index.twig:34 src/InsertEdit.php:235
+#: resources/templates/table/zoom_search/index.twig:34 src/InsertEdit.php:237
 #: src/Navigation/Nodes/NodeFunction.php:27
 msgid "Function"
 msgstr "Funkcja"
@@ -2312,7 +2312,7 @@ msgid "This routine does not require any parameters."
 msgstr "Ta procedura nie wymaga żadnych parametrów."
 
 #: resources/templates/database/routines/index.twig:4 src/Menu.php:375
-#: src/Util.php:1393
+#: src/Util.php:1388
 msgid "Routines"
 msgstr "Procedury i funkcje"
 
@@ -2349,8 +2349,8 @@ msgstr "Usuń"
 #: resources/templates/server/databases/index.twig:78
 #: src/Config/ConfigFile.php:522 src/Config/ConfigFile.php:536
 #: src/Config/ConfigFile.php:590 src/Config/ConfigFile.php:600 src/Menu.php:223
-#: src/Menu.php:331 src/Navigation/Nodes/NodeTable.php:240 src/Util.php:1065
-#: src/Util.php:1387 src/Util.php:1404
+#: src/Menu.php:331 src/Navigation/Nodes/NodeTable.php:240 src/Util.php:1060
+#: src/Util.php:1382 src/Util.php:1399
 msgid "Search"
 msgstr "Szukaj"
 
@@ -2397,8 +2397,8 @@ msgid "Export routine"
 msgstr "Eksportuj procedurę"
 
 #: resources/templates/database/routines/index.twig:114
-#: src/Controllers/Database/RoutinesController.php:331
-#: src/Controllers/Database/RoutinesController.php:339
+#: src/Controllers/Database/RoutinesController.php:330
+#: src/Controllers/Database/RoutinesController.php:338
 msgid "Execute routine"
 msgstr "Wykonaj procedurę"
 
@@ -2493,7 +2493,7 @@ msgstr[2] "%1$s dopasowań w <strong>%2$s</strong>"
 #: resources/templates/table/structure/display_structure.twig:271
 #: src/Config/ConfigFile.php:526 src/Config/ConfigFile.php:540
 #: src/Config/ConfigFile.php:604 src/Menu.php:207
-#: src/Navigation/Nodes/NodeTable.php:243 src/Util.php:1067 src/Util.php:1401
+#: src/Navigation/Nodes/NodeTable.php:243 src/Util.php:1062 src/Util.php:1396
 msgid "Browse"
 msgstr "Przeglądaj"
 
@@ -2520,7 +2520,7 @@ msgstr[2] "%s tabele"
 #: resources/templates/database/structure/body_for_table_summary.twig:8
 #: resources/templates/database/structure/table_header.twig:10
 #: resources/templates/server/replication/index.twig:5 src/Menu.php:501
-#: src/Server/Status/Data.php:124 src/Util.php:1378
+#: src/Server/Status/Data.php:124 src/Util.php:1373
 msgid "Replication"
 msgstr "Replikacja"
 
@@ -2625,7 +2625,7 @@ msgid "Copy table with prefix"
 msgstr "Kopiuj tabelę z przedrostkiem"
 
 #: resources/templates/database/structure/check_all_tables.twig:32
-#: src/Menu.php:409 src/Util.php:1398
+#: src/Menu.php:409 src/Util.php:1393
 msgid "Central columns"
 msgstr "Centralne kolumny"
 
@@ -2654,7 +2654,7 @@ msgstr ""
 "chcesz kontynuować?"
 
 #: resources/templates/database/structure/copy_form.twig:5
-#: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:250
+#: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:249
 #: src/Plugins/Export/ExportSql.php:907 src/Plugins/Export/ExportXml.php:356
 #: src/Plugins/Export/Helpers/Pdf.php:146
 msgid "Database:"
@@ -2772,7 +2772,7 @@ msgstr "Replikowane"
 #: resources/templates/database/structure/structure_table_row.twig:58
 #: resources/templates/sql/query.twig:76 src/Config/ConfigFile.php:524
 #: src/Config/ConfigFile.php:538 src/Config/ConfigFile.php:602 src/Menu.php:234
-#: src/Navigation/Nodes/NodeTable.php:241 src/Util.php:1066 src/Util.php:1405
+#: src/Navigation/Nodes/NodeTable.php:241 src/Util.php:1061 src/Util.php:1400
 msgid "Insert"
 msgstr "Wstaw"
 
@@ -2791,7 +2791,7 @@ msgstr "w użyciu"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "Rekordy"
 
@@ -2861,7 +2861,7 @@ msgstr "Zaktualizowana"
 #: resources/templates/table/tracking/main.twig:31
 #: src/Config/ConfigFile.php:578
 #: src/Controllers/JavaScriptMessagesController.php:280 src/Menu.php:450
-#: src/Server/Status/Processes.php:110 src/Util.php:1372
+#: src/Server/Status/Processes.php:110 src/Util.php:1367
 msgid "Status"
 msgstr "Status"
 
@@ -2998,12 +2998,12 @@ msgid "Extra options"
 msgstr "Dodatkowe opcje"
 
 #: resources/templates/display/results/table.twig:212
-#: src/Display/Results.php:1100
+#: src/Display/Results.php:1098
 msgid "Partial texts"
 msgstr "Częściowe teksty"
 
 #: resources/templates/display/results/table.twig:216
-#: src/Display/Results.php:1104
+#: src/Display/Results.php:1102
 msgid "Full texts"
 msgstr "Pełne teksty"
 
@@ -3044,7 +3044,7 @@ msgstr "Znane binarne"
 #: resources/templates/display/results/table.twig:324
 #: resources/templates/gis_data_editor_form.twig:75
 #: src/Controllers/JavaScriptMessagesController.php:472
-#: src/Display/Results.php:1833 src/Html/Generator.php:82
+#: src/Display/Results.php:1827 src/Html/Generator.php:82
 msgid "Copy"
 msgstr "Kopiuj"
 
@@ -3055,7 +3055,7 @@ msgstr "Operacja na wynikach zapytania"
 
 #: resources/templates/display/results/table.twig:353
 #: src/Controllers/JavaScriptMessagesController.php:471
-#: src/Export/Export.php:717
+#: src/Export/Export.php:718
 msgid "Copy to clipboard"
 msgstr "Kopiuj do schowka"
 
@@ -3082,7 +3082,7 @@ msgstr "Konwersja do Kana"
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:412 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "Błąd"
 
@@ -3171,7 +3171,7 @@ msgstr "Po zakończeniu zachować"
 #: src/Navigation/Nodes/NodeEventContainer.php:23
 #: src/Navigation/Nodes/NodeEventContainer.php:25
 #: src/Plugins/Export/ExportSql.php:977 src/Plugins/Export/ExportXml.php:92
-#: src/Util.php:1394
+#: src/Util.php:1389
 msgid "Events"
 msgstr "Zdarzenia"
 
@@ -3566,7 +3566,7 @@ msgid "Server connection:"
 msgstr "Połączenie z serwerem:"
 
 #: resources/templates/home/index.twig:197
-#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:750
+#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:750
 #: src/Plugins/Export/ExportXml.php:203
 msgid "Server version:"
 msgstr "Wersja serwera:"
@@ -3654,7 +3654,7 @@ msgstr "Weź to"
 #: resources/templates/import_status.twig:2
 #: resources/templates/user_password.twig:2
 #: src/Controllers/JavaScriptMessagesController.php:416
-#: src/Export/Export.php:740 src/Html/Generator.php:836
+#: src/Export/Export.php:741 src/Html/Generator.php:836
 #: src/Plugins/Schema/ExportRelationSchema.php:258
 msgid "Back"
 msgstr "Powrót"
@@ -3665,7 +3665,7 @@ msgstr "Powrót"
 #: resources/templates/server/status/monitor/index.twig:53
 #: resources/templates/server/status/monitor/index.twig:69
 #: src/Config/Forms/User/ImportForm.php:59 src/Menu.php:250 src/Menu.php:357
-#: src/Menu.php:474 src/Util.php:1375 src/Util.php:1390 src/Util.php:1407
+#: src/Menu.php:474 src/Util.php:1370 src/Util.php:1385 src/Util.php:1402
 msgid "Import"
 msgstr "Import"
 
@@ -3704,7 +3704,7 @@ msgid "You may also drag and drop a file on any page."
 msgstr "Możesz także przeciągnąć i upuścić plik na dowolnej stronie."
 
 #: resources/templates/import.twig:56 resources/templates/import.twig:80
-#: src/InsertEdit.php:413
+#: src/InsertEdit.php:415
 msgid "The directory you set for upload work cannot be reached."
 msgstr "Nie można znaleźć katalogu do zapisu przesyłanych plików."
 
@@ -4008,7 +4008,7 @@ msgstr "Przesyłanie SQL"
 #: resources/templates/server/export/index.twig:14
 #: resources/templates/server/privileges/user_properties.twig:20
 #: src/Config/ConfigFile.php:576 src/Config/Descriptions.php:726
-#: src/Config/Descriptions.php:737 src/Menu.php:440 src/Util.php:1370
+#: src/Config/Descriptions.php:737 src/Menu.php:440 src/Util.php:1365
 msgid "Databases"
 msgstr "Bazy danych"
 
@@ -4456,7 +4456,7 @@ msgstr ""
 "konfiguracyjny."
 
 #: resources/templates/server/binlog/index.twig:3 src/Menu.php:494
-#: src/Server/Status/Data.php:119 src/Util.php:1377
+#: src/Server/Status/Data.php:119 src/Util.php:1372
 msgid "Binary log"
 msgstr "Dziennik binarny"
 
@@ -4558,8 +4558,8 @@ msgstr "Wykonanie zapytania/zapytań SQL do bazy danych %s"
 #: src/Config/ConfigFile.php:520 src/Config/ConfigFile.php:534
 #: src/Config/ConfigFile.php:588 src/Config/ConfigFile.php:598
 #: src/Config/Descriptions.php:753 src/Menu.php:219 src/Menu.php:327
-#: src/Menu.php:445 src/Navigation/Nodes/NodeTable.php:242 src/Util.php:1064
-#: src/Util.php:1371 src/Util.php:1386 src/Util.php:1403
+#: src/Menu.php:445 src/Navigation/Nodes/NodeTable.php:242 src/Util.php:1059
+#: src/Util.php:1366 src/Util.php:1381 src/Util.php:1398
 msgid "SQL"
 msgstr "SQL"
 
@@ -4671,7 +4671,7 @@ msgstr "Czekanie zapisu w %"
 #: resources/templates/server/engines/show.twig:18
 #: resources/templates/server/engines/show.twig:21
 #: resources/templates/sql/query.twig:194 src/Config/ConfigFile.php:580
-#: src/Menu.php:507 src/Server/Status/Data.php:186 src/Util.php:1379
+#: src/Menu.php:507 src/Server/Status/Data.php:186 src/Util.php:1374
 msgid "Variables"
 msgstr "Zmienne"
 
@@ -4692,7 +4692,7 @@ msgid "Importing into the current server"
 msgstr "Importowanie do bieżącego serwera"
 
 #: resources/templates/server/plugins/index.twig:4 src/Menu.php:522
-#: src/Util.php:1381
+#: src/Util.php:1376
 msgid "Plugins"
 msgstr "Wtyczki"
 
@@ -4998,7 +4998,7 @@ msgstr "Pozwól czytać dane."
 #: resources/templates/server/privileges/privileges_table.twig:60
 #: resources/templates/server/privileges/privileges_table.twig:87
 #: resources/templates/server/privileges/privileges_table.twig:114
-#: resources/templates/table/search/index.twig:126 src/InsertEdit.php:421
+#: resources/templates/table/search/index.twig:126 src/InsertEdit.php:423
 msgid "Or"
 msgstr "Lub"
 
@@ -5429,7 +5429,7 @@ msgstr ""
 
 #: resources/templates/server/replication/change_primary.twig:25
 #: resources/templates/server/replication/primary_add_replica_user.twig:29
-#: src/Plugins/Export/ExportLatex.php:223 src/Plugins/Export/ExportSql.php:739
+#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:739
 #: src/Plugins/Export/ExportXml.php:195
 msgid "Host:"
 msgstr "Host:"
@@ -5927,13 +5927,13 @@ msgstr "Zastosuj dzielnik"
 
 #. l10n: shortcuts for Kilobyte
 #: resources/templates/server/status/monitor/index.twig:181
-#: src/Controllers/JavaScriptMessagesController.php:209 src/Util.php:310
+#: src/Controllers/JavaScriptMessagesController.php:209 src/Util.php:305
 msgid "KiB"
 msgstr "KB"
 
 #. l10n: shortcuts for Megabyte
 #: resources/templates/server/status/monitor/index.twig:182
-#: src/Controllers/JavaScriptMessagesController.php:210 src/Util.php:312
+#: src/Controllers/JavaScriptMessagesController.php:210 src/Util.php:307
 msgid "MiB"
 msgstr "MB"
 
@@ -5996,7 +5996,7 @@ msgid "Query analyzer"
 msgstr "Analizuj zapytanie"
 
 #: resources/templates/server/status/monitor/index.twig:273 src/Menu.php:339
-#: src/Util.php:1388
+#: src/Util.php:1383
 msgid "Query"
 msgstr "Zapytanie"
 
@@ -6096,7 +6096,7 @@ msgid "Start auto refresh"
 msgstr "Rozpocznij automatyczne odświeżanie"
 
 #: resources/templates/server/status/processes/list.twig:44
-#: src/Display/Results.php:2378
+#: src/Display/Results.php:2372
 msgid "Kill"
 msgstr "Zabij"
 
@@ -6426,9 +6426,9 @@ msgstr "Stan"
 #: resources/templates/sql/profiling_chart.twig:13
 #: resources/templates/triggers/list.twig:52
 #: src/Controllers/JavaScriptMessagesController.php:281
-#: src/Plugins/Export/ExportHtmlword.php:395
-#: src/Plugins/Export/ExportOdt.php:501
-#: src/Plugins/Export/ExportTexytext.php:370
+#: src/Plugins/Export/ExportHtmlword.php:394
+#: src/Plugins/Export/ExportOdt.php:500
+#: src/Plugins/Export/ExportTexytext.php:369
 #: src/Plugins/Export/Helpers/Pdf.php:310 src/Server/Status/Processes.php:109
 msgid "Time"
 msgstr "Czas"
@@ -6767,7 +6767,7 @@ msgstr "Przeciągnij, aby zmienić kolejność"
 #: resources/templates/table/index_form.twig:213
 #: src/Controllers/JavaScriptMessagesController.php:470
 #: src/Controllers/JavaScriptMessagesController.php:622
-#: src/Error/ErrorHandler.php:424 src/InsertEdit.php:1390
+#: src/Error/ErrorHandler.php:424 src/InsertEdit.php:1392
 msgid "Ignore"
 msgstr "Ignoruj"
 
@@ -6968,7 +6968,7 @@ msgstr "Sprawdź integralność referencyjną"
 
 #: resources/templates/table/operations/view.twig:8
 #: src/Config/ConfigFile.php:592 src/Menu.php:268 src/Menu.php:278
-#: src/Menu.php:362 src/Util.php:1068 src/Util.php:1391 src/Util.php:1409
+#: src/Menu.php:362 src/Util.php:1063 src/Util.php:1386 src/Util.php:1404
 msgid "Operations"
 msgstr "Operacje"
 
@@ -7419,15 +7419,15 @@ msgstr "Czas"
 #: resources/templates/triggers/list.twig:53
 #: src/Controllers/JavaScriptMessagesController.php:370
 #: src/Navigation/Nodes/NodeEvent.php:27
-#: src/Plugins/Export/ExportHtmlword.php:396
-#: src/Plugins/Export/ExportOdt.php:504
-#: src/Plugins/Export/ExportTexytext.php:371
+#: src/Plugins/Export/ExportHtmlword.php:395
+#: src/Plugins/Export/ExportOdt.php:503
+#: src/Plugins/Export/ExportTexytext.php:370
 #: src/Plugins/Export/Helpers/Pdf.php:312
 msgid "Event"
 msgstr "Zdarzenie"
 
 #: resources/templates/triggers/export.twig:2
-#: src/Controllers/Triggers/IndexController.php:225
+#: src/Controllers/Triggers/IndexController.php:216
 #, php-format
 msgid "Export of trigger %s"
 msgstr "Eksport wyzwalacza %s"
@@ -7435,11 +7435,11 @@ msgstr "Eksport wyzwalacza %s"
 #: resources/templates/triggers/list.twig:4 src/Menu.php:295 src/Menu.php:388
 #: src/Navigation/Nodes/NodeTriggerContainer.php:24
 #: src/Navigation/Nodes/NodeTriggerContainer.php:26
-#: src/Plugins/Export/ExportHtmlword.php:448
-#: src/Plugins/Export/ExportOdt.php:566 src/Plugins/Export/ExportPdf.php:173
+#: src/Plugins/Export/ExportHtmlword.php:447
+#: src/Plugins/Export/ExportOdt.php:565 src/Plugins/Export/ExportPdf.php:173
 #: src/Plugins/Export/ExportSql.php:1833
-#: src/Plugins/Export/ExportTexytext.php:408
-#: src/Plugins/Export/ExportXml.php:112 src/Util.php:1395 src/Util.php:1411
+#: src/Plugins/Export/ExportTexytext.php:407
+#: src/Plugins/Export/ExportXml.php:112 src/Util.php:1390 src/Util.php:1406
 msgid "Triggers"
 msgstr "Wyzwalacze"
 
@@ -7731,8 +7731,8 @@ msgid ""
 "Percona documentation is at <a href=\"https://www.percona.com/software/"
 "documentation/\">https://www.percona.com/software/documentation/</a>"
 msgstr ""
-"Dokumentacja Percony znajduje się na stronie <a href=\"https://www.percona."
-"com/software/documentation/\"> https://www.percona.com/software/"
+"Dokumentacja Percony znajduje się na stronie <a href=\"https://"
+"www.percona.com/software/documentation/\"> https://www.percona.com/software/"
 "documentation </a>"
 
 #: src/Advisory/Rules.php:191
@@ -7773,9 +7773,9 @@ msgstr "Nieoptymalna metoda buforowania."
 #: src/Advisory/Rules.php:217
 msgid ""
 "You are using the MySQL Query cache with a fairly high traffic database. It "
-"might be worth considering to use <a href=\"https://dev.mysql.com/doc/"
-"refman/5.6/en/ha-memcached.html\">memcached</a> instead of the MySQL Query "
-"cache, especially if you have multiple replicas."
+"might be worth considering to use <a href=\"https://dev.mysql.com/doc/refman/"
+"5.6/en/ha-memcached.html\">memcached</a> instead of the MySQL Query cache, "
+"especially if you have multiple replicas."
 msgstr ""
 "Używasz bufora zapytań MySQL z bazą danych o dość dużym ruchu. Być może "
 "warto rozważyć użycie <a href=\"https://dev.mysql.com/doc/refman/5.6/en/ha-"
@@ -8447,19 +8447,19 @@ msgid ""
 "note however that you cannot simply change the value of this variable. You "
 "need to shutdown the server, remove the InnoDB log files, set the new value "
 "in my.cnf, start the server, then check the error logs if everything went "
-"fine. See also <a href=\"https://mysqldatabaseadministration.blogspot."
-"com/2007/01/increase-innodblogfilesize-proper-way.html\">this blog entry</a>"
+"fine. See also <a href=\"https://mysqldatabaseadministration.blogspot.com/"
+"2007/01/increase-innodblogfilesize-proper-way.html\">this blog entry</a>"
 msgstr ""
 "Zwłaszcza w systemie z dużą ilością zapisów do tabel InnoDB powinieneś "
 "ustawić {innodb_log_file_size} na 25% {innodb_buffer_pool_size}. Jednak im "
 "większa jest ta wartość, tym dłuższy będzie czas przywracania w przypadku "
 "awarii bazy danych, więc wartość ta nie powinna być znacznie wyższa niż 256 "
 "MiB. Pamiętaj jednak, że nie możesz po prostu zmienić wartości tej zmiennej. "
-"Musisz wyłączyć serwer, usunąć pliki logów InnoDB, ustawić nową wartość w my."
-"cnf, uruchomić serwer, a następnie sprawdzić logi błędów, czy wszystko "
-"poszło dobrze. Zobacz także <a href=\"https://mysqldatabaseadministration."
-"blogspot.com/2007/01/increase-innodblogfilesize-proper-way.html\">ten wpis "
-"na blogu</a>"
+"Musisz wyłączyć serwer, usunąć pliki logów InnoDB, ustawić nową wartość w "
+"my.cnf, uruchomić serwer, a następnie sprawdzić logi błędów, czy wszystko "
+"poszło dobrze. Zobacz także <a href=\"https://"
+"mysqldatabaseadministration.blogspot.com/2007/01/increase-innodblogfilesize-"
+"proper-way.html\">ten wpis na blogu</a>"
 
 #: src/Advisory/Rules.php:662 src/Advisory/Rules.php:692
 #, php-format
@@ -8781,284 +8781,322 @@ msgstr "query_cache_limit jest ustawiony na 1 MB"
 msgid "Search:"
 msgstr "Szukaj:"
 
-#: src/Charsets/Collation.php:112 src/Charsets.php:184
-msgid "Unknown"
-msgstr "Nieznany"
-
-#: src/Charsets/Collation.php:144 src/Charsets/Collation.php:408
-msgctxt "Collation"
-msgid "German (phone book order)"
-msgstr "Język niemiecki (kolejność w telefonicznej książce adresowej)"
-
-#: src/Charsets/Collation.php:148 src/Charsets/Collation.php:405
-msgctxt "Collation"
-msgid "German (dictionary order)"
-msgstr "Niemiecki (kolejność słownikowa)"
-
-#: src/Charsets/Collation.php:157 src/Charsets/Collation.php:483
-msgctxt "Collation"
-msgid "Spanish (traditional)"
-msgstr "Język hiszpański (tradycyjny)"
-
-#: src/Charsets/Collation.php:161 src/Charsets/Collation.php:476
-msgctxt "Collation"
-msgid "Spanish (modern)"
-msgstr "Hiszpański (nowoczesny)"
-
-#: src/Charsets/Collation.php:226
-msgctxt "Collation variant"
-msgid "case-insensitive"
-msgstr "bez względu na wielkość liter"
-
-#: src/Charsets/Collation.php:227
-msgctxt "Collation variant"
-msgid "case-sensitive"
-msgstr "wielkość liter"
-
-#: src/Charsets/Collation.php:228
-msgctxt "Collation variant"
-msgid "accent-insensitive"
-msgstr "niewrażliwy na akcent"
-
-#: src/Charsets/Collation.php:229
-msgctxt "Collation variant"
-msgid "accent-sensitive"
-msgstr "wrażliwy na akcent"
-
-#: src/Charsets/Collation.php:230
-msgctxt "Collation variant"
-msgid "kana-sensitive"
-msgstr "wrażliwy na kana"
-
-#: src/Charsets/Collation.php:231
-msgctxt "Collation variant"
-msgid "multi-level"
-msgstr "wielopoziomowy"
-
-#: src/Charsets/Collation.php:232
-msgctxt "Collation variant"
-msgid "binary"
-msgstr "dwójkowy"
-
-#: src/Charsets/Collation.php:233
-msgctxt "Collation variant"
-msgid "no-pad"
-msgstr "bez podkładki"
-
-#: src/Charsets/Collation.php:247
-msgctxt "Collation"
-msgid "Binary"
-msgstr "Binarne"
-
-#: src/Charsets/Collation.php:260 src/Charsets/Collation.php:507
-msgctxt "Collation"
-msgid "Unicode"
-msgstr "Unicode"
-
-#: src/Charsets/Collation.php:270 src/Charsets/Collation.php:454
-msgctxt "Collation"
-msgid "West European"
-msgstr "Zachodnioeuropejski"
-
-#: src/Charsets/Collation.php:277
-msgctxt "Collation"
-msgid "Central European"
-msgstr "Środkowoeuropejski"
-
-#: src/Charsets/Collation.php:282 src/Charsets/Collation.php:461
-msgctxt "Collation"
-msgid "Russian"
-msgstr "Rosyjski"
-
-#: src/Charsets/Collation.php:287
-msgctxt "Collation"
-msgid "Simplified Chinese"
-msgstr "Chiński uproszczony"
-
-#: src/Charsets/Collation.php:290
-msgctxt "Collation"
-msgid "Traditional Chinese"
-msgstr "Chiński tradycyjny"
-
-#: src/Charsets/Collation.php:293 src/Charsets/Collation.php:376
-msgctxt "Collation"
-msgid "Chinese"
-msgstr "Język chiński"
-
-#: src/Charsets/Collation.php:301 src/Charsets/Collation.php:425
-msgctxt "Collation"
-msgid "Japanese"
-msgstr "Japoński"
-
-#: src/Charsets/Collation.php:306
-msgctxt "Collation"
-msgid "Baltic"
-msgstr "Bałtycki"
-
-#: src/Charsets/Collation.php:311
-msgctxt "Collation"
-msgid "Armenian"
-msgstr "Ormiański"
-
-#: src/Charsets/Collation.php:314
-msgctxt "Collation"
-msgid "Cyrillic"
-msgstr "Cyrylica"
-
-#: src/Charsets/Collation.php:317
-msgctxt "Collation"
-msgid "Arabic"
-msgstr "Arabski"
-
-#: src/Charsets/Collation.php:320 src/Charsets/Collation.php:440
-msgctxt "Collation"
-msgid "Korean"
-msgstr "Koreański"
-
-#: src/Charsets/Collation.php:323
-msgctxt "Collation"
-msgid "Hebrew"
-msgstr "Hebrajski"
-
-#: src/Charsets/Collation.php:326
-msgctxt "Collation"
-msgid "Georgian"
-msgstr "Gruziński"
-
-#: src/Charsets/Collation.php:329
-msgctxt "Collation"
-msgid "Greek"
-msgstr "Grecki"
-
-#: src/Charsets/Collation.php:332
-msgctxt "Collation"
-msgid "Czech-Slovak"
-msgstr "Czesko-Słowacki"
-
-#: src/Charsets/Collation.php:335 src/Charsets/Collation.php:499
-msgctxt "Collation"
-msgid "Ukrainian"
-msgstr "Ukraiński"
-
-#: src/Charsets/Collation.php:338 src/Charsets/Collation.php:495
-msgctxt "Collation"
-msgid "Turkish"
-msgstr "Turecki"
-
-#: src/Charsets/Collation.php:341 src/Charsets/Collation.php:487
-msgctxt "Collation"
-msgid "Swedish"
-msgstr "Szwedzki"
-
-#: src/Charsets/Collation.php:344 src/Charsets/Collation.php:491
-msgctxt "Collation"
-msgid "Thai"
-msgstr "Tajski"
-
-#: src/Charsets/Collation.php:347
+#: src/Charsets/Collation.php:84
 msgctxt "Collation"
 msgid "Unknown"
 msgstr "Nieznany"
 
-#: src/Charsets/Collation.php:370
-msgctxt "Collation"
-msgid "Bulgarian"
-msgstr "Bułgarski"
-
-#: src/Charsets/Collation.php:382
-msgctxt "Collation"
-msgid "Croatian"
-msgstr "Chorwacki"
-
-#: src/Charsets/Collation.php:386
+#: src/Charsets/Collation.php:92 src/Charsets/Collation.php:244
 msgctxt "Collation"
 msgid "Czech"
 msgstr "Czeski"
 
-#: src/Charsets/Collation.php:390
+#: src/Charsets/Collation.php:124 src/Charsets/Collation.php:251
+msgctxt "Collation"
+msgid "German (phone book order)"
+msgstr "Język niemiecki (kolejność w telefonicznej książce adresowej)"
+
+#: src/Charsets/Collation.php:125 src/Charsets/Collation.php:250
+msgctxt "Collation"
+msgid "German (dictionary order)"
+msgstr "Niemiecki (kolejność słownikowa)"
+
+#: src/Charsets/Collation.php:127 src/Charsets/Collation.php:273
+msgctxt "Collation"
+msgid "Spanish (traditional)"
+msgstr "Język hiszpański (tradycyjny)"
+
+#: src/Charsets/Collation.php:128 src/Charsets/Collation.php:272
+msgctxt "Collation"
+msgid "Spanish (modern)"
+msgstr "Hiszpański (nowoczesny)"
+
+#: src/Charsets/Collation.php:165 src/Charsets/Collation.php:214
+msgctxt "Collation"
+msgid "Cyrillic"
+msgstr "Cyrylica"
+
+#: src/Charsets/Collation.php:166
+msgctxt "Collation"
+msgid "Latin"
+msgstr ""
+
+#: src/Charsets/Collation.php:178
+msgctxt "Collation variant"
+msgid "case-insensitive"
+msgstr "bez względu na wielkość liter"
+
+#: src/Charsets/Collation.php:179
+msgctxt "Collation variant"
+msgid "case-sensitive"
+msgstr "wielkość liter"
+
+#: src/Charsets/Collation.php:180
+msgctxt "Collation variant"
+msgid "accent-insensitive"
+msgstr "niewrażliwy na akcent"
+
+#: src/Charsets/Collation.php:181
+msgctxt "Collation variant"
+msgid "accent-sensitive"
+msgstr "wrażliwy na akcent"
+
+#: src/Charsets/Collation.php:182
+msgctxt "Collation variant"
+msgid "kana-sensitive"
+msgstr "wrażliwy na kana"
+
+#: src/Charsets/Collation.php:183
+msgctxt "Collation variant"
+msgid "multi-level"
+msgstr "wielopoziomowy"
+
+#: src/Charsets/Collation.php:184
+msgctxt "Collation variant"
+msgid "binary"
+msgstr "dwójkowy"
+
+#: src/Charsets/Collation.php:185
+msgctxt "Collation variant"
+msgid "no-pad"
+msgstr "bez podkładki"
+
+#: src/Charsets/Collation.php:193 src/Charsets/Collation.php:279
+msgctxt "Collation"
+msgid "Unicode"
+msgstr "Unicode"
+
+#: src/Charsets/Collation.php:197
+msgctxt "Collation"
+msgid "Binary"
+msgstr "Binarne"
+
+#: src/Charsets/Collation.php:199 src/Charsets/Collation.php:265
+msgctxt "Collation"
+msgid "West European"
+msgstr "Zachodnioeuropejski"
+
+#: src/Charsets/Collation.php:201
+msgctxt "Collation"
+msgid "Central European"
+msgstr "Środkowoeuropejski"
+
+#: src/Charsets/Collation.php:203 src/Charsets/Collation.php:267
+msgctxt "Collation"
+msgid "Russian"
+msgstr "Rosyjski"
+
+#: src/Charsets/Collation.php:205
+msgctxt "Collation"
+msgid "Simplified Chinese"
+msgstr "Chiński uproszczony"
+
+#: src/Charsets/Collation.php:206
+msgctxt "Collation"
+msgid "Traditional Chinese"
+msgstr "Chiński tradycyjny"
+
+#: src/Charsets/Collation.php:207 src/Charsets/Collation.php:242
+msgctxt "Collation"
+msgid "Chinese"
+msgstr "Język chiński"
+
+#: src/Charsets/Collation.php:209 src/Charsets/Collation.php:254
+msgctxt "Collation"
+msgid "Japanese"
+msgstr "Japoński"
+
+#: src/Charsets/Collation.php:211
+msgctxt "Collation"
+msgid "Baltic"
+msgstr "Bałtycki"
+
+#: src/Charsets/Collation.php:213
+msgctxt "Collation"
+msgid "Armenian"
+msgstr "Ormiański"
+
+#: src/Charsets/Collation.php:215
+msgctxt "Collation"
+msgid "Arabic"
+msgstr "Arabski"
+
+#: src/Charsets/Collation.php:216 src/Charsets/Collation.php:258
+msgctxt "Collation"
+msgid "Korean"
+msgstr "Koreański"
+
+#: src/Charsets/Collation.php:217
+msgctxt "Collation"
+msgid "Hebrew"
+msgstr "Hebrajski"
+
+#: src/Charsets/Collation.php:218
+msgctxt "Collation"
+msgid "Georgian"
+msgstr "Gruziński"
+
+#: src/Charsets/Collation.php:219
+msgctxt "Collation"
+msgid "Greek"
+msgstr "Grecki"
+
+#: src/Charsets/Collation.php:220
+msgctxt "Collation"
+msgid "Czech-Slovak"
+msgstr "Czesko-Słowacki"
+
+#: src/Charsets/Collation.php:221 src/Charsets/Collation.php:277
+msgctxt "Collation"
+msgid "Ukrainian"
+msgstr "Ukraiński"
+
+#: src/Charsets/Collation.php:222 src/Charsets/Collation.php:276
+msgctxt "Collation"
+msgid "Turkish"
+msgstr "Turecki"
+
+#: src/Charsets/Collation.php:223 src/Charsets/Collation.php:274
+msgctxt "Collation"
+msgid "Swedish"
+msgstr "Szwedzki"
+
+#: src/Charsets/Collation.php:224 src/Charsets/Collation.php:275
+msgctxt "Collation"
+msgid "Thai"
+msgstr "Tajski"
+
+#: src/Charsets/Collation.php:240
+#, fuzzy
+#| msgctxt "Collation"
+#| msgid "Estonian"
+msgctxt "Collation"
+msgid "Bosnian"
+msgstr "Estoński"
+
+#: src/Charsets/Collation.php:241
+msgctxt "Collation"
+msgid "Bulgarian"
+msgstr "Bułgarski"
+
+#: src/Charsets/Collation.php:243
+msgctxt "Collation"
+msgid "Croatian"
+msgstr "Chorwacki"
+
+#: src/Charsets/Collation.php:245
 msgctxt "Collation"
 msgid "Danish"
 msgstr "Duński"
 
-#: src/Charsets/Collation.php:394
+#: src/Charsets/Collation.php:246
 msgctxt "Collation"
 msgid "English"
 msgstr "Angielski"
 
-#: src/Charsets/Collation.php:398
+#: src/Charsets/Collation.php:247
 msgctxt "Collation"
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/Charsets/Collation.php:402
+#: src/Charsets/Collation.php:248
 msgctxt "Collation"
 msgid "Estonian"
 msgstr "Estoński"
 
-#: src/Charsets/Collation.php:417
+#: src/Charsets/Collation.php:249
+msgctxt "Collation"
+msgid "Galician"
+msgstr ""
+
+#: src/Charsets/Collation.php:252
 msgctxt "Collation"
 msgid "Hungarian"
 msgstr "Węgierski"
 
-#: src/Charsets/Collation.php:421
+#: src/Charsets/Collation.php:253
 msgctxt "Collation"
 msgid "Icelandic"
 msgstr "Islandzki"
 
-#: src/Charsets/Collation.php:428
+#: src/Charsets/Collation.php:255
 msgctxt "Collation"
 msgid "Classical Latin"
 msgstr "Język łaciński klasyczny"
 
-#: src/Charsets/Collation.php:432
+#: src/Charsets/Collation.php:256
 msgctxt "Collation"
 msgid "Latvian"
 msgstr "Łotewski"
 
-#: src/Charsets/Collation.php:436
+#: src/Charsets/Collation.php:257
 msgctxt "Collation"
 msgid "Lithuanian"
 msgstr "Litewski"
 
-#: src/Charsets/Collation.php:444
+#: src/Charsets/Collation.php:259
+msgctxt "Collation"
+msgid "Mongolian"
+msgstr ""
+
+#: src/Charsets/Collation.php:260
 msgctxt "Collation"
 msgid "Burmese"
 msgstr "Birmański"
 
-#: src/Charsets/Collation.php:447
+#: src/Charsets/Collation.php:261
+msgctxt "Collation"
+msgid "Norwegian Bokmål"
+msgstr ""
+
+#: src/Charsets/Collation.php:262
+msgctxt "Collation"
+msgid "Norwegian Nynorsk"
+msgstr ""
+
+#: src/Charsets/Collation.php:263
 msgctxt "Collation"
 msgid "Persian"
 msgstr "Perski"
 
-#: src/Charsets/Collation.php:451
+#: src/Charsets/Collation.php:264
 msgctxt "Collation"
 msgid "Polish"
 msgstr "Polski"
 
-#: src/Charsets/Collation.php:458
+#: src/Charsets/Collation.php:266
 msgctxt "Collation"
 msgid "Romanian"
 msgstr "Rumuński"
 
-#: src/Charsets/Collation.php:465
+#: src/Charsets/Collation.php:268
+msgctxt "Collation"
+msgid "Serbian"
+msgstr ""
+
+#: src/Charsets/Collation.php:269
 msgctxt "Collation"
 msgid "Sinhalese"
 msgstr "Cejloński"
 
-#: src/Charsets/Collation.php:469
+#: src/Charsets/Collation.php:270
 msgctxt "Collation"
 msgid "Slovak"
 msgstr "Słowacki"
 
-#: src/Charsets/Collation.php:473
+#: src/Charsets/Collation.php:271
 msgctxt "Collation"
 msgid "Slovenian"
 msgstr "Słoweński"
 
-#: src/Charsets/Collation.php:503
+#: src/Charsets/Collation.php:278
 msgctxt "Collation"
 msgid "Vietnamese"
 msgstr "Wietnamski"
+
+#: src/Charsets.php:176
+msgid "Unknown"
+msgstr "Nieznany"
 
 #: src/Config/ConfigFile.php:545 src/Config/ConfigFile.php:557
 #: src/Config/ConfigFile.php:565
@@ -9178,34 +9216,34 @@ msgstr "Wyłącz"
 
 #: src/Config/ConfigFile.php:664 src/Config/ConfigFile.php:716
 #: src/Config/ConfigFile.php:728 src/Config/ConfigFile.php:736
-#: src/Config/ConfigFile.php:741 src/Plugins/Export/ExportHtmlword.php:72
-#: src/Plugins/Export/ExportLatex.php:114
+#: src/Config/ConfigFile.php:741 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:79 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:71
+#: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure"
 msgstr "struktura"
 
 #: src/Config/ConfigFile.php:665 src/Config/ConfigFile.php:717
 #: src/Config/ConfigFile.php:729 src/Config/ConfigFile.php:737
-#: src/Config/ConfigFile.php:742 src/Plugins/Export/ExportHtmlword.php:72
-#: src/Plugins/Export/ExportLatex.php:114
+#: src/Config/ConfigFile.php:742 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:79 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:71
+#: src/Plugins/Export/ExportTexytext.php:70
 msgid "data"
 msgstr "dane"
 
 #: src/Config/ConfigFile.php:666 src/Config/ConfigFile.php:718
 #: src/Config/ConfigFile.php:730 src/Config/ConfigFile.php:738
-#: src/Config/ConfigFile.php:743 src/Plugins/Export/ExportHtmlword.php:72
-#: src/Plugins/Export/ExportLatex.php:114
+#: src/Config/ConfigFile.php:743 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:79 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:71
+#: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure and data"
 msgstr "struktura i dane"
 
@@ -9861,9 +9899,9 @@ msgstr ""
 
 #: src/Config/Descriptions.php:355
 msgid ""
-"More information on [a@https://github.com/phpmyadmin/phpmyadmin/"
-"issues/8970]phpMyAdmin issue tracker[/a] and [a@https://bugs.mysql."
-"com/19588]MySQL Bugs[/a]"
+"More information on [a@https://github.com/phpmyadmin/phpmyadmin/issues/"
+"8970]phpMyAdmin issue tracker[/a] and [a@https://bugs.mysql.com/19588]MySQL "
+"Bugs[/a]"
 msgstr ""
 "Więcej informacji pod adresem: [a@https://github.com/phpmyadmin/phpmyadmin/"
 "issues/8970] Narzędzie do śledzenia problemów phpMyAdmin[/a] i [a@https://"
@@ -10163,8 +10201,8 @@ msgid ""
 "Shows link to [a@https://www.php.net/manual/en/function.phpinfo.php]phpinfo()"
 "[/a] output."
 msgstr ""
-"Pokazuje odnośnik do [a@https://www.php.net/manual/function.phpinfo."
-"php]phpinfo()[/a]."
+"Pokazuje odnośnik do [a@https://www.php.net/manual/"
+"function.phpinfo.php]phpinfo()[/a]."
 
 #: src/Config/Descriptions.php:484
 msgid "Whether a user should be displayed a \"show all (rows)\" button."
@@ -10666,11 +10704,11 @@ msgstr "Typ kompresji"
 #: src/Config/Descriptions.php:638 src/Config/Descriptions.php:645
 #: src/Config/Descriptions.php:653 src/Config/Descriptions.php:657
 #: src/Config/Descriptions.php:670 src/Config/Descriptions.php:672
-#: src/Config/Descriptions.php:719 src/Plugins/Export/ExportCsv.php:98
-#: src/Plugins/Export/ExportExcel.php:78
-#: src/Plugins/Export/ExportHtmlword.php:91 src/Plugins/Export/ExportOds.php:70
-#: src/Plugins/Export/ExportOdt.php:126
-#: src/Plugins/Export/ExportTexytext.php:85
+#: src/Config/Descriptions.php:719 src/Plugins/Export/ExportCsv.php:97
+#: src/Plugins/Export/ExportExcel.php:77
+#: src/Plugins/Export/ExportHtmlword.php:90 src/Plugins/Export/ExportOds.php:69
+#: src/Plugins/Export/ExportOdt.php:125
+#: src/Plugins/Export/ExportTexytext.php:84
 msgid "Put columns names in the first row"
 msgstr "Umieść nazwy kolumn w pierwszym wierszu"
 
@@ -10723,17 +10761,17 @@ msgstr "Nazwa szablonu tabeli"
 
 #: src/Config/Descriptions.php:655 src/Config/Descriptions.php:668
 #: src/Config/Descriptions.php:677 src/Config/Descriptions.php:715
-#: src/Config/Descriptions.php:721 src/Plugins/Export/ExportHtmlword.php:67
-#: src/Plugins/Export/ExportLatex.php:109
+#: src/Config/Descriptions.php:721 src/Plugins/Export/ExportHtmlword.php:66
+#: src/Plugins/Export/ExportLatex.php:108
 #: src/Plugins/Export/ExportMediawiki.php:59
 #: src/Plugins/Export/ExportMediawiki.php:65
-#: src/Plugins/Export/ExportOdt.php:74 src/Plugins/Export/ExportPdf.php:75
+#: src/Plugins/Export/ExportOdt.php:73 src/Plugins/Export/ExportPdf.php:75
 #: src/Plugins/Export/ExportSql.php:252
-#: src/Plugins/Export/ExportTexytext.php:66
+#: src/Plugins/Export/ExportTexytext.php:65
 msgid "Dump table"
 msgstr "Zrzut tabeli"
 
-#: src/Config/Descriptions.php:656 src/Plugins/Export/ExportLatex.php:100
+#: src/Config/Descriptions.php:656 src/Plugins/Export/ExportLatex.php:99
 msgid "Include table caption"
 msgstr "Dołącz podpis tabeli"
 
@@ -11664,7 +11702,7 @@ msgstr "Sortowanie połączenie z serwerem"
 msgid "Missing data for %s"
 msgstr "Brakuje danych dla %s"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "Nieprawidłowa wartość!"
@@ -11849,9 +11887,9 @@ msgid ""
 "may cause random session invalidation (currently session.gc_maxlifetime is "
 "%5$d)."
 msgstr ""
-"%1$sWażność ciasteczka logowania%2$s większa niż %3$ssession."
-"gc_maxlifetime%4$s może powodować losowe wygasanie sesji (aktualnie session."
-"gc_maxlifetime wynosi %5$d)."
+"%1$sWażność ciasteczka logowania%2$s większa niż "
+"%3$ssession.gc_maxlifetime%4$s może powodować losowe wygasanie sesji "
+"(aktualnie session.gc_maxlifetime wynosi %5$d)."
 
 #: src/Config/ServerConfigChecks.php:340
 #, php-format
@@ -11927,6 +11965,10 @@ msgstr "Zakładki na poziomie bazy danych"
 msgid "Table-level tabs"
 msgstr "Poziom zakładek tabeli"
 
+#: src/Config/UserPreferencesHandler.php:225
+msgid "Failed to set configured collation connection!"
+msgstr "Nie można ustawić skonfigurowanego połączenia sortowania!"
+
 #: src/Config/UserPreferences.php:176
 msgid "Could not save configuration"
 msgstr "Nie można zapisać konfiguracji"
@@ -11936,21 +11978,21 @@ msgid "The phpMyAdmin configuration storage database could not be accessed."
 msgstr ""
 "Brak dostępu do magazynu konfiguracji phpMyAdmin w bieżącej bazie danych."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 msgid "Could not connect to the database server!"
 msgstr "Nie można połączyć się z serwerem bazy danych!"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 msgid "Invalid authentication type!"
 msgstr "Nieprawidłowy typ uwierzytelniania!"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr ""
 "Pomiń nazwę użytkownika podczas używania metody uwierzytelnienia z "
 "[kbd]pliku konfiguracyjnego[/kbd]!"
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
@@ -11958,20 +12000,20 @@ msgstr ""
 "Nazwa pustej sesji logowania podczas używania metody uwierzytelniania "
 "[kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr ""
 "Pusty adres URL logowania podczas korzystania z metody uwierzytelniania "
 "[kbd]signon[/kbd]!"
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr ""
 "Opróżnij użytkownika kontrolującego phpMyAdmin podczas korzystania z "
 "konfiguracji magazynu phpMyAdmin!"
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
@@ -11979,31 +12021,31 @@ msgstr ""
 "Puste hasło użytkownika phpMyAdmin podczas korzystania z konfiguracji "
 "magazynu phpMyAdmin!"
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 msgid "Incorrect value:"
 msgstr "Nieprawidłowa wartość:"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "Nieprawidłowy adres IP: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 msgid "Not a valid port number!"
 msgstr "Nieprawidłowy numer portu!"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 msgid "Not a positive number!"
 msgstr "Liczba nie jest dodatnia!"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 msgid "Not a non-negative number!"
 msgstr "Liczba nie jest nieujemna!"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -12066,7 +12108,7 @@ msgstr "Istnieje już strona nazwana \"%s\", proszę zmień nazwę na inną."
 
 #: src/Controllers/Database/DesignerController.php:172
 #: src/Controllers/Database/ExportController.php:56
-#: src/Controllers/Database/ImportController.php:62
+#: src/Controllers/Database/ImportController.php:46
 #: src/Controllers/Database/RoutinesController.php:78
 #: src/Controllers/Database/RoutinesController.php:96
 #: src/Controllers/Database/SearchController.php:51
@@ -12092,17 +12134,16 @@ msgstr "Istnieje już strona nazwana \"%s\", proszę zmień nazwę na inną."
 #: src/Controllers/Table/DropColumnConfirmationController.php:50
 #: src/Controllers/Table/FindReplaceController.php:74
 #: src/Controllers/Table/GisVisualizationController.php:68
-#: src/Controllers/Table/ImportController.php:71
+#: src/Controllers/Table/ImportController.php:55
 #: src/Controllers/Table/IndexesController.php:64
 #: src/Controllers/Table/IndexRenameController.php:52
-#: src/Controllers/Table/SearchController.php:168
+#: src/Controllers/Table/SearchController.php:66
 #: src/Controllers/Table/SqlController.php:56
 #: src/Controllers/Table/StructureController.php:90
 #: src/Controllers/Table/Structure/PrimaryController.php:67
 #: src/Controllers/Table/TrackingController.php:67
-#: src/Controllers/Table/ZoomSearchController.php:99
-#: src/Controllers/Triggers/IndexController.php:66
-#: src/Controllers/Triggers/IndexController.php:84
+#: src/Controllers/Table/ZoomSearchController.php:73
+#: src/Controllers/Triggers/IndexController.php:54
 #: src/Controllers/View/CreateController.php:66
 #, fuzzy
 #| msgid "No databases selected."
@@ -12115,9 +12156,9 @@ msgstr "Żadna baza danych nie został wybrana."
 msgid "Could not load export plugins, please check your installation!"
 msgstr "Nie udało się załadować modułów eksportu, proszę sprawdzić instalację!"
 
-#: src/Controllers/Database/ImportController.php:72
-#: src/Controllers/Server/ImportController.php:64
-#: src/Controllers/Table/ImportController.php:89
+#: src/Controllers/Database/ImportController.php:56
+#: src/Controllers/Server/ImportController.php:45
+#: src/Controllers/Table/ImportController.php:73
 msgid "Could not load import plugins, please check your installation!"
 msgstr "Nie udało się wczytać wtyczek importu. Proszę sprawdzić instalację!"
 
@@ -12143,7 +12184,7 @@ msgstr "Nie masz uprawnień do administrowania użytkownikami!"
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -12155,7 +12196,7 @@ msgstr "Nie masz uprawnień do administrowania użytkownikami!"
 #: src/Controllers/Table/DeleteConfirmController.php:59
 #: src/Controllers/Table/DropColumnConfirmationController.php:54
 #: src/Controllers/Table/FindReplaceController.php:79
-#: src/Controllers/Table/ImportController.php:76
+#: src/Controllers/Table/ImportController.php:60
 #: src/Controllers/Table/IndexesController.php:69
 #: src/Controllers/Table/IndexRenameController.php:57
 #: src/Controllers/Table/Maintenance/AnalyzeController.php:45
@@ -12163,32 +12204,32 @@ msgstr "Nie masz uprawnień do administrowania użytkownikami!"
 #: src/Controllers/Table/Maintenance/ChecksumController.php:45
 #: src/Controllers/Table/Maintenance/OptimizeController.php:45
 #: src/Controllers/Table/Maintenance/RepairController.php:45
-#: src/Controllers/Table/SearchController.php:173
+#: src/Controllers/Table/SearchController.php:71
 #: src/Controllers/Table/SqlController.php:61
 #: src/Controllers/Table/StructureController.php:95
 #: src/Controllers/Table/Structure/PrimaryController.php:72
-#: src/Controllers/Table/ZoomSearchController.php:104
-#: src/Controllers/Triggers/IndexController.php:74
+#: src/Controllers/Table/ZoomSearchController.php:78
+#: src/Controllers/Triggers/IndexController.php:72
 msgid "No table selected."
 msgstr "Nie wybrano tabeli."
 
-#: src/Controllers/Database/RoutinesController.php:166
+#: src/Controllers/Database/RoutinesController.php:165
 msgid "Add routine"
 msgstr "Dodaj procedurę"
 
-#: src/Controllers/Database/RoutinesController.php:170
+#: src/Controllers/Database/RoutinesController.php:169
 msgid "Edit routine"
 msgstr "Edycja procedury"
 
-#: src/Controllers/Database/RoutinesController.php:250
-#: src/Controllers/Database/RoutinesController.php:280
-#: src/Controllers/Database/RoutinesController.php:346
-#: src/Controllers/Events/IndexController.php:175
-#: src/Controllers/Triggers/IndexController.php:199
+#: src/Controllers/Database/RoutinesController.php:249
+#: src/Controllers/Database/RoutinesController.php:279
+#: src/Controllers/Database/RoutinesController.php:345
+#: src/Controllers/Events/IndexController.php:178
+#: src/Controllers/Triggers/IndexController.php:286
 msgid "Error in processing request:"
 msgstr "Błąd na żądanie przetwarzania:"
 
-#: src/Controllers/Database/RoutinesController.php:253
+#: src/Controllers/Database/RoutinesController.php:252
 #, php-format
 msgid ""
 "No routine with name %1$s found in database %2$s. You might be lacking the "
@@ -12197,18 +12238,18 @@ msgstr ""
 "Brak procedury z nazwą %1$s znalezioną w bazie danych %2$s. Być może brakuje "
 "Ci niezbędnych uprawnień do edytowania tej procedury."
 
-#: src/Controllers/Database/RoutinesController.php:282
-#: src/Controllers/Database/RoutinesController.php:348
+#: src/Controllers/Database/RoutinesController.php:281
+#: src/Controllers/Database/RoutinesController.php:347
 #, php-format
 msgid "No routine with name %1$s found in database %2$s."
 msgstr "Brak procedury z nazwą %1$s znalezioną w bazie danych %2$s."
 
-#: src/Controllers/Database/RoutinesController.php:379
+#: src/Controllers/Database/RoutinesController.php:378
 #, php-format
 msgid "Export of routine %s"
 msgstr "Eksportuj procedurę %s"
 
-#: src/Controllers/Database/RoutinesController.php:398
+#: src/Controllers/Database/RoutinesController.php:397
 #, php-format
 msgid ""
 "Error in processing request: No routine with name %1$s found in database "
@@ -12224,8 +12265,8 @@ msgid ""
 "Searching inside the database is disabled by the [code]$cfg['UseDbSearch'][/"
 "code] configuration."
 msgstr ""
-"Wyszukiwanie w bazie danych jest wyłączone przez konfigurację "
-"[code]$cfg['UseDbSearch'][/code]."
+"Wyszukiwanie w bazie danych jest wyłączone przez konfigurację [code]"
+"$cfg['UseDbSearch'][/code]."
 
 #: src/Controllers/Database/Structure/CentralColumns/AddController.php:49
 #: src/Controllers/Database/Structure/CentralColumns/MakeConsistentController.php:48
@@ -12234,7 +12275,7 @@ msgid "Success!"
 msgstr "Sukces!"
 
 #: src/Controllers/Database/StructureController.php:566
-#: src/Display/Results.php:3185
+#: src/Display/Results.php:3179
 #, php-format
 msgid ""
 "This view has at least this number of rows. Please refer to "
@@ -12314,24 +12355,24 @@ msgstr ""
 "Błąd w przetwarzaniu żądania: Nie znaleziono zdarzenia o nazwie %1$s w bazie "
 "danych %2$s."
 
-#: src/Controllers/Events/IndexController.php:65
+#: src/Controllers/Events/IndexController.php:61
 msgid "The event was dropped immediately after creation."
 msgstr "Wydarzenie zostało odrzucone od razu po jego utworzeniu."
 
-#: src/Controllers/Events/IndexController.php:112
+#: src/Controllers/Events/IndexController.php:105
 msgid "Add event"
 msgstr "Dodaj zdarzenie"
 
-#: src/Controllers/Events/IndexController.php:116
+#: src/Controllers/Events/IndexController.php:109
 msgid "Edit event"
 msgstr "Edytuj wydarzenie"
 
-#: src/Controllers/Events/IndexController.php:175
+#: src/Controllers/Events/IndexController.php:178
 #, php-format
 msgid "No event with name %1$s found in database %2$s."
 msgstr "Brak zdarzenia o nazwie %1$s znalezionej w bazie danych %2$s."
 
-#: src/Controllers/Export/ExportController.php:121 src/Export/Export.php:678
+#: src/Controllers/Export/ExportController.php:121 src/Export/Export.php:679
 msgid "Bad type!"
 msgstr "Zły typ!"
 
@@ -12348,7 +12389,7 @@ msgstr ""
 "Wylogowałeś się z jednego serwera. Aby się całkowicie wylogować z "
 "phpMyAdmin, musisz wylogować się ze wszystkich serwerów."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -12358,26 +12399,28 @@ msgstr ""
 "przechowywania danych, niektóre rozszerzone funkcje zostały wyłączone. Aby "
 "dowiedzieć się dlaczego kliknij %stutaj%s. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr ""
 "Lub, alternatywnie, przejdź do zakładki 'Operacje', w dowolnej bazie danych, "
 "aby tam to skonfigurować."
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
-"Your PHP parameter [a@https://www.php.net/manual/en/session.configuration."
-"php#ini.session.gc-maxlifetime@_blank]session.gc_maxlifetime[/a] is lower "
-"than cookie validity configured in phpMyAdmin, because of this, your login "
-"might expire sooner than configured in phpMyAdmin."
+"Your PHP parameter [a@https://www.php.net/manual/en/"
+"session.configuration.php#ini.session.gc-"
+"maxlifetime@_blank]session.gc_maxlifetime[/a] is lower than cookie validity "
+"configured in phpMyAdmin, because of this, your login might expire sooner "
+"than configured in phpMyAdmin."
 msgstr ""
-"Parametr PHP [a@https://www.php.net/manual/en/session.configuration.php#ini."
-"session.gc-maxlifetime@_blank]session.gc_maxlifetime[/a] ma mniejszą wartość "
-"niż czas przechowywania ciasteczka skonfigurowany w phpMyAdmin. Z tego "
-"powodu sesja wygaśnie wcześniej niż jest to skonfigurowane w phpMyAdmin."
+"Parametr PHP [a@https://www.php.net/manual/en/"
+"session.configuration.php#ini.session.gc-"
+"maxlifetime@_blank]session.gc_maxlifetime[/a] ma mniejszą wartość niż czas "
+"przechowywania ciasteczka skonfigurowany w phpMyAdmin. Z tego powodu sesja "
+"wygaśnie wcześniej niż jest to skonfigurowane w phpMyAdmin."
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
@@ -12386,7 +12429,7 @@ msgstr ""
 "ciasteczek skonfigurowanego w phpMyAdmin, z tego powodu, swój login wygasa "
 "wcześniej niż skonfigurowane w phpMyAdmin."
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
@@ -12396,7 +12439,7 @@ msgstr ""
 "(controlpass) i jest otwarty na włamania; naprawdę powinieneś naprawić ten "
 "słaby punkt bezpieczeństwa, zmieniając hasło użytkownika kontrolnego 'pma'."
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
@@ -12406,7 +12449,7 @@ msgstr ""
 "Wygenerowany został dla Ciebie klucz tymczasowy. Więcej informacji "
 "znajdziesz w [doc@cfg_blowfish_secret]dokumentacji[/doc]."
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -12417,29 +12460,29 @@ msgstr ""
 "wymagane. Wymagane %d bajtów. Więcej informacji znajdziesz w "
 "[doc@cfg_blowfish_secret]dokumentacji[/doc]."
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 #, fuzzy
 msgid ""
-"The configuration file needs a valid key for query encryption. A temporary "
-"key was automatically generated for you. Please refer to the "
+"The configuration file needs a valid key for URL query encryption. A "
+"temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
 "Plik konfiguracyjny wymaga poprawnego klucza do szyfrowania ciasteczek. "
 "Wygenerowany został dla Ciebie klucz tymczasowy. Więcej informacji "
 "znajdziesz w [doc@cfg_blowfish_secret]dokumentacji[/doc]."
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
 msgid ""
-"The query encryption key in the configuration file is longer than necessary. "
-"It should only be %d bytes long. Please refer to the "
+"The URL query encryption key in the configuration file is longer than "
+"necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
 "Klucz szyfrujący ciasteczko w pliku konfiguracyjnym jest dłuższy niż jest to "
 "wymagane. Wymagane %d bajtów. Więcej informacji znajdziesz w "
 "[doc@cfg_blowfish_secret]dokumentacji[/doc]."
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -12452,7 +12495,7 @@ msgstr ""
 "serwera jest zagrożone przez osoby nieupoważnione ściągające twoją "
 "konfigurację."
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
@@ -12461,7 +12504,7 @@ msgstr ""
 "$Cfg['TempDir'] (%s) nie jest dostępne. phpMyAdmin nie może buforować "
 "szablonów i będzie z tego powodu powolny."
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
@@ -12471,7 +12514,7 @@ msgstr ""
 "działanie phpMyAdmin. Zapoznaj się z [doc@faq1-46]dokumentacją[/doc], aby "
 "uzyskać informacje o możliwych problemach."
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -12482,7 +12525,7 @@ msgstr ""
 "phpMyAdmin nie ma możliwości poprawnego rozbijania napisów, co może "
 "skutkować niespodziewanymi rezultatami."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -12491,7 +12534,7 @@ msgstr ""
 "allow_url_fopen. W związku z tym niektóre funkcjonalności, jak raportowanie "
 "błędów czy sprawdzanie wersji nie będą dostępne."
 
-#: src/Controllers/Import/ImportController.php:164
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -12500,25 +12543,25 @@ msgstr ""
 "Prawdopodobnie próbowano wczytać zbyt duży plik. Proszę zapoznać się z "
 "%sdokumentacją%s, aby obejść to ograniczenie."
 
-#: src/Controllers/Import/ImportController.php:189
+#: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
 msgstr "Nieprawidłowy parametr formatu"
 
-#: src/Controllers/Import/ImportController.php:252
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr "Przepraszamy, wystąpił nieoczekiwany błąd!"
 
-#: src/Controllers/Import/ImportController.php:297
-#: src/Controllers/Import/ImportController.php:508
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "Pokazywanie zakładki"
 
-#: src/Controllers/Import/ImportController.php:317
-#: src/Controllers/Import/ImportController.php:504
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "Zakładka została usunięta."
 
-#: src/Controllers/Import/ImportController.php:426
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12528,7 +12571,13 @@ msgstr ""
 "albo jego rozmiar przekroczył rozmiar maksymalny, dozwolony przez twoją "
 "konfigurację PHP. Zobacz [doc@faq1-16]FAQ 1.16[/doc]."
 
-#: src/Controllers/Import/ImportController.php:516
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "Ten serwer MySQL nie obsługuje mechanizmu składowania %s."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
@@ -12536,7 +12585,7 @@ msgstr[0] "Import zakończony sukcesem, wykonano %d zapytanie."
 msgstr[1] "Import zakończony sukcesem, wykonano %d zapytań."
 msgstr[2] "Import zakończony sukcesem, wykonano %d zapytań."
 
-#: src/Controllers/Import/ImportController.php:553
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12545,7 +12594,7 @@ msgstr ""
 "Limit czasu wykonania skryptu minął. Aby ukończyć import, proszę %sponownie "
 "przesłać ten sam plik%s, a import zostanie wznowiony."
 
-#: src/Controllers/Import/ImportController.php:563
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12554,12 +12603,12 @@ msgstr ""
 "dane, co zwykle oznacza, że phpMyAdmin nie będzie w stanie ukończyć tego "
 "importu bez zwiększenia limitów czasowych PHP."
 
-#: src/Controllers/Import/ImportController.php:634
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "Instrukcje \"DROP DATABASE\" są wyłączone."
 
-#: src/Controllers/Import/ImportController.php:697 src/Sql.php:920
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr "[Wystąpił ROLLBACK.]"
 
@@ -12859,12 +12908,12 @@ msgid "Other"
 msgstr "Inne"
 
 #. l10n: Thousands separator
-#: src/Controllers/JavaScriptMessagesController.php:174 src/Util.php:390
+#: src/Controllers/JavaScriptMessagesController.php:174 src/Util.php:385
 msgid ","
 msgstr ","
 
 #. l10n: Decimal separator
-#: src/Controllers/JavaScriptMessagesController.php:176 src/Util.php:388
+#: src/Controllers/JavaScriptMessagesController.php:176 src/Util.php:383
 msgid "."
 msgstr "."
 
@@ -12949,27 +12998,27 @@ msgid "Bytes received"
 msgstr "Bajty otrzymane"
 
 #. l10n: shortcuts for Byte
-#: src/Controllers/JavaScriptMessagesController.php:208 src/Util.php:308
+#: src/Controllers/JavaScriptMessagesController.php:208 src/Util.php:303
 msgid "B"
 msgstr "B"
 
 #. l10n: shortcuts for Gigabyte
-#: src/Controllers/JavaScriptMessagesController.php:211 src/Util.php:314
+#: src/Controllers/JavaScriptMessagesController.php:211 src/Util.php:309
 msgid "GiB"
 msgstr "GB"
 
 #. l10n: shortcuts for Terabyte
-#: src/Controllers/JavaScriptMessagesController.php:212 src/Util.php:316
+#: src/Controllers/JavaScriptMessagesController.php:212 src/Util.php:311
 msgid "TiB"
 msgstr "TB"
 
 #. l10n: shortcuts for Petabyte
-#: src/Controllers/JavaScriptMessagesController.php:213 src/Util.php:318
+#: src/Controllers/JavaScriptMessagesController.php:213 src/Util.php:313
 msgid "PiB"
 msgstr "PB"
 
 #. l10n: shortcuts for Exabyte
-#: src/Controllers/JavaScriptMessagesController.php:214 src/Util.php:320
+#: src/Controllers/JavaScriptMessagesController.php:214 src/Util.php:315
 msgid "EiB"
 msgstr "EB"
 
@@ -14088,7 +14137,7 @@ msgctxt ""
 msgid "Table %s already exists!"
 msgstr "Tabela %s już istnieje!"
 
-#: src/Controllers/JavaScriptMessagesController.php:697 src/InsertEdit.php:248
+#: src/Controllers/JavaScriptMessagesController.php:697 src/InsertEdit.php:250
 #: src/Navigation/Nodes/NodeDatabaseChild.php:50
 msgid "Hide"
 msgstr "Ukryj"
@@ -14161,97 +14210,97 @@ msgctxt "Month name"
 msgid "December"
 msgstr "Grudzień"
 
-#: src/Controllers/JavaScriptMessagesController.php:717 src/Util.php:502
+#: src/Controllers/JavaScriptMessagesController.php:717 src/Util.php:497
 msgctxt "Short month name for January"
 msgid "Jan"
 msgstr "Sty"
 
-#: src/Controllers/JavaScriptMessagesController.php:718 src/Util.php:503
+#: src/Controllers/JavaScriptMessagesController.php:718 src/Util.php:498
 msgctxt "Short month name for February"
 msgid "Feb"
 msgstr "Lut"
 
-#: src/Controllers/JavaScriptMessagesController.php:719 src/Util.php:504
+#: src/Controllers/JavaScriptMessagesController.php:719 src/Util.php:499
 msgctxt "Short month name for March"
 msgid "Mar"
 msgstr "Mar"
 
-#: src/Controllers/JavaScriptMessagesController.php:720 src/Util.php:505
+#: src/Controllers/JavaScriptMessagesController.php:720 src/Util.php:500
 msgctxt "Short month name for April"
 msgid "Apr"
 msgstr "Kwi"
 
-#: src/Controllers/JavaScriptMessagesController.php:721 src/Util.php:506
+#: src/Controllers/JavaScriptMessagesController.php:721 src/Util.php:501
 msgctxt "Short month name for May"
 msgid "May"
 msgstr "Maj"
 
-#: src/Controllers/JavaScriptMessagesController.php:722 src/Util.php:507
+#: src/Controllers/JavaScriptMessagesController.php:722 src/Util.php:502
 msgctxt "Short month name for June"
 msgid "Jun"
 msgstr "Cze"
 
-#: src/Controllers/JavaScriptMessagesController.php:723 src/Util.php:508
+#: src/Controllers/JavaScriptMessagesController.php:723 src/Util.php:503
 msgctxt "Short month name for July"
 msgid "Jul"
 msgstr "Lip"
 
-#: src/Controllers/JavaScriptMessagesController.php:724 src/Util.php:509
+#: src/Controllers/JavaScriptMessagesController.php:724 src/Util.php:504
 msgctxt "Short month name for August"
 msgid "Aug"
 msgstr "Sie"
 
-#: src/Controllers/JavaScriptMessagesController.php:725 src/Util.php:510
+#: src/Controllers/JavaScriptMessagesController.php:725 src/Util.php:505
 msgctxt "Short month name for September"
 msgid "Sep"
 msgstr "Wrz"
 
-#: src/Controllers/JavaScriptMessagesController.php:726 src/Util.php:511
+#: src/Controllers/JavaScriptMessagesController.php:726 src/Util.php:506
 msgctxt "Short month name for October"
 msgid "Oct"
 msgstr "Paź"
 
-#: src/Controllers/JavaScriptMessagesController.php:727 src/Util.php:512
+#: src/Controllers/JavaScriptMessagesController.php:727 src/Util.php:507
 msgctxt "Short month name for November"
 msgid "Nov"
 msgstr "Lis"
 
-#: src/Controllers/JavaScriptMessagesController.php:728 src/Util.php:513
+#: src/Controllers/JavaScriptMessagesController.php:728 src/Util.php:508
 msgctxt "Short month name for December"
 msgid "Dec"
 msgstr "Gru"
 
-#: src/Controllers/JavaScriptMessagesController.php:736 src/Util.php:516
+#: src/Controllers/JavaScriptMessagesController.php:736 src/Util.php:511
 msgctxt "Short week day name for Sunday"
 msgid "Sun"
 msgstr "Nie"
 
-#: src/Controllers/JavaScriptMessagesController.php:737 src/Util.php:517
+#: src/Controllers/JavaScriptMessagesController.php:737 src/Util.php:512
 msgctxt "Short week day name for Monday"
 msgid "Mon"
 msgstr "Pon"
 
-#: src/Controllers/JavaScriptMessagesController.php:738 src/Util.php:518
+#: src/Controllers/JavaScriptMessagesController.php:738 src/Util.php:513
 msgctxt "Short week day name for Tuesday"
 msgid "Tue"
 msgstr "Wto"
 
-#: src/Controllers/JavaScriptMessagesController.php:739 src/Util.php:519
+#: src/Controllers/JavaScriptMessagesController.php:739 src/Util.php:514
 msgctxt "Short week day name for Wednesday"
 msgid "Wed"
 msgstr "Śro"
 
-#: src/Controllers/JavaScriptMessagesController.php:740 src/Util.php:520
+#: src/Controllers/JavaScriptMessagesController.php:740 src/Util.php:515
 msgctxt "Short week day name for Thursday"
 msgid "Thu"
 msgstr "Czw"
 
-#: src/Controllers/JavaScriptMessagesController.php:741 src/Util.php:521
+#: src/Controllers/JavaScriptMessagesController.php:741 src/Util.php:516
 msgctxt "Short week day name for Friday"
 msgid "Fri"
 msgstr "Pią"
 
-#: src/Controllers/JavaScriptMessagesController.php:742 src/Util.php:522
+#: src/Controllers/JavaScriptMessagesController.php:742 src/Util.php:517
 msgctxt "Short week day name for Saturday"
 msgid "Sat"
 msgstr "Sob"
@@ -14534,23 +14583,23 @@ msgstr ""
 "Przechowywanie konfiguracji phpMyAdmin zostało wyłączone. Aby dowiedzieć się "
 "dlaczego, kliknij %stutaj%s."
 
-#: src/Controllers/Preferences/ManageController.php:89
+#: src/Controllers/Preferences/ManageController.php:91
 msgid "phpMyAdmin configuration snippet"
 msgstr "Fragment konfiguracyjny phpMyAdmin"
 
-#: src/Controllers/Preferences/ManageController.php:90
+#: src/Controllers/Preferences/ManageController.php:92
 msgid "Paste it to your config.inc.php"
 msgstr "Wklej go do pliku config.inc.php"
 
-#: src/Controllers/Preferences/ManageController.php:138
+#: src/Controllers/Preferences/ManageController.php:140
 msgid "Could not import configuration"
 msgstr "Nie można zaimportować konfiguracji"
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 msgid "Two-factor authentication has been removed."
 msgstr "Uwierzytelnianie dwuskładnikowe zostało usunięte."
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 msgid "Two-factor authentication has been configured."
 msgstr "Skonfigurowano uwierzytelnianie dwuskładnikowe."
 
@@ -15157,8 +15206,8 @@ msgstr ""
 "Liczba zapytań, które zostały usunięte z pamięci podręcznej, by zwolnic "
 "pamięć do buforowania nowych zapytań. Ta informacje może pomóc dostroić "
 "wielkość bufora podręcznego. Do decydowania o tym, które zapytania usunąć z "
-"bufora podręcznego używana jest strategia \"najpierw najdłużej "
-"nieużywany\" (<i>least recently used</i> - LRU)."
+"bufora podręcznego używana jest strategia \"najpierw najdłużej nieużywany\" "
+"(<i>least recently used</i> - LRU)."
 
 #: src/Controllers/Server/Status/VariablesController.php:441
 msgid ""
@@ -15324,21 +15373,21 @@ msgstr "Liczba nieuśpionych wątków."
 msgid "User groups management is not enabled."
 msgstr "Zarządzanie grupami użytkowników nie jest włączone."
 
-#: src/Controllers/Server/Variables/SetVariableController.php:81
+#: src/Controllers/Server/Variables/SetVariableController.php:77
 msgid "Setting variable failed"
 msgstr "Błędne ustawienie zmienne"
 
 #: src/Controllers/Setup/ConfigController.php:44
-#: src/Controllers/Setup/FormController.php:45
+#: src/Controllers/Setup/FormController.php:44
 #: src/Controllers/Setup/HomeController.php:49
-#: src/Controllers/Setup/ServerDestroyController.php:42
-#: src/Controllers/Setup/ServersController.php:45
+#: src/Controllers/Setup/ServerDestroyController.php:41
+#: src/Controllers/Setup/ServersController.php:44
 #: src/Controllers/Setup/ShowConfigController.php:43
 #: src/Controllers/Setup/ValidateController.php:46
 msgid "Configuration already exists, setup is disabled!"
 msgstr "Konfiguracja już istnieje, konfiguracja jest wyłączona!"
 
-#: src/Controllers/Setup/FormController.php:62
+#: src/Controllers/Setup/FormController.php:61
 msgid "Incorrect form specified!"
 msgstr "Podano nieprawidłowy formularz!"
 
@@ -15371,7 +15420,7 @@ msgstr "Nieprawidłowe dane"
 msgid "Wrong data or no validation for %s"
 msgstr "Błędne dane lub brak sprawdzania poprawności dla %s"
 
-#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1080
+#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079
 #, php-format
 msgid "Bookmark %s has been created."
 msgstr "Zakładka %s została utworzona."
@@ -15449,8 +15498,8 @@ msgid "There is an issue with your request."
 msgstr "Wystąpił problem z Twoją prośbą."
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
-#: src/InsertEdit.php:163 src/Sql.php:906
+#: src/Database/Routines.php:997 src/Import/Import.php:138
+#: src/InsertEdit.php:165 src/Sql.php:905
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL zwrócił pusty wynik (zero wierszy)."
 
@@ -15556,27 +15605,18 @@ msgstr "Wersje śledzenia zostały pomyślnie usunięte."
 msgid "No versions selected."
 msgstr "Nie wybrano żadnych wersji."
 
-#: src/Controllers/Triggers/IndexController.php:155
+#: src/Controllers/Triggers/IndexController.php:137
 msgid "Add trigger"
 msgstr "Dodaj wyzwalacz"
 
-#: src/Controllers/Triggers/IndexController.php:159
+#: src/Controllers/Triggers/IndexController.php:141
 msgid "Edit trigger"
 msgstr "Edytuj wyzwalacz"
 
-#: src/Controllers/Triggers/IndexController.php:201
+#: src/Controllers/Triggers/IndexController.php:286
 #, php-format
 msgid "No trigger with name %1$s found in database %2$s."
 msgstr "Brak wyzwalacza o nazwie %1$s znalezionej w bazie danych %2$s."
-
-#: src/Controllers/Triggers/IndexController.php:242
-#, php-format
-msgid ""
-"Error in processing request: No trigger with name %1$s found in database "
-"%2$s."
-msgstr ""
-"Błąd w przetwarzaniu żądania: Nie znaleziono wyzwalacza o nazwie %1$s w "
-"bazie danych %2$s."
 
 #: src/Controllers/UserPasswordController.php:47
 msgid "You don't have sufficient privileges to be here right now!"
@@ -15586,7 +15626,7 @@ msgstr "Nie masz wystarczających uprawnień, aby być tu i teraz!"
 msgid "View name can not be empty!"
 msgstr "Wyświetlana nazwa nie może być pusta!"
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr "Brak rozszerzenia %s. Proszę sprawdzić konfigurację PHP."
@@ -15682,8 +15722,8 @@ msgstr "Nieprawidłowy typ procedury: %s"
 msgid "Routine %1$s has been created."
 msgstr "Tabela %1$s została utworzona."
 
-#: src/Database/Routines.php:137 src/Events/Events.php:145
-#: src/Triggers/Triggers.php:130
+#: src/Database/Routines.php:137 src/Events/Events.php:151
+#: src/Triggers/Triggers.php:287
 msgid "One or more errors have occurred while processing your request:"
 msgstr "Jeden lub więcej błędów miały miejsce podczas przetwarzania żądania:"
 
@@ -15691,15 +15731,15 @@ msgstr "Jeden lub więcej błędów miały miejsce podczas przetwarzania żądan
 msgid "Sorry, we failed to restore the dropped routine."
 msgstr "Przepraszamy, nie udało nam się przywrócić upuszczony procedury."
 
-#: src/Database/Routines.php:206 src/Events/Events.php:122
-#: src/Triggers/Triggers.php:99
+#: src/Database/Routines.php:206 src/Events/Events.php:129
+#: src/Triggers/Triggers.php:132
 msgid "The backed up query was:"
 msgstr "Kopia zapasowa kwerendy została:"
 
 #: src/Database/Routines.php:208 src/Database/Routines.php:1220
-#: src/Events/Events.php:124 src/Events/Events.php:164
-#: src/Html/Generator.php:793 src/Triggers/Triggers.php:101
-#: src/Triggers/Triggers.php:268
+#: src/Events/Events.php:131 src/Events/Events.php:169
+#: src/Html/Generator.php:793 src/Triggers/Triggers.php:134
+#: src/Triggers/Triggers.php:305
 msgid "MySQL said: "
 msgstr "MySQL zwrócił komunikat: "
 
@@ -15734,8 +15774,8 @@ msgstr ""
 msgid "You must provide a valid return type for the routine."
 msgstr "Musisz podać poprawny typ wartości zwracanej do procedury."
 
-#: src/Database/Routines.php:768 src/Events/Events.php:259
-#: src/Triggers/Triggers.php:172
+#: src/Database/Routines.php:768 src/Events/Events.php:264
+#: src/Triggers/Triggers.php:178
 msgid "The definer must be in the \"username@hostname\" format!"
 msgstr "Definitor musi należeć do formatu \"nazwaużytkownika@nazwahosta\"!"
 
@@ -15764,8 +15804,8 @@ msgstr[0] "%d wiersz dotyczy ostatniego sprawozdania wewnątrz procedury."
 msgstr[1] "%d wiersze dotyczą ostatniego sprawozdania wewnątrz procedury."
 msgstr[2] "%d wierszy dotyczy ostatniego sprawozdania wewnątrz procedury."
 
-#: src/Database/Routines.php:1218 src/Events/Events.php:162
-#: src/Triggers/Triggers.php:266
+#: src/Database/Routines.php:1218 src/Events/Events.php:167
+#: src/Triggers/Triggers.php:303
 #, php-format
 msgid "The following query has failed: \"%s\""
 msgstr "Następujące zapytanie nie powiodło się: \"%s\""
@@ -15781,11 +15821,7 @@ msgstr ""
 "konfiguracji dla [em]$cfg['Servers'][%3$d]['SessionTimeZone'][/em]. "
 "phpMyAdmin używa obecnie domyślnej strefy czasowej serwera bazy danych."
 
-#: src/Dbal/DatabaseInterface.php:1108
-msgid "Failed to set configured collation connection!"
-msgstr "Nie można ustawić skonfigurowanego połączenia sortowania!"
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
@@ -15794,33 +15830,38 @@ msgstr ""
 "Błąd 1045: Brak dostępu dla użytkownika. Dodatkowe informacje na temat błędu "
 "mogą być dostępne, ale są ukryte przez %s dyrektywę konfiguracji."
 
-#: src/Display/Results.php:2337 src/Display/Results.php:2352
+#: src/Display/Results.php:2331 src/Display/Results.php:2346
 msgid "The row has been deleted."
 msgstr "Wiersz został usunięty."
 
-#: src/Display/Results.php:2909 src/Display/Results.php:3225 src/Sql.php:912
+#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:911
 #, php-format
 msgid "Query took %01.4f seconds."
 msgstr "Wykonanie zapytania trwało %01.4f sekund(y)."
 
-#: src/Display/Results.php:3193
+#: src/Display/Results.php:3187
 #, php-format
 msgid "Showing rows %1s - %2s"
 msgstr "Pokazano wiersze %1s - %2s"
 
-#: src/Display/Results.php:3206
+#: src/Display/Results.php:3200
 #, php-format
 msgid "%1$s total, %2$s in query"
 msgstr "%1$s ogółem, %2$s w zapytaniu"
 
-#: src/Display/Results.php:3211
+#: src/Display/Results.php:3205
 #, php-format
 msgid "%s total"
 msgstr "%s ogółem"
 
-#: src/Display/Results.php:3509
+#: src/Display/Results.php:3503
 msgid "Link not found!"
 msgstr "Łącza nie znaleziono!"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16115,32 +16156,38 @@ msgstr "Raport"
 msgid "Event %1$s has been created."
 msgstr "Zdarzenie %1$s zostało utworzone."
 
-#: src/Events/Events.php:121
+#: src/Events/Events.php:99
+#, fuzzy
+#| msgid "Session not found."
+msgid "Event not found."
+msgstr "Nie znaleziono sesji."
+
+#: src/Events/Events.php:128
 msgid "Sorry, we failed to restore the dropped event."
 msgstr "Przepraszamy, nie udało nam się przywrócić upuszczonego zdarzenia."
 
-#: src/Events/Events.php:133
+#: src/Events/Events.php:140
 #, php-format
 msgid "Event %1$s has been modified."
 msgstr "Zdarzenie %1$s zostało zmodyfikowane."
 
-#: src/Events/Events.php:268
+#: src/Events/Events.php:273
 msgid "You must provide an event name!"
 msgstr "Musisz podać nazwę zdarzenia!"
 
-#: src/Events/Events.php:282
+#: src/Events/Events.php:287
 msgid "You must provide a valid interval value for the event."
 msgstr "Musisz podać prawidłową wartość odstępu dla zdarzenia."
 
-#: src/Events/Events.php:297
+#: src/Events/Events.php:302
 msgid "You must provide a valid execution time for the event."
 msgstr "Musisz podać poprawny czas realizacji dla tego wydarzenia."
 
-#: src/Events/Events.php:300
+#: src/Events/Events.php:305
 msgid "You must provide a valid type for the event."
 msgstr "Musisz podać prawidłowy typ zdarzenia."
 
-#: src/Events/Events.php:329
+#: src/Events/Events.php:334
 msgid "You must provide an event definition."
 msgstr "Należy podać definicję zdarzeń."
 
@@ -16360,11 +16407,11 @@ msgstr ""
 "Funkcje ini_get i/lub ini_set są wyłączone w php.ini. phpMyAdmin wymaga tych "
 "funkcji!"
 
-#: src/Http/Middleware/TokenRequestParamChecking.php:46
+#: src/Http/Middleware/TokenRequestParamChecking.php:47
 msgid "Error: Token mismatch"
 msgstr "Błąd: Token niedopasowany"
 
-#: src/Http/Middleware/TokenRequestParamChecking.php:78
+#: src/Http/Middleware/TokenRequestParamChecking.php:84
 msgid ""
 "Failed to set session cookie. Maybe you are using HTTP instead of HTTPS to "
 "access phpMyAdmin."
@@ -16415,7 +16462,13 @@ msgstr "Nazwa wyzwalacza nie może być dłuższa niż %d znaków."
 msgid "The trigger name cannot end with a space character."
 msgstr "Nazwa wyzwalacza nie może kończyć się znakiem spacji."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "This type of clause is not valid in Multi-table queries."
+msgid "The file is not valid in the character set %s."
+msgstr "Ta klauzula nie może być stosowana w poleceniach międzytabelowych."
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -16423,51 +16476,51 @@ msgstr ""
 "Tylko INSERT, UPDATE, DELETE, REPLACE i SET Zapytania SQL zawierające "
 "transakcyjne tabele silników mogą zostać wycofane."
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, php-format
 msgid "Go to table: %s"
 msgstr "Przejdź do tabeli: %s"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, php-format
 msgid "Structure of %s"
 msgstr "Struktura %s"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "Edytuj ustawienia dla %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, php-format
 msgid "Go to view: %s"
 msgstr "Przejdź do widoku: %s"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr ""
 "Następujące struktury zostały wcześniej utworzone lub zaktualizowane. Możesz:"
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr "Zobacz zawartość struktury klikając jej nazwę."
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr "Zmień dowolne ustawienia, klikając odpowiedni link \"Opcje\"."
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr "Edytuj strukturę, klikając link \"Struktura\"."
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, php-format
 msgid "Go to database: %s"
 msgstr "Idź do bazy danych: %s"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -16476,15 +16529,15 @@ msgstr ""
 "Indeksy %1$s i %2$s wyglądają na identyczne i jeden z nich mógłby zostać "
 "usunięty."
 
-#: src/InsertEdit.php:422
+#: src/InsertEdit.php:424
 msgid "web server upload directory:"
 msgstr "katalog przesyłania serwera web:"
 
-#: src/InsertEdit.php:815 src/Sql.php:903
+#: src/InsertEdit.php:817 src/Sql.php:902
 msgid "Showing SQL query"
 msgstr "Wyświetl zapytanie SQL"
 
-#: src/InsertEdit.php:839 src/Sql.php:884
+#: src/InsertEdit.php:841 src/Sql.php:883
 #, php-format
 msgid "Inserted row id: %1$d"
 msgstr "Id wstawionego wiersza: %1$d"
@@ -16501,7 +16554,7 @@ msgstr ""
 msgid "%1$s (near <code>%2$s</code>)"
 msgstr "%1$s (w pobliżu <code>%2$s</code>)"
 
-#: src/Menu.php:284 src/Menu.php:395 src/Util.php:1396 src/Util.php:1410
+#: src/Menu.php:284 src/Menu.php:395 src/Util.php:1391 src/Util.php:1405
 msgid "Tracking"
 msgstr "Śledzenie"
 
@@ -16509,7 +16562,7 @@ msgstr "Śledzenie"
 msgid "Database seems to be empty!"
 msgstr "Baza danych wydaje się pusta!"
 
-#: src/Menu.php:402 src/Util.php:1397
+#: src/Menu.php:402 src/Util.php:1392
 msgid "Designer"
 msgstr "Widok projektu"
 
@@ -16517,11 +16570,11 @@ msgstr "Widok projektu"
 msgid "User accounts"
 msgstr "Konta użytkowników"
 
-#: src/Menu.php:512 src/Util.php:1380
+#: src/Menu.php:512 src/Util.php:1375
 msgid "Charsets"
 msgstr "Kodowania znaków"
 
-#: src/Menu.php:517 src/Util.php:1382
+#: src/Menu.php:517 src/Util.php:1377
 msgid "Engines"
 msgstr "Mechanizmy"
 
@@ -17043,74 +17096,74 @@ msgstr "Nie można znaleźć skryptu uwierzytelniania signon: %s"
 msgid "Invalid authentication method set in configuration:"
 msgstr "W konfiguracji ustawiono błędną metodę uwierzytelniania:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr "Włączyłeś uwierzytelnianie dwuskładnikowe, potwierdź swój login."
 
-#: src/Plugins/Export/ExportCsv.php:68 src/Plugins/Export/ExportToon.php:62
+#: src/Plugins/Export/ExportCsv.php:67 src/Plugins/Export/ExportToon.php:61
 #: src/Plugins/Import/AbstractImportCsv.php:36
 msgid "Columns separated with:"
 msgstr "Kolumny oddzielone:"
 
-#: src/Plugins/Export/ExportCsv.php:73
+#: src/Plugins/Export/ExportCsv.php:72
 #: src/Plugins/Import/AbstractImportCsv.php:42
 msgid "Columns enclosed with:"
 msgstr "Kolumny dołączyć:"
 
-#: src/Plugins/Export/ExportCsv.php:78
+#: src/Plugins/Export/ExportCsv.php:77
 #: src/Plugins/Import/AbstractImportCsv.php:49
 msgid "Columns escaped with:"
 msgstr "Kolumny uciekły z:"
 
-#: src/Plugins/Export/ExportCsv.php:83
+#: src/Plugins/Export/ExportCsv.php:82
 #: src/Plugins/Import/AbstractImportCsv.php:56
 msgid "Lines terminated with:"
 msgstr "Linie zakończone z:"
 
-#: src/Plugins/Export/ExportCsv.php:88 src/Plugins/Export/ExportExcel.php:68
-#: src/Plugins/Export/ExportHtmlword.php:86
-#: src/Plugins/Export/ExportLatex.php:202 src/Plugins/Export/ExportOds.php:65
-#: src/Plugins/Export/ExportOdt.php:131
-#: src/Plugins/Export/ExportTexytext.php:90
+#: src/Plugins/Export/ExportCsv.php:87 src/Plugins/Export/ExportExcel.php:67
+#: src/Plugins/Export/ExportHtmlword.php:85
+#: src/Plugins/Export/ExportLatex.php:201 src/Plugins/Export/ExportOds.php:64
+#: src/Plugins/Export/ExportOdt.php:130
+#: src/Plugins/Export/ExportTexytext.php:89
 msgid "Replace NULL with:"
 msgstr "Zamiana NULL na:"
 
-#: src/Plugins/Export/ExportCsv.php:93 src/Plugins/Export/ExportExcel.php:73
+#: src/Plugins/Export/ExportCsv.php:92 src/Plugins/Export/ExportExcel.php:72
 msgid "Remove carriage return/line feed characters within columns"
 msgstr "Usuń znaki nowej linii z kolumn"
 
-#: src/Plugins/Export/ExportExcel.php:83
+#: src/Plugins/Export/ExportExcel.php:82
 msgid "Excel edition:"
 msgstr "Wydanie Excela:"
 
-#: src/Plugins/Export/ExportHtmlword.php:81
-#: src/Plugins/Export/ExportLatex.php:174 src/Plugins/Export/ExportOdt.php:121
-#: src/Plugins/Export/ExportTexytext.php:80
+#: src/Plugins/Export/ExportHtmlword.php:80
+#: src/Plugins/Export/ExportLatex.php:173 src/Plugins/Export/ExportOdt.php:120
+#: src/Plugins/Export/ExportTexytext.php:79
 #: src/Plugins/Export/ExportXml.php:125
 msgid "Data dump options"
 msgstr "Opcje eksportu danych"
 
-#: src/Plugins/Export/ExportHtmlword.php:167
-#: src/Plugins/Export/ExportOdt.php:209 src/Plugins/Export/ExportSql.php:2079
-#: src/Plugins/Export/ExportTexytext.php:137
+#: src/Plugins/Export/ExportHtmlword.php:166
+#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2079
+#: src/Plugins/Export/ExportTexytext.php:136
 msgid "Dumping data for table"
 msgstr "Zrzut danych tabeli"
 
-#: src/Plugins/Export/ExportHtmlword.php:439
-#: src/Plugins/Export/ExportOdt.php:556 src/Plugins/Export/ExportSql.php:1815
-#: src/Plugins/Export/ExportTexytext.php:401
+#: src/Plugins/Export/ExportHtmlword.php:438
+#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1815
+#: src/Plugins/Export/ExportTexytext.php:400
 msgid "Table structure for table"
 msgstr "Struktura tabeli dla tabeli"
 
-#: src/Plugins/Export/ExportHtmlword.php:456
-#: src/Plugins/Export/ExportOdt.php:576 src/Plugins/Export/ExportSql.php:1881
-#: src/Plugins/Export/ExportTexytext.php:414
+#: src/Plugins/Export/ExportHtmlword.php:455
+#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1881
+#: src/Plugins/Export/ExportTexytext.php:413
 msgid "Structure for view"
 msgstr "Struktura widoku"
 
-#: src/Plugins/Export/ExportHtmlword.php:462
-#: src/Plugins/Export/ExportOdt.php:584 src/Plugins/Export/ExportSql.php:1924
-#: src/Plugins/Export/ExportTexytext.php:418
+#: src/Plugins/Export/ExportHtmlword.php:461
+#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1924
+#: src/Plugins/Export/ExportTexytext.php:417
 msgid "Stand-in structure for view"
 msgstr "Zastąpiona struktura widoku"
 
@@ -17123,71 +17176,71 @@ msgstr ""
 msgid "Output unicode characters unescaped"
 msgstr "Wyjście znaków Unicode bez zmiany znaczenia"
 
-#: src/Plugins/Export/ExportLatex.php:70
+#: src/Plugins/Export/ExportLatex.php:69
 msgid "Content of table @TABLE@"
 msgstr "Zawartość tabeli @TABLE@"
 
-#: src/Plugins/Export/ExportLatex.php:71
+#: src/Plugins/Export/ExportLatex.php:70
 msgid "(continued)"
 msgstr "(kontynuacja)"
 
-#: src/Plugins/Export/ExportLatex.php:72
+#: src/Plugins/Export/ExportLatex.php:71
 msgid "Structure of table @TABLE@"
 msgstr "Struktura tabeli @TABLE@"
 
-#: src/Plugins/Export/ExportLatex.php:124 src/Plugins/Export/ExportOdt.php:89
+#: src/Plugins/Export/ExportLatex.php:123 src/Plugins/Export/ExportOdt.php:88
 #: src/Plugins/Export/ExportSql.php:267
 msgid "Object creation options"
 msgstr "Opcje tworzenia obiektu"
 
-#: src/Plugins/Export/ExportLatex.php:129
-#: src/Plugins/Export/ExportLatex.php:184
+#: src/Plugins/Export/ExportLatex.php:128
+#: src/Plugins/Export/ExportLatex.php:183
 msgid "Table caption:"
 msgstr "Nagłówek tabeli:"
 
-#: src/Plugins/Export/ExportLatex.php:135
-#: src/Plugins/Export/ExportLatex.php:190
+#: src/Plugins/Export/ExportLatex.php:134
+#: src/Plugins/Export/ExportLatex.php:189
 msgid "Table caption (continued):"
 msgstr "Tytuł tabeli (ciąg dalszy):"
 
-#: src/Plugins/Export/ExportLatex.php:141
-#: src/Plugins/Export/ExportLatex.php:196
+#: src/Plugins/Export/ExportLatex.php:140
+#: src/Plugins/Export/ExportLatex.php:195
 msgid "Label key:"
 msgstr "Etykieta klucza:"
 
-#: src/Plugins/Export/ExportLatex.php:149 src/Plugins/Export/ExportOdt.php:96
+#: src/Plugins/Export/ExportLatex.php:148 src/Plugins/Export/ExportOdt.php:95
 #: src/Plugins/Export/ExportSql.php:194
 msgid "Display foreign key relationships"
 msgstr "Wyświetlanie związki z kluczem zewnętrznym"
 
-#: src/Plugins/Export/ExportLatex.php:156 src/Plugins/Export/ExportOdt.php:103
+#: src/Plugins/Export/ExportLatex.php:155 src/Plugins/Export/ExportOdt.php:102
 msgid "Display comments"
 msgstr "Wyświetl komentarze"
 
-#: src/Plugins/Export/ExportLatex.php:162 src/Plugins/Export/ExportOdt.php:109
+#: src/Plugins/Export/ExportLatex.php:161 src/Plugins/Export/ExportOdt.php:108
 #: src/Plugins/Export/ExportSql.php:202
 msgid "Display media types"
 msgstr "Wyświetl typy mediów"
 
-#: src/Plugins/Export/ExportLatex.php:179
+#: src/Plugins/Export/ExportLatex.php:178
 msgid "Put columns names in the first row:"
 msgstr "Umieść nazwy kolumn w pierwszym wierszu:"
 
-#: src/Plugins/Export/ExportLatex.php:229 src/Plugins/Export/ExportSql.php:746
+#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:746
 #: src/Plugins/Export/ExportXml.php:201
 msgid "Generation Time:"
 msgstr "Czas generowania:"
 
-#: src/Plugins/Export/ExportLatex.php:232 src/Plugins/Export/ExportSql.php:752
+#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:752
 #: src/Plugins/Export/ExportXml.php:204
 msgid "PHP Version:"
 msgstr "Wersja PHP:"
 
-#: src/Plugins/Export/ExportLatex.php:287 src/Plugins/Export/ExportSql.php:1970
+#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1970
 msgid "Data:"
 msgstr "Dane:"
 
-#: src/Plugins/Export/ExportLatex.php:442
+#: src/Plugins/Export/ExportLatex.php:441
 msgid "Structure:"
 msgstr "Struktura:"
 
@@ -17199,8 +17252,8 @@ msgstr "Eksport nazw tabel"
 msgid "Export table headers"
 msgstr "Eksport nagłówków tabeli"
 
-#: src/Plugins/Export/ExportOdt.php:210
-#: src/Plugins/Export/ExportTexytext.php:138
+#: src/Plugins/Export/ExportOdt.php:209
+#: src/Plugins/Export/ExportTexytext.php:137
 msgid "Dumping data for query result"
 msgstr "Zrzucanie danych dla wyniku zapytania"
 
@@ -17468,7 +17521,7 @@ msgstr ""
 "System bazy danych lub starszego serwera MySQL w celu maksymalizacji "
 "zgodności produkcji z:"
 
-#: src/Plugins/Export/ExportToon.php:67
+#: src/Plugins/Export/ExportToon.php:66
 #, fuzzy
 msgid "Indentation:"
 msgstr "Orientacja"
@@ -17729,7 +17782,7 @@ msgstr ""
 
 #. l10n: See https://www.php.net/manual/en/function.strftime.php
 #: src/Plugins/Transformations/Abs/DateFormatTransformationsPlugin.php:129
-#: src/Util.php:527
+#: src/Util.php:522
 msgid "%B %d, %Y at %I:%M %p"
 msgstr "%d %B %Y, %H:%M"
 
@@ -18318,11 +18371,11 @@ msgstr "Nowsza stabilna wersja nie jest dostępna"
 msgid "Using bookmark \"%s\" as default browse query."
 msgstr "Korzystanie z zakładki \"%s\" jako domyślne przeglądanie zapytania."
 
-#: src/Sql.php:900
+#: src/Sql.php:899
 msgid "Showing as PHP code"
 msgstr "Pokaż jako kod PHP"
 
-#: src/Sql.php:1246
+#: src/Sql.php:1245
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
@@ -18331,7 +18384,7 @@ msgstr ""
 "Bieżący wybór nie zawiera unikalnej kolumny. Opcje edycji siatki, pola "
 "wyboru, edycji, kopiowania i usuwania są niedostępne. %s"
 
-#: src/Sql.php:1260
+#: src/Sql.php:1259
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "
@@ -18402,24 +18455,24 @@ msgstr "Źródło bazy danych '%s' nie zostało znalezione!"
 msgid "Target database `%s` was not found!"
 msgstr "Docelowej bazy '%s' nie znaleziono!"
 
-#: src/Table/Table.php:839
+#: src/Table/Table.php:833
 msgid "Invalid database:"
 msgstr "Niewłaściwa baza danych:"
 
-#: src/Table/Table.php:857
+#: src/Table/Table.php:851
 msgid "Invalid table name:"
 msgstr "Niewłaściwa nazwa tabeli:"
 
-#: src/Table/Table.php:902
+#: src/Table/Table.php:896
 #, php-format
 msgid "Table %1$s has been renamed to %2$s."
 msgstr "Tabela %1$s ma nazwę zmienioną na %2$s."
 
-#: src/Table/Table.php:1138
+#: src/Table/Table.php:1133
 msgid "Could not save table UI preferences!"
 msgstr "Nie można zapisać preferencji UI tabeli!"
 
-#: src/Table/Table.php:1160
+#: src/Table/Table.php:1155
 #, php-format
 msgid ""
 "Failed to cleanup table UI preferences (see $cfg['Servers'][$i]"
@@ -18428,7 +18481,7 @@ msgstr ""
 "Nie udało się czyszczenie preferencji tabeli UI (see $cfg['Servers'][$i]"
 "['MaxTableUiprefs'] %s)"
 
-#: src/Table/Table.php:1278
+#: src/Table/Table.php:1348
 #, php-format
 msgid ""
 "Cannot save UI property \"%s\". The changes made will not be persistent "
@@ -18438,7 +18491,7 @@ msgstr ""
 "Nie można zapisać \"%s\" własności UI. Wprowadzone zmiany nie będą trwałe po "
 "odświeżeniu strony. Proszę sprawdzić, czy struktura tabeli została zmieniona."
 
-#: src/Table/Table.php:1603
+#: src/Table/Table.php:1652
 #, php-format
 msgid "Error creating foreign key on %1$s (check data types)"
 msgstr ""
@@ -18562,37 +18615,43 @@ msgstr "Wersja %1$s z %2$s została usunięta."
 msgid "Version %1$s was created, tracking for %2$s is active."
 msgstr "Wersja %1$s stworzona, śledzenie dla %2$s jest aktywne."
 
-#: src/Triggers/Triggers.php:98
-msgid "Sorry, we failed to restore the dropped trigger."
-msgstr "Przepraszamy, nie udało nam się przywrócić upuszczonego wyzwalacza."
-
-#: src/Triggers/Triggers.php:105
-#, php-format
-msgid "Trigger %1$s has been modified."
-msgstr "Wyzwalacz %1$s został zmodyfikowany."
-
-#: src/Triggers/Triggers.php:118
+#: src/Triggers/Triggers.php:91
 #, php-format
 msgid "Trigger %1$s has been created."
 msgstr "Tabela %1$s została utworzona."
 
-#: src/Triggers/Triggers.php:180
+#: src/Triggers/Triggers.php:102
+#, fuzzy
+#| msgid "Session not found."
+msgid "Trigger not found."
+msgstr "Nie znaleziono sesji."
+
+#: src/Triggers/Triggers.php:131
+msgid "Sorry, we failed to restore the dropped trigger."
+msgstr "Przepraszamy, nie udało nam się przywrócić upuszczonego wyzwalacza."
+
+#: src/Triggers/Triggers.php:143
+#, php-format
+msgid "Trigger %1$s has been modified."
+msgstr "Wyzwalacz %1$s został zmodyfikowany."
+
+#: src/Triggers/Triggers.php:187
 msgid "You must provide a trigger name!"
 msgstr "Musisz podać nazwę wyzwalacza!"
 
-#: src/Triggers/Triggers.php:186
+#: src/Triggers/Triggers.php:194
 msgid "You must provide a valid timing for the trigger!"
 msgstr "Należy podać poprawny czas dla wyzwalacza!"
 
-#: src/Triggers/Triggers.php:192
+#: src/Triggers/Triggers.php:201
 msgid "You must provide a valid event for the trigger!"
 msgstr "Musisz podać ważne wydarzenie dla wyzwalacza!"
 
-#: src/Triggers/Triggers.php:202
+#: src/Triggers/Triggers.php:210
 msgid "You must provide a valid table name!"
 msgstr "Musisz podać prawidłową nazwę tabeli!"
 
-#: src/Triggers/Triggers.php:209
+#: src/Triggers/Triggers.php:218
 msgid "You must provide a trigger definition."
 msgstr "Musisz podać definicję wyzwalacza."
 
@@ -18849,6 +18908,7 @@ msgid "A type that can store a geometry of any type"
 msgstr "Typy, które mogą przechowywać geometrię dowolnego typu"
 
 #: src/Types.php:282
+#, fuzzy
 msgid "A point in 2-dimensional space"
 msgstr "Punkt w przestrzeni 2-wymiarowej"
 
@@ -18857,6 +18917,7 @@ msgid "A curve with linear interpolation between points"
 msgstr "Krzywa z interpolacji liniowej pomiędzy punktami"
 
 #: src/Types.php:284
+#, fuzzy
 msgid "A polygon"
 msgstr "Wielokąt"
 
@@ -18885,10 +18946,8 @@ msgstr ""
 "(ang. JavaScript Object Notation)"
 
 #: src/Types.php:290
-#, fuzzy
-#| msgid "Intended for storage of XML data"
 msgid "Intended for storage of IPv4 addresses"
-msgstr "Przeznaczone dla przetrzymywania danych w formacie XML"
+msgstr "Przeznaczony do przechowywania adresów IPv4"
 
 #: src/Types.php:291
 msgid ""
@@ -18907,10 +18966,12 @@ msgid ""
 "Stores vector data optimized for operations such as similarity search and "
 "machine learning applications"
 msgstr ""
+"Przechowuje dane wektorowe zoptymalizowane pod kątem takich operacji jak "
+"wyszukiwanie podobieństw oraz zastosowania uczenia maszynowego"
 
 #: src/Types.php:297
 msgid "Intended for storage of XML data"
-msgstr "Przeznaczone dla przetrzymywania danych w formacie XML"
+msgstr "Przeznaczony do przechowywania danych w formacie XML"
 
 #: src/Types.php:615
 msgctxt "numeric types"
@@ -18935,27 +18996,27 @@ msgstr "Hasło jest za długie!"
 msgid "The profile has been updated."
 msgstr "Profil został zaktualizowany."
 
-#: src/Util.php:132
+#: src/Util.php:127
 #, php-format
 msgid "Max: %s%s"
 msgstr "Maksymalny rozmiar: %s%s"
 
-#: src/Util.php:536
+#: src/Util.php:531
 msgctxt "AM/PM indication in time"
 msgid "PM"
 msgstr "PM"
 
-#: src/Util.php:538
+#: src/Util.php:533
 msgctxt "AM/PM indication in time"
 msgid "AM"
 msgstr "AM"
 
-#: src/Util.php:611
+#: src/Util.php:606
 #, php-format
 msgid "%s days, %s hours, %s minutes and %s seconds"
 msgstr "%s dni, %s godzin, %s minut i %s sekund"
 
-#: src/Util.php:1373
+#: src/Util.php:1368
 msgid "Users"
 msgstr "Użytkownicy"
 
@@ -18966,6 +19027,14 @@ msgstr "Błąd w archiwum ZIP:"
 #: src/ZipExtension.php:74
 msgid "No files found inside ZIP archive!"
 msgstr "Archiwum ZIP jest puste!"
+
+#, php-format
+#~ msgid ""
+#~ "Error in processing request: No trigger with name %1$s found in database "
+#~ "%2$s."
+#~ msgstr ""
+#~ "Błąd w przetwarzaniu żądania: Nie znaleziono wyzwalacza o nazwie %1$s w "
+#~ "bazie danych %2$s."
 
 #~ msgid "No databases selected."
 #~ msgstr "Żadna baza danych nie został wybrana."
@@ -19648,8 +19717,8 @@ msgstr "Archiwum ZIP jest puste!"
 #~ msgid ""
 #~ "Incorrect formset, check $formsets array in setup/frames/form.inc.php!"
 #~ msgstr ""
-#~ "Nieprawidłowa formset, sprawdź tablicę $formsets w setup/frames/form.inc."
-#~ "php"
+#~ "Nieprawidłowa formset, sprawdź tablicę $formsets w setup/frames/"
+#~ "form.inc.php"
 
 #, fuzzy
 #~ msgid "Unknonwn"
@@ -19861,9 +19930,6 @@ msgstr "Archiwum ZIP jest puste!"
 
 #~ msgid "A \"RETURNS\" keyword was expected."
 #~ msgstr "Oczekiwano słowa kluczowego \"RETURNS\"."
-
-#~ msgid "This type of clause is not valid in Multi-table queries."
-#~ msgstr "Ta klauzula nie może być stosowana w poleceniach międzytabelowych."
 
 #~ msgid "error #1"
 #~ msgstr "Błąd #1"
@@ -20615,9 +20681,9 @@ msgstr "Archiwum ZIP jest puste!"
 #~ msgstr ""
 #~ "Jeśli chcesz skorzystać z usługi Weryfikcji SQL, należy pamiętać, że "
 #~ "wszystkie [strong]instrukcje SQL są przechowywane anonimowo do celów "
-#~ "statystycznych[/strong]. [br][em][a@https://sqlvalidator.mimer."
-#~ "com/]Usługę Mimer SQL Validator[/a], Prawo autorskie 2002 Upright "
-#~ "Database Technology. Wszelkie prawa zastrzeżone.[/em]"
+#~ "statystycznych[/strong]. [br][em][a@https://"
+#~ "sqlvalidator.mimer.com/]Usługę Mimer SQL Validator[/a], Prawo autorskie "
+#~ "2002 Upright Database Technology. Wszelkie prawa zastrzeżone.[/em]"
 
 #, fuzzy
 #~ msgid "Requires SQL Validator to be enabled."

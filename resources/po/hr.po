@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-01 00:29+0000\n"
+"POT-Creation-Date: 2026-12-06 00:25+0000\n"
 "PO-Revision-Date: 2026-05-02 17:09+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -70,7 +70,7 @@ msgstr ""
 #: resources/templates/base.twig:99
 #: resources/templates/server/status/monitor/index.twig:8
 #: src/Controllers/JavaScriptMessagesController.php:220 src/Menu.php:479
-#: src/Util.php:1376
+#: src/Util.php:1371
 #, fuzzy
 #| msgid "General relation features"
 msgid "Settings"
@@ -226,7 +226,7 @@ msgstr "Poslije %s"
 #: resources/templates/table/zoom_search/index.twig:120
 #: src/Config/ConfigFile.php:554
 #: src/Controllers/JavaScriptMessagesController.php:223
-#: src/Display/Results.php:921 src/Plugins/Export/ExportSql.php:1970
+#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1970
 #: src/Plugins/Schema/SchemaPdf.php:95
 msgid "None"
 msgstr "bez kompresije"
@@ -254,7 +254,7 @@ msgid "column(s)"
 msgstr "Dodaj stupac/stupce"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:41
-#: resources/templates/database/designer/main.twig:1100
+#: resources/templates/database/designer/main.twig:1099
 #: resources/templates/database/operations/index.twig:20
 #: resources/templates/database/operations/index.twig:76
 #: resources/templates/database/operations/index.twig:186
@@ -390,9 +390,9 @@ msgid ""
 msgstr ""
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:173
-#: resources/templates/database/designer/main.twig:1095
-#: resources/templates/database/designer/main.twig:1110
-#: resources/templates/database/designer/main.twig:1127
+#: resources/templates/database/designer/main.twig:1094
+#: resources/templates/database/designer/main.twig:1109
+#: resources/templates/database/designer/main.twig:1126
 #: resources/templates/export_modal.twig:5 resources/templates/export.twig:81
 #: resources/templates/modals/index_dialog_modal.twig:5
 #: resources/templates/modals/preview_sql_confirmation.twig:5
@@ -407,8 +407,8 @@ msgstr "Lokalno"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:174
 #: resources/templates/columns_definitions/column_definitions_form.twig:179
-#: resources/templates/database/designer/main.twig:1128
-#: resources/templates/database/designer/main.twig:1138
+#: resources/templates/database/designer/main.twig:1127
+#: resources/templates/database/designer/main.twig:1137
 #: resources/templates/database/routines/index.twig:80
 #: resources/templates/database/routines/index.twig:88
 #: resources/templates/database/routines/index.twig:100
@@ -520,12 +520,12 @@ msgstr "Odaberite strani ključ"
 #: resources/templates/table/zoom_search/index.twig:36
 #: resources/templates/table/zoom_search/result_form.twig:33
 #: src/Navigation/Nodes/NodeColumn.php:33
-#: src/Plugins/Export/ExportHtmlword.php:223
-#: src/Plugins/Export/ExportHtmlword.php:294
-#: src/Plugins/Export/ExportLatex.php:462 src/Plugins/Export/ExportOdt.php:319
-#: src/Plugins/Export/ExportOdt.php:390
-#: src/Plugins/Export/ExportTexytext.php:240
-#: src/Plugins/Export/ExportTexytext.php:300
+#: src/Plugins/Export/ExportHtmlword.php:222
+#: src/Plugins/Export/ExportHtmlword.php:293
+#: src/Plugins/Export/ExportLatex.php:461 src/Plugins/Export/ExportOdt.php:318
+#: src/Plugins/Export/ExportOdt.php:389
+#: src/Plugins/Export/ExportTexytext.php:239
+#: src/Plugins/Export/ExportTexytext.php:299
 #: src/Plugins/Export/Helpers/Pdf.php:463
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:576
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:598
@@ -656,11 +656,11 @@ msgstr "Korisnik"
 #: src/Config/Forms/User/ExportForm.php:98
 #: src/Config/Forms/User/ExportForm.php:126
 #: src/Controllers/JavaScriptMessagesController.php:699
-#: src/Import/Import.php:1159 src/Menu.php:214 src/Menu.php:322
+#: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
 #: src/Navigation/Nodes/NodeDatabase.php:59
-#: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1063 src/Util.php:1385
-#: src/Util.php:1402
+#: src/Navigation/Nodes/NodeTable.php:239 src/Util.php:1058 src/Util.php:1380
+#: src/Util.php:1397
 msgid "Structure"
 msgstr "Struktura"
 
@@ -675,9 +675,9 @@ msgstr "Struktura"
 #: resources/templates/setup/home/index.twig:50
 #: resources/templates/table/structure/display_structure.twig:21
 #: resources/templates/triggers/list.twig:48
-#: src/Plugins/Export/ExportHtmlword.php:394
-#: src/Plugins/Export/ExportOdt.php:498
-#: src/Plugins/Export/ExportTexytext.php:369
+#: src/Plugins/Export/ExportHtmlword.php:393
+#: src/Plugins/Export/ExportOdt.php:497
+#: src/Plugins/Export/ExportTexytext.php:368
 #: src/Plugins/Export/Helpers/Pdf.php:308
 msgid "Name"
 msgstr "Naziv"
@@ -701,13 +701,13 @@ msgstr "Naziv"
 #: resources/templates/table/structure/display_structure.twig:473
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:9
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:11
-#: resources/templates/table/zoom_search/index.twig:37 src/InsertEdit.php:236
-#: src/Plugins/Export/ExportHtmlword.php:226
-#: src/Plugins/Export/ExportHtmlword.php:297
-#: src/Plugins/Export/ExportLatex.php:463 src/Plugins/Export/ExportOdt.php:322
-#: src/Plugins/Export/ExportOdt.php:393
-#: src/Plugins/Export/ExportTexytext.php:241
-#: src/Plugins/Export/ExportTexytext.php:301
+#: resources/templates/table/zoom_search/index.twig:37 src/InsertEdit.php:238
+#: src/Plugins/Export/ExportHtmlword.php:225
+#: src/Plugins/Export/ExportHtmlword.php:296
+#: src/Plugins/Export/ExportLatex.php:462 src/Plugins/Export/ExportOdt.php:321
+#: src/Plugins/Export/ExportOdt.php:392
+#: src/Plugins/Export/ExportTexytext.php:240
+#: src/Plugins/Export/ExportTexytext.php:300
 #: src/Plugins/Export/Helpers/Pdf.php:465
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:577
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:599
@@ -747,12 +747,12 @@ msgstr ""
 #: resources/templates/server/replication/replica_configuration.twig:9
 #: resources/templates/table/structure/display_structure.twig:26
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:12
-#: src/Plugins/Export/ExportHtmlword.php:232
-#: src/Plugins/Export/ExportHtmlword.php:303
-#: src/Plugins/Export/ExportLatex.php:465 src/Plugins/Export/ExportOdt.php:328
-#: src/Plugins/Export/ExportOdt.php:399
-#: src/Plugins/Export/ExportTexytext.php:243
-#: src/Plugins/Export/ExportTexytext.php:303
+#: src/Plugins/Export/ExportHtmlword.php:231
+#: src/Plugins/Export/ExportHtmlword.php:302
+#: src/Plugins/Export/ExportLatex.php:464 src/Plugins/Export/ExportOdt.php:327
+#: src/Plugins/Export/ExportOdt.php:398
+#: src/Plugins/Export/ExportTexytext.php:242
+#: src/Plugins/Export/ExportTexytext.php:302
 #: src/Plugins/Export/Helpers/Pdf.php:469
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:580
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:602
@@ -812,12 +812,12 @@ msgstr "Atributi"
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:11
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:17
 #: resources/templates/table/zoom_search/result_form.twig:34
-#: src/Plugins/Export/ExportHtmlword.php:229
-#: src/Plugins/Export/ExportHtmlword.php:300
-#: src/Plugins/Export/ExportLatex.php:464 src/Plugins/Export/ExportOdt.php:325
-#: src/Plugins/Export/ExportOdt.php:396
-#: src/Plugins/Export/ExportTexytext.php:242
-#: src/Plugins/Export/ExportTexytext.php:302
+#: src/Plugins/Export/ExportHtmlword.php:228
+#: src/Plugins/Export/ExportHtmlword.php:299
+#: src/Plugins/Export/ExportLatex.php:463 src/Plugins/Export/ExportOdt.php:324
+#: src/Plugins/Export/ExportOdt.php:395
+#: src/Plugins/Export/ExportTexytext.php:241
+#: src/Plugins/Export/ExportTexytext.php:301
 #: src/Plugins/Export/Helpers/Pdf.php:467
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:579
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:601
@@ -841,9 +841,9 @@ msgstr "Uredi privilegije"
 #: resources/templates/database/data_dictionary/index.twig:30
 #: resources/templates/table/structure/display_structure.twig:28
 #: src/Config/Descriptions.php:658 src/Config/Descriptions.php:673
-#: src/Config/Descriptions.php:709 src/Plugins/Export/ExportHtmlword.php:313
-#: src/Plugins/Export/ExportLatex.php:471 src/Plugins/Export/ExportOdt.php:409
-#: src/Plugins/Export/ExportTexytext.php:309
+#: src/Config/Descriptions.php:709 src/Plugins/Export/ExportHtmlword.php:312
+#: src/Plugins/Export/ExportLatex.php:470 src/Plugins/Export/ExportOdt.php:408
+#: src/Plugins/Export/ExportTexytext.php:308
 #: src/Plugins/Export/Helpers/Pdf.php:485
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:592
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:605
@@ -863,9 +863,9 @@ msgstr "Ukloni stupac / stupce"
 #: resources/templates/columns_definitions/table_fields_definitions.twig:83
 #: resources/templates/database/data_dictionary/index.twig:32
 #: src/Config/Descriptions.php:662 src/Config/Descriptions.php:674
-#: src/Config/Descriptions.php:712 src/Plugins/Export/ExportHtmlword.php:320
-#: src/Plugins/Export/ExportOdt.php:416
-#: src/Plugins/Export/ExportTexytext.php:314
+#: src/Config/Descriptions.php:712 src/Plugins/Export/ExportHtmlword.php:319
+#: src/Plugins/Export/ExportOdt.php:415
+#: src/Plugins/Export/ExportTexytext.php:313
 #: src/Plugins/Export/Helpers/Pdf.php:492
 #, fuzzy
 #| msgid "MIME type"
@@ -988,7 +988,7 @@ msgstr "Onemogućeno"
 #: resources/templates/database/central_columns/main.twig:362
 #: resources/templates/database/data_dictionary/index.twig:48
 #: resources/templates/database/data_dictionary/index.twig:92
-#: resources/templates/database/designer/main.twig:1115
+#: resources/templates/database/designer/main.twig:1114
 #: resources/templates/database/privileges/index.twig:69
 #: resources/templates/database/structure/drop_form.twig:20
 #: resources/templates/database/structure/empty_form.twig:20
@@ -1017,10 +1017,10 @@ msgstr "Onemogućeno"
 #: src/Controllers/Table/DeleteRowsController.php:35
 #: src/Controllers/Table/DropColumnController.php:46
 #: src/Controllers/Table/Structure/PrimaryController.php:84
-#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:474
-#: src/Plugins/Export/ExportHtmlword.php:515
-#: src/Plugins/Export/ExportLatex.php:532 src/Plugins/Export/ExportOdt.php:623
-#: src/Plugins/Export/ExportTexytext.php:465
+#: src/Indexes/IndexColumn.php:148 src/Indexes/Index.php:473
+#: src/Plugins/Export/ExportHtmlword.php:514
+#: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
+#: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
 msgid "Yes"
 msgstr "Da"
@@ -1029,7 +1029,7 @@ msgstr "Da"
 #: resources/templates/database/central_columns/main.twig:362
 #: resources/templates/database/data_dictionary/index.twig:48
 #: resources/templates/database/data_dictionary/index.twig:92
-#: resources/templates/database/designer/main.twig:1116
+#: resources/templates/database/designer/main.twig:1115
 #: resources/templates/database/privileges/index.twig:69
 #: resources/templates/database/structure/drop_form.twig:21
 #: resources/templates/database/structure/empty_form.twig:21
@@ -1053,10 +1053,10 @@ msgstr "Da"
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:28
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:29
 #: src/Controllers/JavaScriptMessagesController.php:348
-#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:448
-#: src/Indexes/Index.php:474 src/Plugins/Export/ExportHtmlword.php:515
-#: src/Plugins/Export/ExportLatex.php:532 src/Plugins/Export/ExportOdt.php:623
-#: src/Plugins/Export/ExportTexytext.php:465
+#: src/Indexes/IndexColumn.php:145 src/Indexes/Index.php:447
+#: src/Indexes/Index.php:473 src/Plugins/Export/ExportHtmlword.php:514
+#: src/Plugins/Export/ExportLatex.php:531 src/Plugins/Export/ExportOdt.php:622
+#: src/Plugins/Export/ExportTexytext.php:464
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:644
 msgid "No"
 msgstr "Ne"
@@ -1120,7 +1120,7 @@ msgstr "unutar upita"
 #: resources/templates/triggers/row.twig:31 src/Config/Descriptions.php:925
 #: src/ConfigStorage/UserGroups.php:113
 #: src/Controllers/JavaScriptMessagesController.php:384
-#: src/Display/Results.php:1832 src/Html/Generator.php:520
+#: src/Display/Results.php:1826 src/Html/Generator.php:520
 #: src/Html/Generator.php:777
 msgid "Edit"
 msgstr "Uređivanje"
@@ -1139,7 +1139,7 @@ msgstr "Uređivanje"
 #: resources/templates/setup/home/index.twig:69
 #: resources/templates/sql/query.twig:189
 #: src/Controllers/JavaScriptMessagesController.php:386
-#: src/Display/Results.php:2360 src/Tracking/Tracking.php:225
+#: src/Display/Results.php:2354 src/Tracking/Tracking.php:225
 msgid "Delete"
 msgstr "Izbriši"
 
@@ -1158,9 +1158,9 @@ msgstr "Izbriši"
 #: resources/templates/table/relation/common_form.twig:38
 #: resources/templates/table/relation/common_form.twig:95
 #: resources/templates/table/relation/foreign_key_row.twig:91
-#: src/Config/Descriptions.php:932 src/Plugins/Export/ExportHtmlword.php:145
-#: src/Plugins/Export/ExportOdt.php:182
-#: src/Plugins/Export/ExportTexytext.php:115 src/Server/Privileges.php:1557
+#: src/Config/Descriptions.php:932 src/Plugins/Export/ExportHtmlword.php:144
+#: src/Plugins/Export/ExportOdt.php:181
+#: src/Plugins/Export/ExportTexytext.php:114 src/Server/Privileges.php:1557
 #: src/Server/Privileges.php:1559 src/Server/Status/Processes.php:107
 msgid "Database"
 msgstr "Baza podataka"
@@ -1192,7 +1192,7 @@ msgstr "SQL povijest"
 #: resources/templates/database/designer/database_tables.twig:116
 #: resources/templates/database/routines/editor_form.twig:58
 #: resources/templates/table/structure/display_table_stats.twig:94
-#: src/Import/Import.php:1160 src/Import/Import.php:1218
+#: src/Import/Import.php:1171 src/Import/Import.php:1229
 msgid "Options"
 msgstr "Opcije"
 
@@ -1336,7 +1336,7 @@ msgstr ""
 #: resources/templates/console/display.twig:133
 #: resources/templates/server/status/processes/index.twig:19
 #: resources/templates/server/status/variables/index.twig:42
-#: src/Config/Descriptions.php:927 src/Export/Export.php:698
+#: src/Config/Descriptions.php:927 src/Export/Export.php:699
 #: src/Html/Generator.php:576
 msgid "Refresh"
 msgstr "Osvježi"
@@ -1532,10 +1532,10 @@ msgstr "Aktivnost"
 #: resources/templates/database/designer/main.twig:871
 #: resources/templates/database/designer/main.twig:956
 #: resources/templates/database/designer/main.twig:1061
-#: resources/templates/database/designer/main.twig:1096
-#: resources/templates/database/designer/main.twig:1101
-#: resources/templates/database/designer/main.twig:1111
-#: resources/templates/database/designer/main.twig:1117
+#: resources/templates/database/designer/main.twig:1095
+#: resources/templates/database/designer/main.twig:1100
+#: resources/templates/database/designer/main.twig:1110
+#: resources/templates/database/designer/main.twig:1116
 #: resources/templates/database/structure/bulk_action_modal.twig:7
 #: resources/templates/database/structure/bulk_action_modal.twig:11
 #: resources/templates/database/structure/check_all_tables.twig:51
@@ -1588,9 +1588,9 @@ msgid "Print"
 msgstr "Ispiši"
 
 #: resources/templates/database/data_dictionary/index.twig:28
-#: src/Plugins/Export/ExportHtmlword.php:307
-#: src/Plugins/Export/ExportLatex.php:467 src/Plugins/Export/ExportOdt.php:403
-#: src/Plugins/Export/ExportTexytext.php:305
+#: src/Plugins/Export/ExportHtmlword.php:306
+#: src/Plugins/Export/ExportLatex.php:466 src/Plugins/Export/ExportOdt.php:402
+#: src/Plugins/Export/ExportTexytext.php:304
 #: src/Plugins/Export/Helpers/Pdf.php:478
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:582
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:604
@@ -1941,7 +1941,7 @@ msgstr "Operator"
 msgid "Active options"
 msgstr "Opcije tablice"
 
-#: resources/templates/database/designer/main.twig:1139
+#: resources/templates/database/designer/main.twig:1138
 #: resources/templates/sql/query.twig:181
 #: src/Controllers/JavaScriptMessagesController.php:541
 msgid "Submit"
@@ -2090,7 +2090,7 @@ msgid "criteria"
 msgstr "Kriterij"
 
 #: resources/templates/database/multi_table_query/form.twig:56
-#: src/Util.php:1634
+#: src/Util.php:1629
 msgid "Sort"
 msgstr "Presloži"
 
@@ -2101,8 +2101,8 @@ msgstr "Presloži"
 #: resources/templates/server/status/processes/list.twig:14
 #: resources/templates/table/operations/index.twig:28
 #: resources/templates/table/search/index.twig:156
-#: src/Config/ConfigFile.php:554 src/Display/Results.php:1369
-#: src/Display/Results.php:1375 src/Util.php:1642 src/Util.php:1659
+#: src/Config/ConfigFile.php:554 src/Display/Results.php:1363
+#: src/Display/Results.php:1369 src/Util.php:1637 src/Util.php:1654
 msgid "Ascending"
 msgstr "Uzlazno"
 
@@ -2113,8 +2113,8 @@ msgstr "Uzlazno"
 #: resources/templates/server/status/processes/list.twig:12
 #: resources/templates/table/operations/index.twig:32
 #: resources/templates/table/search/index.twig:160
-#: src/Config/ConfigFile.php:554 src/Display/Results.php:1364
-#: src/Display/Results.php:1380 src/Util.php:1647 src/Util.php:1664
+#: src/Config/ConfigFile.php:554 src/Display/Results.php:1358
+#: src/Display/Results.php:1374 src/Util.php:1642 src/Util.php:1659
 msgid "Descending"
 msgstr "Silazno"
 
@@ -2341,7 +2341,7 @@ msgstr "Naziv zapisnika"
 #: resources/templates/table/privileges/index.twig:22
 #: src/Config/ConfigFile.php:582
 #: src/Controllers/Server/PrivilegesController.php:446 src/Menu.php:257
-#: src/Menu.php:369 src/Util.php:1392 src/Util.php:1408
+#: src/Menu.php:369 src/Util.php:1387 src/Util.php:1403
 msgid "Privileges"
 msgstr "Privilegije"
 
@@ -2423,7 +2423,7 @@ msgstr "Uredi privilegije"
 #: src/Config/Forms/User/ExportForm.php:148
 #: src/Controllers/JavaScriptMessagesController.php:366 src/Menu.php:241
 #: src/Menu.php:347 src/Menu.php:469 src/Server/Privileges.php:1272
-#: src/Util.php:1374 src/Util.php:1389 src/Util.php:1406
+#: src/Util.php:1369 src/Util.php:1384 src/Util.php:1401
 msgid "Export"
 msgstr "Izvoz"
 
@@ -2559,9 +2559,9 @@ msgstr "Tablica znakova"
 #: resources/templates/database/routines/editor_form.twig:118
 #: resources/templates/events/editor-form.twig:79
 #: resources/templates/triggers/editor_form.twig:61
-#: src/Plugins/Export/ExportHtmlword.php:397
-#: src/Plugins/Export/ExportOdt.php:507
-#: src/Plugins/Export/ExportTexytext.php:372
+#: src/Plugins/Export/ExportHtmlword.php:396
+#: src/Plugins/Export/ExportOdt.php:506
+#: src/Plugins/Export/ExportTexytext.php:371
 #: src/Plugins/Export/Helpers/Pdf.php:314
 #, fuzzy
 #| msgid "Description"
@@ -2616,7 +2616,7 @@ msgstr "Rutine"
 
 #: resources/templates/database/routines/execute_form.twig:19
 #: resources/templates/table/search/index.twig:36
-#: resources/templates/table/zoom_search/index.twig:34 src/InsertEdit.php:235
+#: resources/templates/table/zoom_search/index.twig:34 src/InsertEdit.php:237
 #: src/Navigation/Nodes/NodeFunction.php:27
 msgid "Function"
 msgstr "Funkcija"
@@ -2626,7 +2626,7 @@ msgid "This routine does not require any parameters."
 msgstr ""
 
 #: resources/templates/database/routines/index.twig:4 src/Menu.php:375
-#: src/Util.php:1393
+#: src/Util.php:1388
 msgid "Routines"
 msgstr "Rutine"
 
@@ -2663,8 +2663,8 @@ msgstr "Ispusti"
 #: resources/templates/server/databases/index.twig:78
 #: src/Config/ConfigFile.php:522 src/Config/ConfigFile.php:536
 #: src/Config/ConfigFile.php:590 src/Config/ConfigFile.php:600 src/Menu.php:223
-#: src/Menu.php:331 src/Navigation/Nodes/NodeTable.php:240 src/Util.php:1065
-#: src/Util.php:1387 src/Util.php:1404
+#: src/Menu.php:331 src/Navigation/Nodes/NodeTable.php:240 src/Util.php:1060
+#: src/Util.php:1382 src/Util.php:1399
 msgid "Search"
 msgstr "Traži"
 
@@ -2720,8 +2720,8 @@ msgid "Export routine"
 msgstr "Uvezi datoteke"
 
 #: resources/templates/database/routines/index.twig:114
-#: src/Controllers/Database/RoutinesController.php:331
-#: src/Controllers/Database/RoutinesController.php:339
+#: src/Controllers/Database/RoutinesController.php:330
+#: src/Controllers/Database/RoutinesController.php:338
 msgid "Execute routine"
 msgstr ""
 
@@ -2820,7 +2820,7 @@ msgstr[2] "%1$s poklapanja u <strong>%2$s</strong>"
 #: resources/templates/table/structure/display_structure.twig:271
 #: src/Config/ConfigFile.php:526 src/Config/ConfigFile.php:540
 #: src/Config/ConfigFile.php:604 src/Menu.php:207
-#: src/Navigation/Nodes/NodeTable.php:243 src/Util.php:1067 src/Util.php:1401
+#: src/Navigation/Nodes/NodeTable.php:243 src/Util.php:1062 src/Util.php:1396
 msgid "Browse"
 msgstr "Pretraživanje"
 
@@ -2847,7 +2847,7 @@ msgstr[2] "%s tablice"
 #: resources/templates/database/structure/body_for_table_summary.twig:8
 #: resources/templates/database/structure/table_header.twig:10
 #: resources/templates/server/replication/index.twig:5 src/Menu.php:501
-#: src/Server/Status/Data.php:124 src/Util.php:1378
+#: src/Server/Status/Data.php:124 src/Util.php:1373
 msgid "Replication"
 msgstr "Replikacija"
 
@@ -2966,7 +2966,7 @@ msgid "Copy table with prefix"
 msgstr "Kopiraj tablicu sa prefiksom"
 
 #: resources/templates/database/structure/check_all_tables.twig:32
-#: src/Menu.php:409 src/Util.php:1398
+#: src/Menu.php:409 src/Util.php:1393
 #, fuzzy
 #| msgid "Add/Delete Field Columns"
 msgid "Central columns"
@@ -2999,7 +2999,7 @@ msgid ""
 msgstr ""
 
 #: resources/templates/database/structure/copy_form.twig:5
-#: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:250
+#: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:249
 #: src/Plugins/Export/ExportSql.php:907 src/Plugins/Export/ExportXml.php:356
 #: src/Plugins/Export/Helpers/Pdf.php:146
 #, fuzzy
@@ -3134,7 +3134,7 @@ msgstr "Replikacija"
 #: resources/templates/database/structure/structure_table_row.twig:58
 #: resources/templates/sql/query.twig:76 src/Config/ConfigFile.php:524
 #: src/Config/ConfigFile.php:538 src/Config/ConfigFile.php:602 src/Menu.php:234
-#: src/Navigation/Nodes/NodeTable.php:241 src/Util.php:1066 src/Util.php:1405
+#: src/Navigation/Nodes/NodeTable.php:241 src/Util.php:1061 src/Util.php:1400
 msgid "Insert"
 msgstr "Umetni"
 
@@ -3153,7 +3153,7 @@ msgstr "u upotrebi"
 #: resources/templates/table/structure/display_partitions.twig:29
 #: resources/templates/table/structure/display_structure.twig:220
 #: resources/templates/table/structure/display_table_stats.twig:116
-#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:132
+#: src/Controllers/Server/DatabasesController.php:267 src/Import/Import.php:133
 msgid "Rows"
 msgstr "Redaka"
 
@@ -3223,7 +3223,7 @@ msgstr "Ažurirano"
 #: resources/templates/table/tracking/main.twig:31
 #: src/Config/ConfigFile.php:578
 #: src/Controllers/JavaScriptMessagesController.php:280 src/Menu.php:450
-#: src/Server/Status/Processes.php:110 src/Util.php:1372
+#: src/Server/Status/Processes.php:110 src/Util.php:1367
 msgid "Status"
 msgstr "Stanje"
 
@@ -3378,14 +3378,14 @@ msgid "Extra options"
 msgstr "Opcije tablice"
 
 #: resources/templates/display/results/table.twig:212
-#: src/Display/Results.php:1100
+#: src/Display/Results.php:1098
 #, fuzzy
 #| msgid "Partial Texts"
 msgid "Partial texts"
 msgstr "Djelomični tekstovi"
 
 #: resources/templates/display/results/table.twig:216
-#: src/Display/Results.php:1104
+#: src/Display/Results.php:1102
 #, fuzzy
 #| msgid "Full Texts"
 msgid "Full texts"
@@ -3432,7 +3432,7 @@ msgstr ""
 #: resources/templates/display/results/table.twig:324
 #: resources/templates/gis_data_editor_form.twig:75
 #: src/Controllers/JavaScriptMessagesController.php:472
-#: src/Display/Results.php:1833 src/Html/Generator.php:82
+#: src/Display/Results.php:1827 src/Html/Generator.php:82
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -3443,7 +3443,7 @@ msgstr "Operacije rezultata upita"
 
 #: resources/templates/display/results/table.twig:353
 #: src/Controllers/JavaScriptMessagesController.php:471
-#: src/Export/Export.php:717
+#: src/Export/Export.php:718
 msgid "Copy to clipboard"
 msgstr ""
 
@@ -3474,7 +3474,7 @@ msgstr ""
 #: resources/templates/error/generic.twig:39
 #: resources/templates/table/structure/display_structure.twig:361
 #: src/Controllers/Operations/ViewController.php:95 src/Html/Generator.php:728
-#: src/Import/Import.php:121 src/InsertEdit.php:412 src/Message.php:104
+#: src/Import/Import.php:122 src/InsertEdit.php:414 src/Message.php:104
 msgid "Error"
 msgstr "Pogreška"
 
@@ -3571,7 +3571,7 @@ msgstr "Dovrši umetanja"
 #: src/Navigation/Nodes/NodeEventContainer.php:23
 #: src/Navigation/Nodes/NodeEventContainer.php:25
 #: src/Plugins/Export/ExportSql.php:977 src/Plugins/Export/ExportXml.php:92
-#: src/Util.php:1394
+#: src/Util.php:1389
 msgid "Events"
 msgstr "Događaji"
 
@@ -4037,7 +4037,7 @@ msgid "Server connection:"
 msgstr "Povezivanje poslužitelja:"
 
 #: resources/templates/home/index.twig:197
-#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:750
+#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:750
 #: src/Plugins/Export/ExportXml.php:203
 msgid "Server version:"
 msgstr "Verzija poslužitelja:"
@@ -4129,7 +4129,7 @@ msgstr "Dodijeli"
 #: resources/templates/import_status.twig:2
 #: resources/templates/user_password.twig:2
 #: src/Controllers/JavaScriptMessagesController.php:416
-#: src/Export/Export.php:740 src/Html/Generator.php:836
+#: src/Export/Export.php:741 src/Html/Generator.php:836
 #: src/Plugins/Schema/ExportRelationSchema.php:258
 msgid "Back"
 msgstr "Natrag"
@@ -4140,7 +4140,7 @@ msgstr "Natrag"
 #: resources/templates/server/status/monitor/index.twig:53
 #: resources/templates/server/status/monitor/index.twig:69
 #: src/Config/Forms/User/ImportForm.php:59 src/Menu.php:250 src/Menu.php:357
-#: src/Menu.php:474 src/Util.php:1375 src/Util.php:1390 src/Util.php:1407
+#: src/Menu.php:474 src/Util.php:1370 src/Util.php:1385 src/Util.php:1402
 msgid "Import"
 msgstr "Uvoz"
 
@@ -4183,7 +4183,7 @@ msgid "You may also drag and drop a file on any page."
 msgstr ""
 
 #: resources/templates/import.twig:56 resources/templates/import.twig:80
-#: src/InsertEdit.php:413
+#: src/InsertEdit.php:415
 msgid "The directory you set for upload work cannot be reached."
 msgstr "Mapu koju ste odabrali za potrebe učitavanja nije moguće dohvatiti."
 
@@ -4511,7 +4511,7 @@ msgstr "SQL rezultat"
 #: resources/templates/server/export/index.twig:14
 #: resources/templates/server/privileges/user_properties.twig:20
 #: src/Config/ConfigFile.php:576 src/Config/Descriptions.php:726
-#: src/Config/Descriptions.php:737 src/Menu.php:440 src/Util.php:1370
+#: src/Config/Descriptions.php:737 src/Menu.php:440 src/Util.php:1365
 msgid "Databases"
 msgstr "Baze podataka"
 
@@ -5003,7 +5003,7 @@ msgid "Re-login to phpMyAdmin to load the updated configuration file."
 msgstr ""
 
 #: resources/templates/server/binlog/index.twig:3 src/Menu.php:494
-#: src/Server/Status/Data.php:119 src/Util.php:1377
+#: src/Server/Status/Data.php:119 src/Util.php:1372
 msgid "Binary log"
 msgstr "Binarni zapisnik"
 
@@ -5124,8 +5124,8 @@ msgstr "Pokreni SQL upit na bazi podataka %s"
 #: src/Config/ConfigFile.php:520 src/Config/ConfigFile.php:534
 #: src/Config/ConfigFile.php:588 src/Config/ConfigFile.php:598
 #: src/Config/Descriptions.php:753 src/Menu.php:219 src/Menu.php:327
-#: src/Menu.php:445 src/Navigation/Nodes/NodeTable.php:242 src/Util.php:1064
-#: src/Util.php:1371 src/Util.php:1386 src/Util.php:1403
+#: src/Menu.php:445 src/Navigation/Nodes/NodeTable.php:242 src/Util.php:1059
+#: src/Util.php:1366 src/Util.php:1381 src/Util.php:1398
 msgid "SQL"
 msgstr "SQL"
 
@@ -5248,7 +5248,7 @@ msgstr "Zapisivanje čeka pri %"
 #: resources/templates/server/engines/show.twig:18
 #: resources/templates/server/engines/show.twig:21
 #: resources/templates/sql/query.twig:194 src/Config/ConfigFile.php:580
-#: src/Menu.php:507 src/Server/Status/Data.php:186 src/Util.php:1379
+#: src/Menu.php:507 src/Server/Status/Data.php:186 src/Util.php:1374
 msgid "Variables"
 msgstr "Varijable"
 
@@ -5275,7 +5275,7 @@ msgid "Importing into the current server"
 msgstr "Prijavljivanje na MySQL poslužitelj nije moguće"
 
 #: resources/templates/server/plugins/index.twig:4 src/Menu.php:522
-#: src/Util.php:1381
+#: src/Util.php:1376
 msgid "Plugins"
 msgstr "Dodatci"
 
@@ -5628,7 +5628,7 @@ msgstr "Dopušta čitanje podataka."
 #: resources/templates/server/privileges/privileges_table.twig:60
 #: resources/templates/server/privileges/privileges_table.twig:87
 #: resources/templates/server/privileges/privileges_table.twig:114
-#: resources/templates/table/search/index.twig:126 src/InsertEdit.php:421
+#: resources/templates/table/search/index.twig:126 src/InsertEdit.php:423
 msgid "Or"
 msgstr "Ili"
 
@@ -6100,7 +6100,7 @@ msgstr ""
 
 #: resources/templates/server/replication/change_primary.twig:25
 #: resources/templates/server/replication/primary_add_replica_user.twig:29
-#: src/Plugins/Export/ExportLatex.php:223 src/Plugins/Export/ExportSql.php:739
+#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:739
 #: src/Plugins/Export/ExportXml.php:195
 #, fuzzy
 #| msgid "Host"
@@ -6611,13 +6611,13 @@ msgstr ""
 
 #. l10n: shortcuts for Kilobyte
 #: resources/templates/server/status/monitor/index.twig:181
-#: src/Controllers/JavaScriptMessagesController.php:209 src/Util.php:310
+#: src/Controllers/JavaScriptMessagesController.php:209 src/Util.php:305
 msgid "KiB"
 msgstr "kB"
 
 #. l10n: shortcuts for Megabyte
 #: resources/templates/server/status/monitor/index.twig:182
-#: src/Controllers/JavaScriptMessagesController.php:210 src/Util.php:312
+#: src/Controllers/JavaScriptMessagesController.php:210 src/Util.php:307
 msgid "MiB"
 msgstr "MB"
 
@@ -6688,7 +6688,7 @@ msgid "Query analyzer"
 msgstr "Vrsta upita"
 
 #: resources/templates/server/status/monitor/index.twig:273 src/Menu.php:339
-#: src/Util.php:1388
+#: src/Util.php:1383
 msgid "Query"
 msgstr "Upit"
 
@@ -6800,7 +6800,7 @@ msgid "Start auto refresh"
 msgstr ""
 
 #: resources/templates/server/status/processes/list.twig:44
-#: src/Display/Results.php:2378
+#: src/Display/Results.php:2372
 msgid "Kill"
 msgstr "Eliminiraj"
 
@@ -7173,9 +7173,9 @@ msgstr "Stanje"
 #: resources/templates/sql/profiling_chart.twig:13
 #: resources/templates/triggers/list.twig:52
 #: src/Controllers/JavaScriptMessagesController.php:281
-#: src/Plugins/Export/ExportHtmlword.php:395
-#: src/Plugins/Export/ExportOdt.php:501
-#: src/Plugins/Export/ExportTexytext.php:370
+#: src/Plugins/Export/ExportHtmlword.php:394
+#: src/Plugins/Export/ExportOdt.php:500
+#: src/Plugins/Export/ExportTexytext.php:369
 #: src/Plugins/Export/Helpers/Pdf.php:310 src/Server/Status/Processes.php:109
 msgid "Time"
 msgstr "Vrijeme"
@@ -7591,7 +7591,7 @@ msgstr ""
 #: resources/templates/table/index_form.twig:213
 #: src/Controllers/JavaScriptMessagesController.php:470
 #: src/Controllers/JavaScriptMessagesController.php:622
-#: src/Error/ErrorHandler.php:424 src/InsertEdit.php:1390
+#: src/Error/ErrorHandler.php:424 src/InsertEdit.php:1392
 msgid "Ignore"
 msgstr "Ignoriraj"
 
@@ -7820,7 +7820,7 @@ msgstr "Provjeri referencijalan integritet:"
 
 #: resources/templates/table/operations/view.twig:8
 #: src/Config/ConfigFile.php:592 src/Menu.php:268 src/Menu.php:278
-#: src/Menu.php:362 src/Util.php:1068 src/Util.php:1391 src/Util.php:1409
+#: src/Menu.php:362 src/Util.php:1063 src/Util.php:1386 src/Util.php:1404
 msgid "Operations"
 msgstr "Operacije"
 
@@ -8376,15 +8376,15 @@ msgstr "Vrijeme"
 #: resources/templates/triggers/list.twig:53
 #: src/Controllers/JavaScriptMessagesController.php:370
 #: src/Navigation/Nodes/NodeEvent.php:27
-#: src/Plugins/Export/ExportHtmlword.php:396
-#: src/Plugins/Export/ExportOdt.php:504
-#: src/Plugins/Export/ExportTexytext.php:371
+#: src/Plugins/Export/ExportHtmlword.php:395
+#: src/Plugins/Export/ExportOdt.php:503
+#: src/Plugins/Export/ExportTexytext.php:370
 #: src/Plugins/Export/Helpers/Pdf.php:312
 msgid "Event"
 msgstr "Događaj"
 
 #: resources/templates/triggers/export.twig:2
-#: src/Controllers/Triggers/IndexController.php:225
+#: src/Controllers/Triggers/IndexController.php:216
 #, fuzzy, php-format
 #| msgid "Export triggers"
 msgid "Export of trigger %s"
@@ -8393,11 +8393,11 @@ msgstr "Vrsta izvoza"
 #: resources/templates/triggers/list.twig:4 src/Menu.php:295 src/Menu.php:388
 #: src/Navigation/Nodes/NodeTriggerContainer.php:24
 #: src/Navigation/Nodes/NodeTriggerContainer.php:26
-#: src/Plugins/Export/ExportHtmlword.php:448
-#: src/Plugins/Export/ExportOdt.php:566 src/Plugins/Export/ExportPdf.php:173
+#: src/Plugins/Export/ExportHtmlword.php:447
+#: src/Plugins/Export/ExportOdt.php:565 src/Plugins/Export/ExportPdf.php:173
 #: src/Plugins/Export/ExportSql.php:1833
-#: src/Plugins/Export/ExportTexytext.php:408
-#: src/Plugins/Export/ExportXml.php:112 src/Util.php:1395 src/Util.php:1411
+#: src/Plugins/Export/ExportTexytext.php:407
+#: src/Plugins/Export/ExportXml.php:112 src/Util.php:1390 src/Util.php:1406
 msgid "Triggers"
 msgstr "Okidači"
 
@@ -8729,9 +8729,9 @@ msgstr "Pohrana upita"
 #: src/Advisory/Rules.php:217
 msgid ""
 "You are using the MySQL Query cache with a fairly high traffic database. It "
-"might be worth considering to use <a href=\"https://dev.mysql.com/doc/"
-"refman/5.6/en/ha-memcached.html\">memcached</a> instead of the MySQL Query "
-"cache, especially if you have multiple replicas."
+"might be worth considering to use <a href=\"https://dev.mysql.com/doc/refman/"
+"5.6/en/ha-memcached.html\">memcached</a> instead of the MySQL Query cache, "
+"especially if you have multiple replicas."
 msgstr ""
 
 #: src/Advisory/Rules.php:223
@@ -9382,8 +9382,8 @@ msgid ""
 "note however that you cannot simply change the value of this variable. You "
 "need to shutdown the server, remove the InnoDB log files, set the new value "
 "in my.cnf, start the server, then check the error logs if everything went "
-"fine. See also <a href=\"https://mysqldatabaseadministration.blogspot."
-"com/2007/01/increase-innodblogfilesize-proper-way.html\">this blog entry</a>"
+"fine. See also <a href=\"https://mysqldatabaseadministration.blogspot.com/"
+"2007/01/increase-innodblogfilesize-proper-way.html\">this blog entry</a>"
 msgstr ""
 
 #: src/Advisory/Rules.php:662 src/Advisory/Rules.php:692
@@ -9662,382 +9662,419 @@ msgstr ""
 msgid "Search:"
 msgstr "Pretraživanje:"
 
-#: src/Charsets/Collation.php:112 src/Charsets.php:184
-#, fuzzy
-#| msgid "unknown"
-msgid "Unknown"
-msgstr "nepoznato"
-
-#: src/Charsets/Collation.php:144 src/Charsets/Collation.php:408
-msgctxt "Collation"
-msgid "German (phone book order)"
-msgstr ""
-
-#: src/Charsets/Collation.php:148 src/Charsets/Collation.php:405
-#, fuzzy
-#| msgid "Data Dictionary"
-msgctxt "Collation"
-msgid "German (dictionary order)"
-msgstr "Rječnik podataka"
-
-#: src/Charsets/Collation.php:157 src/Charsets/Collation.php:483
-msgctxt "Collation"
-msgid "Spanish (traditional)"
-msgstr ""
-
-#: src/Charsets/Collation.php:161 src/Charsets/Collation.php:476
-#, fuzzy
-#| msgid "Spanish"
-msgctxt "Collation"
-msgid "Spanish (modern)"
-msgstr "Španjolski"
-
-#: src/Charsets/Collation.php:226
-#, fuzzy
-#| msgid "case-insensitive"
-msgctxt "Collation variant"
-msgid "case-insensitive"
-msgstr "nebitna veličina znakova"
-
-#: src/Charsets/Collation.php:227
-#, fuzzy
-#| msgid "case-sensitive"
-msgctxt "Collation variant"
-msgid "case-sensitive"
-msgstr "veličina znakova je važna"
-
-#: src/Charsets/Collation.php:228
-#, fuzzy
-#| msgid "case-insensitive"
-msgctxt "Collation variant"
-msgid "accent-insensitive"
-msgstr "nebitna veličina znakova"
-
-#: src/Charsets/Collation.php:229
-#, fuzzy
-#| msgid "case-sensitive"
-msgctxt "Collation variant"
-msgid "accent-sensitive"
-msgstr "veličina znakova je važna"
-
-#: src/Charsets/Collation.php:230
-#, fuzzy
-#| msgid "case-sensitive"
-msgctxt "Collation variant"
-msgid "kana-sensitive"
-msgstr "veličina znakova je važna"
-
-#: src/Charsets/Collation.php:231
-#, fuzzy
-#| msgid "multilingual"
-msgctxt "Collation variant"
-msgid "multi-level"
-msgstr "višejezično"
-
-#: src/Charsets/Collation.php:232
-#, fuzzy
-#| msgid "Binary"
-msgctxt "Collation variant"
-msgid "binary"
-msgstr "Binarno"
-
-#: src/Charsets/Collation.php:233
-msgctxt "Collation variant"
-msgid "no-pad"
-msgstr ""
-
-#: src/Charsets/Collation.php:247
-#, fuzzy
-#| msgid "Binary"
-msgctxt "Collation"
-msgid "Binary"
-msgstr "Binarno"
-
-#: src/Charsets/Collation.php:260 src/Charsets/Collation.php:507
-#, fuzzy
-#| msgid "Unicode"
-msgctxt "Collation"
-msgid "Unicode"
-msgstr "Unicode"
-
-#: src/Charsets/Collation.php:270 src/Charsets/Collation.php:454
-#, fuzzy
-#| msgid "West European"
-msgctxt "Collation"
-msgid "West European"
-msgstr "Zapadno europski"
-
-#: src/Charsets/Collation.php:277
-#, fuzzy
-#| msgid "Central European"
-msgctxt "Collation"
-msgid "Central European"
-msgstr "Srednjoeuropski"
-
-#: src/Charsets/Collation.php:282 src/Charsets/Collation.php:461
-#, fuzzy
-#| msgid "Russian"
-msgctxt "Collation"
-msgid "Russian"
-msgstr "Ruski"
-
-#: src/Charsets/Collation.php:287
-#, fuzzy
-#| msgid "Simplified Chinese"
-msgctxt "Collation"
-msgid "Simplified Chinese"
-msgstr "Kineski, pojednostavljen"
-
-#: src/Charsets/Collation.php:290
-#, fuzzy
-#| msgid "Traditional Chinese"
-msgctxt "Collation"
-msgid "Traditional Chinese"
-msgstr "Kineski, tradicionalan"
-
-#: src/Charsets/Collation.php:293 src/Charsets/Collation.php:376
-msgctxt "Collation"
-msgid "Chinese"
-msgstr ""
-
-#: src/Charsets/Collation.php:301 src/Charsets/Collation.php:425
-#, fuzzy
-#| msgid "Japanese"
-msgctxt "Collation"
-msgid "Japanese"
-msgstr "Japanski"
-
-#: src/Charsets/Collation.php:306
-#, fuzzy
-#| msgid "Baltic"
-msgctxt "Collation"
-msgid "Baltic"
-msgstr "Baltički"
-
-#: src/Charsets/Collation.php:311
-#, fuzzy
-#| msgid "Armenian"
-msgctxt "Collation"
-msgid "Armenian"
-msgstr "Armenski"
-
-#: src/Charsets/Collation.php:314
-#, fuzzy
-#| msgid "Cyrillic"
-msgctxt "Collation"
-msgid "Cyrillic"
-msgstr "Ćirilica"
-
-#: src/Charsets/Collation.php:317
-#, fuzzy
-#| msgid "Arabic"
-msgctxt "Collation"
-msgid "Arabic"
-msgstr "Arapski"
-
-#: src/Charsets/Collation.php:320 src/Charsets/Collation.php:440
-#, fuzzy
-#| msgid "Korean"
-msgctxt "Collation"
-msgid "Korean"
-msgstr "Korejski"
-
-#: src/Charsets/Collation.php:323
-#, fuzzy
-#| msgid "Hebrew"
-msgctxt "Collation"
-msgid "Hebrew"
-msgstr "Hebrejski"
-
-#: src/Charsets/Collation.php:326
-#, fuzzy
-#| msgid "Georgian"
-msgctxt "Collation"
-msgid "Georgian"
-msgstr "Gruzijski"
-
-#: src/Charsets/Collation.php:329
-#, fuzzy
-#| msgid "Greek"
-msgctxt "Collation"
-msgid "Greek"
-msgstr "Grčki"
-
-#: src/Charsets/Collation.php:332
-#, fuzzy
-#| msgid "Czech-Slovak"
-msgctxt "Collation"
-msgid "Czech-Slovak"
-msgstr "Češki ili Slovački"
-
-#: src/Charsets/Collation.php:335 src/Charsets/Collation.php:499
-#, fuzzy
-#| msgid "Ukrainian"
-msgctxt "Collation"
-msgid "Ukrainian"
-msgstr "Ukrajinski"
-
-#: src/Charsets/Collation.php:338 src/Charsets/Collation.php:495
-#, fuzzy
-#| msgid "Turkish"
-msgctxt "Collation"
-msgid "Turkish"
-msgstr "Turski"
-
-#: src/Charsets/Collation.php:341 src/Charsets/Collation.php:487
-#, fuzzy
-#| msgid "Swedish"
-msgctxt "Collation"
-msgid "Swedish"
-msgstr "Švedski"
-
-#: src/Charsets/Collation.php:344 src/Charsets/Collation.php:491
-#, fuzzy
-#| msgid "Thai"
-msgctxt "Collation"
-msgid "Thai"
-msgstr "Thai"
-
-#: src/Charsets/Collation.php:347
+#: src/Charsets/Collation.php:84
 #, fuzzy
 #| msgid "unknown"
 msgctxt "Collation"
 msgid "Unknown"
 msgstr "nepoznato"
 
-#: src/Charsets/Collation.php:370
-#, fuzzy
-#| msgid "Bulgarian"
-msgctxt "Collation"
-msgid "Bulgarian"
-msgstr "Bugarski"
-
-#: src/Charsets/Collation.php:382
-#, fuzzy
-#| msgid "Croatian"
-msgctxt "Collation"
-msgid "Croatian"
-msgstr "Hrvatski"
-
-#: src/Charsets/Collation.php:386
+#: src/Charsets/Collation.php:92 src/Charsets/Collation.php:244
 #, fuzzy
 #| msgid "Czech"
 msgctxt "Collation"
 msgid "Czech"
 msgstr "Češki"
 
-#: src/Charsets/Collation.php:390
+#: src/Charsets/Collation.php:124 src/Charsets/Collation.php:251
+msgctxt "Collation"
+msgid "German (phone book order)"
+msgstr ""
+
+#: src/Charsets/Collation.php:125 src/Charsets/Collation.php:250
+#, fuzzy
+#| msgid "Data Dictionary"
+msgctxt "Collation"
+msgid "German (dictionary order)"
+msgstr "Rječnik podataka"
+
+#: src/Charsets/Collation.php:127 src/Charsets/Collation.php:273
+msgctxt "Collation"
+msgid "Spanish (traditional)"
+msgstr ""
+
+#: src/Charsets/Collation.php:128 src/Charsets/Collation.php:272
+#, fuzzy
+#| msgid "Spanish"
+msgctxt "Collation"
+msgid "Spanish (modern)"
+msgstr "Španjolski"
+
+#: src/Charsets/Collation.php:165 src/Charsets/Collation.php:214
+#, fuzzy
+#| msgid "Cyrillic"
+msgctxt "Collation"
+msgid "Cyrillic"
+msgstr "Ćirilica"
+
+#: src/Charsets/Collation.php:166
+msgctxt "Collation"
+msgid "Latin"
+msgstr ""
+
+#: src/Charsets/Collation.php:178
+#, fuzzy
+#| msgid "case-insensitive"
+msgctxt "Collation variant"
+msgid "case-insensitive"
+msgstr "nebitna veličina znakova"
+
+#: src/Charsets/Collation.php:179
+#, fuzzy
+#| msgid "case-sensitive"
+msgctxt "Collation variant"
+msgid "case-sensitive"
+msgstr "veličina znakova je važna"
+
+#: src/Charsets/Collation.php:180
+#, fuzzy
+#| msgid "case-insensitive"
+msgctxt "Collation variant"
+msgid "accent-insensitive"
+msgstr "nebitna veličina znakova"
+
+#: src/Charsets/Collation.php:181
+#, fuzzy
+#| msgid "case-sensitive"
+msgctxt "Collation variant"
+msgid "accent-sensitive"
+msgstr "veličina znakova je važna"
+
+#: src/Charsets/Collation.php:182
+#, fuzzy
+#| msgid "case-sensitive"
+msgctxt "Collation variant"
+msgid "kana-sensitive"
+msgstr "veličina znakova je važna"
+
+#: src/Charsets/Collation.php:183
+#, fuzzy
+#| msgid "multilingual"
+msgctxt "Collation variant"
+msgid "multi-level"
+msgstr "višejezično"
+
+#: src/Charsets/Collation.php:184
+#, fuzzy
+#| msgid "Binary"
+msgctxt "Collation variant"
+msgid "binary"
+msgstr "Binarno"
+
+#: src/Charsets/Collation.php:185
+msgctxt "Collation variant"
+msgid "no-pad"
+msgstr ""
+
+#: src/Charsets/Collation.php:193 src/Charsets/Collation.php:279
+#, fuzzy
+#| msgid "Unicode"
+msgctxt "Collation"
+msgid "Unicode"
+msgstr "Unicode"
+
+#: src/Charsets/Collation.php:197
+#, fuzzy
+#| msgid "Binary"
+msgctxt "Collation"
+msgid "Binary"
+msgstr "Binarno"
+
+#: src/Charsets/Collation.php:199 src/Charsets/Collation.php:265
+#, fuzzy
+#| msgid "West European"
+msgctxt "Collation"
+msgid "West European"
+msgstr "Zapadno europski"
+
+#: src/Charsets/Collation.php:201
+#, fuzzy
+#| msgid "Central European"
+msgctxt "Collation"
+msgid "Central European"
+msgstr "Srednjoeuropski"
+
+#: src/Charsets/Collation.php:203 src/Charsets/Collation.php:267
+#, fuzzy
+#| msgid "Russian"
+msgctxt "Collation"
+msgid "Russian"
+msgstr "Ruski"
+
+#: src/Charsets/Collation.php:205
+#, fuzzy
+#| msgid "Simplified Chinese"
+msgctxt "Collation"
+msgid "Simplified Chinese"
+msgstr "Kineski, pojednostavljen"
+
+#: src/Charsets/Collation.php:206
+#, fuzzy
+#| msgid "Traditional Chinese"
+msgctxt "Collation"
+msgid "Traditional Chinese"
+msgstr "Kineski, tradicionalan"
+
+#: src/Charsets/Collation.php:207 src/Charsets/Collation.php:242
+msgctxt "Collation"
+msgid "Chinese"
+msgstr ""
+
+#: src/Charsets/Collation.php:209 src/Charsets/Collation.php:254
+#, fuzzy
+#| msgid "Japanese"
+msgctxt "Collation"
+msgid "Japanese"
+msgstr "Japanski"
+
+#: src/Charsets/Collation.php:211
+#, fuzzy
+#| msgid "Baltic"
+msgctxt "Collation"
+msgid "Baltic"
+msgstr "Baltički"
+
+#: src/Charsets/Collation.php:213
+#, fuzzy
+#| msgid "Armenian"
+msgctxt "Collation"
+msgid "Armenian"
+msgstr "Armenski"
+
+#: src/Charsets/Collation.php:215
+#, fuzzy
+#| msgid "Arabic"
+msgctxt "Collation"
+msgid "Arabic"
+msgstr "Arapski"
+
+#: src/Charsets/Collation.php:216 src/Charsets/Collation.php:258
+#, fuzzy
+#| msgid "Korean"
+msgctxt "Collation"
+msgid "Korean"
+msgstr "Korejski"
+
+#: src/Charsets/Collation.php:217
+#, fuzzy
+#| msgid "Hebrew"
+msgctxt "Collation"
+msgid "Hebrew"
+msgstr "Hebrejski"
+
+#: src/Charsets/Collation.php:218
+#, fuzzy
+#| msgid "Georgian"
+msgctxt "Collation"
+msgid "Georgian"
+msgstr "Gruzijski"
+
+#: src/Charsets/Collation.php:219
+#, fuzzy
+#| msgid "Greek"
+msgctxt "Collation"
+msgid "Greek"
+msgstr "Grčki"
+
+#: src/Charsets/Collation.php:220
+#, fuzzy
+#| msgid "Czech-Slovak"
+msgctxt "Collation"
+msgid "Czech-Slovak"
+msgstr "Češki ili Slovački"
+
+#: src/Charsets/Collation.php:221 src/Charsets/Collation.php:277
+#, fuzzy
+#| msgid "Ukrainian"
+msgctxt "Collation"
+msgid "Ukrainian"
+msgstr "Ukrajinski"
+
+#: src/Charsets/Collation.php:222 src/Charsets/Collation.php:276
+#, fuzzy
+#| msgid "Turkish"
+msgctxt "Collation"
+msgid "Turkish"
+msgstr "Turski"
+
+#: src/Charsets/Collation.php:223 src/Charsets/Collation.php:274
+#, fuzzy
+#| msgid "Swedish"
+msgctxt "Collation"
+msgid "Swedish"
+msgstr "Švedski"
+
+#: src/Charsets/Collation.php:224 src/Charsets/Collation.php:275
+#, fuzzy
+#| msgid "Thai"
+msgctxt "Collation"
+msgid "Thai"
+msgstr "Thai"
+
+#: src/Charsets/Collation.php:240
+#, fuzzy
+#| msgid "Estonian"
+msgctxt "Collation"
+msgid "Bosnian"
+msgstr "Estonski"
+
+#: src/Charsets/Collation.php:241
+#, fuzzy
+#| msgid "Bulgarian"
+msgctxt "Collation"
+msgid "Bulgarian"
+msgstr "Bugarski"
+
+#: src/Charsets/Collation.php:243
+#, fuzzy
+#| msgid "Croatian"
+msgctxt "Collation"
+msgid "Croatian"
+msgstr "Hrvatski"
+
+#: src/Charsets/Collation.php:245
 #, fuzzy
 #| msgid "Danish"
 msgctxt "Collation"
 msgid "Danish"
 msgstr "Danski"
 
-#: src/Charsets/Collation.php:394
+#: src/Charsets/Collation.php:246
 #, fuzzy
 #| msgid "English"
 msgctxt "Collation"
 msgid "English"
 msgstr "Engleski"
 
-#: src/Charsets/Collation.php:398
+#: src/Charsets/Collation.php:247
 #, fuzzy
 #| msgid "Esperanto"
 msgctxt "Collation"
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/Charsets/Collation.php:402
+#: src/Charsets/Collation.php:248
 #, fuzzy
 #| msgid "Estonian"
 msgctxt "Collation"
 msgid "Estonian"
 msgstr "Estonski"
 
-#: src/Charsets/Collation.php:417
+#: src/Charsets/Collation.php:249
+msgctxt "Collation"
+msgid "Galician"
+msgstr ""
+
+#: src/Charsets/Collation.php:252
 #, fuzzy
 #| msgid "Hungarian"
 msgctxt "Collation"
 msgid "Hungarian"
 msgstr "Mađarski"
 
-#: src/Charsets/Collation.php:421
+#: src/Charsets/Collation.php:253
 #, fuzzy
 #| msgid "Icelandic"
 msgctxt "Collation"
 msgid "Icelandic"
 msgstr "Islandski"
 
-#: src/Charsets/Collation.php:428
+#: src/Charsets/Collation.php:255
 msgctxt "Collation"
 msgid "Classical Latin"
 msgstr ""
 
-#: src/Charsets/Collation.php:432
+#: src/Charsets/Collation.php:256
 #, fuzzy
 #| msgid "Latvian"
 msgctxt "Collation"
 msgid "Latvian"
 msgstr "Latvijski"
 
-#: src/Charsets/Collation.php:436
+#: src/Charsets/Collation.php:257
 #, fuzzy
 #| msgid "Lithuanian"
 msgctxt "Collation"
 msgid "Lithuanian"
 msgstr "Litavski"
 
-#: src/Charsets/Collation.php:444
+#: src/Charsets/Collation.php:259
+msgctxt "Collation"
+msgid "Mongolian"
+msgstr ""
+
+#: src/Charsets/Collation.php:260
 msgctxt "Collation"
 msgid "Burmese"
 msgstr ""
 
-#: src/Charsets/Collation.php:447
+#: src/Charsets/Collation.php:261
+msgctxt "Collation"
+msgid "Norwegian Bokmål"
+msgstr ""
+
+#: src/Charsets/Collation.php:262
+msgctxt "Collation"
+msgid "Norwegian Nynorsk"
+msgstr ""
+
+#: src/Charsets/Collation.php:263
 #, fuzzy
 #| msgid "Persian"
 msgctxt "Collation"
 msgid "Persian"
 msgstr "Perzijski"
 
-#: src/Charsets/Collation.php:451
+#: src/Charsets/Collation.php:264
 #, fuzzy
 #| msgid "Polish"
 msgctxt "Collation"
 msgid "Polish"
 msgstr "Poljski"
 
-#: src/Charsets/Collation.php:458
+#: src/Charsets/Collation.php:266
 #, fuzzy
 #| msgid "Romanian"
 msgctxt "Collation"
 msgid "Romanian"
 msgstr "Rumunjski"
 
-#: src/Charsets/Collation.php:465
+#: src/Charsets/Collation.php:268
+msgctxt "Collation"
+msgid "Serbian"
+msgstr ""
+
+#: src/Charsets/Collation.php:269
 msgctxt "Collation"
 msgid "Sinhalese"
 msgstr ""
 
-#: src/Charsets/Collation.php:469
+#: src/Charsets/Collation.php:270
 #, fuzzy
 #| msgid "Slovak"
 msgctxt "Collation"
 msgid "Slovak"
 msgstr "Slovački"
 
-#: src/Charsets/Collation.php:473
+#: src/Charsets/Collation.php:271
 #, fuzzy
 #| msgid "Slovenian"
 msgctxt "Collation"
 msgid "Slovenian"
 msgstr "Slovenski"
 
-#: src/Charsets/Collation.php:503
+#: src/Charsets/Collation.php:278
 #, fuzzy
 #| msgid "Table name"
 msgctxt "Collation"
 msgid "Vietnamese"
 msgstr "Naziv tablice"
+
+#: src/Charsets.php:176
+#, fuzzy
+#| msgid "unknown"
+msgid "Unknown"
+msgstr "nepoznato"
 
 #: src/Config/ConfigFile.php:545 src/Config/ConfigFile.php:557
 #: src/Config/ConfigFile.php:565
@@ -10185,35 +10222,35 @@ msgstr "Onemogućeno"
 
 #: src/Config/ConfigFile.php:664 src/Config/ConfigFile.php:716
 #: src/Config/ConfigFile.php:728 src/Config/ConfigFile.php:736
-#: src/Config/ConfigFile.php:741 src/Plugins/Export/ExportHtmlword.php:72
-#: src/Plugins/Export/ExportLatex.php:114
+#: src/Config/ConfigFile.php:741 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:79 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:71
+#: src/Plugins/Export/ExportTexytext.php:70
 #, fuzzy
 msgid "structure"
 msgstr "Strukturu"
 
 #: src/Config/ConfigFile.php:665 src/Config/ConfigFile.php:717
 #: src/Config/ConfigFile.php:729 src/Config/ConfigFile.php:737
-#: src/Config/ConfigFile.php:742 src/Plugins/Export/ExportHtmlword.php:72
-#: src/Plugins/Export/ExportLatex.php:114
+#: src/Config/ConfigFile.php:742 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:79 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:71
+#: src/Plugins/Export/ExportTexytext.php:70
 msgid "data"
 msgstr "Podatci"
 
 #: src/Config/ConfigFile.php:666 src/Config/ConfigFile.php:718
 #: src/Config/ConfigFile.php:730 src/Config/ConfigFile.php:738
-#: src/Config/ConfigFile.php:743 src/Plugins/Export/ExportHtmlword.php:72
-#: src/Plugins/Export/ExportLatex.php:114
+#: src/Config/ConfigFile.php:743 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:79 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:71
+#: src/Plugins/Export/ExportTexytext.php:70
 #, fuzzy
 #| msgid "Structure and data"
 msgid "structure and data"
@@ -10810,9 +10847,9 @@ msgstr ""
 
 #: src/Config/Descriptions.php:355
 msgid ""
-"More information on [a@https://github.com/phpmyadmin/phpmyadmin/"
-"issues/8970]phpMyAdmin issue tracker[/a] and [a@https://bugs.mysql."
-"com/19588]MySQL Bugs[/a]"
+"More information on [a@https://github.com/phpmyadmin/phpmyadmin/issues/"
+"8970]phpMyAdmin issue tracker[/a] and [a@https://bugs.mysql.com/19588]MySQL "
+"Bugs[/a]"
 msgstr ""
 
 #: src/Config/Descriptions.php:359
@@ -11557,11 +11594,11 @@ msgstr "Kompresija"
 #: src/Config/Descriptions.php:638 src/Config/Descriptions.php:645
 #: src/Config/Descriptions.php:653 src/Config/Descriptions.php:657
 #: src/Config/Descriptions.php:670 src/Config/Descriptions.php:672
-#: src/Config/Descriptions.php:719 src/Plugins/Export/ExportCsv.php:98
-#: src/Plugins/Export/ExportExcel.php:78
-#: src/Plugins/Export/ExportHtmlword.php:91 src/Plugins/Export/ExportOds.php:70
-#: src/Plugins/Export/ExportOdt.php:126
-#: src/Plugins/Export/ExportTexytext.php:85
+#: src/Config/Descriptions.php:719 src/Plugins/Export/ExportCsv.php:97
+#: src/Plugins/Export/ExportExcel.php:77
+#: src/Plugins/Export/ExportHtmlword.php:90 src/Plugins/Export/ExportOds.php:69
+#: src/Plugins/Export/ExportOdt.php:125
+#: src/Plugins/Export/ExportTexytext.php:84
 #, fuzzy
 #| msgid "Put fields names in the first row"
 msgid "Put columns names in the first row"
@@ -11631,19 +11668,19 @@ msgstr "Predložak naziva datoteka"
 
 #: src/Config/Descriptions.php:655 src/Config/Descriptions.php:668
 #: src/Config/Descriptions.php:677 src/Config/Descriptions.php:715
-#: src/Config/Descriptions.php:721 src/Plugins/Export/ExportHtmlword.php:67
-#: src/Plugins/Export/ExportLatex.php:109
+#: src/Config/Descriptions.php:721 src/Plugins/Export/ExportHtmlword.php:66
+#: src/Plugins/Export/ExportLatex.php:108
 #: src/Plugins/Export/ExportMediawiki.php:59
 #: src/Plugins/Export/ExportMediawiki.php:65
-#: src/Plugins/Export/ExportOdt.php:74 src/Plugins/Export/ExportPdf.php:75
+#: src/Plugins/Export/ExportOdt.php:73 src/Plugins/Export/ExportPdf.php:75
 #: src/Plugins/Export/ExportSql.php:252
-#: src/Plugins/Export/ExportTexytext.php:66
+#: src/Plugins/Export/ExportTexytext.php:65
 #, fuzzy
 #| msgid "%s table(s)"
 msgid "Dump table"
 msgstr "%s tablica"
 
-#: src/Config/Descriptions.php:656 src/Plugins/Export/ExportLatex.php:100
+#: src/Config/Descriptions.php:656 src/Plugins/Export/ExportLatex.php:99
 msgid "Include table caption"
 msgstr "Uključi naslov tablice"
 
@@ -12715,7 +12752,7 @@ msgstr "Način upoređivanja kod povezivanja na poslužitelj"
 msgid "Missing data for %s"
 msgstr ""
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:589
+#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 #, fuzzy
 #| msgid "Incorrect value"
@@ -12957,6 +12994,12 @@ msgstr "Baza podataka za korisnika"
 msgid "Table-level tabs"
 msgstr "Naziv tablice"
 
+#: src/Config/UserPreferencesHandler.php:225
+#, fuzzy
+#| msgid "Could not load default configuration from: \"%1$s\""
+msgid "Failed to set configured collation connection!"
+msgstr "Nije moguće učitati zadanu konfiguraciju iz: \"%1$s\""
+
 #: src/Config/UserPreferences.php:176
 #, fuzzy
 #| msgid "Could not load default configuration from: \"%1$s\""
@@ -12973,76 +13016,76 @@ msgstr ""
 "Pohrana konfiguracije za phpMyAdmin je deaktivirana. Kako biste saznali "
 "razloge deaktivacije, kliknite %sovdje%s."
 
-#: src/Config/Validator.php:247
+#: src/Config/Validator.php:248
 #, fuzzy
 #| msgid "Could not connect to MySQL server"
 msgid "Could not connect to the database server!"
 msgstr "Neuspješno spajanje na MySQL server"
 
-#: src/Config/Validator.php:283
+#: src/Config/Validator.php:284
 #, fuzzy
 #| msgid "Authentication type"
 msgid "Invalid authentication type!"
 msgstr "Tip autentifikacije"
 
-#: src/Config/Validator.php:288
+#: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
 msgstr ""
 
-#: src/Config/Validator.php:294
+#: src/Config/Validator.php:295
 msgid ""
 "Empty signon session name while using [kbd]signon[/kbd] authentication "
 "method!"
 msgstr ""
 
-#: src/Config/Validator.php:301
+#: src/Config/Validator.php:302
 msgid "Empty signon URL while using [kbd]signon[/kbd] authentication method!"
 msgstr ""
 
-#: src/Config/Validator.php:354
+#: src/Config/Validator.php:355
 msgid ""
 "Empty phpMyAdmin control user while using phpMyAdmin configuration storage!"
 msgstr ""
 
-#: src/Config/Validator.php:361
+#: src/Config/Validator.php:362
 msgid ""
 "Empty phpMyAdmin control user password while using phpMyAdmin configuration "
 "storage!"
 msgstr ""
 
-#: src/Config/Validator.php:450
+#: src/Config/Validator.php:451
 #, fuzzy
 #| msgid "Incorrect value"
 msgid "Incorrect value:"
 msgstr "Netočna vrijednost"
 
-#: src/Config/Validator.php:461
+#: src/Config/Validator.php:462
 #, php-format
 msgid "Incorrect IP address: %s"
 msgstr "Netočna IP adresa: %s"
 
-#: src/Config/Validator.php:524
+#: src/Config/Validator.php:525
 #: src/Controllers/JavaScriptMessagesController.php:812
 #, fuzzy
 #| msgid "Not a valid port number"
 msgid "Not a valid port number!"
 msgstr "Netočan broj porta"
 
-#: src/Config/Validator.php:546
+#: src/Config/Validator.php:547
 #: src/Controllers/JavaScriptMessagesController.php:810
 #, fuzzy
 #| msgid "Not a positive number"
 msgid "Not a positive number!"
 msgstr "Nije pozitivan broj"
 
-#: src/Config/Validator.php:568
+#: src/Config/Validator.php:569
 #: src/Controllers/JavaScriptMessagesController.php:811
 #, fuzzy
 #| msgid "Not a positive number"
 msgid "Not a non-negative number!"
 msgstr "Nije pozitivan broj"
 
-#: src/Config/Validator.php:607
+#: src/Config/Validator.php:608
 #: src/Controllers/JavaScriptMessagesController.php:814
 #, php-format
 msgid "Value must be less than or equal to %s!"
@@ -13108,7 +13151,7 @@ msgstr ""
 
 #: src/Controllers/Database/DesignerController.php:172
 #: src/Controllers/Database/ExportController.php:56
-#: src/Controllers/Database/ImportController.php:62
+#: src/Controllers/Database/ImportController.php:46
 #: src/Controllers/Database/RoutinesController.php:78
 #: src/Controllers/Database/RoutinesController.php:96
 #: src/Controllers/Database/SearchController.php:51
@@ -13134,17 +13177,16 @@ msgstr ""
 #: src/Controllers/Table/DropColumnConfirmationController.php:50
 #: src/Controllers/Table/FindReplaceController.php:74
 #: src/Controllers/Table/GisVisualizationController.php:68
-#: src/Controllers/Table/ImportController.php:71
+#: src/Controllers/Table/ImportController.php:55
 #: src/Controllers/Table/IndexesController.php:64
 #: src/Controllers/Table/IndexRenameController.php:52
-#: src/Controllers/Table/SearchController.php:168
+#: src/Controllers/Table/SearchController.php:66
 #: src/Controllers/Table/SqlController.php:56
 #: src/Controllers/Table/StructureController.php:90
 #: src/Controllers/Table/Structure/PrimaryController.php:67
 #: src/Controllers/Table/TrackingController.php:67
-#: src/Controllers/Table/ZoomSearchController.php:99
-#: src/Controllers/Triggers/IndexController.php:66
-#: src/Controllers/Triggers/IndexController.php:84
+#: src/Controllers/Table/ZoomSearchController.php:73
+#: src/Controllers/Triggers/IndexController.php:54
 #: src/Controllers/View/CreateController.php:66
 #, fuzzy
 #| msgid "No databases selected."
@@ -13157,9 +13199,9 @@ msgstr "Nema odabrane baze podataka."
 msgid "Could not load export plugins, please check your installation!"
 msgstr "Nije moguće učitati dodatke za izvoz. Provjerite svoju instalaciju!"
 
-#: src/Controllers/Database/ImportController.php:72
-#: src/Controllers/Server/ImportController.php:64
-#: src/Controllers/Table/ImportController.php:89
+#: src/Controllers/Database/ImportController.php:56
+#: src/Controllers/Server/ImportController.php:45
+#: src/Controllers/Table/ImportController.php:73
 msgid "Could not load import plugins, please check your installation!"
 msgstr "Nije moguće učitati dodatke za uvoz. Provjerite svoju instalaciju!"
 
@@ -13187,7 +13229,7 @@ msgstr "Nemate dovoljno privilegija da boravite ovdje!"
 #: src/Controllers/Database/Structure/CopyFormController.php:36
 #: src/Controllers/Database/Structure/DropFormController.php:34
 #: src/Controllers/Database/Structure/EmptyFormController.php:33
-#: src/Controllers/Database/Structure/ShowCreateController.php:36
+#: src/Controllers/Database/Structure/ShowCreateController.php:35
 #: src/Controllers/Export/TablesController.php:29
 #: src/Controllers/JavaScriptMessagesController.php:336
 #: src/Controllers/Operations/TableController.php:89
@@ -13199,7 +13241,7 @@ msgstr "Nemate dovoljno privilegija da boravite ovdje!"
 #: src/Controllers/Table/DeleteConfirmController.php:59
 #: src/Controllers/Table/DropColumnConfirmationController.php:54
 #: src/Controllers/Table/FindReplaceController.php:79
-#: src/Controllers/Table/ImportController.php:76
+#: src/Controllers/Table/ImportController.php:60
 #: src/Controllers/Table/IndexesController.php:69
 #: src/Controllers/Table/IndexRenameController.php:57
 #: src/Controllers/Table/Maintenance/AnalyzeController.php:45
@@ -13207,58 +13249,58 @@ msgstr "Nemate dovoljno privilegija da boravite ovdje!"
 #: src/Controllers/Table/Maintenance/ChecksumController.php:45
 #: src/Controllers/Table/Maintenance/OptimizeController.php:45
 #: src/Controllers/Table/Maintenance/RepairController.php:45
-#: src/Controllers/Table/SearchController.php:173
+#: src/Controllers/Table/SearchController.php:71
 #: src/Controllers/Table/SqlController.php:61
 #: src/Controllers/Table/StructureController.php:95
 #: src/Controllers/Table/Structure/PrimaryController.php:72
-#: src/Controllers/Table/ZoomSearchController.php:104
-#: src/Controllers/Triggers/IndexController.php:74
+#: src/Controllers/Table/ZoomSearchController.php:78
+#: src/Controllers/Triggers/IndexController.php:72
 #, fuzzy
 #| msgid "No tables selected."
 msgid "No table selected."
 msgstr "Nije odabrana nijedna tablica."
 
-#: src/Controllers/Database/RoutinesController.php:166
+#: src/Controllers/Database/RoutinesController.php:165
 #, fuzzy
 #| msgid "Add %s field(s)"
 msgid "Add routine"
 msgstr "Dodaj %s polja"
 
-#: src/Controllers/Database/RoutinesController.php:170
+#: src/Controllers/Database/RoutinesController.php:169
 #, fuzzy
 msgid "Edit routine"
 msgstr "Web poslužitelj"
 
-#: src/Controllers/Database/RoutinesController.php:250
-#: src/Controllers/Database/RoutinesController.php:280
-#: src/Controllers/Database/RoutinesController.php:346
-#: src/Controllers/Events/IndexController.php:175
-#: src/Controllers/Triggers/IndexController.php:199
+#: src/Controllers/Database/RoutinesController.php:249
+#: src/Controllers/Database/RoutinesController.php:279
+#: src/Controllers/Database/RoutinesController.php:345
+#: src/Controllers/Events/IndexController.php:178
+#: src/Controllers/Triggers/IndexController.php:286
 #, fuzzy
 #| msgid "Processes"
 msgid "Error in processing request:"
 msgstr "Procesi"
 
-#: src/Controllers/Database/RoutinesController.php:253
+#: src/Controllers/Database/RoutinesController.php:252
 #, php-format
 msgid ""
 "No routine with name %1$s found in database %2$s. You might be lacking the "
 "necessary privileges to edit this routine."
 msgstr ""
 
-#: src/Controllers/Database/RoutinesController.php:282
-#: src/Controllers/Database/RoutinesController.php:348
+#: src/Controllers/Database/RoutinesController.php:281
+#: src/Controllers/Database/RoutinesController.php:347
 #, fuzzy, php-format
 #| msgid "No tables found in database."
 msgid "No routine with name %1$s found in database %2$s."
 msgstr "U bazi podataka nisu pronađene tablice."
 
-#: src/Controllers/Database/RoutinesController.php:379
+#: src/Controllers/Database/RoutinesController.php:378
 #, fuzzy, php-format
 msgid "Export of routine %s"
 msgstr "Uvezi datoteke"
 
-#: src/Controllers/Database/RoutinesController.php:398
+#: src/Controllers/Database/RoutinesController.php:397
 #, php-format
 msgid ""
 "Error in processing request: No routine with name %1$s found in database "
@@ -13279,7 +13321,7 @@ msgid "Success!"
 msgstr ""
 
 #: src/Controllers/Database/StructureController.php:566
-#: src/Display/Results.php:3185
+#: src/Display/Results.php:3179
 #, php-format
 msgid ""
 "This view has at least this number of rows. Please refer to "
@@ -13355,27 +13397,27 @@ msgid ""
 "Error in processing request: No event with name %1$s found in database %2$s."
 msgstr "U bazi podataka nisu pronađene tablice."
 
-#: src/Controllers/Events/IndexController.php:65
+#: src/Controllers/Events/IndexController.php:61
 msgid "The event was dropped immediately after creation."
 msgstr ""
 
-#: src/Controllers/Events/IndexController.php:112
+#: src/Controllers/Events/IndexController.php:105
 #, fuzzy
 msgid "Add event"
 msgstr "Dodaj novog korisnika"
 
-#: src/Controllers/Events/IndexController.php:116
+#: src/Controllers/Events/IndexController.php:109
 #, fuzzy
 msgid "Edit event"
 msgstr "Web poslužitelj"
 
-#: src/Controllers/Events/IndexController.php:175
+#: src/Controllers/Events/IndexController.php:178
 #, fuzzy, php-format
 #| msgid "No tables found in database."
 msgid "No event with name %1$s found in database %2$s."
 msgstr "U bazi podataka nisu pronađene tablice."
 
-#: src/Controllers/Export/ExportController.php:121 src/Export/Export.php:678
+#: src/Controllers/Export/ExportController.php:121 src/Export/Export.php:679
 msgid "Bad type!"
 msgstr "Pogrešna vrsta!"
 
@@ -13392,7 +13434,7 @@ msgstr ""
 "Odjavljen si s jednoga servera, a kako bi se u potpunosti odjavio s "
 "phpMyAdmin-a, moraš se odjaviti sa svih servera."
 
-#: src/Controllers/HomeController.php:191
+#: src/Controllers/HomeController.php:192
 #, php-format
 msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
@@ -13401,40 +13443,41 @@ msgstr ""
 "PhpMyAdmin konfiguracija za pohranu nije potpuno konfigurirana, neke "
 "proširene mogućnosti su deaktivirane. %sPronađi razlog%s. "
 
-#: src/Controllers/HomeController.php:197
+#: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
 msgstr ""
 
-#: src/Controllers/HomeController.php:261
+#: src/Controllers/HomeController.php:262
 msgid ""
-"Your PHP parameter [a@https://www.php.net/manual/en/session.configuration."
-"php#ini.session.gc-maxlifetime@_blank]session.gc_maxlifetime[/a] is lower "
-"than cookie validity configured in phpMyAdmin, because of this, your login "
-"might expire sooner than configured in phpMyAdmin."
+"Your PHP parameter [a@https://www.php.net/manual/en/"
+"session.configuration.php#ini.session.gc-"
+"maxlifetime@_blank]session.gc_maxlifetime[/a] is lower than cookie validity "
+"configured in phpMyAdmin, because of this, your login might expire sooner "
+"than configured in phpMyAdmin."
 msgstr ""
 
-#: src/Controllers/HomeController.php:281
+#: src/Controllers/HomeController.php:282
 msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
 msgstr ""
 
-#: src/Controllers/HomeController.php:300
+#: src/Controllers/HomeController.php:301
 msgid ""
 "Your server is running with default values for the controluser and password "
 "(controlpass) and is open to intrusion; you really should fix this security "
 "weakness by changing the password for controluser 'pma'."
 msgstr ""
 
-#: src/Controllers/HomeController.php:319
+#: src/Controllers/HomeController.php:320
 msgid ""
 "The configuration file needs a valid key for cookie encryption. A temporary "
 "key was automatically generated for you. Please refer to the "
 "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:329
+#: src/Controllers/HomeController.php:330
 #, php-format
 msgid ""
 "The cookie encryption key in the configuration file is longer than "
@@ -13442,22 +13485,22 @@ msgid ""
 "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:349
+#: src/Controllers/HomeController.php:350
 msgid ""
-"The configuration file needs a valid key for query encryption. A temporary "
-"key was automatically generated for you. Please refer to the "
+"The configuration file needs a valid key for URL query encryption. A "
+"temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:359
+#: src/Controllers/HomeController.php:360
 #, php-format
 msgid ""
-"The query encryption key in the configuration file is longer than necessary. "
-"It should only be %d bytes long. Please refer to the "
+"The URL query encryption key in the configuration file is longer than "
+"necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
 
-#: src/Controllers/HomeController.php:377
+#: src/Controllers/HomeController.php:378
 msgid ""
 "Directory [code]config[/code], which is used by the setup script, still "
 "exists in your phpMyAdmin directory. It is strongly recommended to remove it "
@@ -13465,21 +13508,21 @@ msgid ""
 "may be compromised by unauthorized people downloading your configuration."
 msgstr ""
 
-#: src/Controllers/HomeController.php:392
+#: src/Controllers/HomeController.php:393
 #, php-format
 msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
 "templates and will be slow because of this."
 msgstr ""
 
-#: src/Controllers/HomeController.php:409
+#: src/Controllers/HomeController.php:410
 msgid ""
 "The [code]HTTP_HOST[/code] variable is missing, which might cause phpMyAdmin "
 "to not work properly. Please refer to [doc@faq1-46]documentation[/doc] for "
 "possible issues."
 msgstr ""
 
-#: src/Controllers/HomeController.php:462
+#: src/Controllers/HomeController.php:463
 msgid ""
 "The mbstring PHP extension was not found and you seem to be using a "
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
@@ -13489,7 +13532,7 @@ msgstr ""
 "tablicu znakova. Bez proširenja mbstring, phpMyAdmin nije u mogućnosti "
 "pravilno razdjeljivati naredbe i može doći do neočekivanih rezultata."
 
-#: src/Controllers/HomeController.php:480
+#: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
@@ -13498,7 +13541,7 @@ msgstr ""
 "mogućnosti kao što su izvještaji o greškama ili provjera verzije su "
 "onemogućeni."
 
-#: src/Controllers/Import/ImportController.php:164
+#: src/Controllers/Import/ImportController.php:170
 #, php-format
 msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
@@ -13507,27 +13550,27 @@ msgstr ""
 "Vjerojatno ste pokušali s učitavanjem prevelike datoteke. Pogledajte "
 "%sdokumentaciju%s radi uputa o načinima rješavanja ovog ograničenja."
 
-#: src/Controllers/Import/ImportController.php:189
+#: src/Controllers/Import/ImportController.php:195
 #, fuzzy
 #| msgid "Rename database to"
 msgid "Incorrect format parameter"
 msgstr "Preimenuj bazu podataka u"
 
-#: src/Controllers/Import/ImportController.php:252
+#: src/Controllers/Import/ImportController.php:258
 msgid "Sorry an unexpected error happened!"
 msgstr ""
 
-#: src/Controllers/Import/ImportController.php:297
-#: src/Controllers/Import/ImportController.php:508
+#: src/Controllers/Import/ImportController.php:303
+#: src/Controllers/Import/ImportController.php:516
 msgid "Showing bookmark"
 msgstr "Prikazivanje oznake"
 
-#: src/Controllers/Import/ImportController.php:317
-#: src/Controllers/Import/ImportController.php:504
+#: src/Controllers/Import/ImportController.php:323
+#: src/Controllers/Import/ImportController.php:512
 msgid "The bookmark has been deleted."
 msgstr "Favorit je izbrisan."
 
-#: src/Controllers/Import/ImportController.php:426
+#: src/Controllers/Import/ImportController.php:432
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -13537,7 +13580,13 @@ msgstr ""
 "veličina datoteke prelazi najveću dopuštenu veličinu od strane vaše PHP "
 "konfiguracije. Pogledajte [doc@faq1-16]ČPP 1.16[/doc]."
 
-#: src/Controllers/Import/ImportController.php:516
+#: src/Controllers/Import/ImportController.php:453
+#, fuzzy, php-format
+#| msgid "This MySQL server does not support the %s storage engine."
+msgid "The server does not support the character set %s."
+msgstr "Ovaj MySQL poslužitelj ne podržava pogon pohranjivanja %s."
+
+#: src/Controllers/Import/ImportController.php:524
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
@@ -13545,7 +13594,7 @@ msgstr[0] "Uvoz je uspješno dovršen. Izvršen je %d upit ."
 msgstr[1] "Uvoz je uspješno dovršen. Izvršena su %d upita ."
 msgstr[2] "Uvoz je uspješno dovršen. Izvršeno je %d upita ."
 
-#: src/Controllers/Import/ImportController.php:553
+#: src/Controllers/Import/ImportController.php:561
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -13554,7 +13603,7 @@ msgstr ""
 "Vrijeme za skriptu je isteklo. Ako želite završiti uvoz, %sponovo pošaljite "
 "istu datoteku%s i uvoz će se nastaviti."
 
-#: src/Controllers/Import/ImportController.php:563
+#: src/Controllers/Import/ImportController.php:571
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -13563,12 +13612,12 @@ msgstr ""
 "znači da phpMyAdmin neće biti u mogućnosti završiti ovaj uvoz sve dok ne "
 "povećate vremenska ograničenja unutar php."
 
-#: src/Controllers/Import/ImportController.php:634
+#: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\" izjave su onemogućene."
 
-#: src/Controllers/Import/ImportController.php:697 src/Sql.php:920
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr ""
 
@@ -13886,12 +13935,12 @@ msgid "Other"
 msgstr "Ostalo"
 
 #. l10n: Thousands separator
-#: src/Controllers/JavaScriptMessagesController.php:174 src/Util.php:390
+#: src/Controllers/JavaScriptMessagesController.php:174 src/Util.php:385
 msgid ","
 msgstr ","
 
 #. l10n: Decimal separator
-#: src/Controllers/JavaScriptMessagesController.php:176 src/Util.php:388
+#: src/Controllers/JavaScriptMessagesController.php:176 src/Util.php:383
 msgid "."
 msgstr "."
 
@@ -13998,27 +14047,27 @@ msgid "Bytes received"
 msgstr "Primljeno"
 
 #. l10n: shortcuts for Byte
-#: src/Controllers/JavaScriptMessagesController.php:208 src/Util.php:308
+#: src/Controllers/JavaScriptMessagesController.php:208 src/Util.php:303
 msgid "B"
 msgstr "B"
 
 #. l10n: shortcuts for Gigabyte
-#: src/Controllers/JavaScriptMessagesController.php:211 src/Util.php:314
+#: src/Controllers/JavaScriptMessagesController.php:211 src/Util.php:309
 msgid "GiB"
 msgstr "GB"
 
 #. l10n: shortcuts for Terabyte
-#: src/Controllers/JavaScriptMessagesController.php:212 src/Util.php:316
+#: src/Controllers/JavaScriptMessagesController.php:212 src/Util.php:311
 msgid "TiB"
 msgstr "TB"
 
 #. l10n: shortcuts for Petabyte
-#: src/Controllers/JavaScriptMessagesController.php:213 src/Util.php:318
+#: src/Controllers/JavaScriptMessagesController.php:213 src/Util.php:313
 msgid "PiB"
 msgstr "PB"
 
 #. l10n: shortcuts for Exabyte
-#: src/Controllers/JavaScriptMessagesController.php:214 src/Util.php:320
+#: src/Controllers/JavaScriptMessagesController.php:214 src/Util.php:315
 msgid "EiB"
 msgstr "EB"
 
@@ -15233,7 +15282,7 @@ msgctxt ""
 msgid "Table %s already exists!"
 msgstr "Tablica %s već postoji!"
 
-#: src/Controllers/JavaScriptMessagesController.php:697 src/InsertEdit.php:248
+#: src/Controllers/JavaScriptMessagesController.php:697 src/InsertEdit.php:250
 #: src/Navigation/Nodes/NodeDatabaseChild.php:50
 msgid "Hide"
 msgstr "Sakrij"
@@ -15328,91 +15377,91 @@ msgctxt "Month name"
 msgid "December"
 msgstr "Prosinac"
 
-#: src/Controllers/JavaScriptMessagesController.php:717 src/Util.php:502
+#: src/Controllers/JavaScriptMessagesController.php:717 src/Util.php:497
 #, fuzzy
 #| msgid "Jan"
 msgctxt "Short month name for January"
 msgid "Jan"
 msgstr "Sij"
 
-#: src/Controllers/JavaScriptMessagesController.php:718 src/Util.php:503
+#: src/Controllers/JavaScriptMessagesController.php:718 src/Util.php:498
 #, fuzzy
 #| msgid "Feb"
 msgctxt "Short month name for February"
 msgid "Feb"
 msgstr "Velj"
 
-#: src/Controllers/JavaScriptMessagesController.php:719 src/Util.php:504
+#: src/Controllers/JavaScriptMessagesController.php:719 src/Util.php:499
 #, fuzzy
 #| msgid "Mar"
 msgctxt "Short month name for March"
 msgid "Mar"
 msgstr "Ožu"
 
-#: src/Controllers/JavaScriptMessagesController.php:720 src/Util.php:505
+#: src/Controllers/JavaScriptMessagesController.php:720 src/Util.php:500
 #, fuzzy
 #| msgid "Apr"
 msgctxt "Short month name for April"
 msgid "Apr"
 msgstr "Tra"
 
-#: src/Controllers/JavaScriptMessagesController.php:721 src/Util.php:506
+#: src/Controllers/JavaScriptMessagesController.php:721 src/Util.php:501
 #, fuzzy
 #| msgid "May"
 msgctxt "Short month name for May"
 msgid "May"
 msgstr "Svi"
 
-#: src/Controllers/JavaScriptMessagesController.php:722 src/Util.php:507
+#: src/Controllers/JavaScriptMessagesController.php:722 src/Util.php:502
 #, fuzzy
 #| msgid "Jun"
 msgctxt "Short month name for June"
 msgid "Jun"
 msgstr "Lip"
 
-#: src/Controllers/JavaScriptMessagesController.php:723 src/Util.php:508
+#: src/Controllers/JavaScriptMessagesController.php:723 src/Util.php:503
 #, fuzzy
 #| msgid "Jul"
 msgctxt "Short month name for July"
 msgid "Jul"
 msgstr "Srp"
 
-#: src/Controllers/JavaScriptMessagesController.php:724 src/Util.php:509
+#: src/Controllers/JavaScriptMessagesController.php:724 src/Util.php:504
 #, fuzzy
 #| msgid "Aug"
 msgctxt "Short month name for August"
 msgid "Aug"
 msgstr "Kol"
 
-#: src/Controllers/JavaScriptMessagesController.php:725 src/Util.php:510
+#: src/Controllers/JavaScriptMessagesController.php:725 src/Util.php:505
 #, fuzzy
 #| msgid "Sep"
 msgctxt "Short month name for September"
 msgid "Sep"
 msgstr "Ruj"
 
-#: src/Controllers/JavaScriptMessagesController.php:726 src/Util.php:511
+#: src/Controllers/JavaScriptMessagesController.php:726 src/Util.php:506
 #, fuzzy
 #| msgid "Oct"
 msgctxt "Short month name for October"
 msgid "Oct"
 msgstr "Lis"
 
-#: src/Controllers/JavaScriptMessagesController.php:727 src/Util.php:512
+#: src/Controllers/JavaScriptMessagesController.php:727 src/Util.php:507
 #, fuzzy
 #| msgid "Nov"
 msgctxt "Short month name for November"
 msgid "Nov"
 msgstr "Stu"
 
-#: src/Controllers/JavaScriptMessagesController.php:728 src/Util.php:513
+#: src/Controllers/JavaScriptMessagesController.php:728 src/Util.php:508
 #, fuzzy
 #| msgid "Dec"
 msgctxt "Short month name for December"
 msgid "Dec"
 msgstr "Pro"
 
-#: src/Controllers/JavaScriptMessagesController.php:736 src/Util.php:516
+#: src/Controllers/JavaScriptMessagesController.php:736 src/Util.php:511
 #, fuzzy
 #| msgctxt "Short week day name"
 #| msgid "Sun"
@@ -15420,42 +15469,42 @@ msgctxt "Short week day name for Sunday"
 msgid "Sun"
 msgstr "Ned"
 
-#: src/Controllers/JavaScriptMessagesController.php:737 src/Util.php:517
+#: src/Controllers/JavaScriptMessagesController.php:737 src/Util.php:512
 #, fuzzy
 #| msgid "Mon"
 msgctxt "Short week day name for Monday"
 msgid "Mon"
 msgstr "Pon"
 
-#: src/Controllers/JavaScriptMessagesController.php:738 src/Util.php:518
+#: src/Controllers/JavaScriptMessagesController.php:738 src/Util.php:513
 #, fuzzy
 #| msgid "Tue"
 msgctxt "Short week day name for Tuesday"
 msgid "Tue"
 msgstr "Uto"
 
-#: src/Controllers/JavaScriptMessagesController.php:739 src/Util.php:519
+#: src/Controllers/JavaScriptMessagesController.php:739 src/Util.php:514
 #, fuzzy
 #| msgid "Wed"
 msgctxt "Short week day name for Wednesday"
 msgid "Wed"
 msgstr "Sri"
 
-#: src/Controllers/JavaScriptMessagesController.php:740 src/Util.php:520
+#: src/Controllers/JavaScriptMessagesController.php:740 src/Util.php:515
 #, fuzzy
 #| msgid "Thu"
 msgctxt "Short week day name for Thursday"
 msgid "Thu"
 msgstr "Čet"
 
-#: src/Controllers/JavaScriptMessagesController.php:741 src/Util.php:521
+#: src/Controllers/JavaScriptMessagesController.php:741 src/Util.php:516
 #, fuzzy
 #| msgid "Fri"
 msgctxt "Short week day name for Friday"
 msgid "Fri"
 msgstr "Pet"
 
-#: src/Controllers/JavaScriptMessagesController.php:742 src/Util.php:522
+#: src/Controllers/JavaScriptMessagesController.php:742 src/Util.php:517
 #, fuzzy
 #| msgid "Sat"
 msgctxt "Short week day name for Saturday"
@@ -15807,29 +15856,29 @@ msgstr ""
 "Pohrana konfiguracije za phpMyAdmin je deaktivirana. Kako biste saznali "
 "razloge deaktivacije, kliknite %sovdje%s."
 
-#: src/Controllers/Preferences/ManageController.php:89
+#: src/Controllers/Preferences/ManageController.php:91
 #, fuzzy
 #| msgid "phpMyAdmin documentation"
 msgid "phpMyAdmin configuration snippet"
 msgstr "phpMyAdmin dokumentacija"
 
-#: src/Controllers/Preferences/ManageController.php:90
+#: src/Controllers/Preferences/ManageController.php:92
 msgid "Paste it to your config.inc.php"
 msgstr ""
 
-#: src/Controllers/Preferences/ManageController.php:138
+#: src/Controllers/Preferences/ManageController.php:140
 #, fuzzy
 #| msgid "Could not load default configuration from: \"%1$s\""
 msgid "Could not import configuration"
 msgstr "Nije moguće učitati zadanu konfiguraciju iz: \"%1$s\""
 
-#: src/Controllers/Preferences/TwoFactorController.php:48
+#: src/Controllers/Preferences/TwoFactorController.php:53
 #, fuzzy
 #| msgid "Internal relation added"
 msgid "Two-factor authentication has been removed."
 msgstr "Dodane interne relacije"
 
-#: src/Controllers/Preferences/TwoFactorController.php:59
+#: src/Controllers/Preferences/TwoFactorController.php:64
 #, fuzzy
 #| msgid "Invalid authentication method set in configuration:"
 msgid "Two-factor authentication has been configured."
@@ -16624,21 +16673,21 @@ msgstr "Broj grana koje nisu uspavane."
 msgid "User groups management is not enabled."
 msgstr "Poslužitelj ne odgovara"
 
-#: src/Controllers/Server/Variables/SetVariableController.php:81
+#: src/Controllers/Server/Variables/SetVariableController.php:77
 msgid "Setting variable failed"
 msgstr ""
 
 #: src/Controllers/Setup/ConfigController.php:44
-#: src/Controllers/Setup/FormController.php:45
+#: src/Controllers/Setup/FormController.php:44
 #: src/Controllers/Setup/HomeController.php:49
-#: src/Controllers/Setup/ServerDestroyController.php:42
-#: src/Controllers/Setup/ServersController.php:45
+#: src/Controllers/Setup/ServerDestroyController.php:41
+#: src/Controllers/Setup/ServersController.php:44
 #: src/Controllers/Setup/ShowConfigController.php:43
 #: src/Controllers/Setup/ValidateController.php:46
 msgid "Configuration already exists, setup is disabled!"
 msgstr ""
 
-#: src/Controllers/Setup/FormController.php:62
+#: src/Controllers/Setup/FormController.php:61
 msgid "Incorrect form specified!"
 msgstr ""
 
@@ -16669,7 +16718,7 @@ msgstr "Nema baza podataka"
 msgid "Wrong data or no validation for %s"
 msgstr ""
 
-#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1080
+#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079
 #, php-format
 msgid "Bookmark %s has been created."
 msgstr "Knjižna oznaka %s je stvorena."
@@ -16756,8 +16805,8 @@ msgid "There is an issue with your request."
 msgstr "Provjeri tablicu"
 
 #: src/Controllers/Table/GetFieldController.php:109
-#: src/Database/Routines.php:997 src/Import/Import.php:137
-#: src/InsertEdit.php:163 src/Sql.php:906
+#: src/Database/Routines.php:997 src/Import/Import.php:138
+#: src/InsertEdit.php:165 src/Sql.php:905
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL je vratio prazan komplet rezultata (npr. nula redova)."
 
@@ -16884,28 +16933,20 @@ msgstr "Odabrani korisnici uspješno su izbrisani."
 msgid "No versions selected."
 msgstr "Nema odabranih redova"
 
-#: src/Controllers/Triggers/IndexController.php:155
+#: src/Controllers/Triggers/IndexController.php:137
 #, fuzzy
 msgid "Add trigger"
 msgstr "Dodaj novog korisnika"
 
-#: src/Controllers/Triggers/IndexController.php:159
+#: src/Controllers/Triggers/IndexController.php:141
 #, fuzzy
 msgid "Edit trigger"
 msgstr "Dodaj novog korisnika"
 
-#: src/Controllers/Triggers/IndexController.php:201
+#: src/Controllers/Triggers/IndexController.php:286
 #, fuzzy, php-format
 #| msgid "No tables found in database."
 msgid "No trigger with name %1$s found in database %2$s."
-msgstr "U bazi podataka nisu pronađene tablice."
-
-#: src/Controllers/Triggers/IndexController.php:242
-#, fuzzy, php-format
-#| msgid "No tables found in database."
-msgid ""
-"Error in processing request: No trigger with name %1$s found in database "
-"%2$s."
 msgstr "U bazi podataka nisu pronađene tablice."
 
 #: src/Controllers/UserPasswordController.php:47
@@ -16916,7 +16957,7 @@ msgstr "Nemate dovoljno privilegija da boravite ovdje!"
 msgid "View name can not be empty!"
 msgstr ""
 
-#: src/Core.php:106 src/ZipExtension.php:57
+#: src/Core.php:102 src/ZipExtension.php:57
 #, php-format
 msgid "The %s extension is missing. Please check your PHP configuration."
 msgstr ""
@@ -17040,8 +17081,8 @@ msgstr "Neispravan indeks poslužitelja: \"%s\""
 msgid "Routine %1$s has been created."
 msgstr "Tablica %1$s je izrađena."
 
-#: src/Database/Routines.php:137 src/Events/Events.php:145
-#: src/Triggers/Triggers.php:130
+#: src/Database/Routines.php:137 src/Events/Events.php:151
+#: src/Triggers/Triggers.php:287
 #, fuzzy
 #| msgid ""
 #| "<b>One or more errors have occured while processing your request:</b>"
@@ -17054,15 +17095,15 @@ msgstr ""
 msgid "Sorry, we failed to restore the dropped routine."
 msgstr ""
 
-#: src/Database/Routines.php:206 src/Events/Events.php:122
-#: src/Triggers/Triggers.php:99
+#: src/Database/Routines.php:206 src/Events/Events.php:129
+#: src/Triggers/Triggers.php:132
 msgid "The backed up query was:"
 msgstr ""
 
 #: src/Database/Routines.php:208 src/Database/Routines.php:1220
-#: src/Events/Events.php:124 src/Events/Events.php:164
-#: src/Html/Generator.php:793 src/Triggers/Triggers.php:101
-#: src/Triggers/Triggers.php:268
+#: src/Events/Events.php:131 src/Events/Events.php:169
+#: src/Html/Generator.php:793 src/Triggers/Triggers.php:134
+#: src/Triggers/Triggers.php:305
 msgid "MySQL said: "
 msgstr "MySQL je poručio: "
 
@@ -17097,8 +17138,8 @@ msgstr ""
 msgid "You must provide a valid return type for the routine."
 msgstr ""
 
-#: src/Database/Routines.php:768 src/Events/Events.php:259
-#: src/Triggers/Triggers.php:172
+#: src/Database/Routines.php:768 src/Events/Events.php:264
+#: src/Triggers/Triggers.php:178
 msgid "The definer must be in the \"username@hostname\" format!"
 msgstr ""
 
@@ -17132,8 +17173,8 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/Database/Routines.php:1218 src/Events/Events.php:162
-#: src/Triggers/Triggers.php:266
+#: src/Database/Routines.php:1218 src/Events/Events.php:167
+#: src/Triggers/Triggers.php:303
 #, php-format
 msgid "The following query has failed: \"%s\""
 msgstr ""
@@ -17146,53 +17187,52 @@ msgid ""
 "phpMyAdmin is currently using the default time zone of the database server."
 msgstr ""
 
-#: src/Dbal/DatabaseInterface.php:1108
-#, fuzzy
-#| msgid "Could not load default configuration from: \"%1$s\""
-msgid "Failed to set configured collation connection!"
-msgstr "Nije moguće učitati zadanu konfiguraciju iz: \"%1$s\""
-
-#: src/Dbal/DbiMysqli.php:117
+#: src/Dbal/DbiMysqli.php:118
 #, php-format
 msgid ""
 "Error 1045: Access denied for user. Additional error information may be "
 "available, but is being hidden by the %s configuration directive."
 msgstr ""
 
-#: src/Display/Results.php:2337 src/Display/Results.php:2352
+#: src/Display/Results.php:2331 src/Display/Results.php:2346
 #, fuzzy
 #| msgid "The row has been deleted."
 msgid "The row has been deleted."
 msgstr "Redak je izbrisan"
 
-#: src/Display/Results.php:2909 src/Display/Results.php:3225 src/Sql.php:912
+#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:911
 #, fuzzy, php-format
 #| msgid "Query took %01.4f sec"
 msgid "Query took %01.4f seconds."
 msgstr "Upit je trajao %01.4f sek"
 
-#: src/Display/Results.php:3193
+#: src/Display/Results.php:3187
 #, fuzzy, php-format
 #| msgid "Showing rows"
 msgid "Showing rows %1s - %2s"
 msgstr "Prikazivanje redaka"
 
-#: src/Display/Results.php:3206
+#: src/Display/Results.php:3200
 #, php-format
 msgid "%1$s total, %2$s in query"
 msgstr ""
 
-#: src/Display/Results.php:3211
+#: src/Display/Results.php:3205
 #, fuzzy, php-format
 #| msgid "total"
 msgid "%s total"
 msgstr "ukupno"
 
-#: src/Display/Results.php:3509
+#: src/Display/Results.php:3503
 #, fuzzy
 #| msgid "Link not found"
 msgid "Link not found!"
 msgstr "Veza nije pronađena"
+
+#: src/Encoding.php:164
+#, php-format
+msgid "The text could not be converted from %s to %s."
+msgstr ""
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -17489,35 +17529,40 @@ msgstr "Uvoz"
 msgid "Event %1$s has been created."
 msgstr "Tablica %1$s je izrađena."
 
-#: src/Events/Events.php:121
+#: src/Events/Events.php:99
+#, fuzzy
+msgid "Event not found."
+msgstr "PHP ekstenzija"
+
+#: src/Events/Events.php:128
 msgid "Sorry, we failed to restore the dropped event."
 msgstr ""
 
-#: src/Events/Events.php:133
+#: src/Events/Events.php:140
 #, fuzzy, php-format
 #| msgid "Table %s has been dropped."
 msgid "Event %1$s has been modified."
 msgstr "Tablica %s je odbačen"
 
-#: src/Events/Events.php:268
+#: src/Events/Events.php:273
 #, fuzzy
 #| msgid "Invalid table name"
 msgid "You must provide an event name!"
 msgstr "Neispravan naziv tablice"
 
-#: src/Events/Events.php:282
+#: src/Events/Events.php:287
 msgid "You must provide a valid interval value for the event."
 msgstr ""
 
-#: src/Events/Events.php:297
+#: src/Events/Events.php:302
 msgid "You must provide a valid execution time for the event."
 msgstr ""
 
-#: src/Events/Events.php:300
+#: src/Events/Events.php:305
 msgid "You must provide a valid type for the event."
 msgstr ""
 
-#: src/Events/Events.php:329
+#: src/Events/Events.php:334
 msgid "You must provide an event definition."
 msgstr ""
 
@@ -17757,11 +17802,11 @@ msgid ""
 "requires these functions!"
 msgstr ""
 
-#: src/Http/Middleware/TokenRequestParamChecking.php:46
+#: src/Http/Middleware/TokenRequestParamChecking.php:47
 msgid "Error: Token mismatch"
 msgstr ""
 
-#: src/Http/Middleware/TokenRequestParamChecking.php:78
+#: src/Http/Middleware/TokenRequestParamChecking.php:84
 msgid ""
 "Failed to set session cookie. Maybe you are using HTTP instead of HTTPS to "
 "access phpMyAdmin."
@@ -17823,58 +17868,64 @@ msgstr "Riječi su razdvojene znakom razmaka (\" \")."
 msgid "The trigger name cannot end with a space character."
 msgstr "Riječi su razdvojene znakom razmaka (\" \")."
 
-#: src/Import/Import.php:946
+#: src/Import/Import.php:333
+#, fuzzy, php-format
+#| msgid "Words are separated by a space character (\" \")."
+msgid "The file is not valid in the character set %s."
+msgstr "Riječi su razdvojene znakom razmaka (\" \")."
+
+#: src/Import/Import.php:957
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
 msgstr ""
 
-#: src/Import/Import.php:1163
+#: src/Import/Import.php:1174
 #, fuzzy, php-format
 msgid "Go to table: %s"
 msgstr "Nema baza podataka"
 
-#: src/Import/Import.php:1171
+#: src/Import/Import.php:1182
 #, fuzzy, php-format
 #| msgid "Structure only"
 msgid "Structure of %s"
 msgstr "Samo strukturu"
 
-#: src/Import/Import.php:1178 src/Import/Import.php:1227
+#: src/Import/Import.php:1189 src/Import/Import.php:1238
 #, php-format
 msgid "Edit settings for %s"
 msgstr "Uredi postavke za %s"
 
-#: src/Import/Import.php:1189
+#: src/Import/Import.php:1200
 #, fuzzy, php-format
 #| msgid "Export views"
 msgid "Go to view: %s"
 msgstr "Vrsta izvoza"
 
-#: src/Import/Import.php:1210
+#: src/Import/Import.php:1221
 msgid ""
 "The following structures have either been created or altered. Here you can:"
 msgstr ""
 
-#: src/Import/Import.php:1212
+#: src/Import/Import.php:1223
 msgid "View a structure's contents by clicking on its name."
 msgstr ""
 
-#: src/Import/Import.php:1213
+#: src/Import/Import.php:1224
 msgid ""
 "Change any of its settings by clicking the corresponding \"Options\" link."
 msgstr ""
 
-#: src/Import/Import.php:1214
+#: src/Import/Import.php:1225
 msgid "Edit structure by following the \"Structure\" link."
 msgstr ""
 
-#: src/Import/Import.php:1221
+#: src/Import/Import.php:1232
 #, fuzzy, php-format
 msgid "Go to database: %s"
 msgstr "Nema baza podataka"
 
-#: src/Indexes/Index.php:568
+#: src/Indexes/Index.php:567
 #, php-format
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
@@ -17882,17 +17933,17 @@ msgid ""
 msgstr ""
 "Indeksi %1$s i %2$s izgledaju jednakim i jednog od njih moguće je ukloniti."
 
-#: src/InsertEdit.php:422
+#: src/InsertEdit.php:424
 #, fuzzy
 #| msgid "web server upload directory"
 msgid "web server upload directory:"
 msgstr "mapa učitavanja web poslužitelja"
 
-#: src/InsertEdit.php:815 src/Sql.php:903
+#: src/InsertEdit.php:817 src/Sql.php:902
 msgid "Showing SQL query"
 msgstr "Prikazivanje SQL upita"
 
-#: src/InsertEdit.php:839 src/Sql.php:884
+#: src/InsertEdit.php:841 src/Sql.php:883
 #, php-format
 msgid "Inserted row id: %1$d"
 msgstr "Umetnut ID retka: %1$d"
@@ -17907,7 +17958,7 @@ msgstr ""
 msgid "%1$s (near <code>%2$s</code>)"
 msgstr ""
 
-#: src/Menu.php:284 src/Menu.php:395 src/Util.php:1396 src/Util.php:1410
+#: src/Menu.php:284 src/Menu.php:395 src/Util.php:1391 src/Util.php:1405
 msgid "Tracking"
 msgstr "Praćenje"
 
@@ -17915,7 +17966,7 @@ msgstr "Praćenje"
 msgid "Database seems to be empty!"
 msgstr "Baza podataka izgleda praznom!"
 
-#: src/Menu.php:402 src/Util.php:1397
+#: src/Menu.php:402 src/Util.php:1392
 msgid "Designer"
 msgstr "Kreator"
 
@@ -17925,11 +17976,11 @@ msgstr "Kreator"
 msgid "User accounts"
 msgstr "Korisnik"
 
-#: src/Menu.php:512 src/Util.php:1380
+#: src/Menu.php:512 src/Util.php:1375
 msgid "Charsets"
 msgstr "Tablice znakova"
 
-#: src/Menu.php:517 src/Util.php:1382
+#: src/Menu.php:517 src/Util.php:1377
 msgid "Engines"
 msgstr "Pogoni"
 
@@ -18433,87 +18484,87 @@ msgstr ""
 msgid "Invalid authentication method set in configuration:"
 msgstr "Neispravan komplet načina provjere vjerodostojnosti u konfiguraciji:"
 
-#: src/Plugins/AuthenticationPlugin.php:315
+#: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
 msgstr ""
 
-#: src/Plugins/Export/ExportCsv.php:68 src/Plugins/Export/ExportToon.php:62
+#: src/Plugins/Export/ExportCsv.php:67 src/Plugins/Export/ExportToon.php:61
 #: src/Plugins/Import/AbstractImportCsv.php:36
 #, fuzzy
 #| msgid "Lines terminated by"
 msgid "Columns separated with:"
 msgstr "Redovi završeni s"
 
-#: src/Plugins/Export/ExportCsv.php:73
+#: src/Plugins/Export/ExportCsv.php:72
 #: src/Plugins/Import/AbstractImportCsv.php:42
 #, fuzzy
 #| msgid "Fields enclosed by"
 msgid "Columns enclosed with:"
 msgstr "Polja obuhvaćena po"
 
-#: src/Plugins/Export/ExportCsv.php:78
+#: src/Plugins/Export/ExportCsv.php:77
 #: src/Plugins/Import/AbstractImportCsv.php:49
 #, fuzzy
 #| msgid "Fields escaped by"
 msgid "Columns escaped with:"
 msgstr "Polja izostavljena po"
 
-#: src/Plugins/Export/ExportCsv.php:83
+#: src/Plugins/Export/ExportCsv.php:82
 #: src/Plugins/Import/AbstractImportCsv.php:56
 #, fuzzy
 #| msgid "Lines terminated by"
 msgid "Lines terminated with:"
 msgstr "Redovi završeni s"
 
-#: src/Plugins/Export/ExportCsv.php:88 src/Plugins/Export/ExportExcel.php:68
-#: src/Plugins/Export/ExportHtmlword.php:86
-#: src/Plugins/Export/ExportLatex.php:202 src/Plugins/Export/ExportOds.php:65
-#: src/Plugins/Export/ExportOdt.php:131
-#: src/Plugins/Export/ExportTexytext.php:90
+#: src/Plugins/Export/ExportCsv.php:87 src/Plugins/Export/ExportExcel.php:67
+#: src/Plugins/Export/ExportHtmlword.php:85
+#: src/Plugins/Export/ExportLatex.php:201 src/Plugins/Export/ExportOds.php:64
+#: src/Plugins/Export/ExportOdt.php:130
+#: src/Plugins/Export/ExportTexytext.php:89
 #, fuzzy
 #| msgid "Replace NULL by"
 msgid "Replace NULL with:"
 msgstr "NULL zamijeni s"
 
-#: src/Plugins/Export/ExportCsv.php:93 src/Plugins/Export/ExportExcel.php:73
+#: src/Plugins/Export/ExportCsv.php:92 src/Plugins/Export/ExportExcel.php:72
 msgid "Remove carriage return/line feed characters within columns"
 msgstr ""
 
-#: src/Plugins/Export/ExportExcel.php:83
+#: src/Plugins/Export/ExportExcel.php:82
 #, fuzzy
 #| msgid "Excel edition"
 msgid "Excel edition:"
 msgstr "Excel izdanje"
 
-#: src/Plugins/Export/ExportHtmlword.php:81
-#: src/Plugins/Export/ExportLatex.php:174 src/Plugins/Export/ExportOdt.php:121
-#: src/Plugins/Export/ExportTexytext.php:80
+#: src/Plugins/Export/ExportHtmlword.php:80
+#: src/Plugins/Export/ExportLatex.php:173 src/Plugins/Export/ExportOdt.php:120
+#: src/Plugins/Export/ExportTexytext.php:79
 #: src/Plugins/Export/ExportXml.php:125
 #, fuzzy
 msgid "Data dump options"
 msgstr "Opcije izvoza baze podataka"
 
-#: src/Plugins/Export/ExportHtmlword.php:167
-#: src/Plugins/Export/ExportOdt.php:209 src/Plugins/Export/ExportSql.php:2079
-#: src/Plugins/Export/ExportTexytext.php:137
+#: src/Plugins/Export/ExportHtmlword.php:166
+#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2079
+#: src/Plugins/Export/ExportTexytext.php:136
 msgid "Dumping data for table"
 msgstr "Izbacivanje podataka za tablicu"
 
-#: src/Plugins/Export/ExportHtmlword.php:439
-#: src/Plugins/Export/ExportOdt.php:556 src/Plugins/Export/ExportSql.php:1815
-#: src/Plugins/Export/ExportTexytext.php:401
+#: src/Plugins/Export/ExportHtmlword.php:438
+#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1815
+#: src/Plugins/Export/ExportTexytext.php:400
 msgid "Table structure for table"
 msgstr "Tablična struktura za tablicu"
 
-#: src/Plugins/Export/ExportHtmlword.php:456
-#: src/Plugins/Export/ExportOdt.php:576 src/Plugins/Export/ExportSql.php:1881
-#: src/Plugins/Export/ExportTexytext.php:414
+#: src/Plugins/Export/ExportHtmlword.php:455
+#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1881
+#: src/Plugins/Export/ExportTexytext.php:413
 msgid "Structure for view"
 msgstr "Struktura za pregledavanje"
 
-#: src/Plugins/Export/ExportHtmlword.php:462
-#: src/Plugins/Export/ExportOdt.php:584 src/Plugins/Export/ExportSql.php:1924
-#: src/Plugins/Export/ExportTexytext.php:418
+#: src/Plugins/Export/ExportHtmlword.php:461
+#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1924
+#: src/Plugins/Export/ExportTexytext.php:417
 msgid "Stand-in structure for view"
 msgstr "Unutarnja struktura za pregledavanje"
 
@@ -18525,93 +18576,93 @@ msgstr ""
 msgid "Output unicode characters unescaped"
 msgstr ""
 
-#: src/Plugins/Export/ExportLatex.php:70
+#: src/Plugins/Export/ExportLatex.php:69
 msgid "Content of table @TABLE@"
 msgstr "Sadržaj tablice @TABLE@"
 
-#: src/Plugins/Export/ExportLatex.php:71
+#: src/Plugins/Export/ExportLatex.php:70
 msgid "(continued)"
 msgstr "(nastavljeno)"
 
-#: src/Plugins/Export/ExportLatex.php:72
+#: src/Plugins/Export/ExportLatex.php:71
 msgid "Structure of table @TABLE@"
 msgstr "Struktura tablice @TABLE@"
 
-#: src/Plugins/Export/ExportLatex.php:124 src/Plugins/Export/ExportOdt.php:89
+#: src/Plugins/Export/ExportLatex.php:123 src/Plugins/Export/ExportOdt.php:88
 #: src/Plugins/Export/ExportSql.php:267
 #, fuzzy
 #| msgid "Transformation options"
 msgid "Object creation options"
 msgstr "Opcije preoblikovanja"
 
-#: src/Plugins/Export/ExportLatex.php:129
-#: src/Plugins/Export/ExportLatex.php:184
+#: src/Plugins/Export/ExportLatex.php:128
+#: src/Plugins/Export/ExportLatex.php:183
 #, fuzzy
 #| msgid "Table caption"
 msgid "Table caption:"
 msgstr "Naslov tablice"
 
-#: src/Plugins/Export/ExportLatex.php:135
-#: src/Plugins/Export/ExportLatex.php:190
+#: src/Plugins/Export/ExportLatex.php:134
+#: src/Plugins/Export/ExportLatex.php:189
 #, fuzzy
 #| msgid "Table caption"
 msgid "Table caption (continued):"
 msgstr "Naslov tablice"
 
-#: src/Plugins/Export/ExportLatex.php:141
-#: src/Plugins/Export/ExportLatex.php:196
+#: src/Plugins/Export/ExportLatex.php:140
+#: src/Plugins/Export/ExportLatex.php:195
 #, fuzzy
 #| msgid "Label key"
 msgid "Label key:"
 msgstr "Ključ oznake"
 
-#: src/Plugins/Export/ExportLatex.php:149 src/Plugins/Export/ExportOdt.php:96
+#: src/Plugins/Export/ExportLatex.php:148 src/Plugins/Export/ExportOdt.php:95
 #: src/Plugins/Export/ExportSql.php:194
 #, fuzzy
 #| msgid "Disable foreign key checks"
 msgid "Display foreign key relationships"
 msgstr "Onemogući provjere stranih znakova"
 
-#: src/Plugins/Export/ExportLatex.php:156 src/Plugins/Export/ExportOdt.php:103
+#: src/Plugins/Export/ExportLatex.php:155 src/Plugins/Export/ExportOdt.php:102
 #, fuzzy
 #| msgid "Displaying Column Comments"
 msgid "Display comments"
 msgstr "Prikazivanje stupca komentara"
 
-#: src/Plugins/Export/ExportLatex.php:162 src/Plugins/Export/ExportOdt.php:109
+#: src/Plugins/Export/ExportLatex.php:161 src/Plugins/Export/ExportOdt.php:108
 #: src/Plugins/Export/ExportSql.php:202
 #, fuzzy
 #| msgid "Available MIME types"
 msgid "Display media types"
 msgstr "Raspoložive MIME vrste"
 
-#: src/Plugins/Export/ExportLatex.php:179
+#: src/Plugins/Export/ExportLatex.php:178
 #, fuzzy
 #| msgid "Put fields names in the first row"
 msgid "Put columns names in the first row:"
 msgstr "Nazive polja stavi u prvi red"
 
-#: src/Plugins/Export/ExportLatex.php:229 src/Plugins/Export/ExportSql.php:746
+#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:746
 #: src/Plugins/Export/ExportXml.php:201
 #, fuzzy
 #| msgid "Generation Time"
 msgid "Generation Time:"
 msgstr "Vrijeme generiranja"
 
-#: src/Plugins/Export/ExportLatex.php:232 src/Plugins/Export/ExportSql.php:752
+#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:752
 #: src/Plugins/Export/ExportXml.php:204
 #, fuzzy
 #| msgid "PHP Version"
 msgid "PHP Version:"
 msgstr "PHP verzija"
 
-#: src/Plugins/Export/ExportLatex.php:287 src/Plugins/Export/ExportSql.php:1970
+#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1970
 #, fuzzy
 #| msgid "Data"
 msgid "Data:"
 msgstr "Podaci"
 
-#: src/Plugins/Export/ExportLatex.php:442
+#: src/Plugins/Export/ExportLatex.php:441
 #, fuzzy
 #| msgid "Structure"
 msgid "Structure:"
@@ -18628,8 +18679,8 @@ msgstr "Vrsta izvoza"
 msgid "Export table headers"
 msgstr "vodoravno (okrenuta zaglavlja)"
 
-#: src/Plugins/Export/ExportOdt.php:210
-#: src/Plugins/Export/ExportTexytext.php:138
+#: src/Plugins/Export/ExportOdt.php:209
+#: src/Plugins/Export/ExportTexytext.php:137
 #, fuzzy
 #| msgid "Dumping data for table"
 msgid "Dumping data for query result"
@@ -18919,7 +18970,7 @@ msgid ""
 "Database system or older MySQL server to maximize output compatibility with:"
 msgstr ""
 
-#: src/Plugins/Export/ExportToon.php:67
+#: src/Plugins/Export/ExportToon.php:66
 #, fuzzy
 #| msgid "Creation"
 msgid "Indentation:"
@@ -19201,7 +19252,7 @@ msgstr ""
 
 #. l10n: See https://www.php.net/manual/en/function.strftime.php
 #: src/Plugins/Transformations/Abs/DateFormatTransformationsPlugin.php:129
-#: src/Util.php:527
+#: src/Util.php:522
 msgid "%B %d, %Y at %I:%M %p"
 msgstr "%B %d, %Y u %I:%M %p"
 
@@ -19217,13 +19268,13 @@ msgstr ""
 #| "UX ONLY: Launches an external application and feeds it the field data  "
 #| "standard input. Returns the standard output of the application. The ault "
 #| "is Tidy, to pretty-print HTML code. For security reasons, you e to "
-#| "manually edit the file libraries/transformations/t_plain__external.inc."
-#| "php and list the tools you want to make ilable. The first option is then "
-#| "the number of the program you want to  and the second option is the "
-#| "parameters for the program. The third ion, if set to 1, will convert the "
-#| "output using htmlspecialchars() fault 1). The fourth option, if set to 1, "
-#| "will prevent wrapping and ure that the output appears all on one line "
-#| "(Default 1)."
+#| "manually edit the file libraries/transformations/"
+#| "t_plain__external.inc.php and list the tools you want to make ilable. The "
+#| "first option is then the number of the program you want to  and the "
+#| "second option is the parameters for the program. The third ion, if set to "
+#| "1, will convert the output using htmlspecialchars() fault 1). The fourth "
+#| "option, if set to 1, will prevent wrapping and ure that the output "
+#| "appears all on one line (Default 1)."
 msgid ""
 "LINUX ONLY: Launches an external application and feeds it the column data "
 "via standard input. Returns the standard output of the application. The "
@@ -19821,18 +19872,18 @@ msgstr ""
 msgid "Using bookmark \"%s\" as default browse query."
 msgstr ""
 
-#: src/Sql.php:900
+#: src/Sql.php:899
 msgid "Showing as PHP code"
 msgstr "Prikazivanje kao PHP koda"
 
-#: src/Sql.php:1246
+#: src/Sql.php:1245
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
 "Edit, Copy and Delete features are not available. %s"
 msgstr ""
 
-#: src/Sql.php:1260
+#: src/Sql.php:1259
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "
@@ -19904,38 +19955,38 @@ msgstr "Traži u bazi podataka"
 msgid "Target database `%s` was not found!"
 msgstr "Tema %s nije pronađena!"
 
-#: src/Table/Table.php:839
+#: src/Table/Table.php:833
 #, fuzzy
 #| msgid "Invalid database"
 msgid "Invalid database:"
 msgstr "Neispravna baza podataka"
 
-#: src/Table/Table.php:857
+#: src/Table/Table.php:851
 #, fuzzy
 #| msgid "Invalid table name"
 msgid "Invalid table name:"
 msgstr "Neispravan naziv tablice"
 
-#: src/Table/Table.php:902
+#: src/Table/Table.php:896
 #, fuzzy, php-format
 #| msgid "Table %s has been renamed to %s."
 msgid "Table %1$s has been renamed to %2$s."
 msgstr "Tablica %s preimenovana je u %s"
 
-#: src/Table/Table.php:1138
+#: src/Table/Table.php:1133
 #, fuzzy
 #| msgid "Could not load default configuration from: \"%1$s\""
 msgid "Could not save table UI preferences!"
 msgstr "Nije moguće učitati zadanu konfiguraciju iz: \"%1$s\""
 
-#: src/Table/Table.php:1160
+#: src/Table/Table.php:1155
 #, php-format
 msgid ""
 "Failed to cleanup table UI preferences (see $cfg['Servers'][$i]"
 "['MaxTableUiprefs'] %s)"
 msgstr ""
 
-#: src/Table/Table.php:1278
+#: src/Table/Table.php:1348
 #, php-format
 msgid ""
 "Cannot save UI property \"%s\". The changes made will not be persistent "
@@ -19943,7 +19994,7 @@ msgid ""
 "changed."
 msgstr ""
 
-#: src/Table/Table.php:1603
+#: src/Table/Table.php:1652
 #, php-format
 msgid "Error creating foreign key on %1$s (check data types)"
 msgstr ""
@@ -20066,47 +20117,52 @@ msgstr "Izradi relaciju"
 msgid "Version %1$s was created, tracking for %2$s is active."
 msgstr ""
 
-#: src/Triggers/Triggers.php:98
-msgid "Sorry, we failed to restore the dropped trigger."
-msgstr ""
-
-#: src/Triggers/Triggers.php:105
-#, fuzzy, php-format
-#| msgid "Table %s has been dropped."
-msgid "Trigger %1$s has been modified."
-msgstr "Tablica %s je odbačen"
-
-#: src/Triggers/Triggers.php:118
+#: src/Triggers/Triggers.php:91
 #, fuzzy, php-format
 #| msgid "Table %1$s has been created."
 msgid "Trigger %1$s has been created."
 msgstr "Tablica %1$s je izrađena."
 
-#: src/Triggers/Triggers.php:180
+#: src/Triggers/Triggers.php:102
+#, fuzzy
+msgid "Trigger not found."
+msgstr "PHP ekstenzija"
+
+#: src/Triggers/Triggers.php:131
+msgid "Sorry, we failed to restore the dropped trigger."
+msgstr ""
+
+#: src/Triggers/Triggers.php:143
+#, fuzzy, php-format
+#| msgid "Table %s has been dropped."
+msgid "Trigger %1$s has been modified."
+msgstr "Tablica %s je odbačen"
+
+#: src/Triggers/Triggers.php:187
 #, fuzzy
 #| msgid "Invalid table name"
 msgid "You must provide a trigger name!"
 msgstr "Neispravan naziv tablice"
 
-#: src/Triggers/Triggers.php:186
+#: src/Triggers/Triggers.php:194
 #, fuzzy
 #| msgid "Invalid table name"
 msgid "You must provide a valid timing for the trigger!"
 msgstr "Neispravan naziv tablice"
 
-#: src/Triggers/Triggers.php:192
+#: src/Triggers/Triggers.php:201
 #, fuzzy
 #| msgid "Invalid table name"
 msgid "You must provide a valid event for the trigger!"
 msgstr "Neispravan naziv tablice"
 
-#: src/Triggers/Triggers.php:202
+#: src/Triggers/Triggers.php:210
 #, fuzzy
 #| msgid "Invalid table name"
 msgid "You must provide a valid table name!"
 msgstr "Neispravan naziv tablice"
 
-#: src/Triggers/Triggers.php:209
+#: src/Triggers/Triggers.php:218
 msgid "You must provide a trigger definition."
 msgstr ""
 
@@ -20397,27 +20453,27 @@ msgstr "Izrada presjeka lozinke"
 msgid "The profile has been updated."
 msgstr "Profil je ažuriran."
 
-#: src/Util.php:132
+#: src/Util.php:127
 #, php-format
 msgid "Max: %s%s"
 msgstr "Najv: %s%s"
 
-#: src/Util.php:536
+#: src/Util.php:531
 msgctxt "AM/PM indication in time"
 msgid "PM"
 msgstr ""
 
-#: src/Util.php:538
+#: src/Util.php:533
 msgctxt "AM/PM indication in time"
 msgid "AM"
 msgstr ""
 
-#: src/Util.php:611
+#: src/Util.php:606
 #, php-format
 msgid "%s days, %s hours, %s minutes and %s seconds"
 msgstr "%s dana, %s sati, %s minuta i %s sekunda"
 
-#: src/Util.php:1373
+#: src/Util.php:1368
 #, fuzzy
 #| msgid "User"
 msgid "Users"
@@ -20430,6 +20486,13 @@ msgstr "Pogreška u ZIP arhivi:"
 #: src/ZipExtension.php:74
 msgid "No files found inside ZIP archive!"
 msgstr "Datoteke nisu pronađene unutar ZIP arhive!"
+
+#, fuzzy, php-format
+#~| msgid "No tables found in database."
+#~ msgid ""
+#~ "Error in processing request: No trigger with name %1$s found in database "
+#~ "%2$s."
+#~ msgstr "U bazi podataka nisu pronađene tablice."
 
 #~ msgid "No databases selected."
 #~ msgstr "Nema odabrane baze podataka."

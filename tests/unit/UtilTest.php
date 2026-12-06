@@ -17,7 +17,6 @@ use PhpMyAdmin\Version;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 use function __;
@@ -696,43 +695,6 @@ class UtilTest extends AbstractTestCase
     }
 
     /**
-     * Test for Util::getRealSize
-     *
-     * @param string $size     Size
-     * @param int    $expected Expected value
-     */
-    #[DataProvider('providerTestGetRealSize')]
-    #[Group('32bit-incompatible')]
-    public function testGetRealSize(string $size, int $expected): void
-    {
-        self::assertSame($expected, Util::getRealSize($size));
-    }
-
-    /**
-     * Data provider for testGetRealSize
-     *
-     * @return array<array{string, int}>
-     */
-    public static function providerTestGetRealSize(): array
-    {
-        return [
-            ['', 0],
-            ['0', 0],
-            ['1kb', 1],
-            ['1024k', 1024 * 1024],
-            ['8m', 8 * 1024 * 1024],
-            ['12gb', 12],
-            ['1024', 1024],
-            ['8000m', 8 * 1000 * 1024 * 1024],
-            ['8G', 8 * 1024 * 1024 * 1024],
-            ['2048', 2048],
-            ['2048K', 2048 * 1024],
-            ['2048K', 2048 * 1024],
-            ['102400K', 102400 * 1024],
-        ];
-    }
-
-    /**
      * Test for Util::getTitleForTarget
      *
      * @param string $target Target
@@ -978,7 +940,7 @@ class UtilTest extends AbstractTestCase
         self::assertSame($expectedMssqlOutput, Util::backquoteCompat($entry, 'MSSQL'));
     }
 
-    /** @return array<int|string, string|null>[] */
+    /** @return array<array{string, string, string}> */
     public static function providerForTestBackquote(): array
     {
         return [

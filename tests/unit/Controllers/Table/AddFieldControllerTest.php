@@ -24,6 +24,7 @@ class AddFieldControllerTest extends AbstractTestCase
 {
     public function testInvoke(): void
     {
+        Current::$server = 1;
         Current::$database = 'test_db';
         Current::$table = 'test_table';
         $config = Config::getInstance();
@@ -37,7 +38,7 @@ class AddFieldControllerTest extends AbstractTestCase
 
         $dummyDbi = $this->createDbiDummy();
         $dummyDbi->addSelectDb('test_db');
-        $dummyDbi->addResult('SELECT 1 FROM `test_db`.`test_table` LIMIT 1;', [['1']]);
+        $dummyDbi->addResult('SHOW TABLES FROM `test_db` LIKE \'test\\\\_table\';', [['test_table']]);
         $dbi = $this->createDatabaseInterface($dummyDbi);
         DatabaseInterface::$instance = $dbi;
 

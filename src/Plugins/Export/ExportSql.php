@@ -1181,14 +1181,14 @@ class ExportSql extends ExportPlugin
             };
 
             $sqlQuery .= Util::backquote($relationParameters->db)
-                . '.' . Util::backquote((string) $relationParams[$type])
+                . '.' . Util::backquote($relationParams[$type])
                 . ' WHERE ' . Util::backquote($dbNameColumn)
                 . ' = ' . $this->dbi->quoteString($db);
             if ($table !== null) {
                 $sqlQuery .= ' AND `table_name` = ' . $this->dbi->quoteString($table);
             }
 
-            $this->exportData((string) $relationParameters->db, (string) $relationParams[$type], $sqlQuery, $aliases);
+            $this->exportData((string) $relationParameters->db, $relationParams[$type], $sqlQuery, $aliases);
         }
     }
 
@@ -2602,19 +2602,6 @@ class ExportSql extends ExportPlugin
         $this->viewsAsTables = $request->hasBodyParam('sql_views_as_tables');
         $this->hasMetadata = $request->hasBodyParam('sql_metadata');
         // phpcs:enable Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
-    }
-
-    private function setStringValue(mixed $fromRequest, string $fromConfig): string
-    {
-        if (is_string($fromRequest) && $fromRequest !== '') {
-            return $fromRequest;
-        }
-
-        if ($fromConfig !== '') {
-            return $fromConfig;
-        }
-
-        return '';
     }
 
     /** @return 'NONE'|'ANSI'|'DB2'|'MAXDB'|'MYSQL323'|'MYSQL40'|'MSSQL'|'ORACLE'|'TRADITIONAL' */
