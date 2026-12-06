@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-29 00:26+0000\n"
+"POT-Creation-Date: 2026-12-06 00:25+0000\n"
 "PO-Revision-Date: 2026-11-07 17:51+0000\n"
 "Last-Translator: Maurício Meneghini Fauth "
 "<mauriciofauth@users.noreply.hosted.weblate.org>\n"
@@ -12745,7 +12745,7 @@ msgstr ""
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "O comando \"DROP DATABASE\" está desabilitado."
 
-#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr "[Ocorreu um ROLLBACK.]"
 
@@ -15579,7 +15579,7 @@ msgstr "Dados incorretos"
 msgid "Wrong data or no validation for %s"
 msgstr "Valor incorreto ou sem validação para %s"
 
-#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1077
+#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079
 #, php-format
 msgid "Bookmark %s has been created."
 msgstr "Marcador %s criado."
@@ -15657,7 +15657,7 @@ msgstr "Há um problema com sua solicitação."
 
 #: src/Controllers/Table/GetFieldController.php:109
 #: src/Database/Routines.php:997 src/Import/Import.php:138
-#: src/InsertEdit.php:165 src/Sql.php:903
+#: src/InsertEdit.php:165 src/Sql.php:905
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "O MySQL retornou um conjunto vazio (ex. zero registros)."
 
@@ -16005,7 +16005,7 @@ msgstr ""
 msgid "The row has been deleted."
 msgstr "Registro eliminado."
 
-#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:909
+#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:911
 #, php-format
 msgid "Query took %01.4f seconds."
 msgstr "Consulta levou %01.4f segundos."
@@ -16722,11 +16722,11 @@ msgstr ""
 msgid "web server upload directory:"
 msgstr "diretório de upload do servidor web:"
 
-#: src/InsertEdit.php:817 src/Sql.php:900
+#: src/InsertEdit.php:817 src/Sql.php:902
 msgid "Showing SQL query"
 msgstr "Exibindo consulta SQL"
 
-#: src/InsertEdit.php:841 src/Sql.php:881
+#: src/InsertEdit.php:841 src/Sql.php:883
 #, php-format
 msgid "Inserted row id: %1$d"
 msgstr "Id da linha inserida: %1$d"
@@ -18560,16 +18560,16 @@ msgstr ""
 msgid "No newer stable version is available"
 msgstr "Não existe nenhuma versão estável mais nova"
 
-#: src/Sql.php:445
+#: src/Sql.php:447
 #, php-format
 msgid "Using bookmark \"%s\" as default browse query."
 msgstr "Usando marcador \"%s\" como query padrão de navegação."
 
-#: src/Sql.php:897
+#: src/Sql.php:899
 msgid "Showing as PHP code"
 msgstr "Exibindo como código PHP"
 
-#: src/Sql.php:1243
+#: src/Sql.php:1245
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
@@ -18578,7 +18578,7 @@ msgstr ""
 "A seleção atual não contém uma única coluna. As funções edição em grade, "
 "checkbox, editar, copiar e apagar não estão disponíveis. %s"
 
-#: src/Sql.php:1257
+#: src/Sql.php:1259
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "

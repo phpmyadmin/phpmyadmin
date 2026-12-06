@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-29 00:26+0000\n"
+"POT-Creation-Date: 2026-12-06 00:25+0000\n"
 "PO-Revision-Date: 2026-12-01 10:51+0000\n"
 "Last-Translator: dingo thirteen <dingo13@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/phpmyadmin/master/"
@@ -12691,7 +12691,7 @@ msgstr ""
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\" opdrachten zijn uitgeschakeld."
 
-#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr "[ROLLBACK is uitgevoerd]"
 
@@ -15533,7 +15533,7 @@ msgstr "Verkeerde gegevens"
 msgid "Wrong data or no validation for %s"
 msgstr "Verkeerde gegevens of geen validatie voor %s"
 
-#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1077
+#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079
 #, php-format
 msgid "Bookmark %s has been created."
 msgstr "Bladwijzer %s is aangemaakt."
@@ -15612,7 +15612,7 @@ msgstr "Er is een probleem met je vraag."
 
 #: src/Controllers/Table/GetFieldController.php:109
 #: src/Database/Routines.php:997 src/Import/Import.php:138
-#: src/InsertEdit.php:165 src/Sql.php:903
+#: src/InsertEdit.php:165 src/Sql.php:905
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL gaf een lege resultatenset terug (0 rijen)."
 
@@ -15950,7 +15950,7 @@ msgstr ""
 msgid "The row has been deleted."
 msgstr "De rij is verwijderd."
 
-#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:909
+#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:911
 #, php-format
 msgid "Query took %01.4f seconds."
 msgstr "Query duurde %01.4f seconden."
@@ -16657,11 +16657,11 @@ msgstr ""
 msgid "web server upload directory:"
 msgstr "uploadmap op webserver:"
 
-#: src/InsertEdit.php:817 src/Sql.php:900
+#: src/InsertEdit.php:817 src/Sql.php:902
 msgid "Showing SQL query"
 msgstr "Toont SQL-query"
 
-#: src/InsertEdit.php:841 src/Sql.php:881
+#: src/InsertEdit.php:841 src/Sql.php:883
 #, php-format
 msgid "Inserted row id: %1$d"
 msgstr "Toegevoegd rijnummer: %1$d"
@@ -18502,16 +18502,16 @@ msgstr ""
 msgid "No newer stable version is available"
 msgstr "Er is geen recentere stabiele versie beschikbaar"
 
-#: src/Sql.php:445
+#: src/Sql.php:447
 #, php-format
 msgid "Using bookmark \"%s\" as default browse query."
 msgstr "Bladwijzer \"%s\" wordt gebruikt als standaard browsequery."
 
-#: src/Sql.php:897
+#: src/Sql.php:899
 msgid "Showing as PHP code"
 msgstr "Getoond als PHP-code"
 
-#: src/Sql.php:1243
+#: src/Sql.php:1245
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
@@ -18521,7 +18521,7 @@ msgstr ""
 "rasterbewerkingen, checkboxen, Bewerken, Kopiëren en Verwijderen, zijn niet "
 "beschikbaar. %s"
 
-#: src/Sql.php:1257
+#: src/Sql.php:1259
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "

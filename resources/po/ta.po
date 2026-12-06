@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-11-29 00:26+0000\n"
+"POT-Creation-Date: 2026-12-06 00:25+0000\n"
 "PO-Revision-Date: 2026-12-04 12:51+0000\n"
 "Last-Translator: Rajkumar Ramadoss "
 "<lionrajkumar@users.noreply.hosted.weblate.org>\n"
@@ -12358,9 +12358,10 @@ msgid ""
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"உள்ளமைவு கோப்பிற்கு URL வினவல் மறையாக்கத்திற்கான செல்லுபடியாகும் திறவுகோல் தேவைப்படுகிறது. "
-"உங்களுக்காக ஒரு தற்காலிக திறவுகோல் தானாகவே உருவாக்கப்பட்டுள்ளது. தயவுசெய்து இதைப் "
-"[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc] பார்க்கவும்."
+"உள்ளமைவு கோப்பிற்கு URL வினவல் மறையாக்கத்திற்கான செல்லுபடியாகும் திறவுகோல் "
+"தேவைப்படுகிறது. உங்களுக்காக ஒரு தற்காலிக திறவுகோல் தானாகவே உருவாக்கப்பட்டுள்ளது. "
+"தயவுசெய்து இதைப் [doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc] "
+"பார்க்கவும்."
 
 #: src/Controllers/HomeController.php:360
 #, php-format
@@ -12485,15 +12486,15 @@ msgid ""
 "won't be able to finish this import unless you increase php time limits."
 msgstr ""
 "இருப்பினும், கடைசி ஓட்டத்தில் எந்தத் தரவும் பகுப்பாய்வு செய்யப்படவில்லை. இதன் பொருள், நீங்கள் "
-"php நேர வரம்புகளை அதிகரிக்காவிட்டால், phpMyAdmin-ஆல் இந்த இறக்குமதியை முடிக்க முடியாது "
-"என்பதாகும்."
+"php நேர வரம்புகளை அதிகரிக்காவிட்டால், phpMyAdmin-ஆல் இந்த இறக்குமதியை முடிக்க "
+"முடியாது என்பதாகும்."
 
 #: src/Controllers/Import/ImportController.php:642
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\" கூற்றுகள் முடக்கப்பட்டுள்ளன."
 
-#: src/Controllers/Import/ImportController.php:705 src/Sql.php:917
+#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr "[ரோல்பேக் ஏற்பட்டது.]"
 
@@ -15261,7 +15262,7 @@ msgstr "தவறான தரவு"
 msgid "Wrong data or no validation for %s"
 msgstr "தவறான தரவு அல்லது %s க்கு சரிபார்ப்பு இல்லை"
 
-#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1077
+#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079
 #, php-format
 msgid "Bookmark %s has been created."
 msgstr "புத்தகக்குறி %s குறிக்கப்பட்டது."
@@ -15339,7 +15340,7 @@ msgstr "உங்கள் கோரிக்கையில் சிக்க�
 
 #: src/Controllers/Table/GetFieldController.php:109
 #: src/Database/Routines.php:997 src/Import/Import.php:138
-#: src/InsertEdit.php:165 src/Sql.php:903
+#: src/InsertEdit.php:165 src/Sql.php:905
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "MySQL ஒரு வெற்று முடிவு தொகுப்பை (அதாவது சுழிய வரிசைகள்) திருப்பி அளித்தது."
 
@@ -15670,7 +15671,7 @@ msgstr ""
 msgid "The row has been deleted."
 msgstr "இந்நிரைவரிசை அழிக்கப்பட்டது."
 
-#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:909
+#: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:911
 #, php-format
 msgid "Query took %01.4f seconds."
 msgstr "வினவல் %01.4f நொடிகள் எடுத்துக்கொண்டது."
@@ -16362,11 +16363,11 @@ msgstr "குறியீடுகள் %1$s மற்றும் %2$s சம
 msgid "web server upload directory:"
 msgstr "வலை சேவையக பதிவேற்ற அடைவு:"
 
-#: src/InsertEdit.php:817 src/Sql.php:900
+#: src/InsertEdit.php:817 src/Sql.php:902
 msgid "Showing SQL query"
 msgstr "கவிமொ வினவலைக் காட்டுகிறது"
 
-#: src/InsertEdit.php:841 src/Sql.php:881
+#: src/InsertEdit.php:841 src/Sql.php:883
 #, php-format
 msgid "Inserted row id: %1$d"
 msgstr "வரிசை ஐடி செருகப்பட்டது: %1$d"
@@ -18181,16 +18182,16 @@ msgstr ""
 msgid "No newer stable version is available"
 msgstr "புதிய நிலையான பதிப்புகள் ஏதுமில்லை"
 
-#: src/Sql.php:445
+#: src/Sql.php:447
 #, php-format
 msgid "Using bookmark \"%s\" as default browse query."
 msgstr "இயல்புநிலை உலாவி வினவலாகப் புக்மார்க்கு \"%s\" பயன்படுத்துதல்."
 
-#: src/Sql.php:897
+#: src/Sql.php:899
 msgid "Showing as PHP code"
 msgstr "பிஎச்பி குறியீடாகக் காட்டுகிறது"
 
-#: src/Sql.php:1243
+#: src/Sql.php:1245
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
@@ -18199,7 +18200,7 @@ msgstr ""
 "தற்போதைய தேர்வில் தனித்துவமான நெடுவரிசை இல்லை. கட்டம் திருத்து, தேர்வுப்பெட்டி, "
 "திருத்து, நகலெடுத்து நீக்குதல் நற்பொருத்தங்கள் கிடைக்கவில்லை. %s"
 
-#: src/Sql.php:1257
+#: src/Sql.php:1259
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "
