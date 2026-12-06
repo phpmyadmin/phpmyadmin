@@ -1870,7 +1870,6 @@ msgstr "Adicionar como"
 #. l10n: Short label for the comparison operator of a criteria row (=, >, LIKE, IN, BETWEEN…)
 #: resources/templates/database/multi_table_query/form.twig:90
 #, fuzzy
-#| msgid "Open"
 msgid "Op"
 msgstr "Abrir"
 
@@ -1904,7 +1903,6 @@ msgstr "Atualizar query"
 
 #: resources/templates/database/multi_table_query/form.twig:175
 #, fuzzy
-#| msgid "Update query"
 msgid "Copy query"
 msgstr "Atualizar query"
 
@@ -2313,7 +2311,6 @@ msgstr "Função"
 
 #: resources/templates/database/routines/execute_form.twig:56
 #, fuzzy
-#| msgid "This page does not contain any tables!"
 msgid "This routine does not require any parameters."
 msgstr "Esta página não contem todas tabelas!"
 
@@ -2374,7 +2371,6 @@ msgstr "Retornos"
 
 #: resources/templates/database/routines/index.twig:79
 #, fuzzy
-#| msgid "Routine name"
 msgid "Routine editor"
 msgstr "Nome das rotinas"
 
@@ -2402,7 +2398,6 @@ msgstr "Salvar alterações"
 
 #: resources/templates/database/routines/index.twig:99
 #, fuzzy
-#| msgid "Export of routine %s"
 msgid "Export routine"
 msgstr "Exportação de rotina %s"
 
@@ -2486,7 +2481,6 @@ msgstr "Dentro do campo:"
 
 #: resources/templates/database/search/results.twig:3
 #, fuzzy, php-format
-#| msgid "Search results for \"<i>%s</i>\" %s:"
 msgid "Search results for \"%s\" %s:"
 msgstr "Resultados da pesquisa para \"<i>%s</i>\" %s:"
 
@@ -2508,8 +2502,6 @@ msgstr "Visualizar"
 
 #: resources/templates/database/search/results.twig:43
 #, fuzzy, php-format
-#| msgid "<strong>Total:</strong> <em>%count%</em> match"
-#| msgid_plural "<strong>Total:</strong> <em>%count%</em> matches"
 msgid "<strong>Total:</strong> <em>%s</em> match"
 msgid_plural "<strong>Total:</strong> <em>%s</em> matches"
 msgstr[0] "<strong>Total:</strong> <em>%count%</em> resultado"
@@ -3102,7 +3094,6 @@ msgstr "Erro"
 
 #: resources/templates/error/get_display.twig:9
 #, fuzzy
-#| msgid "Back"
 msgid "Backtrace"
 msgstr "Voltar"
 
@@ -3211,13 +3202,11 @@ msgstr "Desligado"
 
 #: resources/templates/events/index.twig:116
 #, fuzzy
-#| msgid "Excel edition"
 msgid "Event editor"
 msgstr "Edição do Excel"
 
 #: resources/templates/events/index.twig:136
 #, fuzzy
-#| msgid "Export of event %s"
 msgid "Export event"
 msgstr "Exportação do evento %s"
 
@@ -3462,7 +3451,6 @@ msgstr "Contendo a palavra:"
 
 #: resources/templates/gis_data_editor_form.twig:26
 #, fuzzy
-#| msgid "Geometry %d:"
 msgid "Geometry type:"
 msgstr "Geometria %d:"
 
@@ -3573,7 +3561,6 @@ msgstr "Servidor:"
 
 #: resources/templates/home/index.twig:185
 #, fuzzy
-#| msgid "Host name:"
 msgid "Hostname:"
 msgstr "Nome do Host:"
 
@@ -4048,7 +4035,6 @@ msgstr "Limpar o filtro rápido"
 
 #: resources/templates/navigation/tree/quick_warp.twig:5
 #, fuzzy
-#| msgid "Recently used tables"
 msgid "Recently visited tables"
 msgstr "Tabelas recentemente utilizadas"
 
@@ -4586,7 +4572,6 @@ msgstr "Verificar privilégios"
 
 #: resources/templates/server/databases/index.twig:245
 #, fuzzy, php-format
-#| msgid "Run SQL query/queries on database %s"
 msgid "Run SQL queries on database \"%s\"."
 msgstr "Rodar consulta(s) SQL no banco de dados %s"
 
@@ -4645,7 +4630,6 @@ msgstr "Descrição"
 
 #: resources/templates/server/engines/_innodb_buffer_pool.twig:2
 #, fuzzy
-#| msgid "Buffer Pool Usage"
 msgid "Buffer pool usage"
 msgstr "Uso da pool de buffer"
 
@@ -4675,13 +4659,11 @@ msgstr "Páginas trancadas"
 
 #: resources/templates/server/engines/_innodb_buffer_pool.twig:34
 #, fuzzy, php-format
-#| msgid "Busy pages"
 msgid "%s pages"
 msgstr "Página ocupadas"
 
 #: resources/templates/server/engines/_innodb_buffer_pool.twig:41
 #, fuzzy
-#| msgid "Buffer Pool Activity"
 msgid "Buffer pool activity"
 msgstr "Atividade da pool de buffer"
 
@@ -5450,7 +5432,8 @@ msgstr "Revogar todos os privilégios ativos dos usuários e depois apagar eles.
 
 #: resources/templates/server/privileges/users_overview.twig:152
 msgid "Drop the databases that have the same names as the users."
-msgstr "Eliminar os bancos de dados que possem o mesmo nome dos usuários."
+msgstr ""
+"Eliminar os bancos de dados que possuem os mesmos nomes que os usuários."
 
 #: resources/templates/server/replication/change_primary.twig:7
 msgid "Replica configuration - Change or reconfigure primary server"
@@ -5827,7 +5810,6 @@ msgstr "Taxa de atualização"
 #: resources/templates/server/status/monitor/index.twig:28
 #: resources/templates/server/status/processes/index.twig:39
 #, fuzzy, php-format
-#| msgid "%d second"
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d segundo"
@@ -5836,7 +5818,6 @@ msgstr[1] "%d segundo"
 #: resources/templates/server/status/monitor/index.twig:30
 #: resources/templates/server/status/processes/index.twig:41
 #, fuzzy, php-format
-#| msgid "%d minute"
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d minuto"
@@ -5860,7 +5841,6 @@ msgstr ""
 
 #: resources/templates/server/status/monitor/index.twig:58
 #, fuzzy
-#| msgid "Import monitor configuration"
 msgid "Importing system monitor configuration"
 msgstr "Importar configuração do monitor"
 
@@ -5875,7 +5855,6 @@ msgstr "Resetar para o padrão"
 
 #: resources/templates/server/status/monitor/index.twig:87
 #, fuzzy
-#| msgid "Monitor Instructions"
 msgid "System monitor instructions"
 msgstr "Instruções do monitor"
 
@@ -5910,11 +5889,6 @@ msgstr ""
 
 #: resources/templates/server/status/monitor/index.twig:104
 #, fuzzy
-#| msgid ""
-#| "To display queries from the logs, select the relevant time span on any "
-#| "chart by holding down the left mouse button and panning over the chart. "
-#| "Once confirmed, this will load a table of grouped queries, there you may "
-#| "click on any occurring SELECT statements to further analyze them."
 msgid ""
 "To display queries from the logs, click on any chart. Once confirmed, this "
 "will load a table of grouped queries, there you may click on any occurring "
@@ -6074,7 +6048,6 @@ msgstr "Cancelar solicitação"
 
 #: resources/templates/server/status/monitor/index.twig:294
 #, fuzzy
-#| msgid "Analysing & loading logs. This may take a while."
 msgid "Analysing and loading logs. This may take a while."
 msgstr "Analisando e carregando logs. Isso pode demorar."
 
@@ -6098,7 +6071,6 @@ msgstr ""
 
 #: resources/templates/server/status/monitor/index.twig:336
 #, fuzzy
-#| msgid "Jump to Log table"
 msgid "Jump to the log table"
 msgstr "Ir para a tabela de log"
 
@@ -6109,7 +6081,6 @@ msgstr "Atualização do monitor falhou"
 #: resources/templates/server/status/monitor/index.twig:350
 #: resources/templates/server/status/monitor/index.twig:369
 #, fuzzy
-#| msgid "Warning"
 msgid "Warning:"
 msgstr "Aviso"
 
@@ -6133,11 +6104,6 @@ msgstr "Configuração do monitor local incompatível!"
 
 #: resources/templates/server/status/monitor/index.twig:370
 #, fuzzy
-#| msgid ""
-#| "The chart arrangement configuration in your browsers local storage is not "
-#| "compatible anymore to the newer version of the monitor dialog. It is very "
-#| "likely that your current configuration will not work anymore. Please "
-#| "reset your configuration to default in the <i>Settings</i> menu."
 msgid ""
 "The chart arrangement configuration in your browsers local storage is not "
 "compatible anymore to the newer version of the monitor dialog. It is very "
@@ -6183,21 +6149,18 @@ msgstr "Questões desde a inicialização:"
 #. l10n: Average per hour
 #: resources/templates/server/status/queries/index.twig:15
 #, fuzzy, php-format
-#| msgid "ø per hour"
 msgid "ø per hour: %s"
 msgstr "ø por hora"
 
 #. l10n: Average per minute
 #: resources/templates/server/status/queries/index.twig:16
 #, fuzzy, php-format
-#| msgid "per minute:"
 msgid "ø per minute: %s"
 msgstr "por minuto:"
 
 #. l10n: Average per second
 #: resources/templates/server/status/queries/index.twig:18
 #, fuzzy, php-format
-#| msgid "per second:"
 msgid "ø per second: %s"
 msgstr "por segundo:"
 
@@ -7532,13 +7495,11 @@ msgstr "Não existem acionadores para mostrar."
 
 #: resources/templates/triggers/list.twig:81
 #, fuzzy
-#| msgid "Trigger name"
 msgid "Trigger editor"
 msgstr "Nome do acionador"
 
 #: resources/templates/triggers/list.twig:101
 #, fuzzy
-#| msgid "Export of trigger %s"
 msgid "Export trigger"
 msgstr "Exportação do acionador %s"
 
@@ -9073,8 +9034,6 @@ msgstr "Tailandês"
 
 #: src/Charsets/Collation.php:240
 #, fuzzy
-#| msgctxt "Collation"
-#| msgid "Estonian"
 msgctxt "Collation"
 msgid "Bosnian"
 msgstr "Estoniano"
@@ -12210,7 +12169,6 @@ msgstr "Sucesso"
 
 #: src/Controllers/Console/UpdateConfigController.php:53
 #, fuzzy
-#| msgid "Table %1$s has been altered successfully."
 msgid "Console settings has been updated successfully."
 msgstr "A tabela %1$s foi alterada com sucesso."
 
@@ -12218,7 +12176,6 @@ msgstr "A tabela %1$s foi alterada com sucesso."
 #: src/Controllers/Console/UpdateConfigController.php:114
 #: src/Controllers/Navigation/UpdateNavWidthConfigController.php:32
 #, fuzzy
-#| msgid "Unexpected character."
 msgid "Unexpected parameter value."
 msgstr "Caracter inesperado."
 
@@ -12275,7 +12232,6 @@ msgstr ""
 #: src/Controllers/Triggers/IndexController.php:54
 #: src/Controllers/View/CreateController.php:66
 #, fuzzy
-#| msgid "No databases selected."
 msgid "No database selected."
 msgstr "Nenhum banco de dados selecionado."
 
@@ -12592,10 +12548,6 @@ msgstr ""
 
 #: src/Controllers/HomeController.php:350
 #, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for cookie encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
@@ -12607,10 +12559,6 @@ msgstr ""
 
 #: src/Controllers/HomeController.php:360
 #, fuzzy, php-format
-#| msgid ""
-#| "The cookie encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
@@ -12711,7 +12659,6 @@ msgstr ""
 
 #: src/Controllers/Import/ImportController.php:453
 #, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
 msgid "The server does not support the character set %s."
 msgstr "Esse servidor MySQL não suporta o motor de armazenamento %s."
 
@@ -12746,6 +12693,7 @@ msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "O comando \"DROP DATABASE\" está desabilitado."
 
 #: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
+#: src/Sql.php:917
 msgid "[ROLLBACK occurred.]"
 msgstr "[Ocorreu um ROLLBACK.]"
 
@@ -12982,13 +12930,11 @@ msgstr "Por favor, primeiro digite a consulta SQL."
 
 #: src/Controllers/JavaScriptMessagesController.php:144
 #, fuzzy
-#| msgid "With selected:"
 msgid "Nothing selected"
 msgstr "Com marcados:"
 
 #: src/Controllers/JavaScriptMessagesController.php:146
 #, fuzzy
-#| msgid "Extra options"
 msgid "Enter an option"
 msgstr "Opções extras"
 
@@ -13549,7 +13495,6 @@ msgstr "Mostrar caixa de consulta"
 
 #: src/Controllers/JavaScriptMessagesController.php:385
 #, fuzzy
-#| msgid "Submit query"
 msgid "Edit query"
 msgstr "Pesquisar"
 
@@ -13681,13 +13626,11 @@ msgstr "Criar a seguinte tabela"
 
 #: src/Controllers/JavaScriptMessagesController.php:426
 #, fuzzy
-#| msgid "New table name"
 msgid "Enter new table name"
 msgstr "Novo nome da tabela"
 
 #: src/Controllers/JavaScriptMessagesController.php:427
 #, fuzzy
-#| msgid "New column name"
 msgid "Enter column name"
 msgstr "Novo nome da coluna"
 
@@ -13709,13 +13652,11 @@ msgstr "Nenhuma dependência selecionada!"
 
 #: src/Controllers/JavaScriptMessagesController.php:432
 #, fuzzy
-#| msgid "Use this value"
 msgid "Enter first value"
 msgstr "Usar este valor"
 
 #: src/Controllers/JavaScriptMessagesController.php:433
 #, fuzzy
-#| msgid "Session value"
 msgid "Enter second value"
 msgstr "Valor da sessão"
 
@@ -13772,7 +13713,6 @@ msgstr ""
 
 #: src/Controllers/JavaScriptMessagesController.php:462
 #, fuzzy
-#| msgid "Zoom search"
 msgid "Zoom search instructions"
 msgstr "pesquisa detalhada"
 
@@ -13988,7 +13928,6 @@ msgstr "Clique duas vezes para copiar o nome da coluna."
 
 #: src/Controllers/JavaScriptMessagesController.php:558
 #, fuzzy
-#| msgid "Click the drop-down arrow<br>to toggle column's visibility."
 msgid "Click the drop-down arrow to toggle column's visibility."
 msgstr "Clique na seta<br>para alternar a visibilidade da coluna."
 
@@ -15579,7 +15518,7 @@ msgstr "Dados incorretos"
 msgid "Wrong data or no validation for %s"
 msgstr "Valor incorreto ou sem validação para %s"
 
-#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079
+#: src/Controllers/Sql/SqlController.php:218 src/Sql.php:1079 src/Sql.php:1077
 #, php-format
 msgid "Bookmark %s has been created."
 msgstr "Marcador %s criado."
@@ -15657,7 +15596,7 @@ msgstr "Há um problema com sua solicitação."
 
 #: src/Controllers/Table/GetFieldController.php:109
 #: src/Database/Routines.php:997 src/Import/Import.php:138
-#: src/InsertEdit.php:165 src/Sql.php:905
+#: src/InsertEdit.php:165 src/Sql.php:905 src/Sql.php:903
 msgid "MySQL returned an empty result set (i.e. zero rows)."
 msgstr "O MySQL retornou um conjunto vazio (ex. zero registros)."
 
@@ -15671,7 +15610,6 @@ msgstr ""
 
 #: src/Controllers/Table/GisVisualizationController.php:118
 #, fuzzy
-#| msgid "Failed to open remote URL"
 msgid "Failed to create image"
 msgstr "Falha ao abrir URL remota"
 
@@ -15712,8 +15650,6 @@ msgstr "Linha: %1$s, Coluna: %2$s, Erro: %3$s"
 
 #: src/Controllers/Table/Structure/AddKeyController.php:26
 #, fuzzy
-#| msgctxt "U2F error"
-#| msgid "Invalid request sent to security key."
 msgid "Invalid request parameter."
 msgstr "Requisição inválida enviada para a chave de segurança."
 
@@ -15723,7 +15659,6 @@ msgstr "As colunas foram movidas com sucesso."
 
 #: src/Controllers/Table/Structure/MoveColumnsController.php:111
 #, fuzzy
-#| msgid "The selected user was not found in the privilege table."
 msgid "The selected columns do not match the columns in the table."
 msgstr "O usuário selecionado não foi encontrado na tabela de privilégios."
 
@@ -15949,7 +15884,6 @@ msgstr "O definidor deve estar no formato \"username@hostname\"!"
 
 #: src/Database/Routines.php:775
 #, fuzzy
-#| msgid "Invalid routine type: \"%s\""
 msgid "Invalid routine type!"
 msgstr "Tipo de rotina inválido: \"%s\""
 
@@ -16006,6 +15940,7 @@ msgid "The row has been deleted."
 msgstr "Registro eliminado."
 
 #: src/Display/Results.php:2903 src/Display/Results.php:3219 src/Sql.php:911
+#: src/Sql.php:909
 #, php-format
 msgid "Query took %01.4f seconds."
 msgstr "Consulta levou %01.4f segundos."
@@ -16331,7 +16266,6 @@ msgstr "O evento %1$s foi criado."
 
 #: src/Events/Events.php:99
 #, fuzzy
-#| msgid "Session not found."
 msgid "Event not found."
 msgstr "Sessão não encontrada."
 
@@ -16366,7 +16300,6 @@ msgstr "Você deve informar uma definição do evento."
 
 #: src/Exceptions/AuthenticationFailure.php:35
 #, fuzzy
-#| msgid "Cannot log in to the MySQL server"
 msgid "Cannot log in to the database server."
 msgstr "Não foi possível fazer login no servidor MySQL"
 
@@ -16379,9 +16312,6 @@ msgstr "Acesso negado!"
 
 #: src/Exceptions/AuthenticationFailure.php:61
 #, fuzzy
-#| msgid ""
-#| "Login without a password is forbidden by configuration (see "
-#| "AllowNoPassword)"
 msgid ""
 "Login without a password is forbidden by configuration (see AllowNoPassword)."
 msgstr ""
@@ -16482,7 +16412,6 @@ msgstr "Erro ao mover o arquivo carregado, veja [doc@faq1-11]FAQ 1.11[/doc]."
 
 #: src/File.php:372
 #, fuzzy
-#| msgid "Cannot read uploaded file."
 msgid "Cannot create temporary file."
 msgstr "Não foi possível ler arquivo enviado."
 
@@ -16543,7 +16472,6 @@ msgstr "Pular demonstração do SQL"
 
 #: src/Html/Generator.php:504
 #, fuzzy
-#| msgid "Skip Validate SQL"
 msgid "Skip Analyze SQL"
 msgstr "Pular validação do SQL"
 
@@ -16648,15 +16576,11 @@ msgstr "O nome do acionador não pode terminar com um caractere de espaço."
 
 #: src/Import/Import.php:333
 #, fuzzy, php-format
-#| msgid "This type of clause is not valid in Multi-table queries."
 msgid "The file is not valid in the character set %s."
 msgstr "Este tipo de sentença não é válida em consultas à várias tabelas."
 
 #: src/Import/Import.php:957
 #, fuzzy
-#| msgid ""
-#| "Only INSERT, UPDATE, DELETE and REPLACE SQL queries containing "
-#| "transactional engine tables can be rolled back."
 msgid ""
 "Only INSERT, UPDATE, DELETE, REPLACE and SET (without options like GLOBAL) "
 "SQL queries containing transactional engine tables can be rolled back."
@@ -16722,11 +16646,11 @@ msgstr ""
 msgid "web server upload directory:"
 msgstr "diretório de upload do servidor web:"
 
-#: src/InsertEdit.php:817 src/Sql.php:902
+#: src/InsertEdit.php:817 src/Sql.php:902 src/Sql.php:900
 msgid "Showing SQL query"
 msgstr "Exibindo consulta SQL"
 
-#: src/InsertEdit.php:841 src/Sql.php:883
+#: src/InsertEdit.php:841 src/Sql.php:883 src/Sql.php:881
 #, php-format
 msgid "Inserted row id: %1$d"
 msgstr "Id da linha inserida: %1$d"
@@ -17281,7 +17205,6 @@ msgstr "Usuário ou senha incorreta. Acesso negado."
 
 #: src/Plugins/Auth/AuthenticationSignon.php:127
 #, fuzzy, php-format
-#| msgid "Can not find signon authentication script:"
 msgid "Can not find signon authentication script: %s"
 msgstr "Não é possível encontrar o script de autenticação de logon:"
 
@@ -17717,7 +17640,6 @@ msgstr ""
 
 #: src/Plugins/Export/ExportToon.php:66
 #, fuzzy
-#| msgid "Orientation"
 msgid "Indentation:"
 msgstr "Orientação"
 
@@ -18560,16 +18482,16 @@ msgstr ""
 msgid "No newer stable version is available"
 msgstr "Não existe nenhuma versão estável mais nova"
 
-#: src/Sql.php:447
+#: src/Sql.php:447 src/Sql.php:445
 #, php-format
 msgid "Using bookmark \"%s\" as default browse query."
 msgstr "Usando marcador \"%s\" como query padrão de navegação."
 
-#: src/Sql.php:899
+#: src/Sql.php:899 src/Sql.php:897
 msgid "Showing as PHP code"
 msgstr "Exibindo como código PHP"
 
-#: src/Sql.php:1245
+#: src/Sql.php:1245 src/Sql.php:1243
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
@@ -18578,7 +18500,7 @@ msgstr ""
 "A seleção atual não contém uma única coluna. As funções edição em grade, "
 "checkbox, editar, copiar e apagar não estão disponíveis. %s"
 
-#: src/Sql.php:1259
+#: src/Sql.php:1259 src/Sql.php:1257
 #, php-format
 msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "
@@ -18815,7 +18737,6 @@ msgstr "O acionador %1$s foi criado."
 
 #: src/Triggers/Triggers.php:102
 #, fuzzy
-#| msgid "Session not found."
 msgid "Trigger not found."
 msgstr "Sessão não encontrada."
 
@@ -18850,13 +18771,11 @@ msgstr "Você deve informar uma definição para o acionador."
 
 #: src/Types.php:98
 #, fuzzy
-#| msgid "Empty"
 msgid "empty"
 msgstr "Limpar"
 
 #: src/Types.php:99
 #, fuzzy
-#| msgid "not present"
 msgid "not empty"
 msgstr "não presente"
 
