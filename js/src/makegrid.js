@@ -1,5 +1,13 @@
 /* global firstDayOfCalendar */ // templates/javascript/variables.twig
 
+function updateTooltips ($elements, content) {
+    $elements.each(function () {
+        if ($.data(this, 'ui.tooltip')) {
+            $(this).uiTooltip('option', { content: content });
+        }
+    });
+}
+
 /**
  * Create advanced table (resize, reorder, and show/hide columns; and also grid editing).
  * This function is designed mainly for table DOM generated from browsing a table in the database.
@@ -1692,9 +1700,7 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
                 })
                 .on('mouseleave', function () {
                     g.showReorderHint = false;
-                    $(this).uiTooltip('option', {
-                        content: g.updateHint()
-                    });
+                    updateTooltips($(this), g.updateHint());
                 })
                 .on('dblclick', function (e) {
                     e.preventDefault();
@@ -2296,16 +2302,12 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
         .on('mouseenter', function () {
             g.showSortHint = true;
             g.showMultiSortHint = true;
-            $(t).find('th.draggable').uiTooltip('option', {
-                content: g.updateHint()
-            });
+            updateTooltips($(t).find('th.draggable'), g.updateHint());
         })
         .on('mouseleave', function () {
             g.showSortHint = false;
             g.showMultiSortHint = false;
-            $(t).find('th.draggable').uiTooltip('option', {
-                content: g.updateHint()
-            });
+            updateTooltips($(t).find('th.draggable'), g.updateHint());
         });
 
     // register events for dragging-related feature
