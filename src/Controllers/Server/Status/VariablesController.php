@@ -38,7 +38,6 @@ final class VariablesController extends AbstractController implements InvocableC
     {
         $filterAlert = $request->getParsedBodyParam('filterAlert');
         $filterText = $request->getParsedBodyParam('filterText');
-        $filterCategory = $request->getParsedBodyParam('filterCategory');
         $dontFormat = $request->getParsedBodyParam('dontFormat');
 
         if ($this->dbi->isSuperUser()) {
@@ -57,13 +56,14 @@ final class VariablesController extends AbstractController implements InvocableC
 
         if ($this->data->dataLoaded) {
             $categories = [];
+            $filterCategory = $request->getParsedBodyParamAsStringOrNull('filterCategory');
             foreach ($this->data->sections as $sectionId => $sectionName) {
                 if (! isset($this->data->sectionUsed[$sectionId])) {
                     continue;
                 }
 
                 $categories[$sectionId] = ['id' => $sectionId, 'name' => $sectionName, 'is_selected' => false];
-                if (! $filterCategory || $filterCategory !== $sectionId) {
+                if ($filterCategory !== $sectionId) {
                     continue;
                 }
 
