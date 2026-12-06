@@ -195,11 +195,6 @@ cleanup_composer_vendors() {
         vendor/phpdocumentor/reflection-common/.yamllint.yaml \
         vendor/psr/event-dispatcher/.editorconfig \
         vendor/psr/http-message/docs/ \
-        vendor/pragmarx/google2fa/.github/ \
-        vendor/pragmarx/google2fa-qrcode/.scrutinizer.yml \
-        vendor/pragmarx/google2fa-qrcode/.travis.yml \
-        vendor/pragmarx/google2fa-qrcode/phpunit.xml \
-        vendor/pragmarx/google2fa-qrcode/tests \
         vendor/slim/psr7/phpunit.xml.dist \
         vendor/slim/psr7/tests/ \
         vendor/spomky-labs/cbor-php/.github/
