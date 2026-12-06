@@ -70,7 +70,7 @@ function generateCondition (criteriaDiv, table) {
     } else {
         query += ' ' + criteriaOp;
         query += ' `' + Functions.escapeBacktick(criteriaDiv.find('.tableNameSelect').first().val()) + '`.';
-        query += '`' + Functions.escapeBacktick(criteriaDiv.find('.opColumn').first().val()) + '`';
+        query += '`' + Functions.escapeBacktick(criteriaDiv.find('.rhs_table .columnNameSelect').first().val()) + '`';
     }
     return query;
 }
