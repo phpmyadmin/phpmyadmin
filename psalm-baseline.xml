@@ -897,9 +897,6 @@
     </PossiblyUnusedMethod>
   </file>
   <file src="src/Controllers/Export/ExportController.php">
-    <MixedArgument>
-      <code><![CDATA[$dbSelect]]></code>
-    </MixedArgument>
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$tableStructure]]></code>
       <code><![CDATA[$tableStructure]]></code>
