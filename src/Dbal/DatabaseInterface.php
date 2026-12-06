@@ -1954,7 +1954,10 @@ class DatabaseInterface
         $this->isPercona = stripos($this->versionComment, 'percona') !== false;
     }
 
-    /** @param list<string> $params */
+    /**
+     * @param non-empty-string $query
+     * @param list<string>     $params
+     */
     public function executeQuery(
         string $query,
         array $params,
