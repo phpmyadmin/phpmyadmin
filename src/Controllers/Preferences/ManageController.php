@@ -142,7 +142,7 @@ final readonly class ManageController implements InvocableController
             } else {
                 // sanitize input values: treat them as though
                 // they came from HTTP POST request
-                $formDisplay = new UserFormList($configFile);
+                $formDisplay = new UserFormList($configFile, $this->config);
                 $newConfig = $configFile->getFlatDefaultConfig();
                 if ($request->hasBodyParam('import_merge')) {
                     $newConfig = array_merge($newConfig, $configFile->getConfigArray());
@@ -155,7 +155,7 @@ final readonly class ManageController implements InvocableController
                 }
 
                 $configFile->resetConfigData();
-                $allOk = $formDisplay->process(true, false);
+                $allOk = $formDisplay->process();
                 $allOk = $allOk && ! $formDisplay->hasErrors();
                 $_POST = $postParamBackup;
 

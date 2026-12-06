@@ -211,16 +211,9 @@
     </ReferenceReusedFromConfusingScope>
   </file>
   <file src="src/Config/FormDisplay.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
     <MixedArgument>
       <code><![CDATA[$errorList]]></code>
       <code><![CDATA[$ip]]></code>
-      <code><![CDATA[$userPrefsDisallow ?? []]]></code>
       <code><![CDATA[$val]]></code>
       <code><![CDATA[$value]]></code>
     </MixedArgument>
@@ -246,7 +239,7 @@
       <code><![CDATA[$opts['errors']]]></code>
       <code><![CDATA[$postValue]]></code>
       <code><![CDATA[$proxies['-' . $i]]]></code>
-      <code><![CDATA[$userPrefsDisallow]]></code>
+      <code><![CDATA[$setupValue]]></code>
       <code><![CDATA[$v]]></code>
       <code><![CDATA[$val]]></code>
       <code><![CDATA[$value]]></code>
@@ -268,9 +261,6 @@
       <code><![CDATA[$workPath]]></code>
       <code><![CDATA[$workPath]]></code>
     </PossiblyFalseArgument>
-    <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST[$key]]]></code>
-    </PossiblyInvalidArgument>
     <PossiblyInvalidArrayOffset>
       <code><![CDATA[$this->errors[$workPath]]]></code>
       <code><![CDATA[$this->translatedPaths[$workPath]]]></code>
@@ -305,42 +295,6 @@
       <code><![CDATA[$validator]]></code>
     </MixedAssignment>
   </file>
-  <file src="src/Config/Forms/BaseForm.php">
-    <MixedArgument>
-      <code><![CDATA[$form]]></code>
-    </MixedArgument>
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[$formName]]></code>
-    </MixedArgumentTypeCoercion>
-    <MixedAssignment>
-      <code><![CDATA[$form]]></code>
-      <code><![CDATA[$form]]></code>
-      <code><![CDATA[$k]]></code>
-      <code><![CDATA[$names[]]]></code>
-      <code><![CDATA[$v]]></code>
-    </MixedAssignment>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[$names]]></code>
-      <code><![CDATA[list<string>]]></code>
-    </MixedReturnTypeCoercion>
-  </file>
-  <file src="src/Config/Forms/Setup/FeaturesForm.php">
-    <MixedArgument>
-      <code><![CDATA[$result['Databases']]]></code>
-    </MixedArgument>
-  </file>
-  <file src="src/Config/Forms/Setup/MainForm.php">
-    <MixedArrayAssignment>
-      <code><![CDATA[$result['Startup'][]]]></code>
-      <code><![CDATA[$result['Startup'][]]]></code>
-    </MixedArrayAssignment>
-  </file>
-  <file src="src/Config/Forms/Setup/SqlForm.php">
-    <MixedArrayAssignment>
-      <code><![CDATA[$result['Sql_queries'][]]]></code>
-      <code><![CDATA[$result['Sql_queries'][]]]></code>
-    </MixedArrayAssignment>
-  </file>
   <file src="src/Config/Forms/User/FeaturesForm.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
@@ -350,9 +304,6 @@
     <ArgumentTypeCoercion>
       <code><![CDATA[$this->responseRenderer->getSelfUrl()]]></code>
     </ArgumentTypeCoercion>
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$_REQUEST['printview']]]></code>
     </RiskyTruthyFalsyComparison>
@@ -3312,27 +3263,6 @@
       <code><![CDATA[$packOffsets[1]]]></code>
       <code><![CDATA[json_decode((string) $isFound)]]></code>
     </MixedReturnStatement>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[$info]]></code>
-      <code><![CDATA[array{
-     *        revision: string,
-     *        revisionHash: string,
-     *        revisionUrl: string,
-     *        branch: string,
-     *        branchUrl: string,
-     *        message: string,
-     *        author: array{
-     *            name: string,
-     *            email: string,
-     *            date: string
-     *        },
-     *        committer: array{
-     *            name: string,
-     *            email: string,
-     *            date: string
-     *        }
-     * }|null]]></code>
-    </MixedReturnTypeCoercion>
     <PossiblyNullArgument>
       <code><![CDATA[$commit[1]]]></code>
       <code><![CDATA[$gitFolder]]></code>
@@ -5559,10 +5489,6 @@
             'origin' => $clientData['origin'],
         ]]]></code>
     </LessSpecificReturnStatement>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[$decoded]]></code>
-      <code><![CDATA[array{fmt: string, attStmt: mixed[], authData: string}]]></code>
-    </MixedReturnTypeCoercion>
     <MoreSpecificReturnType>
       <code><![CDATA[array{
      *   type: 'webauthn.create'|'webauthn.get',
@@ -6791,9 +6717,6 @@
     </PossiblyNullIterator>
   </file>
   <file src="tests/unit/Config/FormDisplayTest.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
     <MixedArrayAccess>
       <code><![CDATA[$forms['pma_testform']]]></code>
       <code><![CDATA[$opts['comment']]]></code>
@@ -6807,13 +6730,9 @@
       <code><![CDATA[$opts['comment_warning']]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
+      <code><![CDATA[$_POST['MaxRows']]]></code>
       <code><![CDATA[$forms]]></code>
     </MixedAssignment>
-  </file>
-  <file src="tests/unit/Config/Forms/FormListTest.php">
-    <DeprecatedMethod>
-      <code><![CDATA[Config::getInstance()]]></code>
-    </DeprecatedMethod>
   </file>
   <file src="tests/unit/Config/PageSettingsTest.php">
     <DeprecatedMethod>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\User;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class ImportFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $importForm = new ImportForm(new ConfigFile([]), 1);
+        $importForm = new ImportForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('Import', ImportForm::getName());
 
         $forms = $importForm->getRegisteredForms();
