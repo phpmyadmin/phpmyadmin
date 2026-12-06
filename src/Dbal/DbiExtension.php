@@ -100,7 +100,8 @@ interface DbiExtension
     /**
      * Execute a prepared statement and return the result.
      *
-     * @param list<string> $params
+     * @param non-empty-string $query
+     * @param list<string>     $params
      */
     public function executeQuery(Connection $connection, string $query, array $params): ResultInterface|null;
 

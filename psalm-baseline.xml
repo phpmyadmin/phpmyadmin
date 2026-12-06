@@ -897,9 +897,6 @@
     </PossiblyUnusedMethod>
   </file>
   <file src="src/Controllers/Export/ExportController.php">
-    <MixedArgument>
-      <code><![CDATA[$dbSelect]]></code>
-    </MixedArgument>
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$tableStructure]]></code>
       <code><![CDATA[$tableStructure]]></code>
@@ -908,10 +905,8 @@
       <code><![CDATA[$_SESSION['tmpval']['aliases']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$dbSelect]]></code>
       <code><![CDATA[$tableData]]></code>
       <code><![CDATA[$tableSelectParam]]></code>
-      <code><![CDATA[$tableStructure]]></code>
     </MixedAssignment>
     <MixedPropertyTypeCoercion>
       <code><![CDATA[$tableData]]></code>
@@ -1291,7 +1286,6 @@
     <MixedAssignment>
       <code><![CDATA[$dontFormat]]></code>
       <code><![CDATA[$filterAlert]]></code>
-      <code><![CDATA[$filterCategory]]></code>
       <code><![CDATA[$filterText]]></code>
       <code><![CDATA[$flush]]></code>
     </MixedAssignment>
@@ -2479,9 +2473,6 @@
     </UnsupportedReferenceUsage>
   </file>
   <file src="src/Dbal/DbiMysqli.php">
-    <ArgumentTypeCoercion>
-      <code><![CDATA[$query]]></code>
-    </ArgumentTypeCoercion>
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>

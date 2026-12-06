@@ -40,6 +40,7 @@ use function function_exists;
 use function in_array;
 use function ini_set;
 use function is_array;
+use function is_string;
 use function register_shutdown_function;
 
 #[Route('/export', ['GET', 'POST'])]
@@ -58,18 +59,8 @@ final readonly class ExportController implements InvocableController
 
     public function __invoke(ServerRequest $request): Response
     {
-        $quickOrCustom = $request->getParsedBodyParamAsStringOrNull('quick_or_custom');
-        $outputFormat = $request->getParsedBodyParamAsStringOrNull('output_format');
-        $compressionParam = $request->getParsedBodyParamAsString('compression', '');
-        $asSeparateFiles = $request->getParsedBodyParamAsString('as_separate_files', '');
-        $quickExportOnServer = $request->getParsedBodyParamAsStringOrNull('quick_export_onserver');
-        $onServerParam = $request->getParsedBodyParamAsStringOrNull('onserver');
         /** @var array|null $aliasesParam */
         $aliasesParam = $request->getParsedBodyParam('aliases');
-        $structureOrDataForced = (bool) $request->getParsedBodyParamAsStringOrNull('structure_or_data_forced');
-        $rememberTemplate = $request->hasBodyParam('remember_template');
-        $dbSelect = $request->getParsedBodyParam('db_select');
-        $tableStructure = $request->getParsedBodyParam('table_structure');
         $lockTables = $request->hasBodyParam('lock_tables');
 
         $this->response->addScriptFiles(['export_output.js']);
@@ -144,14 +135,17 @@ final readonly class ExportController implements InvocableController
         $separateFiles = SeparateFiles::None;
 
         // Is it a quick or custom export?
-        $isQuickExport = $quickOrCustom === 'quick';
+        $isQuickExport = $request->getParsedBodyParamAsStringOrNull('quick_or_custom') === 'quick';
 
         $saveOnServer = false;
 
+        $outputFormat = $request->getParsedBodyParamAsStringOrNull('output_format');
         if ($outputFormat === 'astext') {
             OutputHandler::$asFile = false;
         } else {
             OutputHandler::$asFile = true;
+            $asSeparateFiles = $request->getParsedBodyParamAsString('as_separate_files', '');
+            $compressionParam = $request->getParsedBodyParamAsString('compression', '');
             if ($asSeparateFiles !== '' && $compressionParam === 'zip') {
                 $separateFiles = SeparateFiles::from($asSeparateFiles);
             }
@@ -163,6 +157,8 @@ final readonly class ExportController implements InvocableController
                 );
             }
 
+            $quickExportOnServer = $request->getParsedBodyParamAsStringOrNull('quick_export_onserver');
+            $onServerParam = $request->getParsedBodyParamAsStringOrNull('onserver');
             if (($isQuickExport && $quickExportOnServer) || (! $isQuickExport && $onServerParam)) {
                 // Will we save dump on server?
                 $saveOnServer = $this->config->config->SaveDir !== '';
@@ -232,6 +228,7 @@ final readonly class ExportController implements InvocableController
         if (OutputHandler::$asFile) {
             $filenameTemplate = $request->getParsedBodyParamAsString('filename_template', '');
 
+            $rememberTemplate = $request->hasBodyParam('remember_template');
             if ($rememberTemplate) {
                 $this->export->rememberFilename($this->userPreferencesHandler, $exportType, $filenameTemplate);
             }
@@ -311,16 +308,19 @@ final readonly class ExportController implements InvocableController
              * Builds the dump
              */
             if ($exportType === ExportType::Server) {
-                if ($dbSelect === null) {
+                $dbSelect = $request->getParsedBodyParam('db_select');
+                if (! is_string($dbSelect) && ! is_array($dbSelect)) {
                     $dbSelect = '';
                 }
 
                 $this->export->exportServer($dbSelect, $exportPlugin, $aliases, $separateFiles);
             } elseif ($exportType === ExportType::Database) {
+                $tableStructure = $request->getParsedBodyParam('table_structure');
                 if (! is_array($tableStructure)) {
                     $tableStructure = [];
                 }
 
+                $structureOrDataForced = (bool) $request->getParsedBodyParamAsStringOrNull('structure_or_data_forced');
                 if ($structureOrDataForced) {
                     $tableStructure = $tableNames;
                     Export::$tableData = $tableNames;
