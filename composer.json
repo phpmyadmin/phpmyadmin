@@ -86,8 +86,8 @@
         "williamdes/mariadb-mysql-kbs": "^1.2"
     },
     "conflict": {
-        "bacon/bacon-qr-code": "<2.0",
-        "pragmarx/google2fa-qrcode": "<2.1",
+        "bacon/bacon-qr-code": "<3.0",
+        "pragmarx/google2fa-qrcode": "<4.0",
         "tecnickcom/tcpdf": "<6.4.4"
     },
     "suggest": {
@@ -99,7 +99,7 @@
         "ext-gd": "For image transformations",
         "ext-mbstring": "For best performance",
         "tecnickcom/tcpdf": "For PDF support",
-        "pragmarx/google2fa-qrcode": "^2.1 or ^3.0 - For 2FA authentication",
+        "pragmarx/google2fa-qrcode": "^4.0 - For 2FA authentication",
         "bacon/bacon-qr-code": "^3.0 - For 2FA authentication",
         "code-lts/u2f-php-server": "For FIDO U2F authentication",
         "web-auth/webauthn-lib": "^5.3 - For better WebAuthn/FIDO2 authentication support"
@@ -107,7 +107,7 @@
     "require-dev": {
         "bacon/bacon-qr-code": "^3.0",
         "code-lts/u2f-php-server": "^1.2",
-        "guzzlehttp/psr7": "^2.5",
+        "guzzlehttp/psr7": "^3.6",
         "httpsoft/http-message": "^1.1",
         "laminas/laminas-diactoros": "^3.0",
         "nyholm/psr7": "^1.8",
@@ -120,7 +120,7 @@
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
         "phpunit/phpunit": "^11.5",
-        "pragmarx/google2fa-qrcode": "^3.0",
+        "pragmarx/google2fa-qrcode": "^4.0",
         "symfony/console": "^7.1",
         "tecnickcom/tcpdf": "^6.4.4",
         "vimeo/psalm": "^7.4",
@@ -159,11 +159,6 @@
         },
         "platform": {
             "php": "8.2.99"
-        },
-        "policy": {
-            "advisories": {
-                "ignore-id": ["PKSA-zk1n-qbm6-d3rq"]
-            }
         }
     }
 }

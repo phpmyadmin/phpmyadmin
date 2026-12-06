@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.23.0@c966ac090b283e6650535cb0029ad62ece4535bb">
+<files psalm-version="7.29.0@dc03155d25413970650102924c97d8b9016082fb">
   <file src="src/Advisory/Advisor.php">
     <ArgumentTypeCoercion>
       <code><![CDATA[$pattern]]></code>
@@ -610,11 +610,6 @@
       <code><![CDATA[$service['factory']]]></code>
     </ArgumentTypeCoercion>
   </file>
-  <file src="src/Controllers/ChangeLogController.php">
-    <MixedOperand>
-      <code><![CDATA[$releaseLinks[$matches[1]]]]></code>
-    </MixedOperand>
-  </file>
   <file src="src/Controllers/Database/DataDictionaryController.php">
     <MixedAssignment>
       <code><![CDATA[$relation]]></code>
@@ -738,9 +733,6 @@
     </PossiblyUnusedMethod>
   </file>
   <file src="src/Controllers/Database/Structure/FavoriteTableController.php">
-    <MixedAssignment>
-      <code><![CDATA[$favoriteTables]]></code>
-    </MixedAssignment>
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>
     </PossiblyUnusedMethod>
@@ -899,14 +891,6 @@
       <code><![CDATA[__construct]]></code>
     </PossiblyUnusedMethod>
   </file>
-  <file src="src/Controllers/Events/IndexController.php">
-    <MixedArrayAccess>
-      <code><![CDATA[$this->events::STATUS['display']]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$itemName]]></code>
-    </MixedAssignment>
-  </file>
   <file src="src/Controllers/Export/CheckTimeOutController.php">
     <PossiblyUnusedMethod>
       <code><![CDATA[__construct]]></code>
@@ -926,7 +910,6 @@
     <MixedAssignment>
       <code><![CDATA[$dbSelect]]></code>
       <code><![CDATA[$tableData]]></code>
-      <code><![CDATA[$tableNames]]></code>
       <code><![CDATA[$tableSelectParam]]></code>
       <code><![CDATA[$tableStructure]]></code>
     </MixedAssignment>
@@ -1308,6 +1291,7 @@
     <MixedAssignment>
       <code><![CDATA[$dontFormat]]></code>
       <code><![CDATA[$filterAlert]]></code>
+      <code><![CDATA[$filterCategory]]></code>
       <code><![CDATA[$filterText]]></code>
       <code><![CDATA[$flush]]></code>
     </MixedAssignment>
@@ -1410,7 +1394,6 @@
       <code><![CDATA[$_SESSION['tmpval']['favorites_synced'][Current::$server]]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$favoriteTables]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
     <WeakHash>
@@ -1462,9 +1445,6 @@
     </MixedPropertyTypeCoercion>
   </file>
   <file src="src/Controllers/Table/ChartController.php">
-    <MixedAssignment>
-      <code><![CDATA[$pos]]></code>
-    </MixedAssignment>
     <PossiblyInvalidOperand>
       <code><![CDATA[$statement->limit->offset]]></code>
       <code><![CDATA[$statement->limit->rowCount]]></code>
@@ -1552,9 +1532,6 @@
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
     </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$pos]]></code>
-    </MixedAssignment>
     <PossiblyInvalidArrayOffset>
       <code><![CDATA[$spatialCandidates[array_search(
             $settingsIn['spatialColumn'] ?? null,
@@ -1807,16 +1784,21 @@
       <code><![CDATA[$_POST['field_default_type_orig'][$i]]]></code>
       <code><![CDATA[$_POST['field_default_value'][$i]]]></code>
       <code><![CDATA[$_POST['field_default_value_orig'][$i]]]></code>
+      <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
+      <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_length'][$i]]]></code>
       <code><![CDATA[$_POST['field_length_orig'][$i]]]></code>
       <code><![CDATA[$_POST['field_name'] ?? []]]></code>
       <code><![CDATA[$_POST['field_name'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_name'][$fieldindex]]]></code>
+      <code><![CDATA[$_POST['field_name'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_name'][$i]]]></code>
       <code><![CDATA[$_POST['field_name'][$i]]]></code>
       <code><![CDATA[$_POST['field_orig'][$i]]]></code>
       <code><![CDATA[$_POST['field_orig'][$i]]]></code>
       <code><![CDATA[$_POST['field_orig'][$i]]]></code>
+      <code><![CDATA[$_POST['field_transformation'][$fieldindex]]]></code>
+      <code><![CDATA[$_POST['field_transformation_options'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_type'][$i]]]></code>
       <code><![CDATA[$_POST['field_type_orig'][$i]]]></code>
       <code><![CDATA[$fieldcontent]]></code>
@@ -2240,10 +2222,6 @@
       <code><![CDATA[$value['foreign_db']]]></code>
       <code><![CDATA[$value['foreign_table']]]></code>
     </PossiblyNullOperand>
-    <UnnecessaryVarAnnotation>
-      <code><![CDATA[string]]></code>
-      <code><![CDATA[string]]></code>
-    </UnnecessaryVarAnnotation>
   </file>
   <file src="src/Database/MultiTableQuery.php">
     <WeakHash>
@@ -2399,9 +2377,11 @@
     </InvalidOperand>
     <InvalidReturnStatement>
       <code><![CDATA[$resultRows]]></code>
+      <code><![CDATA[array_column($result->fetchAllAssoc(), 'COLUMN_NAME')]]></code>
     </InvalidReturnStatement>
     <InvalidReturnType>
       <code><![CDATA[array<mixed>]]></code>
+      <code><![CDATA[list<string>]]></code>
     </InvalidReturnType>
     <MixedArgument>
       <code><![CDATA[$this->versionComment]]></code>
@@ -2444,8 +2424,6 @@
      *   Visible?: string,
      *   Expression?: string|null
      * }>]]></code>
-      <code><![CDATA[array_column($result->fetchAllAssoc(), 'COLUMN_NAME')]]></code>
-      <code><![CDATA[list<string>]]></code>
     </MixedReturnTypeCoercion>
     <NullableReturnStatement>
       <code><![CDATA[$resultRows]]></code>
@@ -2501,6 +2479,9 @@
     </UnsupportedReferenceUsage>
   </file>
   <file src="src/Dbal/DbiMysqli.php">
+    <ArgumentTypeCoercion>
+      <code><![CDATA[$query]]></code>
+    </ArgumentTypeCoercion>
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
@@ -2514,20 +2495,18 @@
   <file src="src/Dbal/MysqliResult.php">
     <InvalidReturnStatement>
       <code><![CDATA[$this->result->fetch_all(MYSQLI_ASSOC)]]></code>
+      <code><![CDATA[array_column($result, $column)]]></code>
+      <code><![CDATA[array_column($this->result->fetch_all(), 1, 0)]]></code>
       <code><![CDATA[is_array($row) ? $row : []]]></code>
       <code><![CDATA[is_array($row) ? $row : []]]></code>
     </InvalidReturnStatement>
     <InvalidReturnType>
       <code><![CDATA[array<array-key, string|null>]]></code>
+      <code><![CDATA[array<array-key, string|null>]]></code>
       <code><![CDATA[list<array<array-key, string|null>>]]></code>
       <code><![CDATA[list<string|null>]]></code>
-    </InvalidReturnType>
-    <MixedReturnTypeCoercion>
-      <code><![CDATA[array<array-key, string|null>]]></code>
-      <code><![CDATA[array_column($result, $column)]]></code>
-      <code><![CDATA[array_column($this->result->fetch_all(), 1, 0)]]></code>
       <code><![CDATA[list<string|null>]]></code>
-    </MixedReturnTypeCoercion>
+    </InvalidReturnType>
   </file>
   <file src="src/Display/Results.php">
     <InvalidArgument>
@@ -4381,9 +4360,6 @@
       <code><![CDATA[$oldTable]]></code>
       <code><![CDATA[$oldTable]]></code>
     </PossiblyNullArgument>
-    <PossiblyNullArrayOffset>
-      <code><![CDATA[Charsets::$mysqlCharsetMap]]></code>
-    </PossiblyNullArrayOffset>
     <PossiblyNullOperand>
       <code><![CDATA[$eventDef]]></code>
     </PossiblyNullOperand>
@@ -4413,6 +4389,9 @@
       <code><![CDATA[remove]]></code>
       <code><![CDATA[remove]]></code>
     </PossiblyNullReference>
+    <RedundantCondition>
+      <code><![CDATA[isset(Current::$charset, Charsets::$mysqlCharsetMap[Current::$charset])]]></code>
+    </RedundantCondition>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($column->collation)]]></code>
       <code><![CDATA[empty($statement->fields)]]></code>
@@ -4786,10 +4765,6 @@
     </PossiblyInvalidArgument>
   </file>
   <file src="src/Plugins/Import/ImportXml.php">
-    <MixedArgument>
-      <code><![CDATA[$namespaces['pma']]]></code>
-      <code><![CDATA[$namespaces['pma'] ?? null]]></code>
-    </MixedArgument>
     <PossiblyNullArrayAccess>
       <code><![CDATA[$attrs['name']]]></code>
       <code><![CDATA[$dbAttr['charset']]]></code>
@@ -5091,24 +5066,6 @@
     </UnusedProperty>
   </file>
   <file src="src/Plugins/Schema/Pdf/RelationStatsPdf.php">
-    <MixedArgument>
-      <code><![CDATA[$a * 255 * $e]]></code>
-      <code><![CDATA[$b * 255 * $e]]></code>
-      <code><![CDATA[$c * 255 * $e]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$a]]></code>
-      <code><![CDATA[$b]]></code>
-      <code><![CDATA[$c]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[[$a, $b, $c]]]></code>
-    </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$a]]></code>
-      <code><![CDATA[$b]]></code>
-      <code><![CDATA[$c]]></code>
-    </MixedOperand>
     <PossiblyInvalidArrayOffset>
       <code><![CDATA[$case[$d]]]></code>
     </PossiblyInvalidArrayOffset>
@@ -6573,6 +6530,9 @@
       <code><![CDATA[mb_strpos($value, '.')]]></code>
       <code><![CDATA[mb_strrpos($columnSpecification, ')')]]></code>
     </PossiblyFalseOperand>
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$escape]]></code>
+    </PossiblyInvalidArgument>
     <PossiblyNullArgument>
       <code><![CDATA[$value]]></code>
     </PossiblyNullArgument>
@@ -6785,14 +6745,16 @@
       <code><![CDATA[$filesInfos]]></code>
     </MixedArgument>
     <MixedAssignment>
-      <code><![CDATA[$context]]></code>
-      <code><![CDATA[$context]]></code>
       <code><![CDATA[$filesFound]]></code>
       <code><![CDATA[$filesInfos]]></code>
     </MixedAssignment>
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$filesFound[1]['exception']]]></code>
     </PossiblyUndefinedArrayOffset>
+    <TypeDoesNotContainType>
+      <code><![CDATA[assertSame]]></code>
+      <code><![CDATA[assertSame]]></code>
+    </TypeDoesNotContainType>
   </file>
   <file src="tests/unit/Config/ConfigFileTest.php">
     <MixedArrayAccess>
@@ -7189,7 +7151,6 @@
       <code><![CDATA[$currentTable['ENGINE']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$result]]></code>
       <code><![CDATA[[$currentTable, , , $sumSize]]]></code>
       <code><![CDATA[[$currentTable, , , $sumSize]]]></code>
       <code><![CDATA[[$currentTable, , , $sumSize]]]></code>
@@ -7695,10 +7656,6 @@
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$data]]></code>
-      <code><![CDATA[$data]]></code>
-      <code><![CDATA[$output]]></code>
-      <code><![CDATA[$output]]></code>
       <code><![CDATA[$output]]></code>
       <code><![CDATA[$output]]></code>
     </MixedAssignment>
@@ -7948,8 +7905,6 @@
     <MixedAssignment>
       <code><![CDATA[$actual]]></code>
       <code><![CDATA[$actual]]></code>
-      <code><![CDATA[$result]]></code>
-      <code><![CDATA[$result]]></code>
       <code><![CDATA[$result]]></code>
       <code><![CDATA[$result]]></code>
       <code><![CDATA[$result]]></code>
@@ -8231,7 +8186,6 @@
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$result]]></code>
-      <code><![CDATA[$result]]></code>
     </MixedAssignment>
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
@@ -8390,11 +8344,6 @@
       <code><![CDATA[$server['only_db']]]></code>
     </PossiblyInvalidArgument>
   </file>
-  <file src="tests/unit/Setup/ConfigGeneratorTest.php">
-    <MixedAssignment>
-      <code><![CDATA[$result]]></code>
-    </MixedAssignment>
-  </file>
   <file src="tests/unit/Setup/IndexTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
@@ -8427,10 +8376,7 @@
   </file>
   <file src="tests/unit/Stubs/DummyResult.php">
     <MixedReturnTypeCoercion>
-      <code><![CDATA[array<array-key, string|null>]]></code>
-      <code><![CDATA[array_column($this->fetchAllAssoc(), $column)]]></code>
       <code><![CDATA[array_column($this->result, $column)]]></code>
-      <code><![CDATA[array_column($this->result, 1, 0)]]></code>
       <code><![CDATA[list<string|null>]]></code>
     </MixedReturnTypeCoercion>
   </file>
@@ -8468,9 +8414,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedAssignment>
-      <code><![CDATA[$sql]]></code>
-    </MixedAssignment>
     <UndefinedAttributeClass>
       <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
     </UndefinedAttributeClass>
