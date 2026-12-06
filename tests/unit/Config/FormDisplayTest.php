@@ -238,6 +238,18 @@ class FormDisplayTest extends AbstractTestCase
         );
 
         self::assertSame(
+            'index.php?route=/url&url='
+            . 'https%3A%2F%2Fdocs.phpmyadmin.net%2Fen%2Flatest%2Fconfig.html%23cfg_Servers_',
+            $this->object->getDocLink('Servers/1/'),
+        );
+
+        self::assertSame(
+            'index.php?route=/url&url='
+            . 'https%3A%2F%2Fdocs.phpmyadmin.net%2Fen%2Flatest%2Fconfig.html%23cfg_Servers_23_',
+            $this->object->getDocLink('Servers/1/23/'),
+        );
+
+        self::assertSame(
             '',
             $this->object->getDocLink('Import'),
         );
@@ -245,24 +257,6 @@ class FormDisplayTest extends AbstractTestCase
         self::assertSame(
             '',
             $this->object->getDocLink('Export'),
-        );
-    }
-
-    /**
-     * Test for FormDisplay::getOptName
-     */
-    public function testGetOptName(): void
-    {
-        $method = new ReflectionMethod(FormDisplay::class, 'getOptName');
-
-        self::assertSame(
-            'Servers_',
-            $method->invoke($this->object, 'Servers/1/'),
-        );
-
-        self::assertSame(
-            'Servers_23_',
-            $method->invoke($this->object, 'Servers/1/23/'),
         );
     }
 

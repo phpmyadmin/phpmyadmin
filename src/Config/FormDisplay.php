@@ -720,19 +720,9 @@ class FormDisplay
 
         return MySQLDocumentation::getDocumentationLink(
             'config',
-            'cfg_' . $this->getOptName($path),
+            'cfg_' . str_replace(['Servers/1/', '/'], ['Servers/', '_'], $path),
             $this->isSetupScript ? '../' : './',
         );
-    }
-
-    /**
-     * Changes path so it can be used in URLs
-     *
-     * @param string $path Path
-     */
-    private function getOptName(string $path): string
-    {
-        return str_replace(['Servers/1/', '/'], ['Servers/', '_'], $path);
     }
 
     /**
