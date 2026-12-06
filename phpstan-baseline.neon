@@ -2251,12 +2251,6 @@ parameters:
 			path: src/Controllers/Server/Status/VariablesController.php
 
 		-
-			message: '#^Cannot access an offset on bool\|float\|int\|list\<array\<string, array\<string, string\>\|string\>\>\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Controllers/Server/Status/VariablesController.php
-
-		-
 			message: '#^Parameter \#1 \$flush of method PhpMyAdmin\\Controllers\\Server\\Status\\VariablesController\:\:flush\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
