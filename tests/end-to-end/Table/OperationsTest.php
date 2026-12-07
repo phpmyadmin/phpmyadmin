@@ -19,6 +19,8 @@ class OperationsTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         // MYISAM ENGINE to allow for column-based order selection
         // while table also has a PRIMARY key
         $this->dbQuery(
