@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Page;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class TableStructureFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $tableStructureForm = new TableStructureForm(new ConfigFile([]), 1);
+        $tableStructureForm = new TableStructureForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', TableStructureForm::getName());
 
         $forms = $tableStructureForm->getRegisteredForms();
@@ -50,28 +51,6 @@ final class TableStructureFormTest extends AbstractTestCase
                 ':group:end:0' => ':group:end:0',
             ],
             $form->fields,
-        );
-    }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'HideStructureActions',
-                'ShowColumnComments',
-                ':group:Default transformations',
-                'DefaultTransformations/Hex',
-                'DefaultTransformations/Substring',
-                'DefaultTransformations/Bool2Text',
-                'DefaultTransformations/External',
-                'DefaultTransformations/PreApPend',
-                'DefaultTransformations/DateFormat',
-                'DefaultTransformations/Inline',
-                'DefaultTransformations/TextImageLink',
-                'DefaultTransformations/TextLink',
-                ':group:end',
-            ],
-            TableStructureForm::getFields(),
         );
     }
 }

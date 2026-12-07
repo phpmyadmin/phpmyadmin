@@ -60,7 +60,7 @@ final class SqlControllerTest extends AbstractTestCase
         $response = (new SqlController(
             $responseRenderer,
             new SqlQueryForm($template, $dbi, $bookmarkRepository),
-            new PageSettings($userPreferences, $responseRenderer),
+            new PageSettings($userPreferences, $responseRenderer, $config),
             new DbTableExists($dbi),
         ))($request);
 

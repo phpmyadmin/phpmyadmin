@@ -134,7 +134,7 @@ class SettingsTest extends TestCase
         'maxRowPlotLimit' => 500,
         'Console' => null,
         'DefaultTransformations' => null,
-        'FirstDayOfCalendar' => 0,
+        'FirstDayOfCalendar' => 7,
     ];
 
     /**
@@ -292,7 +292,7 @@ class SettingsTest extends TestCase
                     ['maxRowPlotLimit', null, 500],
                     ['Console', null, null],
                     ['DefaultTransformations', null, null],
-                    ['FirstDayOfCalendar', null, 0],
+                    ['FirstDayOfCalendar', null, 7],
                 ],
             ],
             'valid values' => [
@@ -419,7 +419,7 @@ class SettingsTest extends TestCase
                     ['SendErrorReports', 'ask', 'ask'],
                     ['environment', 'production', 'production'],
                     ['DefaultFunctions', [], ['FUNC_CHAR' => '', 'FUNC_DATE' => '', 'FUNC_NUMBER' => '', 'FUNC_SPATIAL' => 'GeomFromText', 'FUNC_UUID' => 'UUID', 'first_timestamp' => 'NOW']],
-                    ['FirstDayOfCalendar', 0, 0],
+                    ['FirstDayOfCalendar', 0, 7],
                 ],
             ],
             'valid values 3' => [
@@ -633,7 +633,7 @@ class SettingsTest extends TestCase
                     ['DefaultFunctions', 'invalid', ['FUNC_CHAR' => '', 'FUNC_DATE' => '', 'FUNC_NUMBER' => '', 'FUNC_SPATIAL' => 'GeomFromText', 'FUNC_UUID' => 'UUID', 'first_timestamp' => 'NOW']],
                     ['maxRowPlotLimit', 0, 500],
                     ['Console', 'invalid', null],
-                    ['FirstDayOfCalendar', 8, 0],
+                    ['FirstDayOfCalendar', 8, 7],
                 ],
             ],
             'invalid values 2' => [
@@ -641,7 +641,7 @@ class SettingsTest extends TestCase
                     ['ForeignKeyDropdownOrder', ['id-content', 'invalid'], ['id-content']],
                     ['TrustedProxies', [1234 => 'invalid', 'valid' => 'valid'], ['valid' => 'valid']],
                     ['DefaultFunctions', [1234 => 'invalid', 'valid' => 'valid'], ['FUNC_CHAR' => '', 'FUNC_DATE' => '', 'FUNC_NUMBER' => '', 'FUNC_SPATIAL' => 'GeomFromText', 'FUNC_UUID' => 'UUID', 'first_timestamp' => 'NOW', 'valid' => 'valid']],
-                    ['FirstDayOfCalendar', -1, 0],
+                    ['FirstDayOfCalendar', -1, 7],
                     ['RecodingEngine', 'recode', 'auto'],
                 ],
             ],

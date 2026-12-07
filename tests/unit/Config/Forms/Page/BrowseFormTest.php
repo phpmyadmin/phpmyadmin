@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Page;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class BrowseFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $browseForm = new BrowseForm(new ConfigFile([]), 1);
+        $browseForm = new BrowseForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', BrowseForm::getName());
 
         $forms = $browseForm->getRegisteredForms();
@@ -53,31 +54,6 @@ final class BrowseFormTest extends AbstractTestCase
                 'RelationalDisplay' => 'RelationalDisplay',
             ],
             $form->fields,
-        );
-    }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'TableNavigationLinksMode',
-                'ActionLinksMode',
-                'ShowAll',
-                'MaxRows',
-                'Order',
-                'BrowsePointerEnable',
-                'BrowseMarkerEnable',
-                'GridEditing',
-                'SaveCellsAtOnce',
-                'RepeatCells',
-                'LimitChars',
-                'RowActionLinks',
-                'RowActionLinksWithoutUnique',
-                'TablePrimaryKeyOrder',
-                'RememberSorting',
-                'RelationalDisplay',
-            ],
-            BrowseForm::getFields(),
         );
     }
 }

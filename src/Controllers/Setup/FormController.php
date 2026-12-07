@@ -63,7 +63,7 @@ final readonly class FormController implements InvocableController
         }
 
         $configFile = SetupHelper::createConfigFile();
-        $formDisplay = new $formClass($configFile);
+        $formDisplay = new $formClass($configFile, $this->config);
 
         if ($request->getQueryParam('mode') === 'revert') {
             // revert erroneous fields to their default values

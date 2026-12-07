@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\User;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class NaviFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $naviForm = new NaviForm(new ConfigFile([]), 1);
+        $naviForm = new NaviForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('Navigation panel', NaviForm::getName());
 
         $forms = $naviForm->getRegisteredForms();

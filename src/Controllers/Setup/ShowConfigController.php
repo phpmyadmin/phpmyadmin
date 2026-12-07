@@ -46,7 +46,7 @@ final readonly class ShowConfigController implements InvocableController
 
         $configFile = SetupHelper::createConfigFile();
 
-        $formDisplay = new ConfigForm($configFile);
+        $formDisplay = new ConfigForm($configFile, $this->config);
         $formDisplay->save(['Config']);
 
         $eol = $request->getParsedBodyParamAsStringOrNull('eol');
