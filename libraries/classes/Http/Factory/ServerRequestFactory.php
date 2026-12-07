@@ -27,11 +27,14 @@ use function is_numeric;
 use function is_string;
 use function parse_url;
 use function preg_match;
+use function restore_error_handler;
+use function set_error_handler;
 use function str_contains;
 use function str_starts_with;
 use function strlen;
 use function substr;
 
+use const E_DEPRECATED;
 use const FILTER_FLAG_IPV6;
 use const FILTER_VALIDATE_IP;
 use const PHP_URL_QUERY;
@@ -93,6 +96,11 @@ class ServerRequestFactory
 
     public static function createFromGlobals(): ServerRequest
     {
+        // Ignore PHP deprecations
+        set_error_handler(static function (): bool {
+            return true;
+        }, E_DEPRECATED);
+
         if (class_exists(SlimServerRequestFactory::class)) {
             /** @psalm-suppress InternalMethod */
             $serverRequest = SlimServerRequestFactory::createFromGlobals();
@@ -103,6 +111,8 @@ class ServerRequestFactory
             $creator = new self();
             $serverRequest = self::createServerRequestFromGlobals($creator);
         }
+
+        restore_error_handler();
 
         return new ServerRequest($serverRequest);
     }
