@@ -206,7 +206,7 @@ class ErrorHandler
                 $isSilenced = error_reporting() == 0;
             }
 
-            if (isset($cfg['environment']) && $cfg['environment'] === 'development' && ! $isSilenced) {
+            if (($cfg['environment'] ?? '') === 'development' && ! $isSilenced && $errno !== E_DEPRECATED) {
                 throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
             }
 
