@@ -203,7 +203,20 @@ module.exports = [
                                 },
                             },
                         },
-                        'sass-loader',
+                        {
+                            loader: 'sass-loader',
+                            options: {
+                                sassOptions: {
+                                    silenceDeprecations: [
+                                        'color-functions',
+                                        'global-builtin',
+                                        'if-function',
+                                        'import',
+                                        'legacy-js-api'
+                                    ],
+                                },
+                            },
+                        },
                     ],
                 },
             ],
