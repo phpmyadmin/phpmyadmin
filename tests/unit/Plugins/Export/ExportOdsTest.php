@@ -17,7 +17,6 @@ use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\BoolPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\HiddenPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\TextPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\FieldHelper;
 use PhpMyAdmin\Tests\Stubs\DummyResult;
@@ -25,8 +24,6 @@ use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use function bin2hex;
 
@@ -54,13 +51,7 @@ final class ExportOdsTest extends AbstractTestCase
     {
         $exportOds = $this->getExportOds();
 
-        $method = new ReflectionMethod(ExportOds::class, 'setProperties');
-        $method->invoke($exportOds, null);
-
-        $attrProperties = new ReflectionProperty(ExportOds::class, 'properties');
-        $properties = $attrProperties->getValue($exportOds);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportOds->getProperties();
 
         self::assertSame(
             'OpenDocument Spreadsheet',

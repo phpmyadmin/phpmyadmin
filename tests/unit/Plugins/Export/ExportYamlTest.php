@@ -12,13 +12,10 @@ use PhpMyAdmin\Plugins\Export\ExportYaml;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyMainGroup;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\HiddenPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use function ob_get_clean;
 use function ob_start;
@@ -41,13 +38,7 @@ final class ExportYamlTest extends AbstractTestCase
     {
         $exportYaml = $this->getExportYaml();
 
-        $method = new ReflectionMethod(ExportYaml::class, 'setProperties');
-        $method->invoke($exportYaml, null);
-
-        $attrProperties = new ReflectionProperty(ExportYaml::class, 'properties');
-        $properties = $attrProperties->getValue($exportYaml);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportYaml->getProperties();
 
         self::assertSame(
             'YAML',
