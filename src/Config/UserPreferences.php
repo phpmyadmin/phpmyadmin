@@ -232,6 +232,10 @@ readonly class UserPreferences
                 continue;
             }
 
+            if ($path === 'LoginCookieValidity' && (int) $value < 1) {
+                continue;
+            }
+
             $cfg = NestedArray::set($path, $cfg, $value);
         }
 

@@ -775,6 +775,12 @@ parameters:
 			path: src/Config/UserPreferences.php
 
 		-
+			message: '#^Cannot cast mixed to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: src/Config/UserPreferences.php
+
+		-
 			message: '#^Only booleans are allowed in a negated boolean, PhpMyAdmin\\Dbal\\ResultInterface\|false given\.$#'
 			identifier: booleanNot.exprNotBoolean
 			count: 1
@@ -13779,7 +13785,7 @@ parameters:
 				Use dependency injection instead\.$#
 			'''
 			identifier: staticMethod.deprecated
-			count: 7
+			count: 8
 			path: tests/unit/Config/UserPreferencesTest.php
 
 		-
@@ -13788,7 +13794,7 @@ parameters:
 				Use dependency injection instead\.$#
 			'''
 			identifier: staticMethod.deprecated
-			count: 7
+			count: 8
 			path: tests/unit/Config/UserPreferencesTest.php
 
 		-
