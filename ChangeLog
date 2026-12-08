@@ -104,6 +104,7 @@ phpMyAdmin - ChangeLog
 - issue #20638 Add support for webmozart/assert v2
 - issue #20596 Fix warning when an image transformation gets invalid image data
 - issue #20701 Ignore PHP deprecations in development environment
+- issue #17495 Restore word navigation with Ctrl+Left and Ctrl+Right in grid text editors
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table

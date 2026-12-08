@@ -1738,6 +1738,10 @@ You can use :kbd:`Ctrl+arrows` (:kbd:`Option+Arrows` in Safari) for moving on
 most pages with many editing fields (table structure changes, row editing,
 etc.).
 
+When editing text in a Browse grid cell, :kbd:`Ctrl+Left` and :kbd:`Ctrl+Right`
+use the browser's text navigation. Use :kbd:`Alt+Left` and :kbd:`Alt+Right` to
+move between cells.
+
 .. _faq6_17:
 
 6.17 Transformations: I can't enter my own mimetype! What is this feature then useful for?
