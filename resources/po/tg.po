@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-06 00:25+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-08 10:03+0000\n"
+"Last-Translator: ibragimov <ibragimov@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Tajik <https://hosted.weblate.org/projects/phpmyadmin/master/"
+"tg/>\n"
 "Language: tg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: resources/templates/base.twig:40
 #: resources/templates/login/header.twig:13
@@ -1063,7 +1065,7 @@ msgstr ""
 #: src/Plugins/Export/ExportTexytext.php:114 src/Server/Privileges.php:1557
 #: src/Server/Privileges.php:1559 src/Server/Status/Processes.php:107
 msgid "Database"
-msgstr ""
+msgstr "Махзани маълумот"
 
 #: resources/templates/console/display.twig:15
 msgid "SQL Query Console"
@@ -1764,7 +1766,7 @@ msgstr ""
 #: resources/templates/database/export/index.twig:14
 #: src/Navigation/Navigation.php:225
 msgid "Tables:"
-msgstr ""
+msgstr "Ҷадвалҳо:"
 
 #: resources/templates/database/export/index.twig:22
 #: resources/templates/database/structure/show_create.twig:6
@@ -1774,7 +1776,7 @@ msgstr ""
 #: src/Navigation/Nodes/NodeTableContainer.php:25
 #: src/Plugins/Export/ExportXml.php:107 src/Server/Status/Data.php:126
 msgid "Tables"
-msgstr ""
+msgstr "Ҷадвалҳо"
 
 #: resources/templates/database/export/index.twig:24
 #: resources/templates/server/privileges/privileges_table.twig:280
@@ -1785,7 +1787,7 @@ msgstr ""
 #: src/Config/Forms/User/ExportForm.php:137
 #: src/Controllers/Server/DatabasesController.php:268
 msgid "Data"
-msgstr ""
+msgstr "Маълумот"
 
 #: resources/templates/database/export/index.twig:30
 msgid "Export the structure of all tables."
@@ -2872,7 +2874,7 @@ msgstr ""
 #: src/Controllers/JavaScriptMessagesController.php:280 src/Menu.php:450
 #: src/Server/Status/Processes.php:110 src/Util.php:1367
 msgid "Status"
-msgstr ""
+msgstr "Вазъият"
 
 #: resources/templates/database/tracking/tables.twig:47
 #: resources/templates/events/index.twig:74
@@ -3508,7 +3510,7 @@ msgstr ""
 
 #: resources/templates/home/index.twig:30
 msgid "General settings"
-msgstr ""
+msgstr "Танзимоти умумӣ"
 
 #: resources/templates/home/index.twig:43
 #: resources/templates/modals/change_password.twig:5
@@ -3516,7 +3518,7 @@ msgstr ""
 #: resources/templates/server/privileges/change_password.twig:11
 #: src/Controllers/UserPasswordController.php:94
 msgid "Change password"
-msgstr ""
+msgstr "Тағйир додани ниҳонвожа"
 
 #: resources/templates/home/index.twig:55
 msgid "Server connection collation:"
@@ -3525,11 +3527,11 @@ msgstr ""
 #: resources/templates/home/index.twig:81
 #: resources/templates/preferences/manage/main.twig:55
 msgid "More settings"
-msgstr ""
+msgstr "Танзимоти бештар"
 
 #: resources/templates/home/index.twig:92
 msgid "Appearance settings"
-msgstr ""
+msgstr "Танзимоти намуди зоҳирӣ"
 
 #: resources/templates/home/index.twig:102
 #: resources/templates/home/index.twig:103
@@ -3538,7 +3540,7 @@ msgstr ""
 #: resources/templates/setup/home/index.twig:8
 #: resources/templates/setup/home/index.twig:9
 msgid "Language"
-msgstr ""
+msgstr "Забон"
 
 #: resources/templates/home/index.twig:130
 msgid "Theme"
@@ -3557,7 +3559,7 @@ msgstr ""
 #: resources/templates/login/form.twig:63
 #: resources/templates/menu/main.twig:7
 msgid "Server:"
-msgstr ""
+msgstr "Сервер:"
 
 #: resources/templates/home/index.twig:185
 msgid "Hostname:"
@@ -3579,7 +3581,7 @@ msgstr ""
 
 #: resources/templates/home/index.twig:201
 msgid "User:"
-msgstr ""
+msgstr "Корбар:"
 
 #: resources/templates/home/index.twig:205
 msgid "Server charset:"
@@ -3587,7 +3589,7 @@ msgstr ""
 
 #: resources/templates/home/index.twig:217
 msgid "Web server"
-msgstr ""
+msgstr "Сервери веб"
 
 #: resources/templates/home/index.twig:227
 msgid "Database client version:"
@@ -3793,7 +3795,7 @@ msgstr ""
 #: resources/templates/login/form.twig:119
 #: resources/templates/login/form.twig:122
 msgid "Log in"
-msgstr ""
+msgstr "Ворид шудан"
 
 #: resources/templates/login/form.twig:62
 #: resources/templates/login/form.twig:67
@@ -3802,7 +3804,7 @@ msgstr ""
 
 #: resources/templates/login/form.twig:74
 msgid "Username:"
-msgstr ""
+msgstr "Номи корбар:"
 
 #: resources/templates/login/form.twig:83
 #: resources/templates/server/privileges/change_password.twig:24
@@ -3810,18 +3812,18 @@ msgstr ""
 #: resources/templates/server/replication/change_primary.twig:21
 #: resources/templates/server/replication/primary_add_replica_user.twig:49
 msgid "Password:"
-msgstr ""
+msgstr "Ниҳонвожа:"
 
 #: resources/templates/login/form.twig:93
 msgid "Server choice:"
-msgstr ""
+msgstr "Интихоби сервер:"
 
 #: resources/templates/login/header.twig:10
 #: src/Plugins/Auth/AuthenticationConfig.php:80
 #: src/Plugins/Auth/AuthenticationHttp.php:83
 #, possible-php-format
 msgid "Welcome to %s"
-msgstr ""
+msgstr "Хуш омадед ба «%s»"
 
 #: resources/templates/login/header.twig:17
 msgid ""
@@ -3843,7 +3845,7 @@ msgstr ""
 #: resources/templates/login/twofactor/application_configure.twig:16
 #: resources/templates/login/twofactor/application.twig:2
 msgid "Authentication code:"
-msgstr ""
+msgstr "Рамзи санҷиши ҳаққоният:"
 
 #: resources/templates/login/twofactor/application.twig:5
 msgid ""
@@ -3992,7 +3994,7 @@ msgstr ""
 #: src/Config/ConfigFile.php:576 src/Config/Descriptions.php:726
 #: src/Config/Descriptions.php:737 src/Menu.php:440 src/Util.php:1365
 msgid "Databases"
-msgstr ""
+msgstr "Махзанҳои маълумот"
 
 #: resources/templates/navigation/tree/fast_filter.twig:11
 #: resources/templates/navigation/tree/fast_filter.twig:12
@@ -4009,16 +4011,16 @@ msgstr ""
 
 #: resources/templates/navigation/tree/quick_warp.twig:6
 msgid "Recent"
-msgstr ""
+msgstr "Қаблӣ"
 
 #: resources/templates/navigation/tree/quick_warp.twig:16
 #: src/Config/Descriptions.php:834
 msgid "Favorite tables"
-msgstr ""
+msgstr "Ҷадвалҳои пазируфта"
 
 #: resources/templates/navigation/tree/quick_warp.twig:17
 msgid "Favorites"
-msgstr ""
+msgstr "Пазируфта"
 
 #: resources/templates/preferences/autoload.twig:7
 msgid ""
@@ -4471,7 +4473,7 @@ msgstr ""
 
 #: resources/templates/server/databases/index.twig:4
 msgid "Databases statistics"
-msgstr ""
+msgstr "Омори махзанҳои маълумот"
 
 #: resources/templates/server/databases/index.twig:10
 msgid "Create database"
@@ -4479,7 +4481,7 @@ msgstr ""
 
 #: resources/templates/server/databases/index.twig:51
 msgid "No privileges to create databases"
-msgstr ""
+msgstr "Шумо барои эҷод кардани махзанҳои маълумот иҷозати кофӣ надоред"
 
 #: resources/templates/server/databases/index.twig:157
 #: resources/templates/server/replication/index.twig:18
@@ -4539,7 +4541,7 @@ msgstr ""
 
 #: resources/templates/server/databases/index.twig:311
 msgid "No databases"
-msgstr ""
+msgstr "Ягон махзани маълумот нест"
 
 #: resources/templates/server/databases/index.twig:321
 #: src/Controllers/JavaScriptMessagesController.php:342
@@ -4641,7 +4643,7 @@ msgstr ""
 
 #: resources/templates/server/export/index.twig:3
 msgid "Exporting databases from the current server"
-msgstr ""
+msgstr "Содироти махзанҳои маълумот аз сервери ҷорӣ"
 
 #: resources/templates/server/import/index.twig:3
 msgid "Importing into the current server"
@@ -4874,7 +4876,7 @@ msgstr ""
 
 #: resources/templates/server/privileges/login_information_fields.twig:48
 msgid "Do not change the password"
-msgstr ""
+msgstr "Ниҳонвожа тағйир дода нашавад"
 
 #: resources/templates/server/privileges/login_information_fields.twig:50
 #: resources/templates/server/replication/primary_add_replica_user.twig:53
@@ -5084,13 +5086,13 @@ msgstr ""
 #: resources/templates/server/privileges/privileges_table.twig:373
 #: src/Server/Privileges.php:320
 msgid "Allows creating new databases and tables."
-msgstr ""
+msgstr "Барои эҷод кардани махзанҳои маълумот ва ҷадвалҳои нав иҷозат медиҳад."
 
 #: resources/templates/server/privileges/privileges_table.twig:413
 #: resources/templates/server/privileges/privileges_table.twig:421
 #: src/Server/Privileges.php:321
 msgid "Allows dropping databases and tables."
-msgstr ""
+msgstr "Барои нест кардани махзанҳои маълумот ва ҷадвалҳо иҷозат медиҳад."
 
 #: resources/templates/server/privileges/privileges_table.twig:434
 #: resources/templates/server/privileges/privileges_table.twig:437
@@ -5163,7 +5165,7 @@ msgstr ""
 #: resources/templates/server/privileges/privileges_table.twig:639
 #: src/Server/Privileges.php:329
 msgid "Gives access to the complete list of databases."
-msgstr ""
+msgstr "Ба рӯйхати пурраи махзанҳои маълумот дастрасӣ медиҳад."
 
 #: resources/templates/server/privileges/privileges_table.twig:664
 #: resources/templates/server/privileges/privileges_table.twig:667
@@ -5392,7 +5394,7 @@ msgstr ""
 
 #: resources/templates/server/replication/primary_add_replica_user.twig:70
 msgid "Generate password:"
-msgstr ""
+msgstr "Эҷод кардани ниҳонвожа:"
 
 #: resources/templates/server/replication/primary_add_replica_user.twig:73
 #: src/Controllers/JavaScriptMessagesController.php:583
@@ -5547,7 +5549,7 @@ msgstr ""
 #: resources/templates/server/select/index.twig:8
 #: resources/templates/server/select/index.twig:19
 msgid "Current server:"
-msgstr ""
+msgstr "Сервери ҷорӣ:"
 
 #: resources/templates/server/select/index.twig:12
 #: resources/templates/setup/home/index.twig:34
@@ -6200,7 +6202,7 @@ msgstr ""
 
 #: resources/templates/setup/home/index.twig:113
 msgid "Default language"
-msgstr ""
+msgstr "Забони пешфарз"
 
 #: resources/templates/setup/home/index.twig:131
 msgid "Default server"
