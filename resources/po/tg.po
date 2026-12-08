@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-06 00:25+0000\n"
-"PO-Revision-Date: 2026-12-08 10:03+0000\n"
-"Last-Translator: ibragimov <ibragimov@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-09 17:51+0000\n"
+"Last-Translator: Maurício Meneghini Fauth "
+"<mauriciofauth@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tajik <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "tg/>\n"
 "Language: tg\n"
@@ -13479,9 +13480,10 @@ msgstr ""
 
 #. l10n: DO NOT TRANSLATE! Use either "calendar-month-year" or "calendar-year-month".
 #: src/Controllers/JavaScriptMessagesController.php:752
+#, fuzzy
 msgctxt "The month-year order in a calendar"
 msgid "calendar-month-year"
-msgstr ""
+msgstr "calendar-month-year"
 
 #: src/Controllers/JavaScriptMessagesController.php:753
 msgctxt "Year suffix for calendar, \"none\" is empty"
