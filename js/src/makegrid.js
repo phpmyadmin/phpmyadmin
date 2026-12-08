@@ -14,6 +14,7 @@
  * @param enableReorder Optional, if false, column reordering feature will be disabled
  * @param enableVisib Optional, if false, show/hide column feature will be disabled
  * @param enableGridEdit Optional, if false, grid editing feature will be disabled
+ * @test-module makeGrid
  */
 // eslint-disable-next-line no-unused-vars
 var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGridEdit) {
@@ -2033,6 +2034,11 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
             }
 
             function handleCtrlNavigation (e) {
+                if (e.ctrlKey && ! e.altKey && (e.which === 37 || e.which === 39) &&
+                    g.isEditCellTextEditable && $(this).is('input, textarea')) {
+                    return;
+                }
+
                 if ((e.ctrlKey && e.which === 38) || (e.altKey && e.which === 38)) {
                     g.moveUp(e);
                 } else if ((e.ctrlKey && e.which === 40)  || (e.altKey && e.which === 40)) {
