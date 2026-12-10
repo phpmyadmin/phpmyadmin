@@ -13,11 +13,11 @@ echo "Using root dir: $ROOT_DIR"
 cd ${ROOT_DIR}
 
 # Remove each '-not -path' when a new package can be used from npm
+# Keep the CodeMirror SQL hint addon with the fix for dots in column names.
 echo 'Delete vendor files we can replace from source dists'
-find ./js/vendor/ -type f -delete -print
+find ./js/vendor/ -type f -not -path './js/vendor/codemirror/addon/hint/sql-hint.js' -delete -print
 
 echo 'Updating codemirror'
-cp ./node_modules/codemirror/addon/hint/sql-hint.js ./js/vendor/codemirror/addon/hint/sql-hint.js
 cp ./node_modules/codemirror/addon/hint/show-hint.css ./js/vendor/codemirror/addon/hint/show-hint.css
 cp ./node_modules/codemirror/addon/hint/show-hint.js ./js/vendor/codemirror/addon/hint/show-hint.js
 cp ./node_modules/codemirror/addon/runmode/runmode.js ./js/vendor/codemirror/addon/runmode/runmode.js
