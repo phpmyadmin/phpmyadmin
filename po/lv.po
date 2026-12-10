@@ -4,8 +4,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-10-15 09:51+0000\n"
-"Last-Translator: \"ℂ𝕠𝕠𝕠𝕝 (𝕘𝕚𝕥𝕙𝕦𝕓.𝕔𝕠𝕞/ℂ𝕠𝕠𝕠𝕝)\" <coool@mail.lv>\n"
+"PO-Revision-Date: 2026-12-11 07:51+0000\n"
+"Last-Translator: \"ℂ𝕠𝕠𝕠𝕝 (𝕘𝕚𝕥𝕙𝕦𝕓.𝕔𝕠𝕞/ℂ𝕠𝕠𝕠𝕝)\" "
+"<hosted.weblate.org@coool.id.lv>\n"
 "Language-Team: Latvian <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
 "lv/>\n"
 "Language: lv\n"
@@ -13,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -75,13 +76,12 @@ msgstr ""
 
 #: libraries/advisory_rules_generic.php:43
 #: libraries/advisory_rules_generic.php:56
-#, fuzzy
 msgid ""
 "You might want to increase {long_query_time} or optimize the queries listed "
 "in the slow query log"
 msgstr ""
-"Ieteicams palielināt {long_query_time} vai optimizēt lēno vaicājumu žurnālā "
-"uzskaitītos vaicājumus"
+"Iesakām palielināt parametra {long_query_time} vērtību vai optimizēt lēno "
+"vaicājumu žurnālā uzskaitītos vaicājumus"
 
 #: libraries/advisory_rules_generic.php:45
 #, fuzzy, php-format
@@ -89,7 +89,6 @@ msgid "The slow query rate should be below 5%%, your value is %s%%."
 msgstr "Lēno vaicājumu rādītājam jābūt zem 5%%, jūsu vērtība ir %s%%."
 
 #: libraries/advisory_rules_generic.php:50
-#, fuzzy
 msgid "Slow query rate"
 msgstr "Lēno vaicājumu biežums"
 
@@ -100,13 +99,12 @@ msgstr ""
 "Salīdzinot ar servera darbības laiku, ir augsts lēnu vaicājumu īpatsvars."
 
 #: libraries/advisory_rules_generic.php:58
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "You have a slow query rate of %s per hour, you should have less than 1%% per "
 "hour."
 msgstr ""
-"Jums ir lēns vaicājumu ātrums %s stundā, jums vajadzētu būt mazāk nekā 1%% "
-"stundā."
+"Lēno vaicājumu biežums ir %s stundā, un tam vajadzētu būt mazākam par 1%%."
 
 #: libraries/advisory_rules_generic.php:63
 msgid "Long query time"
