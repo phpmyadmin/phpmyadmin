@@ -1,4 +1,8 @@
-{% set navigation_html %}
+{# The navigation is shown above and below the results, so the bottom copy gets an id suffix to keep ids unique #}
+{% set navigation_html = {} %}
+{% for position in ['top', 'bottom'] %}
+{% set id_suffix = position == 'bottom' ? 'Bottom' : '' %}
+{% set navigation_part %}
   {% if navigation is not empty %}
     <table class="navigation d-print-none">
       <tr>
@@ -91,9 +95,9 @@
                 'session_max_rows': navigation.session_max_rows,
                 'pos': '0'
               })) }}
-              <input type="checkbox" name="navig" id="showAll_{{ unique_id }}" class="showAllRows" value="all"
+              <input type="checkbox" name="navig" id="showAll_{{ unique_id }}{{ id_suffix }}" class="showAllRows" value="all"
                 {{- navigation.is_showing_all ? ' checked' }}>
-              <label for="showAll_{{ unique_id }}">{{ t('Show all') }}</label>
+              <label for="showAll_{{ unique_id }}{{ id_suffix }}">{{ t('Show all') }}</label>
             </form>
           </td>
           <td><div class="navigation_separator">|</div></td>
@@ -118,8 +122,8 @@
               'unlim_num_rows': unlim_num_rows
             })) }}
 
-            <label for="sessionMaxRowsSelect">{{ t('Number of rows:') }}</label>
-            <select class="autosubmit" name="session_max_rows" id="sessionMaxRowsSelect">
+            <label for="sessionMaxRowsSelect{{ id_suffix }}">{{ t('Number of rows:') }}</label>
+            <select class="autosubmit" name="session_max_rows" id="sessionMaxRowsSelect{{ id_suffix }}">
               {% set rows_options = [25, 50, 100, 250, 500] %}
               {% if navigation.is_showing_all %}
                 <option value="" disabled selected>{{ t('All') }}</option>
@@ -136,10 +140,10 @@
         <td class="largescreenonly">
           <div class="row g-1 p-1 align-items-center">
             <div class="col-auto">
-              <label for="filterRows" class="col-form-label">{{ t('Filter rows:') }}</label>
+              <label for="filterRows{{ id_suffix }}" class="col-form-label">{{ t('Filter rows:') }}</label>
             </div>
             <div class="col-auto">
-              <input type="text" id="filterRows" class="filter_rows form-control"
+              <input type="text" id="filterRows{{ id_suffix }}" class="filter_rows form-control"
                     placeholder="{{ t('Search this table') }}" data-for="{{ unique_id }}">
             </div>
           </div>
@@ -162,10 +166,12 @@
     </table>
   {% endif %}
 {% endset %}
+{% set navigation_html = navigation_html|merge({(position): navigation_part}) %}
+{% endfor %}
 
 {{ sql_query_message|raw }}
 
-{{ navigation_html }}
+{{ navigation_html.top }}
 
 <input class="save_cells_at_once" type="hidden" value="{{ save_cells_at_once }}">
 <div class="common_hidden_inputs">
@@ -340,7 +346,7 @@
   </form>
 {% endif %}
 
-{{ navigation_html }}
+{{ navigation_html.bottom }}
 
 {% if operations is not empty %}
   <div class="card mb-3 d-print-none">
