@@ -116,7 +116,11 @@ class File
     public function cleanUp(): bool
     {
         if ($this->isTemp()) {
-            return $this->delete();
+            if (! $this->delete()) {
+                return false;
+            }
+
+            $this->isTemp(false);
         }
 
         return true;
