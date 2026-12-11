@@ -105,8 +105,7 @@
     return nameParts.join(identifierQuote);
   }
 
-  function insertIdentifierQuotes(name) {
-    var nameParts = getText(name).split(".");
+  function insertIdentifierQuotes(name, nameParts) {
     for (var i = 0; i < nameParts.length; i++)
       nameParts[i] = identifierQuote +
         // duplicate identifierQuotes
@@ -142,12 +141,12 @@
     // Try to complete table names
     var string = nameParts.join(".");
     addMatches(result, string, tables, function(w) {
-      return useIdentifierQuotes ? insertIdentifierQuotes(w) : w;
+      return useIdentifierQuotes ? insertIdentifierQuotes(w, getText(w).split(".")) : w;
     });
 
     // Try to complete columns from defaultTable
     addMatches(result, string, defaultTable, function(w) {
-      return useIdentifierQuotes ? insertIdentifierQuotes(w) : w;
+      return useIdentifierQuotes ? insertIdentifierQuotes(w, [getText(w)]) : w;
     });
 
     // Try to complete columns
@@ -169,6 +168,8 @@
 
     if (columns) {
       addMatches(result, string, columns, function(w) {
+        if (useIdentifierQuotes) return insertIdentifierQuotes(w, nameParts.concat(getText(w)));
+
         var tableInsert = table;
         if (alias == true) tableInsert = aliasTable;
         if (typeof w == "string") {
@@ -177,7 +178,7 @@
           w = shallowClone(w);
           w.text = tableInsert + "." + w.text;
         }
-        return useIdentifierQuotes ? insertIdentifierQuotes(w) : w;
+        return w;
       });
     }
 
