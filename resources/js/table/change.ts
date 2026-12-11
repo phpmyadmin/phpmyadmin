@@ -1,6 +1,6 @@
 import $ from 'jquery';
 import { AJAX } from '../modules/ajax.ts';
-import { addDateTimePicker } from '../modules/functions.ts';
+import { addDateTimePicker, destroyDatepicker } from '../modules/functions.ts';
 
 /**
  * @fileoverview    function used in table data manipulation pages
@@ -722,8 +722,8 @@ function addNewContinueInsertionFields (event) {
     const targetRows = Number($('#insert_rows').val());
 
     // remove all datepickers
-    $('input.datefield, input.datetimefield').each(function () {
-        $(this).datepicker('destroy');
+    $('input.timefield, input.datefield, input.datetimefield, input.timestampfield').each(function () {
+        destroyDatepicker(this);
     });
 
     let newRowIndex: number;

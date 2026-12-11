@@ -167,6 +167,37 @@ by linking your database container to ``db`` for phpMyAdmin (by specifying
 to you to set up networking in Docker to allow the phpMyAdmin container to access
 the database container over the network).
 
+Running a local source checkout with Docker Compose
+---------------------------------------------------
+
+To try changes from a source checkout, build the JavaScript and CSS assets on the
+host and start the development Compose configuration:
+
+.. code-block:: sh
+
+    yarn install
+    yarn build
+    cp docker/dev/.env.example docker/dev/.env
+
+Generate a cookie secret, put it in ``PMA_BLOWFISH_SECRET`` in
+``docker/dev/.env``, and choose local-only values for the database passwords:
+
+.. code-block:: sh
+
+    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+    docker compose --env-file docker/dev/.env -f compose.local.yaml up --build
+
+Open ``http://localhost:8080`` and log in to the ``db`` server with user ``pma``
+and the ``PMA_LOCAL_DB_PASSWORD`` value. The Compose setup runs the checked-out
+PHP source in an Apache container and MariaDB in a separate container. Changes
+to PHP files are available immediately; run ``yarn build`` again after changing
+JavaScript or stylesheets. The database is persisted in a named volume; remove it
+with:
+
+.. code-block:: sh
+
+    docker compose --env-file docker/dev/.env -f compose.local.yaml down --volumes
+
 .. _docker-vars:
 
 Docker environment variables
