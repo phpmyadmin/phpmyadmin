@@ -2,6 +2,7 @@ phpMyAdmin - ChangeLog
 ======================
 
 5.2.4 (not yet released)
+- issue #20674 Fix number of rows resetting when browsing sorted results
 - issue #19883 Fix PHP 8.5 deprecations
 - issue #19879 Fix warning when using roles in MariaDB
 - issue #19923 Fix collation error when checking for grant permission
