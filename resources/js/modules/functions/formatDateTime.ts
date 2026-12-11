@@ -1,5 +1,3 @@
-import $ from 'jquery';
-
 /**
  * Formats timestamp for display
  *
@@ -8,18 +6,18 @@ import $ from 'jquery';
  * @return {string}
  */
 export default function formatDateTime (date, seconds = false) {
-    const result = $.datepicker.formatDate('yy-mm-dd', date);
-    let timefmt = 'HH:mm';
+    const result = [
+        String(date.getFullYear()).padStart(4, '0'),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0'),
+    ].join('-');
+    const time = [
+        String(date.getHours()).padStart(2, '0'),
+        String(date.getMinutes()).padStart(2, '0'),
+    ];
     if (seconds) {
-        timefmt = 'HH:mm:ss';
+        time.push(String(date.getSeconds()).padStart(2, '0'));
     }
 
-    // @ts-ignore
-    return result + ' ' + $.datepicker.formatTime(
-        timefmt, {
-            hour: date.getHours(),
-            minute: date.getMinutes(),
-            second: date.getSeconds()
-        }
-    );
+    return result + ' ' + time.join(':');
 }

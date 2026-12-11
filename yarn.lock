@@ -1539,14 +1539,6 @@
     expect "^29.0.0"
     pretty-format "^29.0.0"
 
-"@types/jquery.ui.datetimepicker@^0.3.30":
-  version "0.3.35"
-  resolved "https://registry.yarnpkg.com/@types/jquery.ui.datetimepicker/-/jquery.ui.datetimepicker-0.3.35.tgz#63c6e994bdae512351574a688cc00ee63e5d4ec8"
-  integrity sha512-i86kBWZTGLQT4BLNT2jYiXn4Y7IzU01fPCOHqdlU0ZXqw9UpndjSba6LTk08z8TgsUX2V1I3nU8vAB/JjKutdg==
-  dependencies:
-    "@types/jquery" "*"
-    "@types/jqueryui" "*"
-
 "@types/jquery.validation@^1.16.7":
   version "1.17.1"
   resolved "https://registry.yarnpkg.com/@types/jquery.validation/-/jquery.validation-1.17.1.tgz#37b2bdd23904283189488f997370c6d4d23fdaac"
@@ -1566,7 +1558,7 @@
   dependencies:
     "@types/sizzle" "*"
 
-"@types/jqueryui@*", "@types/jqueryui@^1.12.16":
+"@types/jqueryui@^1.12.16":
   version "1.12.26"
   resolved "https://registry.yarnpkg.com/@types/jqueryui/-/jqueryui-1.12.26.tgz#0cc4063d4858a0ea37ddcc01ce8450bcb318ec82"
   integrity sha512-dF1sSxxYsVDNyOXO5IDP7pzEaZCA6YuIm73/I1QL0do2IZQ+bqfQKhQwbA8J7IVGtWleXd+QmQ0Zenxu9VQsWw==
@@ -2543,6 +2535,11 @@ date-fns@^3.6.0:
   version "3.6.0"
   resolved "https://registry.yarnpkg.com/date-fns/-/date-fns-3.6.0.tgz#f20ca4fe94f8b754951b24240676e8618c0206bf"
   integrity sha512-fRHTG8g/Gif+kSh50gaGEdToemgfj74aRX3swtiouboip5JDLAyDE9F11nHMIcvOaXeOC6D7SpNhi7uFyB7Uww==
+
+datetimepicker.js@^1.2.7:
+  version "1.2.7"
+  resolved "https://registry.yarnpkg.com/datetimepicker.js/-/datetimepicker.js-1.2.7.tgz#7c5ed4d32ba2284de13a71c8624010fa60a75cdd"
+  integrity sha512-ONPPv163MG9ZRDJaF5kTnTLYiANPw47T+QO57NftR31RSsCgFSmBhTA3sJWYHelw7Dp4hb2VzivACOIlYyQhgQ==
 
 debug@4, debug@^4.1.0, debug@^4.1.1, debug@^4.3.1, debug@^4.3.2, debug@^4.3.4, debug@^4.4.3:
   version "4.4.3"
@@ -3910,11 +3907,6 @@ jquery-migrate@^3.6.0:
   version "3.6.0"
   resolved "https://registry.yarnpkg.com/jquery-migrate/-/jquery-migrate-3.6.0.tgz#9bbad8e222cef02091b3842568dde261f517a77a"
   integrity sha512-2k3GMQXXEellCOkj8tczgCd/Y0KMm7LErz4rE6CkHIZV1JTUDlgs7XFN+GpwGKXDQtw/HsjtJuE+CS8IfEOnPg==
-
-jquery-ui-timepicker-addon@^1.6.3:
-  version "1.6.3"
-  resolved "https://registry.yarnpkg.com/jquery-ui-timepicker-addon/-/jquery-ui-timepicker-addon-1.6.3.tgz#8037c39b0b630282dd0b37dd8ad7fc5e1163377f"
-  integrity sha512-JvZTp1vGN1Ws9tr39VPRBC1/cOVdY/pa6a2mMcAXpEgjrsXc02xBXQthDtQsBXEqR0FbZV+GdXi/c+LDpuyk/A==
 
 jquery-ui@^1.14.2:
   version "1.14.2"

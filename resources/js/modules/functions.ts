@@ -14,6 +14,15 @@ import checkIndexName from './indexes/checkIndexName.ts';
 import mainMenuResizerCallback from './functions/mainMenuResizerCallback.ts';
 import isStorageSupported from './functions/isStorageSupported.ts';
 import adjustTotals from './functions/adjustTotals.ts';
+import {
+    addDateTimePicker as initializeDateTimePicker,
+    closeDateTimePicker,
+    destroyDateTimePicker,
+    getDateTimePickerDate,
+    openDateTimePicker,
+    parseDateTimePickerValue,
+    setDateTimePickerDate,
+} from './functions/dateTimePicker.ts';
 import { sprintf } from 'locutus/php/strings/sprintf';
 
 /**
@@ -90,125 +99,34 @@ export function addDatepicker ($thisElement, type = undefined, options = undefin
         return;
     }
 
-    let showTimepicker = true;
-    if (type === 'date') {
-        showTimepicker = false;
+    const input = $thisElement.get(0);
+    if (! (input instanceof HTMLInputElement)) {
+        return;
     }
 
-    // Getting the current Date and time
-    const currentDateTime = new Date();
+    const decimals = Number(options?.precision ?? $thisElement.parent().attr('data-decimals')) || 0;
+    const firstDay = Number(options?.firstDayOfWeek ?? options?.firstDay ?? window.firstDayOfCalendar);
+    initializeDateTimePicker(input, type, decimals, firstDay);
 
-    const defaultOptions = {
-        timeInput: true,
-        hour: currentDateTime.getHours(),
-        minute: currentDateTime.getMinutes(),
-        second: currentDateTime.getSeconds(),
-        showOn: 'button',
-        buttonImage: window.themeImagePath + 'b_calendar.png',
-        buttonImageOnly: true,
-        stepMinutes: 1,
-        stepHours: 1,
-        showSecond: true,
-        showMillisec: true,
-        showMicrosec: true,
-        showTimepicker: showTimepicker,
-        showButtonPanel: false,
-        changeYear: true,
-        dateFormat: 'yy-mm-dd', // yy means year with four digits
-        timeFormat: 'HH:mm:ss.lc',
-        constrainInput: false,
-        altFieldTimeOnly: false,
-        showAnim: '',
-        beforeShow: function (input, inst) {
-            // Remember that we came from the datepicker; this is used
-            // in table/change.js by verificationsAfterFieldChange()
-            $thisElement.data('comes_from', 'datepicker');
-            if ($(input).closest('.cEdit').length > 0) {
-                setTimeout(function () {
-                    inst.dpDiv.css({
-                        top: 0,
-                        left: 0,
-                        position: 'relative',
-                    });
-                }, 0);
-            }
-
-            setTimeout(function () {
-                // Fix wrong timepicker z-index, doesn't work without timeout
-                $('#ui-timepicker-div').css('z-index', $('#ui-datepicker-div').css('z-index'));
-                // Integrate tooltip text into dialog
-                if ($thisElement.hasClass('timefield')) {
-                    const $note = $('<p class="note"></div>');
-                    $note.text(window.Messages.strMysqlAllowedValuesTipTime);
-                    $('div.ui-datepicker').append($note);
-                } else if ($thisElement.hasClass('datefield')) {
-                    const $note = $('<p class="note"></div>');
-                    $note.text(window.Messages.strMysqlAllowedValuesTipDate);
-                    $('div.ui-datepicker').append($note);
-                }
-            }, 0);
-        },
-        onSelect: function () {
-            $thisElement.data('datepicker').inline = true;
-        },
-        onClose: function () {
-            // The value is no more from the date picker
-            $thisElement.data('comes_from', '');
-            if (typeof $thisElement.data('datepicker') !== 'undefined') {
-                $thisElement.data('datepicker').inline = false;
-            }
-        },
-    };
     if (type === 'time') {
-        $thisElement.timepicker($.extend(defaultOptions, options));
         // Add a tip regarding entering MySQL allowed-values for TIME data-type
-        bootstrap.Tooltip.getOrCreateInstance($thisElement.get(0), { title: window.Messages.strMysqlAllowedValuesTipTime })
+        bootstrap.Tooltip.getOrCreateInstance(input, { title: window.Messages.strMysqlAllowedValuesTipTime })
             .setContent({ '.tooltip-inner': window.Messages.strMysqlAllowedValuesTipTime });
-    } else {
-        $thisElement.datetimepicker($.extend(defaultOptions, options));
     }
 }
 
 /**
  * Add a date/time picker to each element that needs it
- * (only when jquery-ui-timepicker-addon.min.js is loaded)
  */
 export function addDateTimePicker () {
-    if ($.timepicker === undefined) {
-        return;
-    }
-
-    $('input.timefield, input.datefield, input.datetimefield').each(function () {
-        const decimals = Number($(this).parent().attr('data-decimals'));
+    $('input.timefield, input.datefield, input.datetimefield, input.timestampfield').each(function () {
         const type = $(this).parent().attr('data-type');
-
-        let showMillisec = false;
-        let showMicrosec = false;
-        let timeFormat = 'HH:mm:ss';
-        let hourMax = 23;
-        // check for decimal places of seconds
-        if (decimals > 0 && type.indexOf('time') !== -1) {
-            if (decimals > 3) {
-                showMillisec = true;
-                showMicrosec = true;
-                timeFormat = 'HH:mm:ss.lc';
-            } else {
-                showMillisec = true;
-                timeFormat = 'HH:mm:ss.l';
-            }
+        if (type !== 'date' && type !== 'time' && type !== 'datetime' && type !== 'timestamp') {
+            return;
         }
 
-        if (type === 'time') {
-            hourMax = 99;
-        }
-
-        addDatepicker($(this), type, {
-            showMillisec: showMillisec,
-            showMicrosec: showMicrosec,
-            timeFormat: timeFormat,
-            hourMax: hourMax,
-            firstDay: window.firstDayOfCalendar
-        });
+        const decimals = Number($(this).parent().attr('data-decimals')) || 0;
+        addDatepicker($(this), type, { precision: decimals, firstDayOfWeek: window.firstDayOfCalendar });
 
         // Add a tip regarding entering MySQL allowed-values for TIME and DATE data-type
         if (this.classList.contains('timefield')) {
@@ -3566,30 +3484,32 @@ export function onloadLoginForm () {
  * @param $inputField
  */
 export function toggleDatepickerIfInvalid ($td, $inputField) {
-    // If the Datetimepicker UI is not present, return
-    if ($inputField.hasClass('hasDatepicker')) {
+    const input = $inputField.get(0);
+    if (input instanceof HTMLInputElement && input.dataset.datepickerTriggerId) {
         // Regex allowed by the Datetimepicker UI
         const dtexpDate = new RegExp([
             '^([0-9]{4})',
             '-(((01|03|05|07|08|10|12)-((0[1-9])|([1-2][0-9])|(3[0-1])))|((02|04|06|09|11)',
             '-((0[1-9])|([1-2][0-9])|30)))$',
         ].join(''));
-        const dtexpTime = new RegExp([
-            '^(([0-1][0-9])|(2[0-3]))',
-            ':((0[0-9])|([1-5][0-9]))',
-            ':((0[0-9])|([1-5][0-9]))(.[0-9]{1,6}){0,1}$',
-        ].join(''));
-
         // If key-ed in Time or Date values are unsupported by the UI, close it
         if ($td.attr('data-type') === 'date' && ! dtexpDate.test($inputField.val())) {
-            $inputField.datepicker('hide');
-        } else if ($td.attr('data-type') === 'time' && ! dtexpTime.test($inputField.val())) {
-            $inputField.datepicker('hide');
+            closeDateTimePicker(input);
+        } else if ($td.attr('data-type') === 'time' && ! parseDateTimePickerValue(input.value, 'time')) {
+            closeDateTimePicker(input);
         } else {
-            $inputField.datepicker('show');
+            openDateTimePicker(input);
         }
     }
 }
+
+export {
+    closeDateTimePicker as closeDatepicker,
+    destroyDateTimePicker as destroyDatepicker,
+    getDateTimePickerDate,
+    openDateTimePicker as openDatepicker,
+    setDateTimePickerDate,
+};
 
 /**
  * Function to submit the login form after validation is done.

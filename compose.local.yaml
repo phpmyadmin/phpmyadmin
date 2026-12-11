@@ -1,0 +1,37 @@
+name: phpmyadmin-local
+
+services:
+  phpmyadmin:
+    build:
+      context: docker/dev
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - ./docker/dev/config.inc.php:/var/www/html/config.inc.php:ro
+    environment:
+      COMPOSER_ALLOW_SUPERUSER: "1"
+      PMA_BLOWFISH_SECRET: ${PMA_BLOWFISH_SECRET:?Set PMA_BLOWFISH_SECRET in docker/dev/.env}
+    ports:
+      - "127.0.0.1:8080:80"
+    command: sh -c "composer install --no-interaction --no-dev && exec apache2-foreground"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: pma_local
+      MARIADB_USER: pma
+      MARIADB_PASSWORD: ${PMA_LOCAL_DB_PASSWORD:?Set PMA_LOCAL_DB_PASSWORD in docker/dev/.env}
+      MARIADB_ROOT_PASSWORD: ${PMA_LOCAL_DB_ROOT_PASSWORD:?Set PMA_LOCAL_DB_ROOT_PASSWORD in docker/dev/.env}
+    volumes:
+      - pma-local-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pma-local-data:

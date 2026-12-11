@@ -3,6 +3,7 @@
 
 # Configuration files
 /config.inc.php
+/docker/dev/.env
 /config.header.inc.php
 /config.footer.inc.php
 

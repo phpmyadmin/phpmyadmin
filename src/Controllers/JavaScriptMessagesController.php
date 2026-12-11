@@ -757,9 +757,12 @@ final readonly class JavaScriptMessagesController implements InvocableController
             'strCalendarSecond' => _pgettext('Unit of time', 'Second'),
             'strCalendarMillisecond' => _pgettext('Unit of time', 'Millisecond'),
             'strCalendarMicrosecond' => _pgettext('Unit of time', 'Microsecond'),
+            'strCalendarFractionalSecond' => _pgettext('A fraction of a second', 'Fractional second'),
+            'strCalendarNegative' => __('Negative'),
             'strCalendarTimezone' => _pgettext('The time zone for a time of day', 'Time zone'),
             /* l10n: Display text for calendar close link */
             'strCalendarClose' => __('Done'),
+            'strCalendarOpen' => __('Open calendar'),
             /* l10n: Display text for previous month link in calendar */
             'strCalendarPrevious' => _pgettext('Previous month', 'Prev'),
             /* l10n: Display text for next month link in calendar */

@@ -4,6 +4,7 @@ import { addDateTimePicker } from '../modules/functions.ts';
 import { CommonParams } from '../modules/common.ts';
 import highlightSql from '../modules/sql-highlight.ts';
 import { ajaxShowMessage } from '../modules/ajax-message.ts';
+import { parseDateTimePickerValue } from '../modules/functions/dateTimePicker.ts';
 
 // TODO: change the axis
 /**
@@ -76,13 +77,11 @@ function getTimeStamp (val, type) {
     if (type.toString().search(/datetime/i) !== -1 ||
         type.toString().search(/timestamp/i) !== -1
     ) {
-        // @ts-ignore
-        return $.datepicker.parseDateTime('yy-mm-dd', 'HH:mm:ss', val);
+        return parseDateTimePickerValue(val, 'datetime');
     } else if (type.toString().search(/time/i) !== -1) {
-        // @ts-ignore
-        return $.datepicker.parseDateTime('yy-mm-dd', 'HH:mm:ss', '1970-01-01 ' + val);
+        return parseDateTimePickerValue(val, 'time');
     } else if (type.toString().search(/date/i) !== -1) {
-        return $.datepicker.parseDate('yy-mm-dd', val);
+        return parseDateTimePickerValue(val, 'date');
     }
 }
 
