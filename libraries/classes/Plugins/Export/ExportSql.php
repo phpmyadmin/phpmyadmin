@@ -2423,34 +2423,22 @@ class ExportSql extends ExportPlugin
                 ) {
                     // a number
                     $values[] = $row[$j];
-                } elseif ($fieldsMeta[$j]->isBinary && isset($GLOBALS['sql_hex_for_binary'])) {
-                    // a true BLOB
-                    // - mysqldump only generates hex data when the --hex-blob
-                    //   option is used, for fields having the binary attribute
-                    //   no hex is generated
-                    // - a TEXT field returns type blob but a real blob
-                    //   returns also the 'binary' flag
-
-                    // empty blobs need to be different, but '0' is also empty
-                    // :-(
-                    if (empty($row[$j]) && $row[$j] != '0') {
-                        $values[] = '\'\'';
-                    } else {
-                        $values[] = '0x' . bin2hex($row[$j]);
-                    }
                 } elseif ($fieldsMeta[$j]->isMappedTypeBit) {
                     // detection of 'bit' works only on mysqli extension
                     $values[] = "b'" . Util::printableBitValue(
                         (int) $row[$j],
                         (int) $fieldsMeta[$j]->length
                     ) . "'";
-                } elseif ($fieldsMeta[$j]->isMappedTypeGeometry) {
-                    // export GIS types as hex
+                } elseif ($row[$j] === '') {
+                    // A zero-length binary value would produce an invalid 0x literal.
+                    $values[] = "''";
+                } elseif (
+                    $fieldsMeta[$j]->isMappedTypeGeometry
+                    || ($fieldsMeta[$j]->isBinary && isset($GLOBALS['sql_hex_for_binary']))
+                ) {
                     $values[] = '0x' . bin2hex($row[$j]);
                 } elseif (! empty($GLOBALS['exporting_metadata']) && $row[$j] === '@LAST_PAGE') {
                     $values[] = '@LAST_PAGE';
-                } elseif ($row[$j] === '') {
-                    $values[] = "''";
                 } else {
                     // something else -> treat as a string
                     $values[] = '\'' . $dbi->escapeString($row[$j]) . '\'';
