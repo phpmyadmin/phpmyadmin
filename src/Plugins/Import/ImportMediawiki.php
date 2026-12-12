@@ -256,8 +256,6 @@ class ImportMediawiki extends ImportPlugin
                     // Loop through each table cell
                     $cells = $this->explodeMarkup($curBufferLine);
                     foreach ($cells as $cell) {
-                        $cell = $this->getCellData($cell);
-
                         // Delete the beginning of the column, if there is one
                         $cell = trim($cell);
                         foreach (['|', '!'] as $colStartChar) {
@@ -449,24 +447,6 @@ class ImportMediawiki extends ImportPlugin
         }
 
         return $items;
-    }
-
-    private function getCellData(string $cell): string
-    {
-        // A cell could contain both parameters and data
-        $cellData = explode('|', $cell, 2);
-
-        // A '|' inside an invalid link should not
-        // be mistaken as delimiting cell parameters
-        if (! str_contains($cellData[0], '[[')) {
-            return $cell;
-        }
-
-        if (count($cellData) === 1) {
-            return $cellData[0];
-        }
-
-        return $cellData[1];
     }
 
     private function getCellContent(string $cell, string $colStartChar): string

@@ -4616,17 +4616,6 @@
       <code><![CDATA[getMessage]]></code>
     </PossiblyNullReference>
   </file>
-  <file src="src/Plugins/Import/ImportMediawiki.php">
-    <InvalidNullableReturnType>
-      <code><![CDATA[string]]></code>
-    </InvalidNullableReturnType>
-    <NullableReturnStatement>
-      <code><![CDATA[$cellData[1]]]></code>
-    </NullableReturnStatement>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$cellData[1]]]></code>
-    </PossiblyUndefinedArrayOffset>
-  </file>
   <file src="src/Plugins/Import/ImportOds.php">
     <PossiblyNullArgument>
       <code><![CDATA[$cellAttrs]]></code>
