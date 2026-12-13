@@ -4,8 +4,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs 4.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2022-04-21 15:39-0300\n"
-"PO-Revision-Date: 2026-12-01 10:51+0000\n"
-"Last-Translator: kjo-sdds <kjo-sdds@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-13 15:38+0000\n"
+"Last-Translator: William Desportes "
+"<williamdes@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/phpmyadmin/5-1/"
 "fr/>\n"
 "Language: fr\n"
@@ -13,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -18376,7 +18377,7 @@ msgstr "Somme de contrôle"
 
 #: templates/table/operations/index.twig:9
 msgid "Alter table order by"
-msgstr "<b>Ordonner</b> la table par"
+msgstr "Ordonner la table par"
 
 #: templates/table/operations/index.twig:20
 msgctxt "Alter table order by a single field."
@@ -18389,7 +18390,7 @@ msgstr "Déplacer la table vers (base.table)"
 
 #: templates/table/operations/index.twig:103
 msgid "Table options"
-msgstr "<b>Options</b> pour cette table"
+msgstr "Options pour cette table"
 
 #: templates/table/operations/index.twig:107
 msgid "Rename table to"
