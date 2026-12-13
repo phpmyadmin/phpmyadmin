@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-12-06 00:25+0000\n"
+"POT-Creation-Date: 2026-12-13 00:29+0000\n"
 "PO-Revision-Date: 2025-07-14 12:01+0000\n"
 "Last-Translator: \"Ali H.Abdulhadi\" <a.h.alsaady1998@gmail.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/phpmyadmin/master/"
@@ -202,7 +202,7 @@ msgstr "بعد %s"
 #: resources/templates/table/index_form.twig:238
 #: resources/templates/table/zoom_search/index.twig:62
 #: resources/templates/table/zoom_search/index.twig:120
-#: src/Config/ConfigFile.php:554
+#: src/Config/ConfigFile.php:555
 #: src/Controllers/JavaScriptMessagesController.php:223
 #: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1970
 #: src/Plugins/Schema/SchemaPdf.php:95
@@ -589,11 +589,11 @@ msgstr "المستخدمون"
 #: resources/templates/database/structure/structure_table_row.twig:47
 #: resources/templates/server/privileges/privileges_table.twig:357
 #: resources/templates/table/tracking/structure_snapshot_columns.twig:2
-#: src/Config/ConfigFile.php:518 src/Config/ConfigFile.php:532
-#: src/Config/ConfigFile.php:586 src/Config/ConfigFile.php:596
-#: src/Config/Forms/User/ExportForm.php:53
-#: src/Config/Forms/User/ExportForm.php:98
-#: src/Config/Forms/User/ExportForm.php:126
+#: src/Config/ConfigFile.php:519 src/Config/ConfigFile.php:533
+#: src/Config/ConfigFile.php:587 src/Config/ConfigFile.php:597
+#: src/Config/Forms/User/ExportForm.php:51
+#: src/Config/Forms/User/ExportForm.php:96
+#: src/Config/Forms/User/ExportForm.php:124
 #: src/Controllers/JavaScriptMessagesController.php:699
 #: src/Import/Import.php:1170 src/Menu.php:214 src/Menu.php:322
 #: src/Navigation/Nodes/NodeColumn.php:38
@@ -900,7 +900,7 @@ msgstr "هذا الإعداد معطل , لن يتم تطبيقه في التك�
 #: resources/templates/relation/check_relations.twig:462
 #: resources/templates/relation/check_relations.twig:487
 #: resources/templates/relation/check_relations.twig:512
-#: src/Config/ConfigFile.php:569 src/Config/ConfigFile.php:606
+#: src/Config/ConfigFile.php:570 src/Config/ConfigFile.php:607
 msgid "Disabled"
 msgstr "معطل"
 
@@ -1842,10 +1842,10 @@ msgstr "جداول"
 #: resources/templates/database/export/index.twig:24
 #: resources/templates/server/privileges/privileges_table.twig:280
 #: resources/templates/table/structure/display_table_stats.twig:15
-#: src/Config/Forms/User/ExportForm.php:69
-#: src/Config/Forms/User/ExportForm.php:106
-#: src/Config/Forms/User/ExportForm.php:131
-#: src/Config/Forms/User/ExportForm.php:137
+#: src/Config/Forms/User/ExportForm.php:67
+#: src/Config/Forms/User/ExportForm.php:104
+#: src/Config/Forms/User/ExportForm.php:129
+#: src/Config/Forms/User/ExportForm.php:135
 #: src/Controllers/Server/DatabasesController.php:268
 msgid "Data"
 msgstr "بيانات"
@@ -1919,7 +1919,7 @@ msgstr "ترتيب"
 #: resources/templates/server/status/processes/list.twig:14
 #: resources/templates/table/operations/index.twig:28
 #: resources/templates/table/search/index.twig:156
-#: src/Config/ConfigFile.php:554 src/Display/Results.php:1363
+#: src/Config/ConfigFile.php:555 src/Display/Results.php:1363
 #: src/Display/Results.php:1369 src/Util.php:1637 src/Util.php:1654
 msgid "Ascending"
 msgstr "تصاعديا"
@@ -1931,7 +1931,7 @@ msgstr "تصاعديا"
 #: resources/templates/server/status/processes/list.twig:12
 #: resources/templates/table/operations/index.twig:32
 #: resources/templates/table/search/index.twig:160
-#: src/Config/ConfigFile.php:554 src/Display/Results.php:1358
+#: src/Config/ConfigFile.php:555 src/Display/Results.php:1358
 #: src/Display/Results.php:1374 src/Util.php:1642 src/Util.php:1659
 msgid "Descending"
 msgstr "تنازليا"
@@ -1948,8 +1948,8 @@ msgid "Op"
 msgstr "فتح"
 
 #: resources/templates/database/multi_table_query/form.twig:116
-#: src/Config/ConfigFile.php:545 src/Config/ConfigFile.php:557
-#: src/Config/ConfigFile.php:565
+#: src/Config/ConfigFile.php:546 src/Config/ConfigFile.php:558
+#: src/Config/ConfigFile.php:566
 msgid "Text"
 msgstr "نص"
 
@@ -2136,7 +2136,7 @@ msgstr "اسم السجل"
 #: resources/templates/server/privileges/privileges_summary.twig:16
 #: resources/templates/server/sub_page_header.twig:2
 #: resources/templates/table/privileges/index.twig:22
-#: src/Config/ConfigFile.php:582
+#: src/Config/ConfigFile.php:583
 #: src/Controllers/Server/PrivilegesController.php:446 src/Menu.php:257
 #: src/Menu.php:369 src/Util.php:1387 src/Util.php:1403
 msgid "Privileges"
@@ -2215,7 +2215,7 @@ msgstr "تحرير الامتيازات"
 #: resources/templates/triggers/list.twig:18
 #: resources/templates/triggers/list.twig:19
 #: resources/templates/triggers/row.twig:41
-#: src/Config/Forms/User/ExportForm.php:148
+#: src/Config/Forms/User/ExportForm.php:146
 #: src/Controllers/JavaScriptMessagesController.php:366 src/Menu.php:241
 #: src/Menu.php:347 src/Menu.php:469 src/Server/Privileges.php:1272
 #: src/Util.php:1369 src/Util.php:1384 src/Util.php:1401
@@ -2442,8 +2442,8 @@ msgstr "سقّط"
 #: resources/templates/database/structure/structure_table_row.twig:52
 #: resources/templates/server/databases/index.twig:77
 #: resources/templates/server/databases/index.twig:78
-#: src/Config/ConfigFile.php:522 src/Config/ConfigFile.php:536
-#: src/Config/ConfigFile.php:590 src/Config/ConfigFile.php:600 src/Menu.php:223
+#: src/Config/ConfigFile.php:523 src/Config/ConfigFile.php:537
+#: src/Config/ConfigFile.php:591 src/Config/ConfigFile.php:601 src/Menu.php:223
 #: src/Menu.php:331 src/Navigation/Nodes/NodeTable.php:240 src/Util.php:1060
 #: src/Util.php:1382 src/Util.php:1399
 msgid "Search"
@@ -2595,8 +2595,8 @@ msgstr[5] "%1$s مطابقة في الجدول <strong>%2$s</strong>"
 #: resources/templates/database/search/results.twig:25
 #: resources/templates/database/structure/structure_table_row.twig:42
 #: resources/templates/table/structure/display_structure.twig:271
-#: src/Config/ConfigFile.php:526 src/Config/ConfigFile.php:540
-#: src/Config/ConfigFile.php:604 src/Menu.php:207
+#: src/Config/ConfigFile.php:527 src/Config/ConfigFile.php:541
+#: src/Config/ConfigFile.php:605 src/Menu.php:207
 #: src/Navigation/Nodes/NodeTable.php:243 src/Util.php:1062 src/Util.php:1396
 msgid "Browse"
 msgstr "استعراض"
@@ -2824,7 +2824,7 @@ msgstr "قاموس البيانات"
 #: resources/templates/navigation/tree/path.twig:9
 #: src/Controllers/Database/ExportController.php:66
 #: src/Controllers/Database/TrackingController.php:117
-#: src/Controllers/Export/ExportController.php:287
+#: src/Controllers/Export/ExportController.php:284
 msgid "No tables found in database."
 msgstr "لم يعثر على جداول في قاعدة البيانات."
 
@@ -2892,8 +2892,8 @@ msgid "Replicated"
 msgstr "مستنسخة"
 
 #: resources/templates/database/structure/structure_table_row.twig:58
-#: resources/templates/sql/query.twig:76 src/Config/ConfigFile.php:524
-#: src/Config/ConfigFile.php:538 src/Config/ConfigFile.php:602 src/Menu.php:234
+#: resources/templates/sql/query.twig:76 src/Config/ConfigFile.php:525
+#: src/Config/ConfigFile.php:539 src/Config/ConfigFile.php:603 src/Menu.php:234
 #: src/Navigation/Nodes/NodeTable.php:241 src/Util.php:1061 src/Util.php:1400
 msgid "Insert"
 msgstr "إدخال"
@@ -2981,7 +2981,7 @@ msgstr "محدث"
 #: resources/templates/events/editor-form.twig:30
 #: resources/templates/events/index.twig:48
 #: resources/templates/table/tracking/main.twig:31
-#: src/Config/ConfigFile.php:578
+#: src/Config/ConfigFile.php:579
 #: src/Controllers/JavaScriptMessagesController.php:280 src/Menu.php:450
 #: src/Server/Status/Processes.php:110 src/Util.php:1367
 msgid "Status"
@@ -3801,7 +3801,7 @@ msgstr "رجوع"
 #: resources/templates/preferences/manage/main.twig:11
 #: resources/templates/server/status/monitor/index.twig:53
 #: resources/templates/server/status/monitor/index.twig:69
-#: src/Config/Forms/User/ImportForm.php:59 src/Menu.php:250 src/Menu.php:357
+#: src/Config/Forms/User/ImportForm.php:57 src/Menu.php:250 src/Menu.php:357
 #: src/Menu.php:474 src/Util.php:1370 src/Util.php:1385 src/Util.php:1402
 msgid "Import"
 msgstr "استيراد"
@@ -4132,7 +4132,7 @@ msgstr "ناتج استعلام SQL"
 #: resources/templates/server/export/index.twig:7
 #: resources/templates/server/export/index.twig:14
 #: resources/templates/server/privileges/user_properties.twig:20
-#: src/Config/ConfigFile.php:576 src/Config/Descriptions.php:726
+#: src/Config/ConfigFile.php:577 src/Config/Descriptions.php:726
 #: src/Config/Descriptions.php:737 src/Menu.php:440 src/Util.php:1365
 msgid "Databases"
 msgstr "قاعدة بيانات"
@@ -4192,22 +4192,22 @@ msgid "Two-factor authentication"
 msgstr "المصادقة"
 
 #: resources/templates/preferences/header.twig:18
-#: src/Config/Forms/User/FeaturesForm.php:81
+#: src/Config/Forms/User/FeaturesForm.php:80
 msgid "Features"
 msgstr "مميزات"
 
 #: resources/templates/preferences/header.twig:24
-#: src/Config/Descriptions.php:755 src/Config/Forms/User/SqlForm.php:38
+#: src/Config/Descriptions.php:755 src/Config/Forms/User/SqlForm.php:36
 msgid "SQL queries"
 msgstr "إستعلام SQL"
 
 #: resources/templates/preferences/header.twig:30
-#: src/Config/Descriptions.php:738 src/Config/Forms/User/NaviForm.php:57
+#: src/Config/Descriptions.php:738 src/Config/Forms/User/NaviForm.php:55
 msgid "Navigation panel"
 msgstr "إطار التصفح"
 
 #: resources/templates/preferences/header.twig:36
-#: src/Config/Descriptions.php:742 src/Config/Forms/User/MainForm.php:76
+#: src/Config/Descriptions.php:742 src/Config/Forms/User/MainForm.php:74
 msgid "Main panel"
 msgstr "الإطار الرئيسي"
 
@@ -4680,8 +4680,8 @@ msgid "Run SQL queries on database \"%s\"."
 msgstr "تنفيذ استعلام/استعلامات SQL على قاعدة بيانات %s"
 
 #: resources/templates/server/databases/index.twig:246
-#: src/Config/ConfigFile.php:520 src/Config/ConfigFile.php:534
-#: src/Config/ConfigFile.php:588 src/Config/ConfigFile.php:598
+#: src/Config/ConfigFile.php:521 src/Config/ConfigFile.php:535
+#: src/Config/ConfigFile.php:589 src/Config/ConfigFile.php:599
 #: src/Config/Descriptions.php:753 src/Menu.php:219 src/Menu.php:327
 #: src/Menu.php:445 src/Navigation/Nodes/NodeTable.php:242 src/Util.php:1059
 #: src/Util.php:1366 src/Util.php:1381 src/Util.php:1398
@@ -4797,7 +4797,7 @@ msgstr ""
 
 #: resources/templates/server/engines/show.twig:18
 #: resources/templates/server/engines/show.twig:21
-#: resources/templates/sql/query.twig:194 src/Config/ConfigFile.php:580
+#: resources/templates/sql/query.twig:194 src/Config/ConfigFile.php:581
 #: src/Menu.php:507 src/Server/Status/Data.php:186 src/Util.php:1374
 msgid "Variables"
 msgstr "متغيرات"
@@ -7122,7 +7122,7 @@ msgid "Check referential integrity"
 msgstr "تحقق من التكامل المرجعي"
 
 #: resources/templates/table/operations/view.twig:8
-#: src/Config/ConfigFile.php:592 src/Menu.php:268 src/Menu.php:278
+#: src/Config/ConfigFile.php:593 src/Menu.php:268 src/Menu.php:278
 #: src/Menu.php:362 src/Util.php:1063 src/Util.php:1386 src/Util.php:1404
 msgid "Operations"
 msgstr "عمليات"
@@ -9098,140 +9098,129 @@ msgstr "الفيتنامية"
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: src/Config/ConfigFile.php:545 src/Config/ConfigFile.php:557
-#: src/Config/ConfigFile.php:565
+#: src/Config/ConfigFile.php:546 src/Config/ConfigFile.php:558
+#: src/Config/ConfigFile.php:566
 #, fuzzy
 msgid "Icons"
 msgstr "إدخال"
 
-#: src/Config/ConfigFile.php:545 src/Config/ConfigFile.php:552
-#: src/Config/ConfigFile.php:557 src/Config/ConfigFile.php:565
+#: src/Config/ConfigFile.php:546 src/Config/ConfigFile.php:553
+#: src/Config/ConfigFile.php:558 src/Config/ConfigFile.php:566
 msgid "Both"
 msgstr "كلا"
 
-#: src/Config/ConfigFile.php:549
+#: src/Config/ConfigFile.php:550
 msgid "Nowhere"
 msgstr "لامكان"
 
-#: src/Config/ConfigFile.php:550
+#: src/Config/ConfigFile.php:551
 msgid "Left"
 msgstr "يسار"
 
-#: src/Config/ConfigFile.php:551
+#: src/Config/ConfigFile.php:552
 msgid "Right"
 msgstr "يمين"
 
-#: src/Config/ConfigFile.php:567
+#: src/Config/ConfigFile.php:568
 msgid "Click"
 msgstr "انقر"
 
-#: src/Config/ConfigFile.php:568
+#: src/Config/ConfigFile.php:569
 msgid "Double click"
 msgstr "نقرتين متتاليتين"
 
-#: src/Config/ConfigFile.php:571
+#: src/Config/ConfigFile.php:572
 msgid "key"
 msgstr "مفتاح"
 
-#: src/Config/ConfigFile.php:571
+#: src/Config/ConfigFile.php:572
 msgid "display column"
 msgstr "إظهار العمود"
 
-#: src/Config/ConfigFile.php:574
+#: src/Config/ConfigFile.php:575
 msgid "Welcome"
 msgstr "أهلا بك"
 
-#: src/Config/ConfigFile.php:606
+#: src/Config/ConfigFile.php:607
 msgid "Open"
 msgstr "فتح"
 
-#: src/Config/ConfigFile.php:606
+#: src/Config/ConfigFile.php:607
 msgid "Closed"
 msgstr "إغلاق"
 
-#: src/Config/ConfigFile.php:608
+#: src/Config/ConfigFile.php:609
 #: src/Controllers/JavaScriptMessagesController.php:730
 #, fuzzy
 msgctxt "Week day name"
 msgid "Monday"
 msgstr "الإثنين"
 
-#: src/Config/ConfigFile.php:609
+#: src/Config/ConfigFile.php:610
 #: src/Controllers/JavaScriptMessagesController.php:731
 #, fuzzy
 msgctxt "Week day name"
 msgid "Tuesday"
 msgstr "الثلاثاء"
 
-#: src/Config/ConfigFile.php:610
+#: src/Config/ConfigFile.php:611
 #: src/Controllers/JavaScriptMessagesController.php:732
 #, fuzzy
 msgctxt "Week day name"
 msgid "Wednesday"
 msgstr "الأربعاء"
 
-#: src/Config/ConfigFile.php:611
+#: src/Config/ConfigFile.php:612
 #: src/Controllers/JavaScriptMessagesController.php:733
 #, fuzzy
 msgctxt "Week day name"
 msgid "Thursday"
 msgstr "الخميس"
 
-#: src/Config/ConfigFile.php:612
+#: src/Config/ConfigFile.php:613
 #: src/Controllers/JavaScriptMessagesController.php:734
 #, fuzzy
 msgctxt "Week day name"
 msgid "Friday"
 msgstr "الجمعة"
 
-#: src/Config/ConfigFile.php:613
+#: src/Config/ConfigFile.php:614
 #: src/Controllers/JavaScriptMessagesController.php:735
 #, fuzzy
 msgctxt "Week day name"
 msgid "Saturday"
 msgstr "السبت"
 
-#: src/Config/ConfigFile.php:614
+#: src/Config/ConfigFile.php:615
 #: src/Controllers/JavaScriptMessagesController.php:729
 #, fuzzy
 msgctxt "Week day name"
 msgid "Sunday"
 msgstr "الأحد"
 
-#: src/Config/ConfigFile.php:617
+#: src/Config/ConfigFile.php:618
 msgid "Ask before sending error reports"
 msgstr "اسأل قبل إرسال تقارير الأخطاء"
 
-#: src/Config/ConfigFile.php:618
+#: src/Config/ConfigFile.php:619
 msgid "Always send error reports"
 msgstr "إرسال تقارير الأخطاء دائما"
 
-#: src/Config/ConfigFile.php:619
+#: src/Config/ConfigFile.php:620
 msgid "Never send error reports"
 msgstr "عدم إرسال تقارير الأخطاء مطلقا"
 
-#: src/Config/ConfigFile.php:622
+#: src/Config/ConfigFile.php:623
 msgid "Server default"
 msgstr "الخادم الافتراضي"
 
-#: src/Config/ConfigFile.php:623
+#: src/Config/ConfigFile.php:624
 msgid "Enable"
 msgstr "مكن"
 
-#: src/Config/ConfigFile.php:624
+#: src/Config/ConfigFile.php:625
 msgid "Disable"
 msgstr "تعطيل"
-
-#: src/Config/ConfigFile.php:664 src/Config/ConfigFile.php:716
-#: src/Config/ConfigFile.php:728 src/Config/ConfigFile.php:736
-#: src/Config/ConfigFile.php:741 src/Plugins/Export/ExportHtmlword.php:71
-#: src/Plugins/Export/ExportLatex.php:113
-#: src/Plugins/Export/ExportMediawiki.php:69
-#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
-#: src/Plugins/Export/ExportTexytext.php:70
-msgid "structure"
-msgstr "بناء"
 
 #: src/Config/ConfigFile.php:665 src/Config/ConfigFile.php:717
 #: src/Config/ConfigFile.php:729 src/Config/ConfigFile.php:737
@@ -9241,8 +9230,8 @@ msgstr "بناء"
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
 #: src/Plugins/Export/ExportTexytext.php:70
-msgid "data"
-msgstr "بيانات"
+msgid "structure"
+msgstr "بناء"
 
 #: src/Config/ConfigFile.php:666 src/Config/ConfigFile.php:718
 #: src/Config/ConfigFile.php:730 src/Config/ConfigFile.php:738
@@ -9252,34 +9241,45 @@ msgstr "بيانات"
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
 #: src/Plugins/Export/ExportSql.php:256
 #: src/Plugins/Export/ExportTexytext.php:70
+msgid "data"
+msgstr "بيانات"
+
+#: src/Config/ConfigFile.php:667 src/Config/ConfigFile.php:719
+#: src/Config/ConfigFile.php:731 src/Config/ConfigFile.php:739
+#: src/Config/ConfigFile.php:744 src/Plugins/Export/ExportHtmlword.php:71
+#: src/Plugins/Export/ExportLatex.php:113
+#: src/Plugins/Export/ExportMediawiki.php:69
+#: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
+#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure and data"
 msgstr "البنية والبيانات"
 
-#: src/Config/ConfigFile.php:669
+#: src/Config/ConfigFile.php:670
 msgid "Quick - display only the minimal options to configure"
 msgstr "سريع - عرض خيارات أقل"
 
-#: src/Config/ConfigFile.php:670
+#: src/Config/ConfigFile.php:671
 msgid "Custom - display all possible options to configure"
 msgstr "مخصص - عرض كل الخيارات المحتملة"
 
-#: src/Config/ConfigFile.php:671
+#: src/Config/ConfigFile.php:672
 msgid "Custom - like above, but without the quick/custom choice"
 msgstr "مخصص - مثل مافي الأعلى , لكن بدون الخيار سريع/مخصص"
 
-#: src/Config/ConfigFile.php:722
+#: src/Config/ConfigFile.php:723
 msgid "complete inserts"
 msgstr "إدخال كامل"
 
-#: src/Config/ConfigFile.php:723
+#: src/Config/ConfigFile.php:724
 msgid "extended inserts"
 msgstr "إدخال ممدد"
 
-#: src/Config/ConfigFile.php:724
+#: src/Config/ConfigFile.php:725
 msgid "both of the above"
 msgstr "كلاهما"
 
-#: src/Config/ConfigFile.php:725
+#: src/Config/ConfigFile.php:726
 msgid "neither of the above"
 msgstr "لاشيء منهم"
 
@@ -10737,8 +10737,8 @@ msgstr ""
 msgid "Browse mode"
 msgstr "وضع الإستعراض"
 
-#: src/Config/Descriptions.php:729 src/Config/Forms/User/ExportForm.php:80
-#: src/Config/Forms/User/ImportForm.php:29
+#: src/Config/Descriptions.php:729 src/Config/Forms/User/ExportForm.php:78
+#: src/Config/Forms/User/ImportForm.php:27
 msgid "CSV"
 msgstr "سي إس في"
 
@@ -11552,37 +11552,37 @@ msgstr "آخر"
 msgid "Server connection collation"
 msgstr "إعدادات الاتصال بالخادم"
 
-#: src/Config/FormDisplay.php:582
+#: src/Config/FormDisplay.php:581
 #, php-format
 msgid "Missing data for %s"
 msgstr "بيانات مفقودة لـ %s"
 
-#: src/Config/FormDisplay.php:622 src/Config/Validator.php:590
+#: src/Config/FormDisplay.php:625 src/Config/Validator.php:590
 #: src/Controllers/JavaScriptMessagesController.php:813
 msgid "Incorrect value!"
 msgstr "قيمة غير صحيحة!"
 
-#: src/Config/FormDisplay.php:768
+#: src/Config/FormDisplay.php:773
 msgid "unavailable"
 msgstr "غير متاح"
 
-#: src/Config/FormDisplay.php:770
+#: src/Config/FormDisplay.php:775
 #, php-format
 msgid "\"%s\" requires %s extension"
 msgstr "%s يتطلب الإمتداد %s"
 
-#: src/Config/FormDisplay.php:792
+#: src/Config/FormDisplay.php:797
 #, php-format
 msgid "Compressed import will not work due to missing function %s."
 msgstr "الإستيراد لن يتم , الدالة (%s) مفقودة ."
 
-#: src/Config/FormDisplay.php:801
+#: src/Config/FormDisplay.php:806
 #, php-format
 msgid "Compressed export will not work due to missing function %s."
 msgstr "التصدير لن يتم , الدالة (%s) مفقودة ."
 
-#: src/Config/FormDisplay.php:817 src/Config/FormDisplay.php:818
-#: src/Config/FormDisplay.php:819
+#: src/Config/FormDisplay.php:821 src/Config/FormDisplay.php:822
+#: src/Config/FormDisplay.php:823
 #, php-format
 msgid "maximum %s"
 msgstr "أقصى %s"
@@ -11599,43 +11599,43 @@ msgstr ""
 msgid "Signon authentication"
 msgstr ""
 
-#: src/Config/Forms/User/ExportForm.php:23
+#: src/Config/Forms/User/ExportForm.php:21
 msgid "Quick"
 msgstr ""
 
-#: src/Config/Forms/User/ExportForm.php:27
+#: src/Config/Forms/User/ExportForm.php:25
 msgid "Custom"
 msgstr ""
 
-#: src/Config/Forms/User/ExportForm.php:89
+#: src/Config/Forms/User/ExportForm.php:87
 msgid "CSV for MS Excel"
 msgstr "بيانات CSV لبرنامج ميكروسوفت إكسل"
 
-#: src/Config/Forms/User/ExportForm.php:114
+#: src/Config/Forms/User/ExportForm.php:112
 msgid "Microsoft Word 2000"
 msgstr ""
 
-#: src/Config/Forms/User/ExportForm.php:120
-#: src/Config/Forms/User/ImportForm.php:47
+#: src/Config/Forms/User/ExportForm.php:118
+#: src/Config/Forms/User/ImportForm.php:45
 #, fuzzy
 msgid "OpenDocument Spreadsheet"
 msgstr "مستند مفتوح"
 
-#: src/Config/Forms/User/ExportForm.php:124
+#: src/Config/Forms/User/ExportForm.php:122
 #, fuzzy
 msgid "OpenDocument Text"
 msgstr "مستند مفتوح"
 
-#: src/Config/Forms/User/ImportForm.php:38
+#: src/Config/Forms/User/ImportForm.php:36
 msgid "CSV using LOAD DATA"
 msgstr ""
 
-#: src/Config/Forms/User/MainForm.php:31
+#: src/Config/Forms/User/MainForm.php:29
 #, fuzzy
 msgid "Default transformations"
 msgstr "تحويل المتصفح"
 
-#: src/Config/PageSettings.php:123
+#: src/Config/PageSettings.php:124
 msgid "Cannot save settings, submitted configuration form contains errors!"
 msgstr "لا يمكن حفظ الإعدادات، نموذج التكوين المقدم يحتوي على أخطاء!"
 
@@ -12176,7 +12176,7 @@ msgstr "حدث"
 msgid "No event with name %1$s found in database %2$s."
 msgstr "لم يتم العثور على حدث يحمل الاسم %1$s في قاعدة البيانات %2$s."
 
-#: src/Controllers/Export/ExportController.php:121 src/Export/Export.php:679
+#: src/Controllers/Export/ExportController.php:112 src/Export/Export.php:679
 msgid "Bad type!"
 msgstr "نوع غير جيد!"
 
@@ -16061,7 +16061,7 @@ msgid ""
 "access phpMyAdmin."
 msgstr ""
 
-#: src/I18n/LanguageManager.php:976
+#: src/I18n/LanguageManager.php:977
 msgid "Ignoring unsupported language code."
 msgstr "تجاهل رمز اللغة غير المدعوم ."
 
