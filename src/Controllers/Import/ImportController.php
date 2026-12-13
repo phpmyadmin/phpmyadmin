@@ -362,7 +362,6 @@ final readonly class ImportController implements InvocableController
         if (
             isset($_FILES['import_file'])
             && is_array($_FILES['import_file'])
-            && isset($_FILES['import_file']['name'], $_FILES['import_file']['tmp_name'])
             && is_string($_FILES['import_file']['name'])
             && is_string($_FILES['import_file']['tmp_name'])
         ) {
@@ -538,7 +537,6 @@ final readonly class ImportController implements InvocableController
                 } elseif (
                     isset($_FILES['import_file'])
                     && is_array($_FILES['import_file'])
-                    && isset($_FILES['import_file']['name'])
                     && is_string($_FILES['import_file']['name'])
                 ) {
                     Current::$message->addText('(' . $_FILES['import_file']['name'] . ')');

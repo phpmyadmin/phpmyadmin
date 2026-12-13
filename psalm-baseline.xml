@@ -896,13 +896,11 @@
                     && is_array($_FILES['import_file'])]]></code>
       <code><![CDATA[isset($_FILES['import_file'])
                     && is_array($_FILES['import_file'])
-                    && isset($_FILES['import_file']['name'])
                     && is_string($_FILES['import_file']['name'])]]></code>
       <code><![CDATA[isset($_FILES['import_file'])
             && is_array($_FILES['import_file'])]]></code>
       <code><![CDATA[isset($_FILES['import_file'])
             && is_array($_FILES['import_file'])
-            && isset($_FILES['import_file']['name'], $_FILES['import_file']['tmp_name'])
             && is_string($_FILES['import_file']['name'])]]></code>
     </RedundantCondition>
     <TypeDoesNotContainType>
@@ -1055,7 +1053,6 @@
                 && isset($_FILES['import_file'])
                 && is_array($_FILES['import_file'])
                 && $_FILES['import_file']['error'] == UPLOAD_ERR_OK
-                && isset($_FILES['import_file']['tmp_name'])
                 && is_string($_FILES['import_file']['tmp_name'])]]></code>
       <code><![CDATA[is_array($_FILES['import_file'])]]></code>
       <code><![CDATA[is_string($_FILES['import_file']['tmp_name'])]]></code>

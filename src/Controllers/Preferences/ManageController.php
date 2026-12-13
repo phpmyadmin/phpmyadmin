@@ -114,7 +114,6 @@ final readonly class ManageController implements InvocableController
                 && isset($_FILES['import_file'])
                 && is_array($_FILES['import_file'])
                 && $_FILES['import_file']['error'] == UPLOAD_ERR_OK
-                && isset($_FILES['import_file']['tmp_name'])
                 && is_string($_FILES['import_file']['tmp_name'])
                 && is_uploaded_file($_FILES['import_file']['tmp_name'])
             ) {
