@@ -12,7 +12,7 @@ web server (such as Apache, nginx, :term:`IIS`) to install phpMyAdmin's files in
 PHP
 ---
 
-* You need PHP 8.2.0 or newer.
+* You need PHP 8.3.0 or newer.
 
 * You need the following PHP extensions
   (``php -m`` or ``phpinfo()`` will indicate the enabled ones):
