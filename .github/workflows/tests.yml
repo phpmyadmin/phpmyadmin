@@ -66,14 +66,14 @@ jobs:
   test-php:
     name: Test on PHP ${{ matrix.php-version }}, ${{ matrix.composer-dependency }}
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.php-version == '8.6' }}
+    continue-on-error: ${{ matrix.php-version == '8.7' }}
     strategy:
       matrix:
-        php-version: ['8.2', '8.3', '8.4', '8.5']
+        php-version: ['8.2', '8.3', '8.4', '8.5', '8.6']
         composer-dependency: [locked, highest]
         php-extensions: ['mbstring, iconv, mysqli, zip, gd, bz2']
         include:
-          - php-version: '8.6'
+          - php-version: '8.7'
             composer-dependency: locked
             composer-options: '--ignore-platform-req=php+'
             php-extensions: 'mbstring, iconv, mysqli, zip, bz2'
