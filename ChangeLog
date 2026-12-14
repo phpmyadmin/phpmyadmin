@@ -108,6 +108,7 @@ phpMyAdmin - ChangeLog
 - issue #20598 Allow sorting DESC by a function-named column of a derived table
 - issue #20602 Keep letter case in regex Find and replace
 - issue #20617 Fix undefined array key "field_name"
+- issue #20618 Fix undefined array key 0 in HttpRequest
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table
