@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.29.0@dc03155d25413970650102924c97d8b9016082fb">
+<files psalm-version="7.39.0@81e867be53721eb12530d1e42155c5a5263e07a6">
   <file src="src/Advisory/Advisor.php">
     <ArgumentTypeCoercion>
       <code><![CDATA[$pattern]]></code>
@@ -87,26 +87,9 @@
     </UnnecessaryVarAnnotation>
   </file>
   <file src="src/Command/TwigLintCommand.php">
-    <MixedArgumentTypeCoercion>
-      <code><![CDATA[static function (int $level, string $message, string $file, int $line) use (&$prevErrorHandler) {
-                    if ($level === E_USER_DEPRECATED) {
-                        $templateLine = 0;
-                        if (preg_match('/ at line (\d+)[ .]/', $message, $matches) === 1) {
-                            $templateLine = (int) $matches[1];
-                        }
-
-                        throw new Error($message, $templateLine);
-                    }
-
-                    return $prevErrorHandler ? $prevErrorHandler($level, $message, $file, $line) : false;
-                }]]></code>
-    </MixedArgumentTypeCoercion>
     <MixedFunctionCall>
       <code><![CDATA[$prevErrorHandler($level, $message, $file, $line)]]></code>
     </MixedFunctionCall>
-    <UnusedVariable>
-      <code><![CDATA[$prevErrorHandler]]></code>
-    </UnusedVariable>
   </file>
   <file src="src/Config.php">
     <MixedAssignment>
@@ -1191,6 +1174,10 @@
     </PossiblyUnusedMethod>
   </file>
   <file src="src/Controllers/Server/Status/QueriesController.php">
+    <ArgumentTypeCoercion>
+      <code><![CDATA[$usedQueries]]></code>
+      <code><![CDATA[$usedQueries]]></code>
+    </ArgumentTypeCoercion>
     <PossiblyInvalidOperand>
       <code><![CDATA[$this->data->status['Uptime']]]></code>
       <code><![CDATA[$this->data->status['Uptime']]]></code>
@@ -1346,12 +1333,6 @@
     </WeakHash>
   </file>
   <file src="src/Controllers/Table/AddFieldController.php">
-    <MixedArgument>
-      <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_transformation'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_transformation_options'][$fieldindex]]]></code>
-    </MixedArgument>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
@@ -1396,12 +1377,6 @@
     </PossiblyInvalidOperand>
   </file>
   <file src="src/Controllers/Table/CreateController.php">
-    <MixedArgument>
-      <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_transformation'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_transformation_options'][$fieldindex]]]></code>
-    </MixedArgument>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
       <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
@@ -1696,11 +1671,6 @@
   </file>
   <file src="src/Controllers/Table/Structure/SaveController.php">
     <MixedArgument>
-      <code><![CDATA[$_POST['field_input_transformation'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_input_transformation_options'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_name'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_transformation'][$fieldindex]]]></code>
-      <code><![CDATA[$_POST['field_transformation_options'][$fieldindex]]]></code>
       <code><![CDATA[$newCol]]></code>
       <code><![CDATA[Util::getValueByKey($_POST, ['field_collation', $i], '')]]></code>
       <code><![CDATA[Util::getValueByKey($_POST, ['field_collation_orig', $i], '')]]></code>
@@ -1813,8 +1783,12 @@
   </file>
   <file src="src/Controllers/Table/ZoomSearchController.php">
     <InvalidArrayOffset>
-      <code><![CDATA[$row[$_POST['criteriaColumnNames'][0]]]]></code>
-      <code><![CDATA[$row[$_POST['criteriaColumnNames'][1]]]]></code>
+      <code><![CDATA[[
+                $_POST['criteriaColumnNames'][0] => $row[$_POST['criteriaColumnNames'][0]],
+                $_POST['criteriaColumnNames'][1] => $row[$_POST['criteriaColumnNames'][1]],
+                'where_clause' => $uniqueCondition,
+                'where_clause_sign' => Core::signSqlQuery($uniqueCondition),
+            ]]]></code>
     </InvalidArrayOffset>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['db']]]></code>
@@ -1824,6 +1798,10 @@
       <code><![CDATA[$dataLabel]]></code>
       <code><![CDATA[$dataLabel]]></code>
     </PossiblyInvalidArgument>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$row[$_POST['criteriaColumnNames'][0]]]]></code>
+      <code><![CDATA[$row[$_POST['criteriaColumnNames'][1]]]]></code>
+    </PossiblyInvalidArrayOffset>
     <PossiblyInvalidOperand>
       <code><![CDATA[$_POST['maxPlotLimit']]]></code>
       <code><![CDATA[$_POST['where_clause']]]></code>
@@ -1925,7 +1903,6 @@
   </file>
   <file src="src/CreateAddField.php">
     <MixedArgument>
-      <code><![CDATA[$_POST['field_name'][$column['col_index']]]]></code>
       <code><![CDATA[$_POST['field_name'][$i]]]></code>
       <code><![CDATA[$fieldPrimary[0]]]></code>
       <code><![CDATA[$index]]></code>
@@ -2125,19 +2102,11 @@
     <InvalidReturnType>
       <code><![CDATA[string[][]]]></code>
     </InvalidReturnType>
-    <MixedArgument>
-      <code><![CDATA[$_POST['t_x'][$key]]]></code>
-      <code><![CDATA[$_POST['t_y'][$key]]]></code>
-      <code><![CDATA[$db]]></code>
-      <code><![CDATA[$tab]]></code>
-    </MixedArgument>
     <MixedArrayAssignment>
       <code><![CDATA[$origData[$index]]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$db]]></code>
       <code><![CDATA[$origData]]></code>
-      <code><![CDATA[$tab]]></code>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
     <PossiblyInvalidArgument>
@@ -2212,11 +2181,6 @@
      * }]]></code>
       <code><![CDATA[string[][]]]></code>
     </InvalidReturnType>
-    <MixedArgument>
-      <code><![CDATA[$_POST['funcs'][$routine->paramName[$i]]]]></code>
-      <code><![CDATA[$value]]></code>
-      <code><![CDATA[$value]]></code>
-    </MixedArgument>
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$itemParamDir ?? []]]></code>
       <code><![CDATA[$value]]></code>
@@ -2231,10 +2195,8 @@
       <code><![CDATA[$itemParamType]]></code>
       <code><![CDATA[$itemParamType]]></code>
       <code><![CDATA[$value]]></code>
-      <code><![CDATA[$value]]></code>
     </MixedAssignment>
     <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST['funcs'][$routine->paramName[$i]]]]></code>
       <code><![CDATA[$_POST['item_name']]]></code>
       <code><![CDATA[$_POST['item_name']]]></code>
       <code><![CDATA[$_POST['item_name']]]></code>
@@ -2253,11 +2215,6 @@
       <code><![CDATA[$itemReturnType]]></code>
       <code><![CDATA[$stmt->options?->get('DEFINER') ?? '']]></code>
     </PossiblyInvalidArgument>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$_POST['funcs'][$routine->paramName[$i]]]]></code>
-      <code><![CDATA[$_POST['funcs'][$routine->paramName[$i]]]]></code>
-      <code><![CDATA[$_POST['params'][$routine->paramName[$i]]]]></code>
-    </PossiblyInvalidArrayOffset>
     <PossiblyInvalidOperand>
       <code><![CDATA[$_POST['item_returnlength']]]></code>
     </PossiblyInvalidOperand>
@@ -2278,11 +2235,9 @@
     <PossiblyNullReference>
       <code><![CDATA[has]]></code>
     </PossiblyNullReference>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$arr[1]]]></code>
-    </PossiblyUndefinedArrayOffset>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($_POST['editor_process_edit'])]]></code>
+      <code><![CDATA[empty($_POST['funcs'][$routine->paramName[$i]])]]></code>
       <code><![CDATA[empty($_POST['item_adjust_privileges'])]]></code>
       <code><![CDATA[empty($_POST['item_returnlength'])]]></code>
       <code><![CDATA[empty($_POST['item_returnlength'])]]></code>
@@ -2328,20 +2283,18 @@
       <code><![CDATA[array<mixed>]]></code>
       <code><![CDATA[list<string>]]></code>
     </InvalidReturnType>
+    <MissingClassConstType>
+      <code><![CDATA[FETCH_ASSOC = 'ASSOC']]></code>
+      <code><![CDATA[FETCH_NUM = 'NUM']]></code>
+      <code><![CDATA[GETVAR_GLOBAL = 2]]></code>
+      <code><![CDATA[GETVAR_SESSION = 1]]></code>
+      <code><![CDATA[QUERY_UNBUFFERED = true]]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$this->versionComment]]></code>
       <code><![CDATA[$this->versionString]]></code>
     </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$resultTarget[$row[$keyIndex]]]]></code>
-      <code><![CDATA[$resultTarget[]]]></code>
-    </MixedArrayAccess>
-    <MixedArrayAssignment>
-      <code><![CDATA[$resultTarget[$row[$keyIndex]]]]></code>
-    </MixedArrayAssignment>
     <MixedAssignment>
-      <code><![CDATA[$resultTarget]]></code>
-      <code><![CDATA[$resultTarget]]></code>
       <code><![CDATA[$this->versionComment]]></code>
       <code><![CDATA[$this->versionString]]></code>
     </MixedAssignment>
@@ -2419,20 +2372,16 @@
       <code><![CDATA[empty($fieldData['Key'])]]></code>
     </RiskyTruthyFalsyComparison>
     <UnsupportedReferenceUsage>
-      <code><![CDATA[$resultTarget =& $resultTarget[$row[$keyIndex]]]]></code>
       <code><![CDATA[$resultTarget =& $resultTarget[]]]></code>
     </UnsupportedReferenceUsage>
+    <UnusedVariable>
+      <code><![CDATA[$resultTarget]]></code>
+    </UnusedVariable>
   </file>
   <file src="src/Dbal/DbiMysqli.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedReturnStatement>
-      <code><![CDATA[$mysqli->quote_string($string)]]></code>
-    </MixedReturnStatement>
-    <RedundantConditionGivenDocblockType>
-      <code><![CDATA[method_exists($mysqli, 'quote_string')]]></code>
-    </RedundantConditionGivenDocblockType>
   </file>
   <file src="src/Dbal/MysqliResult.php">
     <InvalidReturnStatement>
@@ -2455,6 +2404,16 @@
       <code><![CDATA[$linkingUrlParams]]></code>
       <code><![CDATA[$linkingUrlParams]]></code>
     </InvalidArgument>
+    <MissingClassConstType>
+      <code><![CDATA[ALL_ROWS = 'all']]></code>
+      <code><![CDATA[DISPLAY_FULL_TEXT = 'F']]></code>
+      <code><![CDATA[DISPLAY_PARTIAL_TEXT = 'P']]></code>
+      <code><![CDATA[GEOMETRY_DISP_GEOM = 'GEOM']]></code>
+      <code><![CDATA[GEOMETRY_DISP_WKB = 'WKB']]></code>
+      <code><![CDATA[GEOMETRY_DISP_WKT = 'WKT']]></code>
+      <code><![CDATA[RELATIONAL_DISPLAY_COLUMN = 'D']]></code>
+      <code><![CDATA[RELATIONAL_KEY = 'K']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$_SESSION['tmpval']['max_rows']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['pos'] / $_SESSION['tmpval']['max_rows']]]></code>
@@ -2645,6 +2604,11 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[ENGINE_ICONV = 'iconv']]></code>
+      <code><![CDATA[ENGINE_MBSTRING = 'mbstring']]></code>
+      <code><![CDATA[ENGINE_NONE = 'none']]></code>
+    </MissingClassConstType>
     <PossiblyNullArgument>
       <code><![CDATA[Config::getInstance()->getUploadTempDir()]]></code>
     </PossiblyNullArgument>
@@ -2808,7 +2772,6 @@
       <code><![CDATA[$aliases[$dbName]['tables'][$tableName]['alias']]]></code>
       <code><![CDATA[$aliases[$dbName]['tables'][$tableName]['columns'][$col]]]></code>
       <code><![CDATA[$col]]></code>
-      <code><![CDATA[$colAs]]></code>
       <code><![CDATA[$db]]></code>
       <code><![CDATA[$dbAlias]]></code>
       <code><![CDATA[$dbAlias]]></code>
@@ -3516,6 +3479,13 @@
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[FULLTEXT = 16]]></code>
+      <code><![CDATA[INDEX = 4]]></code>
+      <code><![CDATA[PRIMARY = 1]]></code>
+      <code><![CDATA[SPATIAL = 8]]></code>
+      <code><![CDATA[UNIQUE = 2]]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$column]]></code>
       <code><![CDATA[$params['columns']]]></code>
@@ -3638,6 +3608,475 @@
     <WeakHash>
       <code><![CDATA[md5($this->field)]]></code>
     </WeakHash>
+  </file>
+  <file src="src/InternalRelations.php">
+    <MissingClassConstType>
+      <code><![CDATA[INFORMATION_SCHEMA = [
+        'CHARACTER_SETS' => [
+            'DEFAULT_COLLATE_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'COLLATIONS' => [
+            'CHARACTER_SET_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+        ],
+        'COLLATION_CHARACTER_SET_APPLICABILITY' => [
+            'CHARACTER_SET_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'COLUMNS' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'CHARACTER_SET_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'COLUMN_PRIVILEGES' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'EVENTS' => [
+            'EVENT_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'CHARACTER_SET_CLIENT' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_CONNECTION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'DATABASE_COLLATION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'FILES' => [
+            'TABLESPACE_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'TABLESPACES',
+                'foreign_field' => 'TABLESPACE_NAME',
+            ],
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'COLLATION_CONNECTION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'ENGINE' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'ENGINES',
+                'foreign_field' => 'ENGINE',
+            ],
+        ],
+        'KEY_COLUMN_USAGE' => [
+            'CONSTRAINT_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'REFERENCED_TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'PARAMETERS' => [
+            'SPECIFIC_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'CHARACTER_SET_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'PARTITIONS' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'TABLESPACE_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'TABLESPACES',
+                'foreign_field' => 'TABLESPACE_NAME',
+            ],
+        ],
+        'PROCESSLIST' => [
+            'DB' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'REFERENTIAL_CONSTRAINTS' => [
+            'CONSTRAINT_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'UNIQUE_CONSTRAINT_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'ROUTINES' => [
+            'ROUTINE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'CHARACTER_SET_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'CHARACTER_SET_CLIENT' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_CONNECTION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'DATABASE_COLLATION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'SCHEMATA' => [
+            'DEFAULT_CHARACTER_SET_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'DEFAULT_COLLATION_NAME' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'SCHEMA_PRIVILEGES' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'STATISTICS' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'INDEX_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'TABLES' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'TABLE_COLLATION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'ENGINE' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'ENGINES',
+                'foreign_field' => 'ENGINE',
+            ],
+        ],
+        'TABLESAPCES' => [
+            'ENGINE' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'ENGINES',
+                'foreign_field' => 'ENGINE',
+            ],
+        ],
+        'TABLE_CONSTRAINTS' => [
+            'CONSTRAINT_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'TABLE_PRIVILEGES' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'TRIGGERS' => [
+            'TRIGGER_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'EVENT_OBJECT_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'CHARACTER_SET_CLIENT' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_CONNECTION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'DATABASE_COLLATION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'VIEWS' => [
+            'TABLE_SCHEMA' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'CHARACTER_SET_CLIENT' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'COLLATION_CONNECTION' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+    ]]]></code>
+      <code><![CDATA[MYSQL = [
+        'columns_priv' => [
+            'Db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'db' => [
+            'Db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'event' => [
+            'db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'character_set_client' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'collation_connection' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'db_collation' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'help_category' => [
+            'parent_category_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'help_category',
+                'foreign_field' => 'help_category_id',
+            ],
+        ],
+        'help_relation' => [
+            'help_topic_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'help_topic',
+                'foreign_field' => 'help_topic_id',
+            ],
+            'help_keyword_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'help_keyword',
+                'foreign_field' => 'help_keyword_id',
+            ],
+        ],
+        'help_topic' => [
+            'help_category_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'help_category',
+                'foreign_field' => 'help_category_id',
+            ],
+        ],
+        'innodb_index_stats' => [
+            'database_name' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'innodb_table_stats' => [
+            'database_name' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'proc' => [
+            'db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+            'character_set_client' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'CHARACTER_SETS',
+                'foreign_field' => 'CHARACTER_SET_NAME',
+            ],
+            'collation_connection' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+            'db_collation' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'COLLATIONS',
+                'foreign_field' => 'COLLATION_NAME',
+            ],
+        ],
+        'proc_priv' => [
+            'Db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'servers' => [
+            'Db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'slow_log' => [
+            'db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'tables_priv' => [
+            'Db' => [
+                'foreign_db' => 'information_schema',
+                'foreign_table' => 'SCHEMATA',
+                'foreign_field' => 'SCHEMA_NAME',
+            ],
+        ],
+        'time_zone_name' => [
+            'Time_zone_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'time_zone',
+                'foreign_field' => 'Time_zone_id',
+            ],
+        ],
+        'time_zone_transition' => [
+            'Time_zone_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'time_zone',
+                'foreign_field' => 'Time_zone_id',
+            ],
+            'Transition_time' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'time_zone_leap_second',
+                'foreign_field' => 'Transition_time',
+            ],
+        ],
+        'time_zone_transition_type' => [
+            'Time_zone_id' => [
+                'foreign_db' => 'mysql',
+                'foreign_table' => 'time_zone',
+                'foreign_field' => 'Time_zone_id',
+            ],
+        ],
+    ]]]></code>
+    </MissingClassConstType>
   </file>
   <file src="src/IpAllowDeny.php">
     <DeprecatedMethod>
@@ -3874,6 +4313,18 @@
       <code><![CDATA[(string) $dependon]]></code>
     </RedundantCast>
   </file>
+  <file src="src/OpenDocument.php">
+    <MissingClassConstType>
+      <code><![CDATA[NS = <<<'EOT'
+        xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+        xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+        xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+        xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+        xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0"
+        xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+        EOT]]></code>
+    </MissingClassConstType>
+  </file>
   <file src="src/Operations.php">
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$master]]></code>
@@ -4038,6 +4489,9 @@
       <code><![CDATA[parent::__construct($orientation, $unit, $format, $unicode, $encoding, $diskcache, $pdfa)]]></code>
       <code><![CDATA[parent::_putpages()]]></code>
     </DeprecatedClass>
+    <MissingClassConstType>
+      <code><![CDATA[PMA_PDF_FONT = 'DejaVuSans']]></code>
+    </MissingClassConstType>
     <MixedArgument>
       <code><![CDATA[$this->CurrentFont]]></code>
       <code><![CDATA[$this->pages]]></code>
@@ -4167,6 +4621,10 @@
       <code><![CDATA[$config->selectedServer]]></code>
       <code><![CDATA[array_merge($config->selectedServer, $singleSignonCfgUpdate)]]></code>
     </MixedPropertyTypeCoercion>
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$_COOKIE[$sessionName]]]></code>
+      <code><![CDATA[$_COOKIE[$sessionName]]]></code>
+    </PossiblyInvalidArgument>
   </file>
   <file src="src/Plugins/AuthenticationPlugin.php">
     <ArgumentTypeCoercion>
@@ -4209,12 +4667,6 @@
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$aliases]]></code>
     </MixedArgumentTypeCoercion>
-  </file>
-  <file src="src/Plugins/Export/ExportLatex.php">
-    <PossiblyNullArgument>
-      <code><![CDATA[$record[$columns[$i]]]]></code>
-      <code><![CDATA[$record[$columns[$i]]]]></code>
-    </PossiblyNullArgument>
   </file>
   <file src="src/Plugins/Export/ExportOds.php">
     <PossiblyNullArgument>
@@ -4310,9 +4762,6 @@
       <code><![CDATA[remove]]></code>
       <code><![CDATA[remove]]></code>
     </PossiblyNullReference>
-    <RedundantCondition>
-      <code><![CDATA[isset(Current::$charset, Charsets::$mysqlCharsetMap[Current::$charset])]]></code>
-    </RedundantCondition>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($column->collation)]]></code>
       <code><![CDATA[empty($statement->fields)]]></code>
@@ -4616,17 +5065,6 @@
       <code><![CDATA[getMessage]]></code>
     </PossiblyNullReference>
   </file>
-  <file src="src/Plugins/Import/ImportMediawiki.php">
-    <InvalidNullableReturnType>
-      <code><![CDATA[string]]></code>
-    </InvalidNullableReturnType>
-    <NullableReturnStatement>
-      <code><![CDATA[$cellData[1]]]></code>
-    </NullableReturnStatement>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$cellData[1]]]></code>
-    </PossiblyUndefinedArrayOffset>
-  </file>
   <file src="src/Plugins/Import/ImportOds.php">
     <PossiblyNullArgument>
       <code><![CDATA[$cellAttrs]]></code>
@@ -4787,8 +5225,7 @@
       <code><![CDATA[$status]]></code>
     </MixedAssignment>
     <MixedOperand>
-      <code><![CDATA[$ret['complete'] / $ret['total']]]></code>
-      <code><![CDATA[$ret['total']]]></code>
+      <code><![CDATA[$ret['complete']]]></code>
     </MixedOperand>
     <MixedReturnStatement>
       <code><![CDATA[$ret]]></code>
@@ -5064,10 +5501,6 @@
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
-    <MixedArgument>
-      <code><![CDATA[$_POST['t_db'][$key]]]></code>
-      <code><![CDATA[$_POST['t_tbl'][$key]]]></code>
-    </MixedArgument>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['t_db'][$key]]]></code>
       <code><![CDATA[$_POST['t_tbl'][$key]]]></code>
@@ -5422,10 +5855,6 @@
       <code><![CDATA[bool]]></code>
       <code><![CDATA[bool]]></code>
     </PossiblyUnusedReturnValue>
-    <UnusedFunctionCall>
-      <code><![CDATA[strtok]]></code>
-      <code><![CDATA[strtok]]></code>
-    </UnusedFunctionCall>
   </file>
   <file src="src/Replication/ReplicationInfo.php">
     <MixedArgument>
@@ -5447,6 +5876,9 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[ROUTES_CACHE_FILE = CACHE_DIR . 'routes.cache.php']]></code>
+    </MissingClassConstType>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$questionPos]]></code>
     </RiskyTruthyFalsyComparison>
@@ -5471,22 +5903,6 @@
       <code><![CDATA[new $cls($this)]]></code>
       <code><![CDATA[new $name($this)]]></code>
     </UnsafeInstantiation>
-  </file>
-  <file src="src/Security/WebAuthn/CustomServer.php">
-    <LessSpecificReturnStatement>
-      <code><![CDATA[[
-            'type' => $clientData['type'],
-            'challenge' => $clientData['challenge'],
-            'origin' => $clientData['origin'],
-        ]]]></code>
-    </LessSpecificReturnStatement>
-    <MoreSpecificReturnType>
-      <code><![CDATA[array{
-     *   type: 'webauthn.create'|'webauthn.get',
-     *   challenge: non-empty-string,
-     *   origin: non-empty-string
-     * }]]></code>
-    </MoreSpecificReturnType>
   </file>
   <file src="src/Security/WebAuthn/WebauthnLibServer.php">
     <MixedArgument>
@@ -5589,9 +6005,6 @@
       <code><![CDATA[$hashedPassword]]></code>
       <code><![CDATA[$oldUserGroup]]></code>
     </PossiblyInvalidArgument>
-    <PossiblyInvalidArrayOffset>
-      <code><![CDATA[$_POST[$currentGrant[0]]]]></code>
-    </PossiblyInvalidArrayOffset>
     <PossiblyInvalidCast>
       <code><![CDATA[$host['Host']]]></code>
       <code><![CDATA[$host['User']]]></code>
@@ -5625,7 +6038,6 @@
     <PossiblyNullArrayOffset>
       <code><![CDATA[$columns]]></code>
       <code><![CDATA[$columns]]></code>
-      <code><![CDATA[$dbRights]]></code>
       <code><![CDATA[$dbRights]]></code>
       <code><![CDATA[$dbRights]]></code>
       <code><![CDATA[$dbRights]]></code>
@@ -5688,9 +6100,6 @@
     </UnusedProperty>
   </file>
   <file src="src/Server/Status/Monitor.php">
-    <InvalidArrayAccess>
-      <code><![CDATA[$temp[strlen($temp) - 1]]]></code>
-    </InvalidArrayAccess>
     <InvalidOperand>
       <code><![CDATA[$row['#']]]></code>
       <code><![CDATA[$row['#']]]></code>
@@ -5701,7 +6110,6 @@
       <code><![CDATA[$dataPoint['type']]]></code>
       <code><![CDATA[$ret]]></code>
       <code><![CDATA[$ret[$chartId][$nodeId][$pointId]]]></code>
-      <code><![CDATA[$temp[strlen($temp) - 1]]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$dataPoint['name']]]></code>
@@ -5750,6 +6158,9 @@
     <PossiblyInvalidArgument>
       <code><![CDATA[$temp]]></code>
     </PossiblyInvalidArgument>
+    <PossiblyInvalidArrayAccess>
+      <code><![CDATA[$temp[strlen($temp) - 1]]]></code>
+    </PossiblyInvalidArrayAccess>
     <PossiblyNullArgument>
       <code><![CDATA[$row['argument']]]></code>
       <code><![CDATA[$row['argument']]]></code>
@@ -5761,6 +6172,7 @@
       <code><![CDATA[$row['sql_text']]]></code>
       <code><![CDATA[$row['sql_text']]]></code>
       <code><![CDATA[$row['sql_text']]]></code>
+      <code><![CDATA[$temp[strlen($temp) - 1]]]></code>
     </PossiblyNullArgument>
     <PossiblyNullArrayAccess>
       <code><![CDATA[$temp[strlen($temp) - 1]]]></code>
@@ -5803,9 +6215,6 @@
       <code><![CDATA[ini_get('session.auto_start')]]></code>
       <code><![CDATA[session_id()]]></code>
     </RiskyTruthyFalsyComparison>
-    <UnusedFunctionCall>
-      <code><![CDATA[session_save_path]]></code>
-    </UnusedFunctionCall>
   </file>
   <file src="src/Setup/ConfigGenerator.php">
     <MixedArgument>
@@ -5895,9 +6304,6 @@
     <PossiblyInvalidOperand>
       <code><![CDATA[$numRows]]></code>
     </PossiblyInvalidOperand>
-    <PossiblyInvalidPropertyFetch>
-      <code><![CDATA[$statement->altered[0]->field->column]]></code>
-    </PossiblyInvalidPropertyFetch>
     <PossiblyNullArgument>
       <code><![CDATA[$row[0]]]></code>
       <code><![CDATA[$statementInfo->parser->list]]></code>
@@ -5920,6 +6326,9 @@
     <PossiblyInvalidArgument>
       <code><![CDATA[$query]]></code>
     </PossiblyInvalidArgument>
+    <PossiblyInvalidArrayOffset>
+      <code><![CDATA[$this->config->settings['Servers'][Current::$server]]]></code>
+    </PossiblyInvalidArrayOffset>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[empty($this->config->settings['Servers'][Current::$server]['verbose'])]]></code>
     </RiskyTruthyFalsyComparison>
@@ -5935,6 +6344,16 @@
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[DETAILS_TYPE_BOOLEAN = 3]]></code>
+      <code><![CDATA[DETAILS_TYPE_NUMERIC = 2]]></code>
+      <code><![CDATA[DETAILS_TYPE_PLAINTEXT = 0]]></code>
+      <code><![CDATA[DETAILS_TYPE_SIZE = 1]]></code>
+      <code><![CDATA[SUPPORT_DEFAULT = 3]]></code>
+      <code><![CDATA[SUPPORT_DISABLED = 1]]></code>
+      <code><![CDATA[SUPPORT_NO = 0]]></code>
+      <code><![CDATA[SUPPORT_YES = 2]]></code>
+    </MissingClassConstType>
     <MixedArrayAccess>
       <code><![CDATA[$decodedData['disk_usage']]]></code>
       <code><![CDATA[$decodedData['disk_usage']]]></code>
@@ -6010,7 +6429,6 @@
       <code><![CDATA[$_POST['after_field']]]></code>
     </PossiblyInvalidCast>
     <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$columnMeta['Default']]]></code>
       <code><![CDATA[$columnMeta['DefaultValue']]]></code>
     </PossiblyUndefinedArrayOffset>
   </file>
@@ -6025,8 +6443,6 @@
   </file>
   <file src="src/Table/Search.php">
     <MixedArgument>
-      <code><![CDATA[$_POST['criteriaColumnNames'][$columnIndex]]]></code>
-      <code><![CDATA[$_POST['criteriaColumnTypes'][$columnIndex]]]></code>
       <code><![CDATA[$column]]></code>
       <code><![CDATA[$criteriaValues]]></code>
       <code><![CDATA[$criteriaValues]]></code>
@@ -6059,6 +6475,7 @@
     </MixedOperand>
     <PossiblyInvalidArgument>
       <code><![CDATA[$_POST['criteriaColumnNames'][$columnIndex]]]></code>
+      <code><![CDATA[$_POST['criteriaColumnTypes'][$columnIndex]]]></code>
       <code><![CDATA[$_POST['customWhereClause']]]></code>
       <code><![CDATA[$_POST['orderByColumn']]]></code>
       <code><![CDATA[$_POST['table']]]></code>
@@ -6117,7 +6534,6 @@
       <code><![CDATA[string]]></code>
     </InvalidReturnType>
     <MixedArgument>
-      <code><![CDATA[$_POST['constraint_name'][$masterFieldMd5]]]></code>
       <code><![CDATA[$fields[$column]['expr']]]></code>
       <code><![CDATA[$index]]></code>
       <code><![CDATA[$index[0]]]></code>
@@ -6134,10 +6550,14 @@
       <code><![CDATA[$_SESSION['tmpval']['table_uiprefs'][$serverId][$this->dbName]]]></code>
       <code><![CDATA[$_SESSION['tmpval']['table_uiprefs'][$serverId][$this->dbName][$this->name]]]></code>
     </MixedArrayAssignment>
-    <MixedArrayOffset>
-      <code><![CDATA[$optionsArray[$_POST['on_delete'][$masterFieldMd5]]]]></code>
-      <code><![CDATA[$optionsArray[$_POST['on_update'][$masterFieldMd5]]]]></code>
-    </MixedArrayOffset>
+    <MixedArrayTypeCoercion>
+      <code><![CDATA[$_POST['constraint_name'][$masterFieldMd5]]]></code>
+      <code><![CDATA[$_POST['constraint_name'][$masterFieldMd5]]]></code>
+      <code><![CDATA[$_POST['on_delete'][$masterFieldMd5]]]></code>
+      <code><![CDATA[$_POST['on_delete'][$masterFieldMd5]]]></code>
+      <code><![CDATA[$_POST['on_update'][$masterFieldMd5]]]></code>
+      <code><![CDATA[$_POST['on_update'][$masterFieldMd5]]]></code>
+    </MixedArrayTypeCoercion>
     <MixedAssignment>
       <code><![CDATA[$index]]></code>
     </MixedAssignment>
@@ -6154,6 +6574,8 @@
       <code><![CDATA[$_POST['on_delete'][$masterFieldMd5]]]></code>
       <code><![CDATA[$_POST['on_update'][$masterFieldMd5]]]></code>
       <code><![CDATA[$_POST['on_update'][$masterFieldMd5]]]></code>
+      <code><![CDATA[$optionsArray[$_POST['on_delete'][$masterFieldMd5]]]]></code>
+      <code><![CDATA[$optionsArray[$_POST['on_update'][$masterFieldMd5]]]]></code>
     </PossiblyInvalidArrayOffset>
     <PossiblyNullArgument>
       <code><![CDATA[$column['Extra']]]></code>
@@ -6193,20 +6615,16 @@
       <code><![CDATA[! $relationParams[$work]]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
+  <file src="src/Template.php">
+    <MissingClassConstType>
+      <code><![CDATA[TEMPLATES_FOLDER = ROOT_PATH . 'resources/templates']]></code>
+    </MissingClassConstType>
+  </file>
   <file src="src/Theme/Theme.php">
     <MixedArgument>
       <code><![CDATA[$data['name']]]></code>
       <code><![CDATA[$data['version']]]></code>
     </MixedArgument>
-    <PossiblyNullArgument>
-      <code><![CDATA[$data['name']]]></code>
-      <code><![CDATA[$data['version']]]></code>
-    </PossiblyNullArgument>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$data['name']]]></code>
-      <code><![CDATA[$data['supports']]]></code>
-      <code><![CDATA[$data['version']]]></code>
-    </PossiblyUndefinedArrayOffset>
     <PossiblyUnusedProperty>
       <code><![CDATA[$filesizeInfo]]></code>
     </PossiblyUnusedProperty>
@@ -6218,6 +6636,9 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[FALLBACK_THEME = 'pmahomme']]></code>
+    </MissingClassConstType>
   </file>
   <file src="src/Tracking/Tracker.php">
     <DeprecatedMethod>
@@ -6374,6 +6795,10 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
+    <MissingClassConstType>
+      <code><![CDATA[EVENTS = ['INSERT', 'UPDATE', 'DELETE']]]></code>
+      <code><![CDATA[TIMING = ['BEFORE', 'AFTER']]]></code>
+    </MissingClassConstType>
   </file>
   <file src="src/UniqueCondition.php">
     <DeprecatedMethod>
@@ -6498,14 +6923,12 @@
       <code><![CDATA[$http_response_header]]></code>
     </DeprecatedSyntax>
     <MixedArgument>
-      <code><![CDATA[$httpStatus]]></code>
       <code><![CDATA[$http_response_header[0]]]></code>
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$http_response_header[0]]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
-      <code><![CDATA[$httpStatus]]></code>
       <code><![CDATA[$http_response_header]]></code>
     </MixedAssignment>
     <RiskyTruthyFalsyComparison>
@@ -6634,6 +7057,10 @@
     <DeprecatedMethod>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
+    <LegacySyntax>
+      <code><![CDATA[array<empty>]]></code>
+      <code><![CDATA[array<empty>]]></code>
+    </LegacySyntax>
   </file>
   <file src="tests/unit/BrowseForeignersTest.php">
     <MixedArgument>
@@ -6668,12 +7095,11 @@
     <PossiblyUndefinedArrayOffset>
       <code><![CDATA[$filesFound[1]['exception']]]></code>
     </PossiblyUndefinedArrayOffset>
-    <TypeDoesNotContainType>
-      <code><![CDATA[assertSame]]></code>
-      <code><![CDATA[assertSame]]></code>
-    </TypeDoesNotContainType>
   </file>
   <file src="tests/unit/Config/ConfigFileTest.php">
+    <MissingClassConstType>
+      <code><![CDATA[SIMPLE_KEY_WITH_DEFAULT_VALUE = 'DefaultQueryTable']]></code>
+    </MissingClassConstType>
     <MixedArrayAccess>
       <code><![CDATA[$cfgDb['Servers'][1]['port']]]></code>
     </MixedArrayAccess>
@@ -6762,9 +7188,6 @@
     <MixedAssignment>
       <code><![CDATA[$this->sessionID]]></code>
     </MixedAssignment>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Config/UserPreferencesTest.php">
     <DeprecatedMethod>
@@ -6942,9 +7365,6 @@
       <code><![CDATA[assertSame]]></code>
       <code><![CDATA[assertSame]]></code>
     </TypeDoesNotContainType>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/ConfigTest.php">
     <RedundantConditionGivenDocblockType>
@@ -6997,9 +7417,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Database/RoutinesControllerTest.php">
     <DeprecatedMethod>
@@ -7072,18 +7489,12 @@
       <code><![CDATA[[$currentTable, , , , , , $sumSize]]]></code>
       <code><![CDATA[[$currentTable]]]></code>
     </MixedAssignment>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Export/ExportControllerTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Export/Template/CreateControllerTest.php">
     <DeprecatedMethod>
@@ -7199,9 +7610,6 @@
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Server/Status/Monitor/GeneralLogControllerTest.php">
     <DeprecatedMethod>
@@ -7262,6 +7670,9 @@
     </DeprecatedMethod>
   </file>
   <file src="tests/unit/Controllers/Server/Status/QueriesControllerTest.php">
+    <ArgumentTypeCoercion>
+      <code><![CDATA[$usedQueries]]></code>
+    </ArgumentTypeCoercion>
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
@@ -7289,9 +7700,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Sql/EnumValuesControllerTest.php">
     <DeprecatedMethod>
@@ -7356,18 +7764,12 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Table/PrivilegesControllerTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[DatabaseInterface::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Table/RelationControllerTest.php">
     <DeprecatedMethod>
@@ -7377,9 +7779,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Controllers/Table/ReplaceControllerTest.php">
     <DeprecatedMethod>
@@ -7435,9 +7834,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/CoreTest.php">
     <DeprecatedMethod>
@@ -7483,9 +7879,6 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Database/DesignerTest.php">
     <DeprecatedMethod>
@@ -7621,9 +8014,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/FileListingTest.php">
     <DeprecatedMethod>
@@ -7664,9 +8054,6 @@
       <code><![CDATA[$extent]]></code>
       <code><![CDATA[$points]]></code>
     </MixedAssignment>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Gis/GisPolygonTest.php">
     <MixedArrayAccess>
@@ -7917,9 +8304,6 @@
       <code><![CDATA[$result1['extra']]]></code>
       <code><![CDATA[$result['extra']]]></code>
     </PossiblyUndefinedArrayOffset>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/PdfTest.php">
     <MixedArgument>
@@ -8048,9 +8432,6 @@
     <RedundantCondition>
       <code><![CDATA[assertSame]]></code>
     </RedundantCondition>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Plugins/AuthenticationPluginFactoryTest.php">
     <DeprecatedMethod>
@@ -8099,9 +8480,6 @@
     <MixedAssignment>
       <code><![CDATA[$result]]></code>
     </MixedAssignment>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Plugins/Export/ExportTexytextTest.php">
     <DeprecatedMethod>
@@ -8118,14 +8496,6 @@
     <TypeDoesNotContainType>
       <code><![CDATA[assertTrue]]></code>
     </TypeDoesNotContainType>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
-  </file>
-  <file src="tests/unit/Plugins/Import/ImportXmlTest.php">
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Plugins/Schema/DiaRelationSchemaTest.php">
     <DeprecatedMethod>
@@ -8162,16 +8532,6 @@
     <PropertyTypeCoercion>
       <code><![CDATA[Config::getInstance()->settings]]></code>
     </PropertyTypeCoercion>
-  </file>
-  <file src="tests/unit/Properties/Options/OptionsPropertyGroupTest.php">
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
-  </file>
-  <file src="tests/unit/Properties/Options/OptionsPropertyOneItemTest.php">
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Replication/ReplicationGuiTest.php">
     <DeprecatedMethod>
@@ -8237,9 +8597,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Server/SelectTest.php">
     <DeprecatedMethod>
@@ -8302,19 +8659,11 @@
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Table/ColumnsDefinitionTest.php">
     <DeprecatedMethod>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-  </file>
-  <file src="tests/unit/Table/IndexesTest.php">
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Table/SearchTest.php">
     <DeprecatedMethod>
@@ -8326,9 +8675,6 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Tracking/TrackerTest.php">
     <DeprecatedMethod>
@@ -8357,11 +8703,6 @@
       <code><![CDATA[$ret[0]['statement']]]></code>
       <code><![CDATA[$ret[0]['username']]]></code>
     </MixedArrayAccess>
-  </file>
-  <file src="tests/unit/TransformationsTest.php">
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Triggers/TriggersTest.php">
     <DeprecatedMethod>
@@ -8411,9 +8752,6 @@
       <code><![CDATA[$_SESSION['cache']['server_2_']['is_superuser']]]></code>
       <code><![CDATA[$_SESSION['cache']['server_2_']['mysql_cur_user']]]></code>
     </MixedArrayAccess>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
   <file src="tests/unit/Utils/ForeignKeyTest.php">
     <DeprecatedMethod>
@@ -8518,8 +8856,5 @@
     <MixedArrayAccess>
       <code><![CDATA[$_SESSION['cache']['version_check']]]></code>
     </MixedArrayAccess>
-    <UndefinedAttributeClass>
-      <code><![CDATA[AllowMockObjectsWithoutExpectations]]></code>
-    </UndefinedAttributeClass>
   </file>
 </files>
