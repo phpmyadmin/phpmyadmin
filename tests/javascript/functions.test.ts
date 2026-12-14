@@ -236,7 +236,7 @@ describe('Functions', () => {
                 expect(document.querySelector('.datetime-picker.dtp-phpmyadmin')).not.toBeNull();
                 expect(document.querySelector('#close-button')).toBeNull();
                 expect(document.querySelector('.dtp-footer')).toBeNull();
-                for (const unit of ['hours', 'minutes', 'seconds']) {
+                for (const unit of ['hours', 'minutes', 'seconds', 'milliseconds', 'microseconds']) {
                     expect(document.querySelector(`[data-dtp-value="${unit}"]`)).toBeNull();
                 }
 
@@ -250,6 +250,38 @@ describe('Functions', () => {
                 expect(document.querySelector<HTMLInputElement>('#selected-datetime')?.value).toContain('19:04:05.123456');
                 expect(input.value).toBe('2025-01-02 19:04:05.123456');
             });
+
+            test.each(['date', 'datetime'] as const)(
+                'keeps the %s picker open after selecting a day until an outside click',
+                type => {
+                    const input = setupDateTimePicker(type === 'date' ? '2025-01-02' : '2025-01-02 03:04:05.123456');
+                    const picker = addDateTimePicker(input, type, 6);
+                    picker.openPicker();
+                    const day = document.querySelector<HTMLElement>('.day-cell[data-date="2025-01-15"]');
+                    if (! day) {
+                        throw new Error('Expected the fifteenth day');
+                    }
+
+                    day.click();
+                    expect(input.value).toBe(type === 'date' ? '2025-01-15' : '2025-01-15 03:04:05.123456');
+                    expect(picker.isPickerVisible()).toBe(true);
+
+                    if (type === 'datetime') {
+                        const hours = document.querySelector<HTMLInputElement>('input[data-dtp-unit="hours"]');
+                        if (! hours) {
+                            throw new Error('Expected the hour slider');
+                        }
+
+                        hours.value = '19';
+                        hours.dispatchEvent(new Event('input', { bubbles: true }));
+                        expect(input.value).toBe('2025-01-15 19:04:05.123456');
+                        expect(picker.isPickerVisible()).toBe(true);
+                    }
+
+                    document.body.click();
+                    expect(picker.isPickerVisible()).toBe(false);
+                }
+            );
 
             test('selects a timezone without shifting SQL wall-clock values or losing fractions', () => {
                 const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
@@ -295,6 +327,7 @@ describe('Functions', () => {
                     expect(document.querySelector<HTMLInputElement>(`input[data-dtp-unit="${unit}"]`)?.type).toBe('range');
                 }
 
+                expect(document.querySelectorAll('[data-dtp-value]')).toHaveLength(0);
                 expect(hours.max).toBe('838');
                 hours.value = '837';
                 hours.dispatchEvent(new Event('input', { bubbles: true }));

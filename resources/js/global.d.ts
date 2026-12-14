@@ -46,6 +46,7 @@ interface DateTimePickerOptions {
     showDaysOfWeek?: boolean;
     showSliders?: boolean;
     showSliderValues?: boolean;
+    showFractionSliderValues?: boolean;
     showTimezoneSelect?: boolean;
     timezoneOffset?: number;
     showUtcToggle?: boolean;

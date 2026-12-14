@@ -253,6 +253,7 @@ export function addDateTimePicker (
         fractionalDigits: type === 'date' ? 0 : decimals,
         showUtcToggle: false,
         showSliderValues: false,
+        showFractionSliderValues: false,
         showTimezoneSelect: type === 'datetime' || type === 'timestamp',
         timezoneOffset: -new Date().getTimezoneOffset(),
         showSelectedDatetime: type !== 'date',

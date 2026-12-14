@@ -19,6 +19,12 @@ import highlightSql from './modules/sql-highlight.ts';
 import { ajaxShowMessage } from './modules/ajax-message.ts';
 import { escapeHtml } from './modules/functions/escape.ts';
 
+function isDateTimePickerEvent (event: JQuery.TriggeredEvent): boolean {
+    return (event.originalEvent?.composedPath().some(
+        element => element instanceof HTMLElement && element.classList.contains('dtp-popup-portal')
+    ) ?? false) || $(event.target).closest('.dtp-popup-portal').length > 0;
+}
+
 /**
  * Create advanced table (resize, reorder, and show/hide columns; and also grid editing).
  * This function is designed mainly for table DOM generated from browsing a table in the database.
@@ -2217,7 +2223,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
                 // hide edit cell if the click is not fromDat edit area
                 if ($(e.target).parents().index($(g.cEdit)) === -1 &&
                     ! $(e.target).parents('.ui-datepicker-header').length &&
-                    ! $(e.target).closest('.dtp-popup-portal').length &&
+                    ! isDateTimePickerEvent(e) &&
                     ! $('#browseForeignModal').length &&
                     ! $(e.target).closest('.dismissable').length
                 ) {
@@ -2540,7 +2546,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
             // Reset selection when clicking outside the table
             $(document).on('mousedown', function (e) {
                 if (! $(e.target).closest(g.t).length &&
-                    ! $(e.target).closest('.dtp-popup-portal').length
+                    ! isDateTimePickerEvent(e)
                 ) {
                     resetCellSelection();
                 }

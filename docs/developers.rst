@@ -22,11 +22,13 @@ are transferred separately from JavaScript ``Date`` to retain the column's
 precision, up to six digits. Millisecond and microsecond controls are provided
 by the library rather than appended by phpMyAdmin.
 
-The adapter hides the library's Done button and duplicate slider readouts.
+The adapter disables the library's Done button and duplicate slider readouts,
+including the millisecond and microsecond readouts.
 The shared theme partial
 ``public/themes/bootstrap/scss/_datetimepicker.scss`` keeps the picker compact
 across the bundled themes without changing the library's defaults.
-The selected-time display remains visible; clicking outside closes the picker.
+The selected-time display remains visible; choosing a day keeps the picker
+open for time adjustments, and clicking outside closes it.
 Popups are mounted outside scrollable edit tables, in the document body or the
 owning modal/dialog's focus container. Positioning follows the calendar button
 on scroll and resize, and destroying a field also removes its popup.

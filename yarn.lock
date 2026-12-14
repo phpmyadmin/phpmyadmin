@@ -2536,9 +2536,9 @@ date-fns@^3.6.0:
   resolved "https://registry.yarnpkg.com/date-fns/-/date-fns-3.6.0.tgz#f20ca4fe94f8b754951b24240676e8618c0206bf"
   integrity sha512-fRHTG8g/Gif+kSh50gaGEdToemgfj74aRX3swtiouboip5JDLAyDE9F11nHMIcvOaXeOC6D7SpNhi7uFyB7Uww==
 
-"datetimepicker.js@https://github.com/umer936/datetimepicker.js/archive/84c9e725c9460877a3de58633d1aab84b1730537.tar.gz":
-  version "1.4.3"
-  resolved "https://github.com/umer936/datetimepicker.js/archive/84c9e725c9460877a3de58633d1aab84b1730537.tar.gz#28c9500ec548a0eab771f09bc4db0b2bb1481cee"
+"datetimepicker.js@https://github.com/umer936/datetimepicker.js/archive/21bc60d694222d5d2b917e795bdff2740fd7f252.tar.gz":
+  version "1.4.5"
+  resolved "https://github.com/umer936/datetimepicker.js/archive/21bc60d694222d5d2b917e795bdff2740fd7f252.tar.gz#4dca3f670ce257c287f7488a6d8dc5d48e6fa12e"
 
 debug@4, debug@^4.1.0, debug@^4.1.1, debug@^4.3.1, debug@^4.3.2, debug@^4.3.4, debug@^4.4.3:
   version "4.4.3"
