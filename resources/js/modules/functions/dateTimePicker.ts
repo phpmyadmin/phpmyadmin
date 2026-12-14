@@ -236,9 +236,12 @@ export function addDateTimePicker (
         }
     });
 
+    const inlineEditor = input.closest<HTMLElement>('.cEdit');
     const options: DateTimePickerOptions = {
         mode: 'button',
         appendTo: input.closest<HTMLElement>('.modal, .ui-dialog') ?? document.body,
+        anchorElement: inlineEditor,
+        placement: inlineEditor ? 'below' : 'auto',
         initialValue: type === 'time'
             ? (timeParts ? formatTimeParts(timeParts, decimals) : '00:00:00')
             : parseDateTimePickerValue(input.value, type) ?? new Date(),

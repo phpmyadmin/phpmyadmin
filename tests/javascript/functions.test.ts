@@ -207,6 +207,29 @@ describe('Functions', () => {
                 expect(document.querySelector('.dtp-popup-portal')).toBeNull();
             });
 
+            test('positions the inline picker below the whole editor including its NULL checkbox', () => {
+                const input = setupDateTimePicker('-123:45:56.123456');
+                const editor = document.createElement('div');
+                editor.className = 'cEdit';
+                const nullBox = document.createElement('input');
+                nullBox.type = 'checkbox';
+                document.body.append(editor);
+                editor.append(input, nullBox);
+                jest.spyOn(editor, 'getBoundingClientRect').mockReturnValue({
+                    x: 20, y: 100, left: 20, top: 100, right: 220, bottom: 200,
+                    width: 200, height: 100, toJSON: () => ({}),
+                });
+
+                const picker = addDateTimePicker(input, 'time', 6);
+                picker.openPicker();
+
+                const portal = document.querySelector<HTMLElement>('.dtp-popup-portal');
+                expect(portal).not.toBeNull();
+                expect(Number.parseFloat(portal?.style.top ?? '')).toBeGreaterThanOrEqual(200);
+                expect(input.value).toBe('-123:45:56.123456');
+                expect(nullBox.checked).toBe(false);
+            });
+
             test('shows the selected time without duplicate slider values or a Done footer', () => {
                 const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
                 addDateTimePicker(input, 'datetime', 6);
