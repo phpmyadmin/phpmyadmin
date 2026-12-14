@@ -36,8 +36,10 @@ use const MYSQLI_NUM_FLAG;
 use const MYSQLI_PRI_KEY_FLAG;
 use const MYSQLI_TYPE_BLOB;
 use const MYSQLI_TYPE_FLOAT;
+use const MYSQLI_TYPE_GEOMETRY;
 use const MYSQLI_TYPE_LONG;
 use const MYSQLI_TYPE_STRING;
+use const MYSQLI_TYPE_VAR_STRING;
 use const MYSQLI_UNIQUE_KEY_FLAG;
 use const PHP_VERSION_ID;
 
@@ -1104,6 +1106,36 @@ class ExportSqlTest extends AbstractTestCase
         self::assertStringContainsString('(NULL, \'test\', 0x3130, 0x36, 0x000a0d1a);', $result);
 
         self::assertStringContainsString('SET IDENTITY_INSERT &quot;table&quot; OFF;', $result);
+    }
+
+    public function testExportNullableBinaryValues(): void
+    {
+        $query = 'SELECT bin, varbin, blob_col, geom FROM test_table';
+        $field = (object) ['charsetnr' => 63];
+        $emptyGeometryCollection = "\0\0\0\0\x01\x07\0\0\0\0\0\0\0";
+        $this->dummyDbi->addResult($query, [
+            [null, null, null, null],
+            ["\0", '0', '', ''],
+            ['0', '', "\x00\xff", $emptyGeometryCollection],
+        ], ['bin', 'varbin', 'blob_col', 'geom'], [
+            new FieldMetadata(MYSQLI_TYPE_STRING, 0, $field),
+            new FieldMetadata(MYSQLI_TYPE_VAR_STRING, 0, $field),
+            new FieldMetadata(MYSQLI_TYPE_BLOB, 0, $field),
+            new FieldMetadata(MYSQLI_TYPE_GEOMETRY, 0, $field),
+        ]);
+
+        $GLOBALS['sql_hex_for_binary'] = true;
+        $GLOBALS['sql_backquotes'] = true;
+        $GLOBALS['sql_insert_syntax'] = 'extended';
+        $GLOBALS['sql_max_query_size'] = 0;
+
+        $this->expectOutputString(
+            "\nINSERT INTO `test_table` VALUES\n"
+            . "(NULL, NULL, NULL, NULL),\n"
+            . "(0x00, 0x30, '', ''),\n"
+            . "(0x30, '', 0x00ff, 0x00000000010700000000000000);\n"
+        );
+        self::assertTrue($this->object->exportData('test_db', 'test_table', "\n", '', $query));
     }
 
     public function testExportDataWithUpdate(): void
