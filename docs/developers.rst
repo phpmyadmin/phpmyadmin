@@ -10,3 +10,20 @@ to make phpMyAdmin a useful tool.
 You can check out all the possibilities to contribute in the
 `contribute section on our website
 <https://www.phpmyadmin.net/contribute/>`_.
+
+Date and time controls
+----------------------
+
+The date/time editor uses ``datetimepicker.js`` through
+``resources/js/modules/functions/dateTimePicker.ts``. SQL ``TIME`` values use
+the library's time-only duration mode; calendar values use local wall-clock
+dates, without converting SQL values to UTC. Fractional seconds are transferred
+separately from JavaScript ``Date`` to retain the column's precision, up to six
+digits. Millisecond and microsecond controls are provided by the library rather
+than appended by phpMyAdmin.
+
+Keep calendar values that JavaScript cannot represent, including MySQL zero
+dates, available for manual entry. When changing the adapter or dependency,
+check row forms and inline editing, signed durations and fractional seconds,
+localization, and AJAX cleanup. The focused JavaScript tests are in
+``tests/javascript/functions.test.ts``.

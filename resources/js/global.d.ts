@@ -9,6 +9,10 @@ interface Window {
     msCrypto: any;
     u2f: any;
     variableNames: string[];
+    DateTimePickers: Record<string, DateTimePickerInstance>;
+    initDateTimePickers: (options?: DateTimePickerOptions) => void;
+    getDateTimePicker: (id: string) => DateTimePickerInstance | null;
+    destroyDateTimePicker: (id: string) => void;
 }
 
 interface JQuery {
@@ -22,7 +26,53 @@ interface JQuery {
 }
 
 interface JQueryStatic {
-    timepicker: any;
     tablesorter: any;
     uiTableFilter: any;
+}
+
+interface DateTimePickerOptions {
+    mode?: 'inline' | 'input' | 'button';
+    initialValue?: Date | string;
+    dateOnly?: boolean;
+    timeOnly?: boolean;
+    duration?: boolean;
+    hourMax?: number;
+    fractionalDigits?: number;
+    showCalendar?: boolean;
+    showDaysOfWeek?: boolean;
+    showSliders?: boolean;
+    showUtcToggle?: boolean;
+    showSelectedDatetime?: boolean;
+    showNowButton?: boolean;
+    showCloseButton?: boolean;
+    closeOnClickOutside?: boolean;
+    sliders?: string[];
+    defaultToUTC?: boolean;
+    inputTimeZone?: 'local' | 'utc';
+    firstDayOfWeek?: number;
+    language?: string;
+    useBootstrap?: boolean;
+    labels?: Record<string, string>;
+    onSelect?: (date: Date, fraction: string) => void;
+    onChange?: (date: Date, fraction: string) => void;
+    onTimePartsChange?: (parts: DateTimePickerTimeParts) => void;
+}
+
+interface DateTimePickerTimeParts {
+    negative: boolean;
+    hours: number;
+    minutes: number;
+    seconds: number;
+    fractionalSeconds: string;
+}
+
+interface DateTimePickerInstance {
+    getSelectedDate: () => Date | null;
+    setDate: (date: Date | string, fraction?: string) => boolean;
+    getTimeParts: () => DateTimePickerTimeParts;
+    setTimeParts: (parts: DateTimePickerTimeParts) => boolean;
+    isPickerVisible: () => boolean;
+    openPicker: () => void;
+    closePicker: () => void;
+    destroy: () => void;
 }

@@ -18,7 +18,6 @@ module.exports = [
         entry: {
             'codemirror/addon/lint/sql-lint': rootPath + '/resources/js/codemirror/addon/lint/sql-lint.ts',
             'console': { import: rootPath + '/resources/js/console.ts', library: { name: 'Console', type: 'window', export: 'Console' } },
-            'datetimepicker': rootPath + '/resources/js/datetimepicker.ts',
             'database/central_columns': rootPath + '/resources/js/database/central_columns.ts',
             'database/multi_table_query': rootPath + '/resources/js/database/multi_table_query.ts',
             'database/operations': rootPath + '/resources/js/database/operations.ts',
@@ -157,7 +156,9 @@ module.exports = [
                     { from: rootPath + '/node_modules/u2f-api-polyfill/u2f-api-polyfill.js', to: publicPath + '/js/vendor/u2f-api-polyfill.js' },
                     { from: rootPath + '/node_modules/jquery-uitablefilter/jquery.uitablefilter.js', to: publicPath + '/js/vendor/jquery/jquery.uitablefilter.js' },
                     { from: rootPath + '/node_modules/tablesorter/dist/js/jquery.tablesorter.js', to: publicPath + '/js/vendor/jquery/jquery.tablesorter.js' },
-                    { from: rootPath + '/node_modules/jquery-ui-timepicker-addon/dist/jquery-ui-timepicker-addon.min.js', to: publicPath + '/js/vendor/jquery/jquery-ui-timepicker-addon.min.js' },
+                    { from: rootPath + '/node_modules/datetimepicker.js/dist/datetimepicker.min.js', to: publicPath + '/js/vendor/datetimepicker/datetimepicker.min.js' },
+                    { from: rootPath + '/node_modules/datetimepicker.js/dist/datetimepicker.min.css', to: publicPath + '/js/vendor/datetimepicker/datetimepicker.min.css' },
+                    { from: rootPath + '/node_modules/datetimepicker.js/LICENSE', to: publicPath + '/js/vendor/datetimepicker/LICENSE' },
                     { from: rootPath + '/node_modules/ol/ol.css', to: publicPath + '/js/vendor/openlayers/openlayers.css' },
                     { from: rootPath + '/node_modules/chart.js/dist/chart.umd.js', to: publicPath + '/js/vendor/chart.umd.js' },
                     { from: rootPath + '/node_modules/chart.js/dist/chart.umd.js.map', to: publicPath + '/js/vendor/chart.umd.js.map' },
