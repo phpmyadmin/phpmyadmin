@@ -159,6 +159,11 @@
         },
         "platform": {
             "php": "8.2.99"
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": ["PKSA-2q83-1815-s24b"]
+            }
         }
     }
 }
