@@ -109,6 +109,7 @@ phpMyAdmin - ChangeLog
 - issue #20602 Keep letter case in regex Find and replace
 - issue #20617 Fix undefined array key "field_name"
 - issue #20618 Fix undefined array key 0 in HttpRequest
+- issue #20635 Skip generated columns when exporting query results as SQL
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table
