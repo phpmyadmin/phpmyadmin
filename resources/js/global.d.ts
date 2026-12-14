@@ -41,6 +41,9 @@ interface DateTimePickerOptions {
     showCalendar?: boolean;
     showDaysOfWeek?: boolean;
     showSliders?: boolean;
+    showSliderValues?: boolean;
+    showTimezoneSelect?: boolean;
+    timezoneOffset?: number;
     showUtcToggle?: boolean;
     showSelectedDatetime?: boolean;
     showNowButton?: boolean;
@@ -71,6 +74,10 @@ interface DateTimePickerInstance {
     setDate: (date: Date | string, fraction?: string) => boolean;
     getTimeParts: () => DateTimePickerTimeParts;
     setTimeParts: (parts: DateTimePickerTimeParts) => boolean;
+    getTimezoneOffset: () => number | null;
+    setTimezoneOffset: (minutes: number) => boolean;
+    getZonedDate: () => Date | null;
+    getFractionalSeconds: () => string;
     isPickerVisible: () => boolean;
     openPicker: () => void;
     closePicker: () => void;

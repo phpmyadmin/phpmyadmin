@@ -22,6 +22,14 @@ separately from JavaScript ``Date`` to retain the column's precision, up to six
 digits. Millisecond and microsecond controls are provided by the library rather
 than appended by phpMyAdmin.
 
+Datetime and timestamp pickers offer fixed-offset timezone selection. The
+selection interprets the displayed clock value; it does not add a timezone
+suffix to SQL values or change the database session's timezone. Consumers that
+need the corresponding instant can explicitly use the library's
+``getZonedDate()`` API. Existing ``Date`` callbacks retain their previous
+semantics. SQL ``TIME`` durations and calendar-only fields do not offer
+timezone selection.
+
 Keep calendar values that JavaScript cannot represent, including MySQL zero
 dates, available for manual entry. When changing the adapter or dependency,
 check row forms and inline editing, signed durations and fractional seconds,

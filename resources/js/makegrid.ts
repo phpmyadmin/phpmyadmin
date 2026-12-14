@@ -1527,7 +1527,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
             /**
              * @var isNull String capturing whether 'checkbox_null_<field_name>_<row_index>' is checked.
              */
-            const isNull = $(g.cEdit).find('input:checkbox').is(':checked');
+            const isNull = $(g.cEdit).find('.null_div input:checkbox').is(':checked');
 
             if ($(g.cEdit).find('.edit_area').is('.edit_area_loading')) {
                 // the edit area is still loading (retrieving cell data), no need to post

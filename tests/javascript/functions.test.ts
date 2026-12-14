@@ -31,6 +31,7 @@ function setupDateTimePicker (value: string): HTMLInputElement {
         strCalendarSecond: 'Second',
         strCalendarMillisecond: 'Millisecond',
         strCalendarMicrosecond: 'Microsecond',
+        strCalendarTimezone: 'Time zone',
         strCalendarFractionalSecond: 'Fractional second',
         strCalendarNegative: 'Negative',
         strDateTimePickerUnavailable: 'The date/time picker could not be loaded.',
@@ -168,6 +169,58 @@ describe('Functions', () => {
                 expect(input.value).toBe('2025-01-02 03:04:05.654321');
             });
 
+            test('shows current values for hour, minute and second sliders', () => {
+                const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
+                addDateTimePicker(input, 'datetime', 6);
+                for (const [unit, value] of [['hours', 3], ['minutes', 4], ['seconds', 5]] as const) {
+                    const readout = document.querySelector(`[data-dtp-value="${unit}"]`);
+                    expect(readout?.textContent).toMatch(/^\d{1,2}$/);
+                    expect(Number(readout?.textContent)).toBe(value);
+                }
+
+                const hours = document.querySelector<HTMLInputElement>('input[data-dtp-unit="hours"]');
+                if (! hours) {
+                    throw new Error('Expected the hour slider');
+                }
+
+                hours.value = '19';
+                hours.dispatchEvent(new Event('input', { bubbles: true }));
+                expect(document.querySelector('[data-dtp-value="hours"]')?.textContent).toBe('19');
+                expect(input.value).toBe('2025-01-02 19:04:05.123456');
+            });
+
+            test('selects a timezone without shifting SQL wall-clock values or losing fractions', () => {
+                const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
+                const picker = addDateTimePicker(input, 'datetime', 6);
+                const select = document.querySelector<HTMLSelectElement>('select[data-dtp-unit="timezone"]');
+                if (! select) {
+                    throw new Error('Expected the native timezone selector');
+                }
+
+                select.value = '330';
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+                expect(picker.getTimezoneOffset()).toBe(330);
+                expect(picker.getZonedDate()?.toISOString()).toBe('2025-01-01T21:34:05.123Z');
+                expect(picker.getFractionalSeconds()).toBe('123456000');
+                expect(input.value).toBe('2025-01-02 03:04:05.123456');
+
+                const trigger = document.querySelector<HTMLButtonElement>('.datetimepicker-trigger');
+                if (! trigger) {
+                    throw new Error('Expected the picker trigger');
+                }
+
+                Object.defineProperty(trigger, 'offsetParent', { value: document.body });
+                trigger.click();
+                expect(select.value).toBe('330');
+                expect(input.value).toBe('2025-01-02 03:04:05.123456');
+            });
+
+            test.each(['date', 'time'] as const)('does not offer an irrelevant timezone selector for SQL %s', type => {
+                const input = setupDateTimePicker(type === 'date' ? '2025-01-02' : '-123:45:56.123456');
+                addDateTimePicker(input, type, 6);
+                expect(document.querySelector('[data-dtp-unit="timezone"]')).toBeNull();
+            });
+
             test('updates signed SQL durations through native time controls without Date rollover', () => {
                 const input = setupDateTimePicker('-123:45:56.123456');
                 addDateTimePicker(input, 'time', 6);
@@ -211,6 +264,26 @@ describe('Functions', () => {
                 expect(picker.isPickerVisible()).toBe(true);
                 expect(input.value).toBe('-123:45:56.123456');
             });
+
+            test.each(['time', 'date', 'datetime'] as const)(
+                'opens the inline picker for an empty %s field without changing its value',
+                type => {
+                    const input = setupDateTimePicker('');
+                    const picker = addDateTimePicker(input, type, 6);
+                    const trigger = document.querySelector<HTMLButtonElement>('.datetimepicker-trigger');
+                    if (! trigger) {
+                        throw new Error('Expected the picker trigger');
+                    }
+
+                    Object.defineProperty(trigger, 'offsetParent', { value: document.body });
+                    const onChange = jest.fn();
+                    input.addEventListener('change', onChange);
+                    toggleDatepickerIfInvalid($(`<td data-type="${type}"></td>`), $(input));
+                    expect(picker.isPickerVisible()).toBe(true);
+                    expect(input.value).toBe('');
+                    expect(onChange).not.toHaveBeenCalled();
+                }
+            );
 
             test('destroys pickers even after their input is removed by an AJAX dialog', () => {
                 const input = setupDateTimePicker('2025-01-02');

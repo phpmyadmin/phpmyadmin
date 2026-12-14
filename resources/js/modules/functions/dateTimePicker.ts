@@ -247,6 +247,9 @@ export function addDateTimePicker (
         hourMax: type === 'time' ? 838 : 23,
         fractionalDigits: type === 'date' ? 0 : decimals,
         showUtcToggle: false,
+        showSliderValues: true,
+        showTimezoneSelect: type === 'datetime' || type === 'timestamp',
+        timezoneOffset: -new Date().getTimezoneOffset(),
         showSelectedDatetime: type !== 'date',
         showNowButton: false,
         showCloseButton: true,
@@ -268,6 +271,7 @@ export function addDateTimePicker (
             microseconds: window.Messages.strCalendarMicrosecond,
             fractionalSeconds: window.Messages.strCalendarFractionalSecond,
             negative: window.Messages.strCalendarNegative,
+            timezone: window.Messages.strCalendarTimezone,
         },
         onSelect: () => undefined,
         onChange: (date: Date, fraction: string) => {

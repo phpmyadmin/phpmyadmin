@@ -3482,6 +3482,7 @@ export function toggleDatepickerIfInvalid ($td, $inputField) {
     if (input instanceof HTMLInputElement && input.dataset.datepickerTriggerId) {
         const type = ($td.attr('data-type') ?? '').toLowerCase().replace(/\(\d+\)$/, '');
         if ((type === 'date' || type === 'time' || type === 'datetime' || type === 'timestamp') &&
+            input.value.trim() !== '' &&
             ! parseDateTimePickerValue(input.value, type)
         ) {
             closeDateTimePicker(input);

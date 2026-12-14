@@ -35,7 +35,7 @@
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^6.6.0",
     "date-fns": "^3.6.0",
-    "datetimepicker.js": "https://github.com/umer936/datetimepicker.js/archive/e88bfa7d0815f230b177564acb21a8d560f785f7.tar.gz",
+    "datetimepicker.js": "https://github.com/umer936/datetimepicker.js/archive/06ee259db8d47ef8d26fd3c6bf5e45870993a347.tar.gz",
     "jquery": "^3.7.1",
     "jquery-migrate": "^3.6.0",
     "jquery-ui": "^1.14.2",
