@@ -35,6 +35,7 @@ interface DateTimePickerOptions {
     initialValue?: Date | string;
     dateOnly?: boolean;
     timeOnly?: boolean;
+    timeOnlyControl?: 'slider' | 'number';
     duration?: boolean;
     hourMax?: number;
     fractionalDigits?: number;
@@ -55,6 +56,7 @@ interface DateTimePickerOptions {
     firstDayOfWeek?: number;
     language?: string;
     useBootstrap?: boolean;
+    themeClass?: string;
     labels?: Record<string, string>;
     onSelect?: (date: Date, fraction: string) => void;
     onChange?: (date: Date, fraction: string) => void;

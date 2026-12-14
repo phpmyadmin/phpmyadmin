@@ -16,11 +16,17 @@ Date and time controls
 
 The date/time editor uses ``datetimepicker.js`` through
 ``resources/js/modules/functions/dateTimePicker.ts``. SQL ``TIME`` values use
-the library's time-only duration mode; calendar values use local wall-clock
-dates, without converting SQL values to UTC. Fractional seconds are transferred
-separately from JavaScript ``Date`` to retain the column's precision, up to six
-digits. Millisecond and microsecond controls are provided by the library rather
-than appended by phpMyAdmin.
+the library's time-only duration mode with native sliders; calendar values use
+local wall-clock dates, without converting SQL values to UTC. Fractional seconds
+are transferred separately from JavaScript ``Date`` to retain the column's
+precision, up to six digits. Millisecond and microsecond controls are provided
+by the library rather than appended by phpMyAdmin.
+
+The adapter hides the library's Done button and duplicate slider readouts.
+The shared theme partial
+``public/themes/bootstrap/scss/_datetimepicker.scss`` keeps the picker compact
+across the bundled themes without changing the library's defaults.
+The selected-time display remains visible; clicking outside closes the picker.
 
 Datetime and timestamp pickers offer fixed-offset timezone selection. The
 selection interprets the displayed clock value; it does not add a timezone

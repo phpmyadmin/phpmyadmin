@@ -169,13 +169,14 @@ describe('Functions', () => {
                 expect(input.value).toBe('2025-01-02 03:04:05.654321');
             });
 
-            test('shows current values for hour, minute and second sliders', () => {
+            test('shows the selected time without duplicate slider values or a Done footer', () => {
                 const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
                 addDateTimePicker(input, 'datetime', 6);
-                for (const [unit, value] of [['hours', 3], ['minutes', 4], ['seconds', 5]] as const) {
-                    const readout = document.querySelector(`[data-dtp-value="${unit}"]`);
-                    expect(readout?.textContent).toMatch(/^\d{1,2}$/);
-                    expect(Number(readout?.textContent)).toBe(value);
+                expect(document.querySelector('.datetime-picker.dtp-phpmyadmin')).not.toBeNull();
+                expect(document.querySelector('#close-button')).toBeNull();
+                expect(document.querySelector('.dtp-footer')).toBeNull();
+                for (const unit of ['hours', 'minutes', 'seconds']) {
+                    expect(document.querySelector(`[data-dtp-value="${unit}"]`)).toBeNull();
                 }
 
                 const hours = document.querySelector<HTMLInputElement>('input[data-dtp-unit="hours"]');
@@ -185,7 +186,7 @@ describe('Functions', () => {
 
                 hours.value = '19';
                 hours.dispatchEvent(new Event('input', { bubbles: true }));
-                expect(document.querySelector('[data-dtp-value="hours"]')?.textContent).toBe('19');
+                expect(document.querySelector<HTMLInputElement>('#selected-datetime')?.value).toContain('19:04:05.123456');
                 expect(input.value).toBe('2025-01-02 19:04:05.123456');
             });
 
@@ -221,12 +222,16 @@ describe('Functions', () => {
                 expect(document.querySelector('[data-dtp-unit="timezone"]')).toBeNull();
             });
 
-            test('updates signed SQL durations through native time controls without Date rollover', () => {
+            test('updates signed SQL durations through native sliders without Date rollover', () => {
                 const input = setupDateTimePicker('-123:45:56.123456');
                 addDateTimePicker(input, 'time', 6);
                 const hours = document.querySelector<HTMLInputElement>('input[data-dtp-unit="hours"]');
                 if (! hours) {
                     throw new Error('Expected the native hour control');
+                }
+
+                for (const unit of ['hours', 'minutes', 'seconds']) {
+                    expect(document.querySelector<HTMLInputElement>(`input[data-dtp-unit="${unit}"]`)?.type).toBe('range');
                 }
 
                 expect(hours.max).toBe('838');
