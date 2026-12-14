@@ -67,11 +67,11 @@ jobs:
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       matrix:
-        php-version: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        php-version: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
         experimental: [false]
         php-extensions: ['mbstring, iconv, mysqli, zip, gd, bz2']
         include:
-          - php-version: '8.6'
+          - php-version: '8.7'
             experimental: true
             composer-options: '--ignore-platform-req=php+'
             php-extensions: 'mbstring, iconv, mysqli, zip, bz2'
@@ -198,7 +198,7 @@ jobs:
         psr-7-library: ['guzzlehttp/psr7', 'slim/psr7', 'nyholm/psr7']
         include:
           # See: https://github.com/laminas/laminas-diactoros/releases/tag/2.18.0
-          - {psr-7-library: 'laminas/laminas-diactoros', php-version: '8.0'}
+          - {psr-7-library: 'laminas/laminas-diactoros:^2', php-version: '8.0'}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -227,7 +227,7 @@ jobs:
         run: composer remove slim/psr7
 
       - name: Add PSR-7 implementation
-        run: composer require ${{ matrix.psr-7-library }}
+        run: composer require --no-blocking ${{ matrix.psr-7-library }}
 
       - name: Run PHP tests
         run: composer run phpunit -- --testsuite unit
