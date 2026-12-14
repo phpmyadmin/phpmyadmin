@@ -49,6 +49,7 @@ use PhpMyAdmin\Version;
 
 use function __;
 use function array_keys;
+use function array_values;
 use function assert;
 use function bin2hex;
 use function explode;
@@ -1976,6 +1977,8 @@ class ExportSql extends ExportPlugin
             return;
         }
 
+        $nonGeneratedColumns = $this->dbi->getTable($db, $table)->getNonGeneratedColumns(false);
+
         $result = $this->dbi->tryQuery($sqlQuery, ConnectionType::User, DatabaseInterface::QUERY_UNBUFFERED);
         // a possible error: the table has crashed
         $tmpError = $this->dbi->getError();
@@ -1998,9 +2001,21 @@ class ExportSql extends ExportPlugin
         $fieldSet = [];
         /** @infection-ignore-all */
         for ($j = 0; $j < $fieldsCnt; $j++) {
+            if (
+                $nonGeneratedColumns !== []
+                && $fieldsMeta[$j]->orgtable === $table
+                && ! in_array($fieldsMeta[$j]->orgname, $nonGeneratedColumns, true)
+            ) {
+                continue;
+            }
+
             $colAs = $this->getColumnAlias($aliases, $db, $table, $fieldsMeta[$j]->name);
 
             $fieldSet[$j] = Util::backquoteCompat($colAs, $this->compatibility, $this->useSqlBackquotes);
+        }
+
+        if ($fieldSet === []) {
+            return;
         }
 
         if ($this->type === 'UPDATE') {
@@ -2096,6 +2111,10 @@ class ExportSql extends ExportPlugin
             $currentRow++;
             $values = [];
             foreach ($fieldsMeta as $j => $metaInfo) {
+                if (! isset($fieldSet[$j])) {
+                    continue;
+                }
+
                 // NULL
                 if ($row[$j] === null) {
                     $values[] = 'NULL';
@@ -2136,8 +2155,7 @@ class ExportSql extends ExportPlugin
             // should we make update?
             if ($this->type === 'UPDATE') {
                 $insertLine = $schemaInsert;
-                /** @infection-ignore-all */
-                for ($i = 0; $i < $fieldsCnt; $i++) {
+                foreach (array_values($fieldSet) as $i => $field) {
                     if ($i === 0) {
                         $insertLine .= ' ';
                     }
@@ -2147,7 +2165,7 @@ class ExportSql extends ExportPlugin
                         $insertLine .= ',';
                     }
 
-                    $insertLine .= $fieldSet[$i] . ' = ' . $values[$i];
+                    $insertLine .= $field . ' = ' . $values[$i];
                 }
 
                 $insertLine .= ' WHERE ' . (new UniqueCondition($fieldsMeta, $row))->getWhereClause();

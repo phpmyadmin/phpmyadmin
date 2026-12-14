@@ -1163,6 +1163,84 @@ final class ExportSqlTest extends AbstractTestCase
         );
     }
 
+    public function testExportDataWithGeneratedColumns(): void
+    {
+        $dbi = $this->createMock(DatabaseInterface::class);
+
+        $fields = [
+            FieldHelper::fromArray([
+                'type' => MYSQLI_TYPE_LONG,
+                'flags' => MYSQLI_NUM_FLAG,
+                'name' => 'id',
+                'orgname' => 'id',
+                'table' => 'table',
+                'orgtable' => 'table',
+                'length' => 11,
+            ]),
+            FieldHelper::fromArray([
+                'type' => MYSQLI_TYPE_LONG,
+                'flags' => MYSQLI_NUM_FLAG,
+                'name' => 'virt',
+                'orgname' => 'virt',
+                'table' => 'table',
+                'orgtable' => 'table',
+                'length' => 1,
+            ]),
+        ];
+
+        $resultStub = $this->createMock(DummyResult::class);
+
+        $dbi->expects(self::once())
+            ->method('getFieldsMeta')
+            ->with($resultStub)
+            ->willReturn($fields);
+
+        $dbi->expects(self::once())
+            ->method('tryQuery')
+            ->with('SELECT * FROM `table`', ConnectionType::User, DatabaseInterface::QUERY_UNBUFFERED)
+            ->willReturn($resultStub);
+
+        $resultStub->expects(self::once())
+            ->method('numFields')
+            ->willReturn(2);
+
+        $resultStub->expects(self::exactly(2))
+            ->method('fetchRow')
+            ->willReturn(['1', '2'], []);
+
+        $tableObj = $this->createMock(Table::class);
+        $tableObj->expects(self::once())
+            ->method('isMerge')
+            ->willReturn(false);
+        $tableObj->expects(self::once())
+            ->method('isView')
+            ->willReturn(false);
+        $tableObj->expects(self::once())
+            ->method('getNonGeneratedColumns')
+            ->with(false)
+            ->willReturn(['id']);
+
+        $dbi->method('getTable')->willReturn($tableObj);
+
+        $request = ServerRequestFactory::create()->createServerRequest('POST', 'https://example.com/')
+            ->withParsedBody([
+                'sql_backquotes' => 'true',
+                'sql_compatibility' => 'NONE',
+                'sql_type' => 'INSERT',
+                'sql_insert_syntax' => 'both',
+            ]);
+
+        $exportSql = $this->getExportSql($dbi);
+        $exportSql->setExportOptions($request, new Export());
+
+        ob_start();
+        $exportSql->exportData('db', 'table', 'SELECT * FROM `table`');
+        $result = ob_get_clean();
+
+        self::assertIsString($result);
+        self::assertStringContainsString('INSERT INTO `table` (`id`) VALUES' . "\n" . '(1);', $result);
+    }
+
     public function testExportDataWithIsView(): void
     {
         $dbi = $this->createMock(DatabaseInterface::class);

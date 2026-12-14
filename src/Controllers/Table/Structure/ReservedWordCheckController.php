@@ -16,6 +16,7 @@ use PhpMyAdmin\SqlParser\Context;
 use function _ngettext;
 use function count;
 use function implode;
+use function is_array;
 use function sprintf;
 use function trim;
 
@@ -35,6 +36,10 @@ final readonly class ReservedWordCheckController implements InvocableController
         }
 
         $columnsNames = $request->getParsedBodyParam('field_name');
+        if (! is_array($columnsNames)) {
+            return $this->response->missingParameterError('field_name');
+        }
+
         $reservedKeywordsNames = [];
         foreach ($columnsNames as $column) {
             if (! Context::isKeyword(trim($column), true)) {

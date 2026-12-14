@@ -2920,12 +2920,6 @@ parameters:
 			path: src/Controllers/Table/Structure/PrimaryController.php
 
 		-
-			message: '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\.$#'
-			identifier: foreach.nonIterable
-			count: 1
-			path: src/Controllers/Table/Structure/ReservedWordCheckController.php
-
-		-
 			message: '#^Only booleans are allowed in a negated boolean, int\|null given\.$#'
 			identifier: booleanNot.exprNotBoolean
 			count: 1
@@ -15013,6 +15007,12 @@ parameters:
 			message: '#^Cannot access offset ''relational_display'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
+			path: tests/unit/Display/ResultsTest.php
+
+		-
+			message: '#^Cannot access offset 0 on mixed\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
 			path: tests/unit/Display/ResultsTest.php
 
 		-

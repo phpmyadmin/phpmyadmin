@@ -1684,11 +1684,7 @@
     </MixedArgument>
     <MixedAssignment>
       <code><![CDATA[$column]]></code>
-      <code><![CDATA[$columnsNames]]></code>
     </MixedAssignment>
-    <PossiblyUnusedMethod>
-      <code><![CDATA[__construct]]></code>
-    </PossiblyUnusedMethod>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[! Context::isKeyword(trim($column), true)]]></code>
       <code><![CDATA[Context::isKeyword(trim(Current::$table), true)]]></code>
@@ -7554,6 +7550,7 @@
     </MixedArgument>
     <MixedArrayAccess>
       <code><![CDATA[$_SESSION['tmpval']['pftext']]]></code>
+      <code><![CDATA[$data[0]]]></code>
     </MixedArrayAccess>
     <MixedArrayAssignment>
       <code><![CDATA[$_SESSION['tmpval']['display_binary']]]></code>
@@ -7568,6 +7565,7 @@
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
     </MixedArrayAssignment>
     <MixedAssignment>
+      <code><![CDATA[$data]]></code>
       <code><![CDATA[$output]]></code>
       <code><![CDATA[$output]]></code>
     </MixedAssignment>

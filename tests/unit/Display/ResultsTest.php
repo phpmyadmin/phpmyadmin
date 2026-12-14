@@ -1748,4 +1748,16 @@ class ResultsTest extends AbstractTestCase
             '', // orderImg
         ], $data);
     }
+
+    public function testGetSingleAndMultiSortUrlsWithFunctionColumnFromDerivedTable(): void
+    {
+        $data = (new ReflectionMethod(DisplayResults::class, 'getSingleAndMultiSortUrls'))->invokeArgs($this->object, [
+            [new SortExpression('c', 'COUNT(*)', 'ASC', '`c`.`COUNT(*)`')],
+            'c',
+            'COUNT(*)',
+            FieldHelper::fromArray(['type' => MYSQLI_TYPE_LONG]),
+        ]);
+
+        self::assertSame('ORDER BY `c`.`COUNT(*)` DESC', $data[0]);
+    }
 }
