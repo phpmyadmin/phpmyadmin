@@ -169,6 +169,44 @@ describe('Functions', () => {
                 expect(input.value).toBe('2025-01-02 03:04:05.654321');
             });
 
+            test('keeps the popup outside the scrolling edit form and cleans it up with its input', () => {
+                const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
+                const scroller = document.createElement('div');
+                scroller.className = 'table-responsive-lg';
+                scroller.style.overflow = 'auto';
+                document.body.append(scroller);
+                scroller.append(input);
+                addDateTimePicker(input, 'datetime', 6);
+
+                const portal = document.querySelector('.dtp-popup-portal');
+                expect(portal?.parentElement).toBe(document.body);
+                expect(scroller.contains(input)).toBe(true);
+                expect(scroller.querySelector('.datetimepicker-trigger')).not.toBeNull();
+                expect(scroller.querySelector('.datetime-picker')).toBeNull();
+                expect(input.value).toBe('2025-01-02 03:04:05.123456');
+
+                destroyDateTimePickers(scroller);
+                expect(document.querySelector('.dtp-popup-portal')).toBeNull();
+            });
+
+            test.each(['modal', 'ui-dialog'])('keeps the popup in its %s focus container', className => {
+                const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
+                const modal = document.createElement('div');
+                modal.className = className;
+                const scroller = document.createElement('div');
+                scroller.style.overflow = 'auto';
+                document.body.append(modal);
+                modal.append(scroller);
+                scroller.append(input);
+                addDateTimePicker(input, 'datetime', 6);
+
+                expect(modal.querySelector('.dtp-popup-portal')?.parentElement).toBe(modal);
+                expect(scroller.querySelector('.datetime-picker')).toBeNull();
+                expect(scroller.contains(input)).toBe(true);
+                destroyDateTimePickers(modal);
+                expect(document.querySelector('.dtp-popup-portal')).toBeNull();
+            });
+
             test('shows the selected time without duplicate slider values or a Done footer', () => {
                 const input = setupDateTimePicker('2025-01-02 03:04:05.123456');
                 addDateTimePicker(input, 'datetime', 6);

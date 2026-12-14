@@ -1,3 +1,7 @@
+.dtp-popup-portal.datetime-picker-container {
+  z-index: $zindex-popover;
+}
+
 .datetime-picker.dtp-theme-bootstrap.dtp-phpmyadmin {
   --dtp-width: 240px;
   --dtp-cell-size: 26px;

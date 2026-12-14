@@ -32,6 +32,7 @@ interface JQueryStatic {
 
 interface DateTimePickerOptions {
     mode?: 'inline' | 'input' | 'button';
+    appendTo?: HTMLElement | null;
     initialValue?: Date | string;
     dateOnly?: boolean;
     timeOnly?: boolean;

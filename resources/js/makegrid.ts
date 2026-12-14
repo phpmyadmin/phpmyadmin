@@ -2217,6 +2217,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
                 // hide edit cell if the click is not fromDat edit area
                 if ($(e.target).parents().index($(g.cEdit)) === -1 &&
                     ! $(e.target).parents('.ui-datepicker-header').length &&
+                    ! $(e.target).closest('.dtp-popup-portal').length &&
                     ! $('#browseForeignModal').length &&
                     ! $(e.target).closest('.dismissable').length
                 ) {
@@ -2538,7 +2539,9 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
 
             // Reset selection when clicking outside the table
             $(document).on('mousedown', function (e) {
-                if (!$(e.target).closest(g.t).length) {
+                if (! $(e.target).closest(g.t).length &&
+                    ! $(e.target).closest('.dtp-popup-portal').length
+                ) {
                     resetCellSelection();
                 }
             });

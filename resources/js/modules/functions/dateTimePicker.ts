@@ -238,6 +238,7 @@ export function addDateTimePicker (
 
     const options: DateTimePickerOptions = {
         mode: 'button',
+        appendTo: input.closest<HTMLElement>('.modal, .ui-dialog') ?? document.body,
         initialValue: type === 'time'
             ? (timeParts ? formatTimeParts(timeParts, decimals) : '00:00:00')
             : parseDateTimePickerValue(input.value, type) ?? new Date(),
