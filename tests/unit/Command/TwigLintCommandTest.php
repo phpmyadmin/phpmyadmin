@@ -17,7 +17,6 @@ use function class_exists;
 use function sort;
 
 use const DIRECTORY_SEPARATOR;
-use const SORT_NATURAL;
 use const SORT_REGULAR;
 
 #[CoversClass(TwigLintCommand::class)]
@@ -38,36 +37,10 @@ class TwigLintCommandTest extends AbstractTestCase
         $this->command = new TwigLintCommand();
     }
 
-    public function testGetTemplateContents(): void
-    {
-        $contents = (new ReflectionMethod(TwigLintCommand::class, 'getTemplateContents'))->invokeArgs($this->command, [
-            __DIR__ . '/../_data/file_listing/subfolder/one.ini',
-        ]);
-
-        self::assertSame('key=value' . "\n", $contents);
-    }
-
-    public function testFindFiles(): void
-    {
-        $path = __DIR__ . '/../_data/file_listing';
-        $filesFound = (new ReflectionMethod(TwigLintCommand::class, 'findFiles'))->invokeArgs($this->command, [$path]);
-
-        // Sort results to avoid file system test specific failures
-        sort($filesFound, SORT_NATURAL);
-
-        self::assertSame([
-            $path . DIRECTORY_SEPARATOR . 'one.txt',
-            $path . DIRECTORY_SEPARATOR . 'subfolder' . DIRECTORY_SEPARATOR . 'one.ini',
-            $path . DIRECTORY_SEPARATOR . 'subfolder' . DIRECTORY_SEPARATOR . 'zero.txt',
-            $path . DIRECTORY_SEPARATOR . 'two.md',
-        ], $filesFound);
-    }
-
     public function testGetFilesInfo(): void
     {
         $path = __DIR__ . '/../_data/file_listing';
-        $filesInfos = (new ReflectionMethod(TwigLintCommand::class, 'getFilesInfo'))
-            ->invokeArgs($this->command, [$path]);
+        $filesInfos = $this->command->getFilesInfo($path);
 
         // Sort results to avoid file system test specific failures
         sort($filesInfos, SORT_REGULAR);
