@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-13 00:29+0000\n"
-"PO-Revision-Date: 2026-11-24 14:51+0000\n"
+"PO-Revision-Date: 2026-12-16 11:51+0000\n"
 "Last-Translator: Adam Havránek <helak@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "cs/>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -5449,7 +5449,7 @@ msgstr "Vytvořit heslo:"
 #: resources/templates/server/replication/primary_add_replica_user.twig:73
 #: src/Controllers/JavaScriptMessagesController.php:583
 msgid "Generate"
-msgstr "Vytvořit"
+msgstr "Generovat"
 
 #: resources/templates/server/replication/primary_configuration.twig:2
 msgid "Primary configuration"
@@ -12465,10 +12465,9 @@ msgstr ""
 "Viz [doc@faq1-16]FAQ 1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:453
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "Tento MySQL server nepodporuje úložiště %s."
+msgstr "Server nepodporuje znakovou sadu %s."
 
 #: src/Controllers/Import/ImportController.php:524
 #, php-format
@@ -15700,7 +15699,7 @@ msgstr "Odkaz nebyl nalezen!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "Text se nepodařilo převést z %s do %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16291,10 +16290,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "Název triggeru nesmí končit mezerou."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "The table name cannot end with a space character."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Název tabulky nesmí končit mezerou."
+msgstr "Soubor není v znakové sadě %s platný."
 
 #: src/Import/Import.php:957
 msgid ""
@@ -17309,7 +17307,7 @@ msgstr "VZTAHY TABULKY"
 
 #: src/Plugins/Export/ExportSql.php:1862
 msgid "It appears your table uses triggers;"
-msgstr "Zdá se, že vaše tabulka využívá triggery;"
+msgstr "Zdá se, že Vaše tabulka používá triggery;"
 
 #: src/Plugins/Export/ExportSql.php:1896
 #, php-format
