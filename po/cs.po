@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-11-24 14:51+0000\n"
+"PO-Revision-Date: 2026-12-16 11:51+0000\n"
 "Last-Translator: Adam Havránek <helak@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/phpmyadmin/5-2/cs/>"
 "\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -7232,7 +7232,7 @@ msgstr "Vytvořit heslo"
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:593
 #: templates/server/replication/primary_add_replica_user.twig:73
 msgid "Generate"
-msgstr "Vytvořit"
+msgstr "Generovat"
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:594
 #: libraries/classes/Controllers/UserPasswordController.php:84
@@ -11364,7 +11364,7 @@ msgstr "VZTAHY TABULKY"
 
 #: libraries/classes/Plugins/Export/ExportSql.php:2149
 msgid "It appears your table uses triggers;"
-msgstr "Zdá se, že vaše tabulka využívá triggery;"
+msgstr "Zdá se, že Vaše tabulka používá triggery;"
 
 #: libraries/classes/Plugins/Export/ExportSql.php:2179
 #, php-format
