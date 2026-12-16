@@ -47,7 +47,7 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-filter": "*",
         "ext-hash": "*",
         "ext-iconv": "*",
@@ -119,7 +119,7 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^12.5",
         "pragmarx/google2fa-qrcode": "^4.0",
         "symfony/console": "^7.1",
         "tecnickcom/tcpdf": "^6.4.4",
@@ -158,7 +158,7 @@
             "composer/package-versions-deprecated": true
         },
         "platform": {
-            "php": "8.2.99"
+            "php": "8.3.99"
         },
         "policy": {
             "advisories": {

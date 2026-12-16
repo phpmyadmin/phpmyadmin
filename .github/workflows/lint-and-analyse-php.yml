@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-version: ["8.2"]
+        php-version: ["8.3"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-version: ["8.2"]
+        php-version: ["8.3"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

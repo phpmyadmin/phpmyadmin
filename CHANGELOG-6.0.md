@@ -92,11 +92,11 @@ All notable changes of the phpMyAdmin 6.0 release series are documented in this 
 * [#18547](https://github.com/phpmyadmin/phpmyadmin/pull/18547): Remove support for the Recode extension
 * [#18587](https://github.com/phpmyadmin/phpmyadmin/pull/18587): Remove the `public/show_config_errors.php` file
 * [#19128](https://github.com/phpmyadmin/phpmyadmin/pull/19128): Remove the `phpmyadmin/twig-i18n-extension` package
-* [#19243](https://github.com/phpmyadmin/phpmyadmin/pull/19243): Bump minimum PHP version to 8.2.0
 * [#19408](https://github.com/phpmyadmin/phpmyadmin/pull/19408): Removed the popup that warned about having an auto-saved query
 * [#19409](https://github.com/phpmyadmin/phpmyadmin/pull/19409): Drop Protocol version
 * [#19550](https://github.com/phpmyadmin/phpmyadmin/pull/19550): Replace jQuery UI's tooltip with Bootstrap's Tooltip
 * [#19852](https://github.com/phpmyadmin/phpmyadmin/pull/19852): Bump Node version to 20
 * [#19854](https://github.com/phpmyadmin/phpmyadmin/pull/19854): Drop support for BaconQrCode v2
+* [#20712](https://github.com/phpmyadmin/phpmyadmin/pull/20712): Bump minimum PHP version to 8.3.0
 
 [6.0.0]: https://github.com/phpmyadmin/phpmyadmin/compare/QA_5_2...master
