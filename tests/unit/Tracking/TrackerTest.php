@@ -17,7 +17,6 @@ use PhpMyAdmin\Tests\Stubs\DummyResult;
 use PhpMyAdmin\Tracking\Tracker;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use ReflectionMethod;
 use ReflectionProperty;
 
 #[CoversClass(Tracker::class)]
@@ -227,22 +226,14 @@ class TrackerTest extends AbstractTestCase
         self::assertTrue(Tracker::createDatabaseVersion('pma_test', '1', 'SHOW DATABASES'));
     }
 
-    /**
-     * Test for Tracker::changeTracking(). This test is also invoked by two
-     * other tests: testActivateTracking() and testDeactivateTracking()
-     *
-     * @param string     $dbname    Database name
-     * @param string     $tablename Table name
-     * @param string     $version   Version
-     * @param string|int $newState  State to change to
-     * @param string     $type      Type of test
-     */
+    /** @param 'activate'|'deactivate' $type Type of test */
+    #[DataProvider('providerForTestChangeTracking')]
     public function testChangeTracking(
-        string $dbname = 'pma_db',
-        string $tablename = 'pma_tbl',
-        string $version = '0.1',
-        string|int $newState = '1',
-        string|null $type = null,
+        string $dbname,
+        string $tablename,
+        string $version,
+        int $newState,
+        string $type,
     ): void {
         $dbi = $this->createMock(DatabaseInterface::class);
 
@@ -263,32 +254,19 @@ class TrackerTest extends AbstractTestCase
 
         DatabaseInterface::$instance = $dbi;
 
-        if ($type === null) {
-            $method = new ReflectionMethod(Tracker::class, 'changeTracking');
-            $method->invoke(null, $dbname, $tablename, $version, $newState);
-        } elseif ($type === 'activate') {
-            Tracker::activateTracking($dbname, $tablename, $version);
-        } elseif ($type === 'deactivate') {
-            Tracker::deactivateTracking($dbname, $tablename, $version);
-        }
+        $result = match ($type) {
+            'activate' => Tracker::activateTracking($dbname, $tablename, $version),
+            'deactivate' => Tracker::deactivateTracking($dbname, $tablename, $version),
+        };
 
-        // What's the success criteria? What is the expected result?
+        self::assertTrue($result);
     }
 
-    /**
-     * Test for Tracker::activateTracking()
-     */
-    public function testActivateTracking(): void
+    /** @return iterable<array{string, string, string, int, 'activate'|'deactivate'}> */
+    public static function providerForTestChangeTracking(): iterable
     {
-        $this->testChangeTracking('pma_db', 'pma_tbl', '0.1', 1, 'activate');
-    }
-
-    /**
-     * Test for Tracker::deactivateTracking()
-     */
-    public function testDeactivateTracking(): void
-    {
-        $this->testChangeTracking('pma_db', 'pma_tbl', '0.1', '0', 'deactivate');
+        yield ['pma_db', 'pma_tbl', '0.1', 1, 'activate'];
+        yield ['pma_db', 'pma_tbl', '0.1', 0, 'deactivate'];
     }
 
     /**
