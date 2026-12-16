@@ -253,8 +253,11 @@ abstract class AuthenticationPlugin
 
         /* Show login form (this exits) */
         if (! $success) {
-            /* Force generating of new session */
-            Session::secure();
+            /* Generate session token if missing; regeneration happens on successful login */
+            if (empty($_SESSION[' PMA_token '])) {
+                Session::secure();
+            }
+
             $this->showLoginForm();
         }
 
