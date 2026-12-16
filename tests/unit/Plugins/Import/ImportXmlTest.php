@@ -209,6 +209,57 @@ final class ImportXmlTest extends AbstractTestCase
         self::assertTrue(ImportSettings::$finished);
     }
 
+    #[RequiresPhpExtension('simplexml')]
+    public function testDoImportIntoExistingTable(): void
+    {
+        $dbi = $this->createMock(DatabaseInterface::class);
+        $dbi->method('quoteString')
+            ->willReturnCallback(static fn (string $string): string => "'" . $string . "'");
+        $dbi->method('getTables')->willReturn(['test_data']);
+
+        ImportSettings::$importFile = 'tests/test_data/phpmyadmin_importXML_Numeric_String_For_Testing.xml';
+
+        $importHandle = new File(ImportSettings::$importFile);
+        $importHandle->open();
+
+        $importXml = $this->getImportXml($dbi);
+        $importXml->doImport($importHandle);
+
+        self::assertStringContainsString('CREATE TABLE IF NOT EXISTS `test_data` (', Current::$sqlQuery);
+        self::assertStringContainsString('INSERT INTO `testdata`.`test_data` (`id`, `data`)', Current::$sqlQuery);
+        self::assertTrue(ImportSettings::$finished);
+    }
+
+    #[RequiresPhpExtension('simplexml')]
+    public function testDoImportWithoutStructureChecksTableNamesInSelectedDatabase(): void
+    {
+        $dbi = $this->createMock(DatabaseInterface::class);
+        $dbi->method('quoteString')
+            ->willReturnCallback(static fn (string $string): string => "'" . $string . "'");
+        $dbi->method('getTables')
+            ->willReturnCallback(static fn (string $database): array => $database === 'selected' ? ['t'] : []);
+
+        Current::$database = 'selected';
+        ImportSettings::$importFile = 'none';
+        Import::$importText = <<<'XML'
+            <?xml version="1.0" encoding="utf-8"?>
+            <pma_xml_export version="1.0">
+                <database name="other">
+                    <table name="t">
+                        <column name="id">1</column>
+                    </table>
+                </database>
+            </pma_xml_export>
+            XML;
+
+        $importXml = $this->getImportXml($dbi);
+        $importXml->doImport();
+
+        self::assertStringContainsString('CREATE TABLE IF NOT EXISTS `selected`.`t_1` (', Current::$sqlQuery);
+        self::assertStringContainsString('INSERT INTO `selected`.`t_1` (`id`) VALUES (1);', Current::$sqlQuery);
+        self::assertTrue(ImportSettings::$finished);
+    }
+
     /**
      * Test for doImport using the no database dataset
      */

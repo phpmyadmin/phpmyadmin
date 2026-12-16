@@ -161,14 +161,12 @@ class ImportXml extends ImportPlugin
         /** @var ImportTable[] $tables */
         $tables = [];
 
-        $databaseName = '';
         // SimpleXMLElement does not obey typical PHP rules.
         // Children can be fetched through the magical __get() method,but if the child does not exist,
         // it will return an empty SimpleXMLElement instead of null.
         // This means that we need to check for the existence of the child before trying to access it.
         if (isset($xml->database)) {
             $databaseXml = $xml->database;
-            $databaseName = (string) $databaseXml['name'];
 
             /** @var SimpleXMLElement $tableRowXml */
             foreach ($databaseXml->table as $tableRowXml) {
@@ -198,14 +196,6 @@ class ImportXml extends ImportPlugin
 
         $tables = array_values($tables);
 
-        foreach ($tables as $table) {
-            $table->tableName = $this->import->getNextAvailableTableName($databaseName, $table->tableName);
-        }
-
-        if (! $structPresent) {
-            $analyses = array_map($this->import->analyzeTable(...), $tables);
-        }
-
         /**
          * Only build SQL from data if there is data present and no structure.
          * Set values to NULL if they were not present
@@ -229,6 +219,14 @@ class ImportXml extends ImportPlugin
                 $collation ?? 'utf8_general_ci',
                 [],
             );
+        }
+
+        if (! $structPresent) {
+            foreach ($tables as $table) {
+                $table->tableName = $this->import->getNextAvailableTableName($dbName, $table->tableName);
+            }
+
+            $analyses = array_map($this->import->analyzeTable(...), $tables);
         }
 
         $this->import->buildSql($dbName, $tables, $analyses, $create, $sqlStatements);
