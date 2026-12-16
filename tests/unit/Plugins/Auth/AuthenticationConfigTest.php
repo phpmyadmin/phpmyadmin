@@ -14,6 +14,7 @@ use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\ResponseRenderer as ResponseRendererStub;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
+use Random\Randomizer;
 use ReflectionProperty;
 
 use function json_decode;
@@ -37,7 +38,7 @@ class AuthenticationConfigTest extends AbstractTestCase
         Current::$server = 2;
         Current::$database = 'db';
         Current::$table = 'table';
-        $this->object = new AuthenticationConfig(new ResponseRendererStub());
+        $this->object = new AuthenticationConfig(new ResponseRendererStub(), new Randomizer());
     }
 
     public function testShowLoginFormWithoutAjax(): void
@@ -45,7 +46,7 @@ class AuthenticationConfigTest extends AbstractTestCase
         (new ReflectionProperty(ResponseRenderer::class, 'instance'))->setValue(null, null);
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(false);
-        $this->object = new AuthenticationConfig($responseRenderer);
+        $this->object = new AuthenticationConfig($responseRenderer, new Randomizer());
         self::assertNull($this->object->showLoginForm());
     }
 
@@ -54,7 +55,7 @@ class AuthenticationConfigTest extends AbstractTestCase
         (new ReflectionProperty(ResponseRenderer::class, 'instance'))->setValue(null, null);
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(true);
-        $this->object = new AuthenticationConfig($responseRenderer);
+        $this->object = new AuthenticationConfig($responseRenderer, new Randomizer());
         $response = $this->object->showLoginForm();
         self::assertNotNull($response);
         $body = (string) $response->getBody();

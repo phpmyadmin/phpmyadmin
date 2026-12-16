@@ -11,6 +11,7 @@ use PhpMyAdmin\Plugins\Auth\AuthenticationCookie;
 use PhpMyAdmin\Plugins\Auth\AuthenticationHttp;
 use PhpMyAdmin\Plugins\Auth\AuthenticationSignon;
 use PhpMyAdmin\ResponseRenderer;
+use Random\Randomizer;
 
 use function __;
 
@@ -18,8 +19,10 @@ class AuthenticationPluginFactory
 {
     private AuthenticationPlugin|null $plugin = null;
 
-    public function __construct(private readonly ResponseRenderer $responseRenderer)
-    {
+    public function __construct(
+        private readonly ResponseRenderer $responseRenderer,
+        private readonly Randomizer $randomizer,
+    ) {
     }
 
     /** @throws AuthenticationPluginException */
@@ -40,7 +43,7 @@ class AuthenticationPluginFactory
             ),
         };
 
-        $this->plugin = new $class($this->responseRenderer);
+        $this->plugin = new $class($this->responseRenderer, $this->randomizer);
 
         return $this->plugin;
     }
