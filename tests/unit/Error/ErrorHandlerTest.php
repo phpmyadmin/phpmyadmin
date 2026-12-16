@@ -15,7 +15,6 @@ use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
 use ReflectionProperty;
 use Throwable;
 
@@ -102,12 +101,16 @@ class ErrorHandlerTest extends AbstractTestCase
         }
     }
 
-    /**
-     * Test for checkSavedErrors
-     */
-    public function testCheckSavedErrors(): void
+    public function testGetErrors(): void
     {
-        (new ReflectionMethod(ErrorHandler::class, 'checkSavedErrors'))->invokeArgs($this->object, []);
+        $errors = $this->object->getErrors();
+        self::assertEmpty($errors);
+        self::assertArrayNotHasKey('errors', $_SESSION);
+
+        $error = new Error(E_WARNING, 'Saved', 'file.php', 1);
+        $_SESSION['errors'] = [$error->getHash() => $error, 'x' => 'not an error'];
+
+        self::assertSame([$error->getHash() => $error], $this->object->getErrors());
         self::assertArrayNotHasKey('errors', $_SESSION);
     }
 
