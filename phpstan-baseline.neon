@@ -47458,7 +47458,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'Server' on mixed\\.$#"
-			count: 3
+			count: 6
 			path: test/classes/SqlTest.php
 
 		-
@@ -47469,6 +47469,11 @@ parameters:
 		-
 			message: "#^Cannot access offset 'ShowDatabasesNaviga…' on mixed\\.$#"
 			count: 1
+			path: test/classes/SqlTest.php
+
+		-
+			message: "#^Cannot access offset 'TablePrimaryKeyOrder' on mixed\\.$#"
+			count: 3
 			path: test/classes/SqlTest.php
 
 		-
@@ -47493,7 +47498,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'user' on mixed\\.$#"
-			count: 1
+			count: 4
 			path: test/classes/SqlTest.php
 
 		-
