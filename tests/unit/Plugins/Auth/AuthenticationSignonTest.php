@@ -15,6 +15,7 @@ use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
+use Random\Randomizer;
 
 use function session_get_cookie_params;
 use function session_id;
@@ -40,7 +41,7 @@ class AuthenticationSignonTest extends AbstractTestCase
         DatabaseInterface::$instance = $this->createDatabaseInterface();
         Current::$database = 'db';
         Current::$table = 'table';
-        $this->object = new AuthenticationSignon(new ResponseRenderer());
+        $this->object = new AuthenticationSignon(new ResponseRenderer(), new Randomizer());
     }
 
     public function testAuth(): void
@@ -50,7 +51,7 @@ class AuthenticationSignonTest extends AbstractTestCase
         $_REQUEST = [];
         $responseRenderer = new ResponseRenderer();
         $responseRenderer->setAjax(false);
-        $this->object = new AuthenticationSignon($responseRenderer);
+        $this->object = new AuthenticationSignon($responseRenderer, new Randomizer());
         $response = $this->object->showLoginForm();
         self::assertStringContainsString('You must set SignonURL!', (string) $response->getBody());
     }

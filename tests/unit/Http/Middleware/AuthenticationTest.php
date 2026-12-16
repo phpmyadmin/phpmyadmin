@@ -16,6 +16,7 @@ use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Random\Randomizer;
 
 #[CoversClass(Authentication::class)]
 final class AuthenticationTest extends AbstractTestCase
@@ -32,7 +33,7 @@ final class AuthenticationTest extends AbstractTestCase
             $configMock,
             new Template($config),
             ResponseFactory::create(),
-            new AuthenticationPluginFactory($responseRenderer),
+            new AuthenticationPluginFactory($responseRenderer, new Randomizer()),
             $dbi,
             new Relation($dbi, $config),
             $responseRenderer,

@@ -15,6 +15,7 @@ use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Random\Randomizer;
 
 #[CoversClass(AuthenticationPluginFactory::class)]
 class AuthenticationPluginFactoryTest extends AbstractTestCase
@@ -27,7 +28,7 @@ class AuthenticationPluginFactoryTest extends AbstractTestCase
     public function testValidPlugins(string $type, string $class): void
     {
         Config::getInstance()->selectedServer['auth_type'] = $type;
-        $plugin = (new AuthenticationPluginFactory(new ResponseRenderer()))->create();
+        $plugin = (new AuthenticationPluginFactory(new ResponseRenderer(), new Randomizer()))->create();
         self::assertInstanceOf($class, $plugin);
     }
 
@@ -45,7 +46,7 @@ class AuthenticationPluginFactoryTest extends AbstractTestCase
         Config::getInstance()->selectedServer['auth_type'] = 'invalid';
         $this->expectException(AuthenticationPluginException::class);
         $this->expectExceptionMessage('Invalid authentication method set in configuration: invalid');
-        (new AuthenticationPluginFactory(new ResponseRenderer()))->create();
+        (new AuthenticationPluginFactory(new ResponseRenderer(), new Randomizer()))->create();
     }
 
     public function testSameInstance(): void
@@ -53,9 +54,9 @@ class AuthenticationPluginFactoryTest extends AbstractTestCase
         $config = Config::getInstance();
         $config->selectedServer['auth_type'] = 'cookie';
         $responseRenderer = new ResponseRenderer();
-        $factory = new AuthenticationPluginFactory($responseRenderer);
+        $factory = new AuthenticationPluginFactory($responseRenderer, new Randomizer());
         $firstInstance = $factory->create();
-        $secondInstance = (new AuthenticationPluginFactory($responseRenderer))->create();
+        $secondInstance = (new AuthenticationPluginFactory($responseRenderer, new Randomizer()))->create();
         self::assertNotSame($firstInstance, $secondInstance);
         $thirdInstance = $factory->create();
         self::assertSame($firstInstance, $thirdInstance);

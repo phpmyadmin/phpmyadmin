@@ -7,7 +7,9 @@ namespace PhpMyAdmin;
 use PhpMyAdmin\Error\Error;
 use PhpMyAdmin\Error\ErrorHandler;
 use PhpMyAdmin\Exceptions\SessionHandlerException;
+use Random\Randomizer;
 
+use function bin2hex;
 use function htmlspecialchars;
 use function implode;
 use function ini_get;
@@ -34,27 +36,15 @@ class Session
 {
     /**
      * Generates PMA_token session variable.
-     *
-     * @throws SessionHandlerException
      */
-    private static function generateToken(): void
+    private static function generateToken(Randomizer $randomizer): void
     {
         /**
          * Token which is used for authenticating access queries.
          * (we use "space PMA_token space" to prevent overwriting)
          */
-        $_SESSION[' PMA_token '] = Util::generateRandom(16, true);
-        $_SESSION[' HMAC_secret '] = Util::generateRandom(16);
-
-        /**
-         * Check if token is properly generated (the generation can fail, for example
-         * due to missing /dev/random for openssl).
-         */
-        if (self::getToken() !== '') {
-            return;
-        }
-
-        throw new SessionHandlerException('Failed to generate random CSRF token!');
+        $_SESSION[' PMA_token '] = bin2hex($randomizer->getBytes(16));
+        $_SESSION[' HMAC_secret '] = $randomizer->getBytes(16);
     }
 
     public static function getToken(): string
@@ -70,10 +60,8 @@ class Session
      * tries to secure session from hijacking and fixation
      * should be called before login and after successful login
      * (only required if sensitive information stored in session)
-     *
-     * @throws SessionHandlerException
      */
-    public static function secure(): void
+    public static function secure(Randomizer $randomizer): void
     {
         // prevent session fixation and XSS
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -82,7 +70,7 @@ class Session
 
         // continue with empty session
         session_unset();
-        self::generateToken();
+        self::generateToken($randomizer);
     }
 
     /**
@@ -127,7 +115,7 @@ class Session
     }
 
     /** @throws SessionHandlerException */
-    public static function setUp(Config $config, ErrorHandler $errorHandler): void
+    public static function setUp(Config $config, ErrorHandler $errorHandler, Randomizer $randomizer): void
     {
         if (ini_get('session.auto_start') && session_name() !== 'phpMyAdmin' && session_id()) {
             // Do not delete the existing non empty session, it might be used by
@@ -210,7 +198,7 @@ class Session
             return;
         }
 
-        self::generateToken();
+        self::generateToken($randomizer);
 
         /**
          * Check for disk space on session storage by trying to write it.

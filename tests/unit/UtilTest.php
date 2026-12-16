@@ -29,7 +29,6 @@ use function ini_get;
 use function ini_set;
 use function is_readable;
 use function str_replace;
-use function strlen;
 
 use const LC_ALL;
 use const LOCALE_PATH;
@@ -93,15 +92,6 @@ class UtilTest extends AbstractTestCase
     public static function charsetQueryData(): array
     {
         return [['a_b_c_d', ' CHARSET=a COLLATE a_b_c_d'], ['a_', ' CHARSET=a COLLATE a_'], ['a', ' CHARSET=a']];
-    }
-
-    /**
-     * Test for random generation
-     */
-    public function testGenerateRandom(): void
-    {
-        self::assertSame(32, strlen(Util::generateRandom(32)));
-        self::assertSame(16, strlen(Util::generateRandom(16)));
     }
 
     public function testClearUserCache(): void
