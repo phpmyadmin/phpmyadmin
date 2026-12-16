@@ -205,7 +205,7 @@ AJAX.registerOnload('database/multi_table_query.js', function () {
             $(this).on('change', function () {
                 const $table = $(this);
                 const $alias = $table.siblings('.col_alias');
-                const $colsSelect = $table.parent().find('.columnNameSelect');
+                const $colsSelect = $table.closest('.rhs_table, .column_details').find('.columnNameSelect').slice(0, 2);
 
                 $alias.prop('disabled', true);
 
