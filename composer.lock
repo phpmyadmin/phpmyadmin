@@ -2315,26 +2315,26 @@
         },
         {
             "name": "williamdes/mariadb-mysql-kbs",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/williamdes/mariadb-mysql-kbs.git",
-                "reference": "07106dab252127c329cc206cd79cf2f51f989e5e"
+                "reference": "07fedea1d7be08431e039b23be30bdd7aedc561d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/williamdes/mariadb-mysql-kbs/zipball/07106dab252127c329cc206cd79cf2f51f989e5e",
-                "reference": "07106dab252127c329cc206cd79cf2f51f989e5e",
+                "url": "https://api.github.com/repos/williamdes/mariadb-mysql-kbs/zipball/07fedea1d7be08431e039b23be30bdd7aedc561d",
+                "reference": "07fedea1d7be08431e039b23be30bdd7aedc561d",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.10",
-                "phpunit/phpunit": "^8 || ^9 || ^10 || ^11",
+                "phpstan/phpstan": "^1.12 || ^2",
+                "phpunit/phpunit": "^8 || ^9 || ^10 || ^11 || ^12 || ^13",
                 "swaggest/json-schema": "^0.12.42",
-                "wdes/coding-standard": "^3.3.2"
+                "wdes/coding-standard": "^3.3.3"
             },
             "type": "library",
             "autoload": {
@@ -2382,8 +2382,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-07-08T12:39:07+00:00",
-            "published-time": "2024-07-08T12:37:15+00:00"
+            "time": "2026-12-16T17:02:08+00:00",
+            "published-time": "2026-12-16T17:03:08+00:00"
         }
     ],
     "packages-dev": [
