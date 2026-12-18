@@ -85,8 +85,6 @@ cache.properties
 /node_modules/
 phpstan.neon
 
-# Infection
-infection.json5
 /js/
 /setup/
 /themes/
