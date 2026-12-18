@@ -22,6 +22,7 @@
     {% endif %}
   {% endif %}
   <link rel="stylesheet" type="text/css" href="{{ header.theme_path }}/css/theme{{ pma.text_dir == 'rtl' ? '.rtl' }}.css?v={{ pma.version|url_encode }}">
+  <link rel="stylesheet" type="text/css" href="js/vendor/datetimepicker/datetimepicker.min.css?v={{ pma.version|url_encode }}">
   <title>{{ header.title }}</title>
   {{ header.scripts|raw }}
   <noscript><style>html{display:block}#pma_navigation_resizer,#pma_navigation_collapser{display:none}</style></noscript>
