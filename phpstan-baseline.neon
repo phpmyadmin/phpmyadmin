@@ -12982,12 +12982,6 @@ parameters:
 			path: src/Util.php
 
 		-
-			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(string\|null\)\: mixed\)\|null, callable\(string\)\: string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Util.php
-
-		-
 			message: '#^Parameter \#1 \$str of function strtr expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
