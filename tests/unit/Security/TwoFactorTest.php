@@ -318,7 +318,7 @@ final class TwoFactorTest extends AbstractTestCase
 
         /* Test rendering */
         self::assertNotSame('', $object->render($request));
-        self::assertNotSame('', $object->setup($request));
+        self::assertStringContainsString('<img src="data:image/', $object->setup($request));
     }
 
     public function testKey(): void
