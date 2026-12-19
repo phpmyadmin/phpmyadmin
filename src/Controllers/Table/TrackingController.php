@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Controllers\Table;
 
+use DateMalformedStringException;
 use DateTimeImmutable;
 use PhpMyAdmin\Clock\Clock;
 use PhpMyAdmin\Controllers\InvocableController;
@@ -24,8 +25,8 @@ use PhpMyAdmin\Tracking\Tracking;
 use PhpMyAdmin\Tracking\TrackingChecker;
 use PhpMyAdmin\Url;
 use PhpMyAdmin\UrlParams;
-use Throwable;
 use Webmozart\Assert\Assert;
+use Webmozart\Assert\InvalidArgumentException;
 
 use function __;
 use function array_map;
@@ -258,7 +259,7 @@ final readonly class TrackingController implements InvocableController
             Assert::stringNotEmpty($param);
 
             return new DateTimeImmutable($param);
-        } catch (Throwable) {
+        } catch (InvalidArgumentException | DateMalformedStringException) {
             return new DateTimeImmutable();
         }
     }
