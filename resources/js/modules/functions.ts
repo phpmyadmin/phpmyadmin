@@ -805,7 +805,7 @@ let updateTimeout;
 export function teardownIdleEvent () {
     clearTimeout(updateTimeout);
     clearInterval(incInterval);
-    $(document).off('mousemove');
+    $(document).off('mousemove.idlereset');
 }
 
 export function onloadIdleEvent () {
@@ -813,7 +813,7 @@ export function onloadIdleEvent () {
         idleSecondsCounter = 0;
     };
 
-    $(document).on('mousemove', function () {
+    $(document).on('mousemove.idlereset', function () {
         idleSecondsCounter = 0;
     });
 

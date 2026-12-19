@@ -894,8 +894,8 @@ const ResizeHandler = function () {
     this.mousedown = function (event): void {
         event.preventDefault();
         $(document)
-            .on('mousemove', { 'resize_handler': event.data.resize_handler }, event.data.resize_handler.mousemove)
-            .on('mouseup', { 'resize_handler': event.data.resize_handler }, event.data.resize_handler.mouseup);
+            .on('mousemove.resizehandler', { 'resize_handler': event.data.resize_handler }, event.data.resize_handler.mousemove)
+            .on('mouseup.resizehandler', { 'resize_handler': event.data.resize_handler }, event.data.resize_handler.mouseup);
 
         $('body').css('cursor', 'col-resize');
     };
@@ -910,8 +910,8 @@ const ResizeHandler = function () {
         updateNavigationWidthConfig(event.data.resize_handler.getPos(event));
         $('#topmenu').menuResizer('resize');
         $(document)
-            .off('mousemove')
-            .off('mouseup');
+            .off('mousemove.resizehandler')
+            .off('mouseup.resizehandler');
     };
 
     /**
