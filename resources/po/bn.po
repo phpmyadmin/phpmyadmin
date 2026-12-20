@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-12-13 00:29+0000\n"
+"POT-Creation-Date: 2026-12-20 00:21+0000\n"
 "PO-Revision-Date: 2022-02-15 16:21+0000\n"
 "Last-Translator: Maurício Meneghini Fauth <mauricio@fauth.dev>\n"
 "Language-Team: Bengali <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -216,7 +216,7 @@ msgstr "%s এর পরে"
 #: resources/templates/table/zoom_search/index.twig:120
 #: src/Config/ConfigFile.php:555
 #: src/Controllers/JavaScriptMessagesController.php:223
-#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1970
+#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1971
 #: src/Plugins/Schema/SchemaPdf.php:95
 msgid "None"
 msgstr "কিছু না"
@@ -2928,7 +2928,7 @@ msgstr ""
 
 #: resources/templates/database/structure/copy_form.twig:5
 #: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:249
-#: src/Plugins/Export/ExportSql.php:907 src/Plugins/Export/ExportXml.php:356
+#: src/Plugins/Export/ExportSql.php:908 src/Plugins/Export/ExportXml.php:356
 #: src/Plugins/Export/Helpers/Pdf.php:146
 msgid "Database:"
 msgstr "ডাটাবেইজ:"
@@ -3466,7 +3466,7 @@ msgstr "শেষ করার পর রক্ষাকর"
 #: resources/templates/events/index.twig:4 src/Menu.php:381
 #: src/Navigation/Nodes/NodeEventContainer.php:23
 #: src/Navigation/Nodes/NodeEventContainer.php:25
-#: src/Plugins/Export/ExportSql.php:977 src/Plugins/Export/ExportXml.php:92
+#: src/Plugins/Export/ExportSql.php:978 src/Plugins/Export/ExportXml.php:92
 #: src/Util.php:1389
 msgid "Events"
 msgstr "ইভেন্টসমূহ"
@@ -3929,7 +3929,7 @@ msgid "Server connection:"
 msgstr "নিরাপত্তাহীন সংযোগ"
 
 #: resources/templates/home/index.twig:197
-#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:750
+#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:751
 #: src/Plugins/Export/ExportXml.php:203
 msgid "Server version:"
 msgstr "সার্ভার সংস্করন:"
@@ -5987,7 +5987,7 @@ msgstr ""
 
 #: resources/templates/server/replication/change_primary.twig:25
 #: resources/templates/server/replication/primary_add_replica_user.twig:29
-#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:739
+#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:740
 #: src/Plugins/Export/ExportXml.php:195
 msgid "Host:"
 msgstr "হোষ্ট:"
@@ -8210,7 +8210,7 @@ msgstr "ট্রিগার %s রফতানী"
 #: src/Navigation/Nodes/NodeTriggerContainer.php:26
 #: src/Plugins/Export/ExportHtmlword.php:447
 #: src/Plugins/Export/ExportOdt.php:565 src/Plugins/Export/ExportPdf.php:173
-#: src/Plugins/Export/ExportSql.php:1833
+#: src/Plugins/Export/ExportSql.php:1834
 #: src/Plugins/Export/ExportTexytext.php:407
 #: src/Plugins/Export/ExportXml.php:112 src/Util.php:1390 src/Util.php:1406
 msgid "Triggers"
@@ -9983,7 +9983,7 @@ msgstr "অকার্যকর"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure"
 msgstr "কাঠামো"
@@ -9994,7 +9994,7 @@ msgstr "কাঠামো"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "data"
 msgstr "তথ্য"
@@ -10005,7 +10005,7 @@ msgstr "তথ্য"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure and data"
 msgstr "কাঠামো এবং তথ্য"
@@ -10198,7 +10198,7 @@ msgid ""
 msgstr "একটি স্ক্রীপট চলার সময় (সেকেন্ডে)নির্ধারন করুন ([kbd]০[/kbd] সীমাহীন)।"
 
 #: src/Config/Descriptions.php:172 src/Config/Descriptions.php:706
-#: src/Plugins/Export/ExportSql.php:354
+#: src/Plugins/Export/ExportSql.php:355
 msgid "Exclude definition of current user"
 msgstr ""
 
@@ -11580,7 +11580,7 @@ msgstr "টেবলের নামের নকশা"
 #: src/Plugins/Export/ExportMediawiki.php:59
 #: src/Plugins/Export/ExportMediawiki.php:65
 #: src/Plugins/Export/ExportOdt.php:73 src/Plugins/Export/ExportPdf.php:75
-#: src/Plugins/Export/ExportSql.php:252
+#: src/Plugins/Export/ExportSql.php:253
 #: src/Plugins/Export/ExportTexytext.php:65
 msgid "Dump table"
 msgstr "টেবল স্তুপ কর"
@@ -11648,11 +11648,11 @@ msgstr "তৈরী/আপডেট/পরীক্ষার তারিখ"
 msgid "Use delayed inserts"
 msgstr "delayed inserts ব্যবহার কর"
 
-#: src/Config/Descriptions.php:690 src/Plugins/Export/ExportSql.php:222
+#: src/Config/Descriptions.php:690 src/Plugins/Export/ExportSql.php:223
 msgid "Disable foreign key checks"
 msgstr "foreign key পরীক্ষা অকার্যকর কর"
 
-#: src/Config/Descriptions.php:691 src/Plugins/Export/ExportSql.php:232
+#: src/Config/Descriptions.php:691 src/Plugins/Export/ExportSql.php:233
 msgid "Export views as tables"
 msgstr "ভিউ টেবিলের মত রফতানী করা হচ্ছে"
 
@@ -11674,7 +11674,7 @@ msgid ""
 "creation)"
 msgstr ""
 
-#: src/Config/Descriptions.php:707 src/Plugins/Export/ExportSql.php:360
+#: src/Config/Descriptions.php:707 src/Plugins/Export/ExportSql.php:361
 #, php-format
 msgid "%s view"
 msgstr "%s ভিউ"
@@ -11687,7 +11687,7 @@ msgstr "ignore inserts ব্যাবহার কর"
 msgid "Syntax to use when inserting data"
 msgstr "তথ্য প্রবেশ করানোর সময় ব্যবহৃত বাক্য"
 
-#: src/Config/Descriptions.php:711 src/Plugins/Export/ExportSql.php:486
+#: src/Config/Descriptions.php:711 src/Plugins/Export/ExportSql.php:487
 msgid "Maximal length of created query"
 msgstr "প্রস্তুতকৃত অনুসন্ধানের সর্বোচ্চ দৈর্ঘ"
 
@@ -11695,7 +11695,7 @@ msgstr "প্রস্তুতকৃত অনুসন্ধানের স�
 msgid "Export type"
 msgstr "রফাতানীর ধরন"
 
-#: src/Config/Descriptions.php:717 src/Plugins/Export/ExportSql.php:212
+#: src/Config/Descriptions.php:717 src/Plugins/Export/ExportSql.php:213
 msgid "Enclose export in a transaction"
 msgstr "লেনদেন এ রফতানী সংযুক্ত কর"
 
@@ -12591,27 +12591,27 @@ msgstr "%s এর তথ্য নাই"
 msgid "Incorrect value!"
 msgstr "মানটি সঠিক নয়"
 
-#: src/Config/FormDisplay.php:773
+#: src/Config/FormDisplay.php:763
 msgid "unavailable"
 msgstr "পাওয়া যাচ্ছে না"
 
-#: src/Config/FormDisplay.php:775
+#: src/Config/FormDisplay.php:765
 #, php-format
 msgid "\"%s\" requires %s extension"
 msgstr "\"%s\" এর %s সংযোজক প্রয়োজন"
 
-#: src/Config/FormDisplay.php:797
+#: src/Config/FormDisplay.php:787
 #, php-format
 msgid "Compressed import will not work due to missing function %s."
 msgstr "ফাংশন %s না পাওয়ায় সংকোচিত আমদানি কাজ করবে না।"
 
-#: src/Config/FormDisplay.php:806
+#: src/Config/FormDisplay.php:796
 #, php-format
 msgid "Compressed export will not work due to missing function %s."
 msgstr "ফাংশন %s না পাওয়ায় সংকোচিত রফতানি কাজ করবে না।"
 
-#: src/Config/FormDisplay.php:821 src/Config/FormDisplay.php:822
-#: src/Config/FormDisplay.php:823
+#: src/Config/FormDisplay.php:811 src/Config/FormDisplay.php:812
+#: src/Config/FormDisplay.php:813
 #, php-format
 msgid "maximum %s"
 msgstr "সর্বোচ্চ %s"
@@ -13451,16 +13451,16 @@ msgid "Sorry an unexpected error happened!"
 msgstr ""
 
 #: src/Controllers/Import/ImportController.php:303
-#: src/Controllers/Import/ImportController.php:516
+#: src/Controllers/Import/ImportController.php:515
 msgid "Showing bookmark"
 msgstr "বুকর্মাক দেখাচ্ছে"
 
 #: src/Controllers/Import/ImportController.php:323
-#: src/Controllers/Import/ImportController.php:512
+#: src/Controllers/Import/ImportController.php:511
 msgid "The bookmark has been deleted."
 msgstr "বুকর্মাকটি মুছা হয়েছে।"
 
-#: src/Controllers/Import/ImportController.php:432
+#: src/Controllers/Import/ImportController.php:431
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -13469,20 +13469,20 @@ msgstr ""
 "আমদানির জন্য কোন তথ্য পাওয়া যায়নি। হয় কোন ফাইলের নাম দেওয়া হয়নি বা অনেক বড় "
 "আকারের ফাইল যা পিএইছপি সমর্থন করছে না। [doc@faq1-16]FAQ 1.16[/doc] দেখুন।"
 
-#: src/Controllers/Import/ImportController.php:453
+#: src/Controllers/Import/ImportController.php:452
 #, fuzzy, php-format
 #| msgid "This MySQL server does not support the %s storage engine."
 msgid "The server does not support the character set %s."
 msgstr "এই MySQL সার্ভারটি %s মজুদ ব্যবস্থা সমর্থন করে না।"
 
-#: src/Controllers/Import/ImportController.php:524
+#: src/Controllers/Import/ImportController.php:523
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "আমদানি প্রক্রীয়াটি সফলভাবে সম্পন্ন হয়েছে, %d অনুসন্ধান ব্যবহৃত হয়েছে।"
 msgstr[1] "আমদানি প্রক্রীয়াটি সফলভাবে সম্পন্ন হয়েছে, %d গুলো অনুসন্ধান ব্যবহৃত হয়েছে।"
 
-#: src/Controllers/Import/ImportController.php:561
+#: src/Controllers/Import/ImportController.php:559
 #, fuzzy, php-format
 #| msgid ""
 #| "Script timeout passed, if you want to finish import, please resubmit same "
@@ -13492,7 +13492,7 @@ msgid ""
 "same file%s and import will resume."
 msgstr "নির্ধারিত কার্যকাল শেষ হয়ে গেছে, আমদানি শেষ করার জন্য কাজটি আবার শুরু করুন।"
 
-#: src/Controllers/Import/ImportController.php:571
+#: src/Controllers/Import/ImportController.php:569
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -13500,12 +13500,12 @@ msgstr ""
 "আমদানি প্রচেষ্টায় কোন তথ্য আমদানি করা যায়নি, পিএইচপির নির্ধারিত সময় না বাড়ালে এই "
 "আমদানিটি শেষ করা যাবে না।"
 
-#: src/Controllers/Import/ImportController.php:642
+#: src/Controllers/Import/ImportController.php:640
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\" অকার্যকর করা আছে।"
 
-#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
+#: src/Controllers/Import/ImportController.php:703 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr ""
 
@@ -15756,7 +15756,7 @@ msgstr "phpMyAdmin কনফিগারেশনের storage table পাও�
 msgid "Paste it to your config.inc.php"
 msgstr ""
 
-#: src/Controllers/Preferences/ManageController.php:140
+#: src/Controllers/Preferences/ManageController.php:139
 msgid "Could not import configuration"
 msgstr "কনফিগারেশন আমদানি করা যায়নি"
 
@@ -16736,7 +16736,7 @@ msgstr ""
 msgid "Query error"
 msgstr "অনুসন্ধানে ভুল"
 
-#: src/Controllers/Table/Structure/ReservedWordCheckController.php:59
+#: src/Controllers/Table/Structure/ReservedWordCheckController.php:64
 #, fuzzy, php-format
 #| msgid "The column name '%s' is a MySQL reserved keyword."
 msgid "The name '%s' is a MySQL reserved keyword."
@@ -17879,7 +17879,7 @@ msgstr "নতুন ইভেন্ট"
 
 #: src/Navigation/Nodes/NodeFunctionContainer.php:23
 #: src/Navigation/Nodes/NodeFunctionContainer.php:27
-#: src/Plugins/Export/ExportSql.php:630 src/Plugins/Export/ExportXml.php:97
+#: src/Plugins/Export/ExportSql.php:631 src/Plugins/Export/ExportXml.php:97
 msgid "Functions"
 msgstr "ফাংশনসমূহ"
 
@@ -17899,7 +17899,7 @@ msgstr ""
 
 #: src/Navigation/Nodes/NodeProcedureContainer.php:23
 #: src/Navigation/Nodes/NodeProcedureContainer.php:27
-#: src/Plugins/Export/ExportSql.php:619 src/Plugins/Export/ExportXml.php:102
+#: src/Plugins/Export/ExportSql.php:620 src/Plugins/Export/ExportXml.php:102
 msgid "Procedures"
 msgstr "প্রোসিডিউরস"
 
@@ -18334,25 +18334,25 @@ msgid "Data dump options"
 msgstr "তথ্য স্তুপের অপশন"
 
 #: src/Plugins/Export/ExportHtmlword.php:166
-#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2079
+#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2094
 #: src/Plugins/Export/ExportTexytext.php:136
 msgid "Dumping data for table"
 msgstr "টেবলের জন্য তথ্য স্তুপ করছি"
 
 #: src/Plugins/Export/ExportHtmlword.php:438
-#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1815
+#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1816
 #: src/Plugins/Export/ExportTexytext.php:400
 msgid "Table structure for table"
 msgstr "টেবলের জন্য টেবলের গঠন"
 
 #: src/Plugins/Export/ExportHtmlword.php:455
-#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1881
+#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1882
 #: src/Plugins/Export/ExportTexytext.php:413
 msgid "Structure for view"
 msgstr "ভিউ এর গঠন"
 
 #: src/Plugins/Export/ExportHtmlword.php:461
-#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1924
+#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1925
 #: src/Plugins/Export/ExportTexytext.php:417
 msgid "Stand-in structure for view"
 msgstr "দর্শনের বর্তমান গঠন"
@@ -18378,7 +18378,7 @@ msgid "Structure of table @TABLE@"
 msgstr "@TABLE@ টেবলের গঠন"
 
 #: src/Plugins/Export/ExportLatex.php:123 src/Plugins/Export/ExportOdt.php:88
-#: src/Plugins/Export/ExportSql.php:267
+#: src/Plugins/Export/ExportSql.php:268
 msgid "Object creation options"
 msgstr "অবজেক্ট তৈরীর অপশন"
 
@@ -18398,7 +18398,7 @@ msgid "Label key:"
 msgstr "লেবেল কি:"
 
 #: src/Plugins/Export/ExportLatex.php:148 src/Plugins/Export/ExportOdt.php:95
-#: src/Plugins/Export/ExportSql.php:194
+#: src/Plugins/Export/ExportSql.php:195
 msgid "Display foreign key relationships"
 msgstr "ফরেন কী সর্ম্পক দেখাও"
 
@@ -18407,7 +18407,7 @@ msgid "Display comments"
 msgstr "মন্তব্য দেখাও"
 
 #: src/Plugins/Export/ExportLatex.php:161 src/Plugins/Export/ExportOdt.php:108
-#: src/Plugins/Export/ExportSql.php:202
+#: src/Plugins/Export/ExportSql.php:203
 #, fuzzy
 #| msgid "Display MIME types"
 msgid "Display media types"
@@ -18417,17 +18417,17 @@ msgstr "MIME ধরন দেখাও"
 msgid "Put columns names in the first row:"
 msgstr "প্রথম সারিতে স্তম্ভের নাম রাখ:"
 
-#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:746
+#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:747
 #: src/Plugins/Export/ExportXml.php:201
 msgid "Generation Time:"
 msgstr "তৈরী করতে ব্যবহৃত সময়:"
 
-#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:752
+#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:753
 #: src/Plugins/Export/ExportXml.php:204
 msgid "PHP Version:"
 msgstr "পিএইছপির সংস্করন:"
 
-#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1970
+#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1971
 msgid "Data:"
 msgstr "ডাটা:"
 
@@ -18478,7 +18478,7 @@ msgstr "কাঠামো"
 msgid "Stand in"
 msgstr "এবং তারপর"
 
-#: src/Plugins/Export/ExportSql.php:173
+#: src/Plugins/Export/ExportSql.php:174
 msgid ""
 "Display comments <i>(includes info such as export timestamp, PHP version, "
 "and server version)</i>"
@@ -18486,86 +18486,86 @@ msgstr ""
 "মন্তব্য দেখাও <i>(রফতানী সময়কাল, PHP সংস্করন, এবং সার্ভার সংস্করন এর মত তথ্য সংযুক্ত "
 "করে)</i>"
 
-#: src/Plugins/Export/ExportSql.php:180
+#: src/Plugins/Export/ExportSql.php:181
 msgid "Additional custom header comment (\\n splits lines):"
 msgstr "শিরোনামের অতিরিক্ত মন্তব্য (\\n লাইন ভাঙ্গবে):"
 
-#: src/Plugins/Export/ExportSql.php:186
+#: src/Plugins/Export/ExportSql.php:187
 msgid ""
 "Include a timestamp of when databases were created, last updated, and last "
 "checked"
 msgstr ""
 "ডাটাবেইজের তৈরীর সময়কাল, সর্বশেষ আপডেট এবং সর্বশেষ পরী্ক্ষার সময়কাল সংযুক্ত কর"
 
-#: src/Plugins/Export/ExportSql.php:239
+#: src/Plugins/Export/ExportSql.php:240
 #, fuzzy
 #| msgid "Export method"
 msgid "Export metadata"
 msgstr "রফতানী পদ্ধতী"
 
-#: src/Plugins/Export/ExportSql.php:274
+#: src/Plugins/Export/ExportSql.php:275
 msgid "Add statements:"
 msgstr "স্টেটমেন্টসমূহ যোগকর:"
 
-#: src/Plugins/Export/ExportSql.php:282 src/Plugins/Export/ExportSql.php:291
-#: src/Plugins/Export/ExportSql.php:308 src/Plugins/Export/ExportSql.php:317
-#: src/Plugins/Export/ExportSql.php:341 src/Plugins/Export/ExportSql.php:369
-#: src/Plugins/Export/ExportSql.php:378
+#: src/Plugins/Export/ExportSql.php:283 src/Plugins/Export/ExportSql.php:292
+#: src/Plugins/Export/ExportSql.php:309 src/Plugins/Export/ExportSql.php:318
+#: src/Plugins/Export/ExportSql.php:342 src/Plugins/Export/ExportSql.php:370
+#: src/Plugins/Export/ExportSql.php:379
 #, php-format
 msgid "Add %s statement"
 msgstr "%s স্টেটমেন্ট যোগ কর"
 
-#: src/Plugins/Export/ExportSql.php:324
+#: src/Plugins/Export/ExportSql.php:325
 msgid "(less efficient as indexes will be generated during table creation)"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:331
+#: src/Plugins/Export/ExportSql.php:332
 #, fuzzy, php-format
 #| msgid "Session value"
 msgid "%s value"
 msgstr "সেশনের মান"
 
 #. l10n: Allow simplifying exported view syntax to only "CREATE VIEW"
-#: src/Plugins/Export/ExportSql.php:348
+#: src/Plugins/Export/ExportSql.php:349
 msgid "Use simple view export"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:387
+#: src/Plugins/Export/ExportSql.php:388
 #, fuzzy
 msgid ""
 "Enclose table and column names with backquotes <i>(Protects column and table "
 "names formed with special characters or keywords)</i>"
 msgstr "টেবল এবং স্তম্ভের নাম backquote দ্বারা বন্ধ কর"
 
-#: src/Plugins/Export/ExportSql.php:401
+#: src/Plugins/Export/ExportSql.php:402
 msgid "Data creation options"
 msgstr "তথ্য তৈরীর অপশন"
 
-#: src/Plugins/Export/ExportSql.php:405 src/Plugins/Export/ExportSql.php:2042
+#: src/Plugins/Export/ExportSql.php:406 src/Plugins/Export/ExportSql.php:2057
 msgid "Truncate table before insert"
 msgstr "ইনার্সটের পুর্বে টেবল খালি কর"
 
-#: src/Plugins/Export/ExportSql.php:413
+#: src/Plugins/Export/ExportSql.php:414
 msgid "Instead of <code>INSERT</code> statements, use:"
 msgstr "<code>INSERT</code> এর পরিবর্তে ব্যবহার কর:"
 
-#: src/Plugins/Export/ExportSql.php:419
+#: src/Plugins/Export/ExportSql.php:420
 msgid "<code>INSERT DELAYED</code> statements"
 msgstr "<code>INSERT DELAYED</code> স্টেটমেন্ট"
 
-#: src/Plugins/Export/ExportSql.php:428 src/Plugins/Export/ExportSql.php:455
+#: src/Plugins/Export/ExportSql.php:429 src/Plugins/Export/ExportSql.php:456
 msgid "<code>INSERT IGNORE</code> statements"
 msgstr "<code>INSERT IGNORE</code> স্টেটমেন্ট"
 
-#: src/Plugins/Export/ExportSql.php:439
+#: src/Plugins/Export/ExportSql.php:440
 msgid "Function to use when dumping data:"
 msgstr "তথ্য স্তুপকরনের জন্য ব্যবহৃত ফাংশন:"
 
-#: src/Plugins/Export/ExportSql.php:450
+#: src/Plugins/Export/ExportSql.php:451
 msgid "Syntax to use when inserting data:"
 msgstr "তথ্য প্রবেশ করানোর সময় ব্যবহার করার বাক্য :"
 
-#: src/Plugins/Export/ExportSql.php:460
+#: src/Plugins/Export/ExportSql.php:461
 #, fuzzy
 #| msgid ""
 #| "include column names in every <code>INSERT</code> statement <br /> &nbsp; "
@@ -18580,7 +18580,7 @@ msgstr ""
 "&nbsp; উদাহরণ: <code>INSERT INTO tbl_name (col_A,col_B,col_C) VALUES "
 "(1,2,3)</code>"
 
-#: src/Plugins/Export/ExportSql.php:465
+#: src/Plugins/Export/ExportSql.php:466
 #, fuzzy
 #| msgid ""
 #| "insert multiple rows in every <code>INSERT</code> statement<br /> &nbsp; "
@@ -18594,7 +18594,7 @@ msgstr ""
 "প্রতিটি <code>INSERT</code> একাধিক রো প্রবেশ করাবে <br /> &nbsp;&nbsp; &nbsp; "
 "উদাহরণ: <code>INSERT INTO tbl_name VALUES (1,2,3), (4,5,6),(7,8,9)</code>"
 
-#: src/Plugins/Export/ExportSql.php:470
+#: src/Plugins/Export/ExportSql.php:471
 msgid ""
 "both of the above<br> &nbsp; &nbsp; &nbsp; Example: <code>INSERT INTO "
 "tbl_name (col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
@@ -18602,7 +18602,7 @@ msgstr ""
 "উপরের উভয়টি <br> &nbsp; &nbsp; &nbsp; উদাহরণ: <code>INSERT INTO tbl_name "
 "(col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
 
-#: src/Plugins/Export/ExportSql.php:475
+#: src/Plugins/Export/ExportSql.php:476
 msgid ""
 "neither of the above<br> &nbsp; &nbsp; &nbsp; Example: <code>INSERT INTO "
 "tbl_name VALUES (1,2,3)</code>"
@@ -18610,14 +18610,14 @@ msgstr ""
 "উপরের কোনটি নয় <br> &nbsp; &nbsp; &nbsp; উদাহরণ: <code>INSERT INTO tbl_name "
 "VALUES (1,2,3)</code>"
 
-#: src/Plugins/Export/ExportSql.php:494
+#: src/Plugins/Export/ExportSql.php:495
 msgid ""
 "Dump binary columns in hexadecimal notation <i>(for example, \"abc\" becomes "
 "0x616263)</i>"
 msgstr ""
 "বাইনারী স্তম্ভ hexadecimal করে স্তুপ কর <i>(উদাহরণ, \"abc\" দেখাবে 0x616263)</i>"
 
-#: src/Plugins/Export/ExportSql.php:503
+#: src/Plugins/Export/ExportSql.php:504
 msgid ""
 "Dump TIMESTAMP columns in UTC <i>(enables TIMESTAMP columns to be dumped and "
 "reloaded between servers in different time zones)</i>"
@@ -18625,114 +18625,114 @@ msgstr ""
 "সময় (TIMESTAMP) স্তম্ভ UTC হিসাবে স্তুপ কর <i>(বিভিন্ন সময় এলাকার সার্ভারে সময় "
 "(TIMESTAMP) স্তম্ভ ব্যবহার করতে সমর্থ করবে )</i>"
 
-#: src/Plugins/Export/ExportSql.php:579
+#: src/Plugins/Export/ExportSql.php:580
 msgid "It appears your database uses routines;"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:582 src/Plugins/Export/ExportSql.php:1442
-#: src/Plugins/Export/ExportSql.php:1865
+#: src/Plugins/Export/ExportSql.php:583 src/Plugins/Export/ExportSql.php:1443
+#: src/Plugins/Export/ExportSql.php:1866
 msgid "alias export may not work reliably in all cases."
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1037
+#: src/Plugins/Export/ExportSql.php:1038
 #, fuzzy
 #| msgid "Missing data for %s"
 msgid "Metadata"
 msgstr "%s এর তথ্য নাই"
 
-#: src/Plugins/Export/ExportSql.php:1096
+#: src/Plugins/Export/ExportSql.php:1097
 #, fuzzy, php-format
 #| msgid "Missing data for %s"
 msgid "Metadata for table %s"
 msgstr "%s এর তথ্য নাই"
 
-#: src/Plugins/Export/ExportSql.php:1103
+#: src/Plugins/Export/ExportSql.php:1104
 #, fuzzy, php-format
 #| msgid "Missing data for %s"
 msgid "Metadata for database %s"
 msgstr "%s এর তথ্য নাই"
 
-#: src/Plugins/Export/ExportSql.php:1363
+#: src/Plugins/Export/ExportSql.php:1364
 #, fuzzy, php-format
 #| msgid "Table structure for table"
 msgid "Error reading structure for table %s:"
 msgstr "টেবলের জন্য টেবলের গঠন"
 
-#: src/Plugins/Export/ExportSql.php:1439
+#: src/Plugins/Export/ExportSql.php:1440
 msgid "It appears your database uses views;"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1578
+#: src/Plugins/Export/ExportSql.php:1579
 msgid "Constraints for dumped tables"
 msgstr "স্তুপকৃত টেবলের সীমবদ্ধতা"
 
-#: src/Plugins/Export/ExportSql.php:1579
+#: src/Plugins/Export/ExportSql.php:1580
 msgid "Constraints for table"
 msgstr "টেবলের সীমবদ্ধতা"
 
-#: src/Plugins/Export/ExportSql.php:1605
+#: src/Plugins/Export/ExportSql.php:1606
 msgid "Indexes for dumped tables"
 msgstr "স্তুপকৃত টেবলের ইনডেক্স"
 
-#: src/Plugins/Export/ExportSql.php:1606
+#: src/Plugins/Export/ExportSql.php:1607
 msgid "Indexes for table"
 msgstr "টেবিলের ইনডেক্সসমুহ"
 
-#: src/Plugins/Export/ExportSql.php:1629
+#: src/Plugins/Export/ExportSql.php:1630
 msgid "AUTO_INCREMENT for dumped tables"
 msgstr "স্তুপকৃত টেবলের জন্য স্বয়ক্রীয় বর্দ্ধিত মান (AUTO_INCREMENT)"
 
-#: src/Plugins/Export/ExportSql.php:1630
+#: src/Plugins/Export/ExportSql.php:1631
 msgid "AUTO_INCREMENT for table"
 msgstr "টেবলের জন্য স্বয়ক্রীয় বর্দ্ধিত মান (AUTO_INCREMENT)"
 
-#: src/Plugins/Export/ExportSql.php:1681
+#: src/Plugins/Export/ExportSql.php:1682
 #, fuzzy
 #| msgid "MIME TYPES FOR TABLE"
 msgid "MEDIA TYPES FOR TABLE"
 msgstr "টেবিলের মাইমের ধরন"
 
-#: src/Plugins/Export/ExportSql.php:1711
+#: src/Plugins/Export/ExportSql.php:1712
 #, fuzzy
 #| msgid "RELATIONS FOR TABLE"
 msgid "RELATIONSHIPS FOR TABLE"
 msgstr "টেবিলের সর্ম্পক"
 
-#: src/Plugins/Export/ExportSql.php:1862
+#: src/Plugins/Export/ExportSql.php:1863
 msgid "It appears your table uses triggers;"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1896
+#: src/Plugins/Export/ExportSql.php:1897
 #, php-format
 msgid "Structure for view %s exported as a table"
 msgstr "ভিউ এর গঠন %s টেবলে রফতানী করা হয়েছে"
 
-#: src/Plugins/Export/ExportSql.php:1927
+#: src/Plugins/Export/ExportSql.php:1928
 msgid "(See below for the actual view)"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1983
+#: src/Plugins/Export/ExportSql.php:1986
 #, fuzzy, php-format
 #| msgid "Error reading data:"
 msgid "Error reading data for table %s:"
 msgstr "তথ্য পড়ার ভুল:"
 
-#: src/Plugins/Export/ExportSql.php:2504
+#: src/Plugins/Export/ExportSql.php:2522
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:540
 msgid "Creation:"
 msgstr "প্রস্তুত:"
 
-#: src/Plugins/Export/ExportSql.php:2512
+#: src/Plugins/Export/ExportSql.php:2530
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:551
 msgid "Last update:"
 msgstr "সর্বশেষ আপডেট:"
 
-#: src/Plugins/Export/ExportSql.php:2520
+#: src/Plugins/Export/ExportSql.php:2538
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:562
 msgid "Last check:"
 msgstr "সর্বশেষ যাচাই:"
 
-#: src/Plugins/Export/ExportSql.php:2540
+#: src/Plugins/Export/ExportSql.php:2558
 msgid ""
 "Database system or older MySQL server to maximize output compatibility with:"
 msgstr "ডাটাবেইজ সিস্টেম বা পুরাতন MySQL সার্ভার আউটপুটের উপযুক্ততা বাড়ানোর জন্য:"

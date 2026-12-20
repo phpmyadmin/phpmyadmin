@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-12-13 00:29+0000\n"
+"POT-Creation-Date: 2026-12-20 00:21+0000\n"
 "PO-Revision-Date: 2026-10-15 09:51+0000\n"
 "Last-Translator: Lesterbor <qianfan@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -200,7 +200,7 @@ msgstr "于 %s 之后"
 #: resources/templates/table/zoom_search/index.twig:120
 #: src/Config/ConfigFile.php:555
 #: src/Controllers/JavaScriptMessagesController.php:223
-#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1970
+#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1971
 #: src/Plugins/Schema/SchemaPdf.php:95
 msgid "None"
 msgstr "无"
@@ -2640,7 +2640,7 @@ msgstr "该操作有可能影响一些列的定义[br]你确认做此更改吗�
 
 #: resources/templates/database/structure/copy_form.twig:5
 #: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:249
-#: src/Plugins/Export/ExportSql.php:907 src/Plugins/Export/ExportXml.php:356
+#: src/Plugins/Export/ExportSql.php:908 src/Plugins/Export/ExportXml.php:356
 #: src/Plugins/Export/Helpers/Pdf.php:146
 msgid "Database:"
 msgstr "数据库："
@@ -3151,7 +3151,7 @@ msgstr "过期后禁用事件而不删除"
 #: resources/templates/events/index.twig:4 src/Menu.php:381
 #: src/Navigation/Nodes/NodeEventContainer.php:23
 #: src/Navigation/Nodes/NodeEventContainer.php:25
-#: src/Plugins/Export/ExportSql.php:977 src/Plugins/Export/ExportXml.php:92
+#: src/Plugins/Export/ExportSql.php:978 src/Plugins/Export/ExportXml.php:92
 #: src/Util.php:1389
 msgid "Events"
 msgstr "事件"
@@ -3552,7 +3552,7 @@ msgid "Server connection:"
 msgstr "服务器连接："
 
 #: resources/templates/home/index.twig:197
-#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:750
+#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:751
 #: src/Plugins/Export/ExportXml.php:203
 msgid "Server version:"
 msgstr "服务器版本："
@@ -5351,7 +5351,7 @@ msgstr ""
 
 #: resources/templates/server/replication/change_primary.twig:25
 #: resources/templates/server/replication/primary_add_replica_user.twig:29
-#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:739
+#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:740
 #: src/Plugins/Export/ExportXml.php:195
 msgid "Host:"
 msgstr "主机："
@@ -7329,7 +7329,7 @@ msgstr "导出触发器 %s"
 #: src/Navigation/Nodes/NodeTriggerContainer.php:26
 #: src/Plugins/Export/ExportHtmlword.php:447
 #: src/Plugins/Export/ExportOdt.php:565 src/Plugins/Export/ExportPdf.php:173
-#: src/Plugins/Export/ExportSql.php:1833
+#: src/Plugins/Export/ExportSql.php:1834
 #: src/Plugins/Export/ExportTexytext.php:407
 #: src/Plugins/Export/ExportXml.php:112 src/Util.php:1390 src/Util.php:1406
 msgid "Triggers"
@@ -8975,7 +8975,7 @@ msgstr "禁用"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure"
 msgstr "结构"
@@ -8986,7 +8986,7 @@ msgstr "结构"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "data"
 msgstr "数据"
@@ -8997,7 +8997,7 @@ msgstr "数据"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure and data"
 msgstr "结构和数据"
@@ -9171,7 +9171,7 @@ msgid ""
 msgstr "设置脚本运行最长时间（[kbd]0[/kbd] 为无限制）。"
 
 #: src/Config/Descriptions.php:172 src/Config/Descriptions.php:706
-#: src/Plugins/Export/ExportSql.php:354
+#: src/Plugins/Export/ExportSql.php:355
 msgid "Exclude definition of current user"
 msgstr "排除当前用户的定义"
 
@@ -10358,7 +10358,7 @@ msgstr "表名称模板"
 #: src/Plugins/Export/ExportMediawiki.php:59
 #: src/Plugins/Export/ExportMediawiki.php:65
 #: src/Plugins/Export/ExportOdt.php:73 src/Plugins/Export/ExportPdf.php:75
-#: src/Plugins/Export/ExportSql.php:252
+#: src/Plugins/Export/ExportSql.php:253
 #: src/Plugins/Export/ExportTexytext.php:65
 msgid "Dump table"
 msgstr "转储表"
@@ -10420,11 +10420,11 @@ msgstr "创建/更新/检查日期"
 msgid "Use delayed inserts"
 msgstr "使用延迟插入"
 
-#: src/Config/Descriptions.php:690 src/Plugins/Export/ExportSql.php:222
+#: src/Config/Descriptions.php:690 src/Plugins/Export/ExportSql.php:223
 msgid "Disable foreign key checks"
 msgstr "禁止外键约束"
 
-#: src/Config/Descriptions.php:691 src/Plugins/Export/ExportSql.php:232
+#: src/Config/Descriptions.php:691 src/Plugins/Export/ExportSql.php:233
 msgid "Export views as tables"
 msgstr "将视图作为表导出"
 
@@ -10442,7 +10442,7 @@ msgid ""
 "creation)"
 msgstr "添加IF NOT EXISTS语句（效率更低因为创建表时索引会自动生成）"
 
-#: src/Config/Descriptions.php:707 src/Plugins/Export/ExportSql.php:360
+#: src/Config/Descriptions.php:707 src/Plugins/Export/ExportSql.php:361
 #, php-format
 msgid "%s view"
 msgstr "%s 视图"
@@ -10455,7 +10455,7 @@ msgstr "使用忽略插入"
 msgid "Syntax to use when inserting data"
 msgstr "在插入数据时使用的语法"
 
-#: src/Config/Descriptions.php:711 src/Plugins/Export/ExportSql.php:486
+#: src/Config/Descriptions.php:711 src/Plugins/Export/ExportSql.php:487
 msgid "Maximal length of created query"
 msgstr "查询语句的最大长度"
 
@@ -10463,7 +10463,7 @@ msgstr "查询语句的最大长度"
 msgid "Export type"
 msgstr "导出类型"
 
-#: src/Config/Descriptions.php:717 src/Plugins/Export/ExportSql.php:212
+#: src/Config/Descriptions.php:717 src/Plugins/Export/ExportSql.php:213
 msgid "Enclose export in a transaction"
 msgstr "使用事务执行导出"
 
@@ -11294,27 +11294,27 @@ msgstr "缺少 %s 的数据"
 msgid "Incorrect value!"
 msgstr "值错误！"
 
-#: src/Config/FormDisplay.php:773
+#: src/Config/FormDisplay.php:763
 msgid "unavailable"
 msgstr "不可用"
 
-#: src/Config/FormDisplay.php:775
+#: src/Config/FormDisplay.php:765
 #, php-format
 msgid "\"%s\" requires %s extension"
 msgstr "“%s”需要 %s 扩展"
 
-#: src/Config/FormDisplay.php:797
+#: src/Config/FormDisplay.php:787
 #, php-format
 msgid "Compressed import will not work due to missing function %s."
 msgstr "因缺少函数 %s 压缩导入功能无效。"
 
-#: src/Config/FormDisplay.php:806
+#: src/Config/FormDisplay.php:796
 #, php-format
 msgid "Compressed export will not work due to missing function %s."
 msgstr "因缺少函数 %s 压缩导出功能无效。"
 
-#: src/Config/FormDisplay.php:821 src/Config/FormDisplay.php:822
-#: src/Config/FormDisplay.php:823
+#: src/Config/FormDisplay.php:811 src/Config/FormDisplay.php:812
+#: src/Config/FormDisplay.php:813
 #, php-format
 msgid "maximum %s"
 msgstr "最大 %s"
@@ -12074,16 +12074,16 @@ msgid "Sorry an unexpected error happened!"
 msgstr "很抱歉一个未预料的错误发生了！"
 
 #: src/Controllers/Import/ImportController.php:303
-#: src/Controllers/Import/ImportController.php:516
+#: src/Controllers/Import/ImportController.php:515
 msgid "Showing bookmark"
 msgstr "显示书签"
 
 #: src/Controllers/Import/ImportController.php:323
-#: src/Controllers/Import/ImportController.php:512
+#: src/Controllers/Import/ImportController.php:511
 msgid "The bookmark has been deleted."
 msgstr "已删除书签。"
 
-#: src/Controllers/Import/ImportController.php:432
+#: src/Controllers/Import/ImportController.php:431
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -12092,19 +12092,19 @@ msgstr ""
 "没有接收到要导入的数据。可能是文件名没有提交，也可能是文件大小超出 PHP 限制。"
 "参见[doc@faq1-16]常见问题 1.16[/doc]。"
 
-#: src/Controllers/Import/ImportController.php:453
+#: src/Controllers/Import/ImportController.php:452
 #, fuzzy, php-format
 #| msgid "This MySQL server does not support the %s storage engine."
 msgid "The server does not support the character set %s."
 msgstr "该 MySQL 服务器不支持 %s 存储引擎。"
 
-#: src/Controllers/Import/ImportController.php:524
+#: src/Controllers/Import/ImportController.php:523
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "导入成功，执行了 %d 个查询。"
 
-#: src/Controllers/Import/ImportController.php:561
+#: src/Controllers/Import/ImportController.php:559
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -12112,7 +12112,7 @@ msgid ""
 msgstr ""
 "脚本超时，如果您要完成导入，请%s重新提交相同的文件%s，导入将会继续进行。"
 
-#: src/Controllers/Import/ImportController.php:571
+#: src/Controllers/Import/ImportController.php:569
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -12120,12 +12120,12 @@ msgstr ""
 "在最后一次执行时没有数据被解析，建议您增加 PHP 运行时间限制，否则 phpMyAdmin "
 "将无法完成导入操作。"
 
-#: src/Controllers/Import/ImportController.php:642
+#: src/Controllers/Import/ImportController.php:640
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "已禁用“删除数据库”语句。"
 
-#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
+#: src/Controllers/Import/ImportController.php:703 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr "[发生 ROLLBACK.]"
 
@@ -14042,7 +14042,7 @@ msgstr "phpMyAdmin配置代码段"
 msgid "Paste it to your config.inc.php"
 msgstr "将它粘贴到您的config.inc.php"
 
-#: src/Controllers/Preferences/ManageController.php:140
+#: src/Controllers/Preferences/ManageController.php:139
 msgid "Could not import configuration"
 msgstr "无法导入设置"
 
@@ -14951,7 +14951,7 @@ msgstr "所选的列已经按照正确顺序排列。"
 msgid "Query error"
 msgstr "查询错误"
 
-#: src/Controllers/Table/Structure/ReservedWordCheckController.php:59
+#: src/Controllers/Table/Structure/ReservedWordCheckController.php:64
 #, php-format
 msgid "The name '%s' is a MySQL reserved keyword."
 msgid_plural "The names '%s' are MySQL reserved keywords."
@@ -15983,7 +15983,7 @@ msgstr "新建"
 
 #: src/Navigation/Nodes/NodeFunctionContainer.php:23
 #: src/Navigation/Nodes/NodeFunctionContainer.php:27
-#: src/Plugins/Export/ExportSql.php:630 src/Plugins/Export/ExportXml.php:97
+#: src/Plugins/Export/ExportSql.php:631 src/Plugins/Export/ExportXml.php:97
 msgid "Functions"
 msgstr "函数"
 
@@ -16003,7 +16003,7 @@ msgstr "扩展/收起"
 
 #: src/Navigation/Nodes/NodeProcedureContainer.php:23
 #: src/Navigation/Nodes/NodeProcedureContainer.php:27
-#: src/Plugins/Export/ExportSql.php:619 src/Plugins/Export/ExportXml.php:102
+#: src/Plugins/Export/ExportSql.php:620 src/Plugins/Export/ExportXml.php:102
 msgid "Procedures"
 msgstr "存储过程"
 
@@ -16428,25 +16428,25 @@ msgid "Data dump options"
 msgstr "数据转储选项"
 
 #: src/Plugins/Export/ExportHtmlword.php:166
-#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2079
+#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2094
 #: src/Plugins/Export/ExportTexytext.php:136
 msgid "Dumping data for table"
 msgstr "转存表中的数据"
 
 #: src/Plugins/Export/ExportHtmlword.php:438
-#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1815
+#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1816
 #: src/Plugins/Export/ExportTexytext.php:400
 msgid "Table structure for table"
 msgstr "表的结构"
 
 #: src/Plugins/Export/ExportHtmlword.php:455
-#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1881
+#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1882
 #: src/Plugins/Export/ExportTexytext.php:413
 msgid "Structure for view"
 msgstr "视图结构"
 
 #: src/Plugins/Export/ExportHtmlword.php:461
-#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1924
+#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1925
 #: src/Plugins/Export/ExportTexytext.php:417
 msgid "Stand-in structure for view"
 msgstr "替换视图以便查看"
@@ -16472,7 +16472,7 @@ msgid "Structure of table @TABLE@"
 msgstr "@TABLE@ 表的结构"
 
 #: src/Plugins/Export/ExportLatex.php:123 src/Plugins/Export/ExportOdt.php:88
-#: src/Plugins/Export/ExportSql.php:267
+#: src/Plugins/Export/ExportSql.php:268
 msgid "Object creation options"
 msgstr "对象创建选项"
 
@@ -16492,7 +16492,7 @@ msgid "Label key:"
 msgstr "关键标签："
 
 #: src/Plugins/Export/ExportLatex.php:148 src/Plugins/Export/ExportOdt.php:95
-#: src/Plugins/Export/ExportSql.php:194
+#: src/Plugins/Export/ExportSql.php:195
 msgid "Display foreign key relationships"
 msgstr "显示外键的关系"
 
@@ -16501,7 +16501,7 @@ msgid "Display comments"
 msgstr "显示注释"
 
 #: src/Plugins/Export/ExportLatex.php:161 src/Plugins/Export/ExportOdt.php:108
-#: src/Plugins/Export/ExportSql.php:202
+#: src/Plugins/Export/ExportSql.php:203
 msgid "Display media types"
 msgstr "显示媒体类型"
 
@@ -16509,17 +16509,17 @@ msgstr "显示媒体类型"
 msgid "Put columns names in the first row:"
 msgstr "首行放置列名："
 
-#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:746
+#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:747
 #: src/Plugins/Export/ExportXml.php:201
 msgid "Generation Time:"
 msgstr "生成日期："
 
-#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:752
+#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:753
 #: src/Plugins/Export/ExportXml.php:204
 msgid "PHP Version:"
 msgstr "PHP 版本："
 
-#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1970
+#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1971
 msgid "Data:"
 msgstr "数据："
 
@@ -16560,88 +16560,88 @@ msgstr "查看结构"
 msgid "Stand in"
 msgstr "代替"
 
-#: src/Plugins/Export/ExportSql.php:173
+#: src/Plugins/Export/ExportSql.php:174
 msgid ""
 "Display comments <i>(includes info such as export timestamp, PHP version, "
 "and server version)</i>"
 msgstr "显示注释 <i>(包括导出时间、PHP 版本和服务器版本等信息)</i>"
 
-#: src/Plugins/Export/ExportSql.php:180
+#: src/Plugins/Export/ExportSql.php:181
 msgid "Additional custom header comment (\\n splits lines):"
 msgstr "在文件头添加自定义注释 (\\n 为换行)："
 
-#: src/Plugins/Export/ExportSql.php:186
+#: src/Plugins/Export/ExportSql.php:187
 msgid ""
 "Include a timestamp of when databases were created, last updated, and last "
 "checked"
 msgstr "包含数据库创建、最后更新和最后检查的时间"
 
-#: src/Plugins/Export/ExportSql.php:239
+#: src/Plugins/Export/ExportSql.php:240
 msgid "Export metadata"
 msgstr "导出元数据"
 
-#: src/Plugins/Export/ExportSql.php:274
+#: src/Plugins/Export/ExportSql.php:275
 msgid "Add statements:"
 msgstr "添加语句："
 
-#: src/Plugins/Export/ExportSql.php:282 src/Plugins/Export/ExportSql.php:291
-#: src/Plugins/Export/ExportSql.php:308 src/Plugins/Export/ExportSql.php:317
-#: src/Plugins/Export/ExportSql.php:341 src/Plugins/Export/ExportSql.php:369
-#: src/Plugins/Export/ExportSql.php:378
+#: src/Plugins/Export/ExportSql.php:283 src/Plugins/Export/ExportSql.php:292
+#: src/Plugins/Export/ExportSql.php:309 src/Plugins/Export/ExportSql.php:318
+#: src/Plugins/Export/ExportSql.php:342 src/Plugins/Export/ExportSql.php:370
+#: src/Plugins/Export/ExportSql.php:379
 #, php-format
 msgid "Add %s statement"
 msgstr "添加 %s 语句"
 
-#: src/Plugins/Export/ExportSql.php:324
+#: src/Plugins/Export/ExportSql.php:325
 msgid "(less efficient as indexes will be generated during table creation)"
 msgstr "（在创建表时将生成索引，效率较低）"
 
-#: src/Plugins/Export/ExportSql.php:331
+#: src/Plugins/Export/ExportSql.php:332
 #, php-format
 msgid "%s value"
 msgstr "%s值"
 
 #. l10n: Allow simplifying exported view syntax to only "CREATE VIEW"
-#: src/Plugins/Export/ExportSql.php:348
+#: src/Plugins/Export/ExportSql.php:349
 msgid "Use simple view export"
 msgstr "使用简单视图查看"
 
-#: src/Plugins/Export/ExportSql.php:387
+#: src/Plugins/Export/ExportSql.php:388
 msgid ""
 "Enclose table and column names with backquotes <i>(Protects column and table "
 "names formed with special characters or keywords)</i>"
 msgstr ""
 "给表和字段名加上反引号 <i>(保护名称中含有特殊字符或保留字的字段和表)</i>"
 
-#: src/Plugins/Export/ExportSql.php:401
+#: src/Plugins/Export/ExportSql.php:402
 msgid "Data creation options"
 msgstr "数据创建选项"
 
-#: src/Plugins/Export/ExportSql.php:405 src/Plugins/Export/ExportSql.php:2042
+#: src/Plugins/Export/ExportSql.php:406 src/Plugins/Export/ExportSql.php:2057
 msgid "Truncate table before insert"
 msgstr "插入之前先把表清空（truncate）"
 
-#: src/Plugins/Export/ExportSql.php:413
+#: src/Plugins/Export/ExportSql.php:414
 msgid "Instead of <code>INSERT</code> statements, use:"
 msgstr "代替 <code>INSERT (插入)</code> 语句，使用："
 
-#: src/Plugins/Export/ExportSql.php:419
+#: src/Plugins/Export/ExportSql.php:420
 msgid "<code>INSERT DELAYED</code> statements"
 msgstr "<code>INSERT DELAYED (延迟插入)</code> 语句"
 
-#: src/Plugins/Export/ExportSql.php:428 src/Plugins/Export/ExportSql.php:455
+#: src/Plugins/Export/ExportSql.php:429 src/Plugins/Export/ExportSql.php:456
 msgid "<code>INSERT IGNORE</code> statements"
 msgstr "<code>INSERT IGNORE (忽略插入)</code> 语句"
 
-#: src/Plugins/Export/ExportSql.php:439
+#: src/Plugins/Export/ExportSql.php:440
 msgid "Function to use when dumping data:"
 msgstr "转储数据时所使用的函数："
 
-#: src/Plugins/Export/ExportSql.php:450
+#: src/Plugins/Export/ExportSql.php:451
 msgid "Syntax to use when inserting data:"
 msgstr "插入数据时所使用的语法："
 
-#: src/Plugins/Export/ExportSql.php:460
+#: src/Plugins/Export/ExportSql.php:461
 msgid ""
 "include column names in every <code>INSERT</code> statement <br> &nbsp; "
 "&nbsp; &nbsp; Example: <code>INSERT INTO tbl_name (col_A,col_B,col_C) VALUES "
@@ -16650,7 +16650,7 @@ msgstr ""
 "给每个 <code>INSERT (插入)</code> 语句加上字段名 <br> &nbsp; &nbsp; &nbsp; "
 "如：<code>INSERT INTO tbl_name (col_A,col_B,col_C) VALUES (1,2,3)</code>"
 
-#: src/Plugins/Export/ExportSql.php:465
+#: src/Plugins/Export/ExportSql.php:466
 msgid ""
 "insert multiple rows in every <code>INSERT</code> statement<br> &nbsp; "
 "&nbsp; &nbsp; Example: <code>INSERT INTO tbl_name VALUES (1,2,3), (4,5,6), "
@@ -16659,7 +16659,7 @@ msgstr ""
 "在每个 <code>INSERT(插入)</code> 语句中插入多行<br> &nbsp; &nbsp; &nbsp; 如："
 "<code>INSERT INTO tbl_name VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
 
-#: src/Plugins/Export/ExportSql.php:470
+#: src/Plugins/Export/ExportSql.php:471
 msgid ""
 "both of the above<br> &nbsp; &nbsp; &nbsp; Example: <code>INSERT INTO "
 "tbl_name (col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
@@ -16667,7 +16667,7 @@ msgstr ""
 "以上兼有<br> &nbsp; &nbsp; &nbsp; 如：<code>INSERT INTO tbl_name "
 "(col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
 
-#: src/Plugins/Export/ExportSql.php:475
+#: src/Plugins/Export/ExportSql.php:476
 msgid ""
 "neither of the above<br> &nbsp; &nbsp; &nbsp; Example: <code>INSERT INTO "
 "tbl_name VALUES (1,2,3)</code>"
@@ -16675,13 +16675,13 @@ msgstr ""
 "以上均不<br> &nbsp; &nbsp; &nbsp; 如：<code>INSERT INTO tbl_name VALUES "
 "(1,2,3)</code>"
 
-#: src/Plugins/Export/ExportSql.php:494
+#: src/Plugins/Export/ExportSql.php:495
 msgid ""
 "Dump binary columns in hexadecimal notation <i>(for example, \"abc\" becomes "
 "0x616263)</i>"
 msgstr "转储二进制字段时用十六进制标记 <i>(例如，“abc”将用 0x616263 表示)</i>"
 
-#: src/Plugins/Export/ExportSql.php:503
+#: src/Plugins/Export/ExportSql.php:504
 msgid ""
 "Dump TIMESTAMP columns in UTC <i>(enables TIMESTAMP columns to be dumped and "
 "reloaded between servers in different time zones)</i>"
@@ -16689,104 +16689,104 @@ msgstr ""
 "转储 TIMESTAMP 字段时用 UTC 时区 <i>(允许在不同时区的服务器间转储和重新载入 "
 "TIMESTAMP 字段)</i>"
 
-#: src/Plugins/Export/ExportSql.php:579
+#: src/Plugins/Export/ExportSql.php:580
 msgid "It appears your database uses routines;"
 msgstr "您的数据库似乎使用例程;"
 
-#: src/Plugins/Export/ExportSql.php:582 src/Plugins/Export/ExportSql.php:1442
-#: src/Plugins/Export/ExportSql.php:1865
+#: src/Plugins/Export/ExportSql.php:583 src/Plugins/Export/ExportSql.php:1443
+#: src/Plugins/Export/ExportSql.php:1866
 msgid "alias export may not work reliably in all cases."
 msgstr "在所有情况下，别名导出可能无法可靠地运行。"
 
-#: src/Plugins/Export/ExportSql.php:1037
+#: src/Plugins/Export/ExportSql.php:1038
 msgid "Metadata"
 msgstr "元数据"
 
-#: src/Plugins/Export/ExportSql.php:1096
+#: src/Plugins/Export/ExportSql.php:1097
 #, php-format
 msgid "Metadata for table %s"
 msgstr "表%s的元数据"
 
-#: src/Plugins/Export/ExportSql.php:1103
+#: src/Plugins/Export/ExportSql.php:1104
 #, php-format
 msgid "Metadata for database %s"
 msgstr "数据库%s的元数据"
 
-#: src/Plugins/Export/ExportSql.php:1363
+#: src/Plugins/Export/ExportSql.php:1364
 #, php-format
 msgid "Error reading structure for table %s:"
 msgstr "读取表 %s 的结构时出错："
 
-#: src/Plugins/Export/ExportSql.php:1439
+#: src/Plugins/Export/ExportSql.php:1440
 msgid "It appears your database uses views;"
 msgstr "您的数据库似乎使用视图;"
 
-#: src/Plugins/Export/ExportSql.php:1578
+#: src/Plugins/Export/ExportSql.php:1579
 msgid "Constraints for dumped tables"
 msgstr "限制导出的表"
 
-#: src/Plugins/Export/ExportSql.php:1579
+#: src/Plugins/Export/ExportSql.php:1580
 msgid "Constraints for table"
 msgstr "限制表"
 
-#: src/Plugins/Export/ExportSql.php:1605
+#: src/Plugins/Export/ExportSql.php:1606
 msgid "Indexes for dumped tables"
 msgstr "转储表的索引"
 
-#: src/Plugins/Export/ExportSql.php:1606
+#: src/Plugins/Export/ExportSql.php:1607
 msgid "Indexes for table"
 msgstr "表的索引"
 
-#: src/Plugins/Export/ExportSql.php:1629
+#: src/Plugins/Export/ExportSql.php:1630
 msgid "AUTO_INCREMENT for dumped tables"
 msgstr "在导出的表使用AUTO_INCREMENT"
 
-#: src/Plugins/Export/ExportSql.php:1630
+#: src/Plugins/Export/ExportSql.php:1631
 msgid "AUTO_INCREMENT for table"
 msgstr "使用表AUTO_INCREMENT"
 
-#: src/Plugins/Export/ExportSql.php:1681
+#: src/Plugins/Export/ExportSql.php:1682
 msgid "MEDIA TYPES FOR TABLE"
 msgstr "媒体类型表"
 
-#: src/Plugins/Export/ExportSql.php:1711
+#: src/Plugins/Export/ExportSql.php:1712
 msgid "RELATIONSHIPS FOR TABLE"
 msgstr "表的关系"
 
-#: src/Plugins/Export/ExportSql.php:1862
+#: src/Plugins/Export/ExportSql.php:1863
 msgid "It appears your table uses triggers;"
 msgstr "您的表似乎使用了触发器;"
 
-#: src/Plugins/Export/ExportSql.php:1896
+#: src/Plugins/Export/ExportSql.php:1897
 #, php-format
 msgid "Structure for view %s exported as a table"
 msgstr "视图结构%s作为一个表导出"
 
-#: src/Plugins/Export/ExportSql.php:1927
+#: src/Plugins/Export/ExportSql.php:1928
 msgid "(See below for the actual view)"
 msgstr "（参见下面的实际视图）"
 
-#: src/Plugins/Export/ExportSql.php:1983
+#: src/Plugins/Export/ExportSql.php:1986
 #, php-format
 msgid "Error reading data for table %s:"
 msgstr "读取表 %s 的数据时发生错误："
 
-#: src/Plugins/Export/ExportSql.php:2504
+#: src/Plugins/Export/ExportSql.php:2522
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:540
 msgid "Creation:"
 msgstr "创建时间："
 
-#: src/Plugins/Export/ExportSql.php:2512
+#: src/Plugins/Export/ExportSql.php:2530
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:551
 msgid "Last update:"
 msgstr "最后更新："
 
-#: src/Plugins/Export/ExportSql.php:2520
+#: src/Plugins/Export/ExportSql.php:2538
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:562
 msgid "Last check:"
 msgstr "最后检查："
 
-#: src/Plugins/Export/ExportSql.php:2540
+#: src/Plugins/Export/ExportSql.php:2558
 msgid ""
 "Database system or older MySQL server to maximize output compatibility with:"
 msgstr "最大程度兼容数据库系统或旧版本的 MySQL 服务器："

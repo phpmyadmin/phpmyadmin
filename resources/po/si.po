@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-12-13 00:29+0000\n"
+"POT-Creation-Date: 2026-12-20 00:21+0000\n"
 "PO-Revision-Date: 2022-02-15 16:21+0000\n"
 "Last-Translator: Maurício Meneghini Fauth <mauricio@fauth.dev>\n"
 "Language-Team: Sinhala <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -218,7 +218,7 @@ msgstr "%s ට පසු"
 #: resources/templates/table/zoom_search/index.twig:120
 #: src/Config/ConfigFile.php:555
 #: src/Controllers/JavaScriptMessagesController.php:223
-#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1970
+#: src/Display/Results.php:919 src/Plugins/Export/ExportSql.php:1971
 #: src/Plugins/Schema/SchemaPdf.php:95
 msgid "None"
 msgstr "කිසිවක් නැත"
@@ -2932,7 +2932,7 @@ msgstr ""
 
 #: resources/templates/database/structure/copy_form.twig:5
 #: resources/templates/menu/main.twig:16 src/Plugins/Export/ExportLatex.php:249
-#: src/Plugins/Export/ExportSql.php:907 src/Plugins/Export/ExportXml.php:356
+#: src/Plugins/Export/ExportSql.php:908 src/Plugins/Export/ExportXml.php:356
 #: src/Plugins/Export/Helpers/Pdf.php:146
 msgid "Database:"
 msgstr "දත්තගබඩාව:"
@@ -3469,7 +3469,7 @@ msgstr "සමාප්තියේදී සුරකින්න"
 #: resources/templates/events/index.twig:4 src/Menu.php:381
 #: src/Navigation/Nodes/NodeEventContainer.php:23
 #: src/Navigation/Nodes/NodeEventContainer.php:25
-#: src/Plugins/Export/ExportSql.php:977 src/Plugins/Export/ExportXml.php:92
+#: src/Plugins/Export/ExportSql.php:978 src/Plugins/Export/ExportXml.php:92
 #: src/Util.php:1389
 msgid "Events"
 msgstr "සිද්ධි"
@@ -3919,7 +3919,7 @@ msgid "Server connection:"
 msgstr "සේවාදායකයේ සම්බන්ධතාවය:"
 
 #: resources/templates/home/index.twig:197
-#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:750
+#: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:751
 #: src/Plugins/Export/ExportXml.php:203
 msgid "Server version:"
 msgstr "සේවාදායකයේ අනුවාදය:"
@@ -5916,7 +5916,7 @@ msgstr ""
 
 #: resources/templates/server/replication/change_primary.twig:25
 #: resources/templates/server/replication/primary_add_replica_user.twig:29
-#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:739
+#: src/Plugins/Export/ExportLatex.php:222 src/Plugins/Export/ExportSql.php:740
 #: src/Plugins/Export/ExportXml.php:195
 msgid "Host:"
 msgstr "දායකයා:"
@@ -8157,7 +8157,7 @@ msgstr "%s ප්‍රේරකයේ අපනයන"
 #: src/Navigation/Nodes/NodeTriggerContainer.php:26
 #: src/Plugins/Export/ExportHtmlword.php:447
 #: src/Plugins/Export/ExportOdt.php:565 src/Plugins/Export/ExportPdf.php:173
-#: src/Plugins/Export/ExportSql.php:1833
+#: src/Plugins/Export/ExportSql.php:1834
 #: src/Plugins/Export/ExportTexytext.php:407
 #: src/Plugins/Export/ExportXml.php:112 src/Util.php:1390 src/Util.php:1406
 msgid "Triggers"
@@ -9943,7 +9943,7 @@ msgstr "අක්‍රිය"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure"
 msgstr "සැකිල්ල"
@@ -9954,7 +9954,7 @@ msgstr "සැකිල්ල"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "data"
 msgstr "දත්ත"
@@ -9965,7 +9965,7 @@ msgstr "දත්ත"
 #: src/Plugins/Export/ExportLatex.php:113
 #: src/Plugins/Export/ExportMediawiki.php:69
 #: src/Plugins/Export/ExportOdt.php:78 src/Plugins/Export/ExportPdf.php:79
-#: src/Plugins/Export/ExportSql.php:256
+#: src/Plugins/Export/ExportSql.php:257
 #: src/Plugins/Export/ExportTexytext.php:70
 msgid "structure and data"
 msgstr "සැකිල්ල සහ දත්ත"
@@ -10158,7 +10158,7 @@ msgstr ""
 "kbd] භාවිතා කරන්න)."
 
 #: src/Config/Descriptions.php:172 src/Config/Descriptions.php:706
-#: src/Plugins/Export/ExportSql.php:354
+#: src/Plugins/Export/ExportSql.php:355
 msgid "Exclude definition of current user"
 msgstr ""
 
@@ -11640,7 +11640,7 @@ msgstr "ගොනු නාම ටෙම්ප්ලේටය"
 #: src/Plugins/Export/ExportMediawiki.php:59
 #: src/Plugins/Export/ExportMediawiki.php:65
 #: src/Plugins/Export/ExportOdt.php:73 src/Plugins/Export/ExportPdf.php:75
-#: src/Plugins/Export/ExportSql.php:252
+#: src/Plugins/Export/ExportSql.php:253
 #: src/Plugins/Export/ExportTexytext.php:65
 msgid "Dump table"
 msgstr "වගු නික්ෂේපනය"
@@ -11708,11 +11708,11 @@ msgstr "සෑදීම/යාවත් කාලීන/පරීක්ෂා �
 msgid "Use delayed inserts"
 msgstr "ප්‍රමාදිත ඇතුල් කිරීම භාවිතා කරන්න"
 
-#: src/Config/Descriptions.php:690 src/Plugins/Export/ExportSql.php:222
+#: src/Config/Descriptions.php:690 src/Plugins/Export/ExportSql.php:223
 msgid "Disable foreign key checks"
 msgstr "අන්‍ය මූල පරීක්ෂා අක්‍රිය කරන්න"
 
-#: src/Config/Descriptions.php:691 src/Plugins/Export/ExportSql.php:232
+#: src/Config/Descriptions.php:691 src/Plugins/Export/ExportSql.php:233
 #, fuzzy
 #| msgid "Exporting rows from \"%s\" table"
 msgid "Export views as tables"
@@ -11736,7 +11736,7 @@ msgid ""
 "creation)"
 msgstr ""
 
-#: src/Config/Descriptions.php:707 src/Plugins/Export/ExportSql.php:360
+#: src/Config/Descriptions.php:707 src/Plugins/Export/ExportSql.php:361
 #, fuzzy, php-format
 #| msgid "Session value"
 msgid "%s view"
@@ -11750,7 +11750,7 @@ msgstr "දෝෂ නොසලකා ඇතුල් කිරීම් භා�
 msgid "Syntax to use when inserting data"
 msgstr "දත්ත ඇතුල් කිරීමේදී භාවිතා කල යුතු වාග් රීතිය"
 
-#: src/Config/Descriptions.php:711 src/Plugins/Export/ExportSql.php:486
+#: src/Config/Descriptions.php:711 src/Plugins/Export/ExportSql.php:487
 msgid "Maximal length of created query"
 msgstr "නිර්මිත විමසුමේ උපරිම දිග"
 
@@ -11758,7 +11758,7 @@ msgstr "නිර්මිත විමසුමේ උපරිම දිග"
 msgid "Export type"
 msgstr "අපනයන වර්ගය"
 
-#: src/Config/Descriptions.php:717 src/Plugins/Export/ExportSql.php:212
+#: src/Config/Descriptions.php:717 src/Plugins/Export/ExportSql.php:213
 msgid "Enclose export in a transaction"
 msgstr "අපනයන transaction යක් තුල අඩංගු කරන්න"
 
@@ -12663,27 +12663,27 @@ msgstr "%s සඳහා දත්ත නොමැත"
 msgid "Incorrect value!"
 msgstr "වැරදි අගයකි!"
 
-#: src/Config/FormDisplay.php:773
+#: src/Config/FormDisplay.php:763
 msgid "unavailable"
 msgstr "නොතිබෙන"
 
-#: src/Config/FormDisplay.php:775
+#: src/Config/FormDisplay.php:765
 #, php-format
 msgid "\"%s\" requires %s extension"
 msgstr "\"%s\" සඳහා %s දිගුව අවශ්‍යය"
 
-#: src/Config/FormDisplay.php:797
+#: src/Config/FormDisplay.php:787
 #, php-format
 msgid "Compressed import will not work due to missing function %s."
 msgstr "%s ක්‍රියාවලිය නොමැති හෙයින් හකුළුවා ඇති ගොනු ආනයනය අකර්මණ්‍යයි."
 
-#: src/Config/FormDisplay.php:806
+#: src/Config/FormDisplay.php:796
 #, php-format
 msgid "Compressed export will not work due to missing function %s."
 msgstr "%s ක්‍රියාවලිය නොමැති හෙයින් හකුළුවූ ගොනු අපනයන අකර්මණ්‍යයි."
 
-#: src/Config/FormDisplay.php:821 src/Config/FormDisplay.php:822
-#: src/Config/FormDisplay.php:823
+#: src/Config/FormDisplay.php:811 src/Config/FormDisplay.php:812
+#: src/Config/FormDisplay.php:813
 #, php-format
 msgid "maximum %s"
 msgstr "උපරිම %s"
@@ -13459,16 +13459,16 @@ msgid "Sorry an unexpected error happened!"
 msgstr ""
 
 #: src/Controllers/Import/ImportController.php:303
-#: src/Controllers/Import/ImportController.php:516
+#: src/Controllers/Import/ImportController.php:515
 msgid "Showing bookmark"
 msgstr "පොත් සලකුණ පෙන්වන්න"
 
 #: src/Controllers/Import/ImportController.php:323
-#: src/Controllers/Import/ImportController.php:512
+#: src/Controllers/Import/ImportController.php:511
 msgid "The bookmark has been deleted."
 msgstr "පොත් සලකුණ ඉවත් කරන ලදි."
 
-#: src/Controllers/Import/ImportController.php:432
+#: src/Controllers/Import/ImportController.php:431
 msgid ""
 "No data was received to import. Either no file name was submitted, or the "
 "file size exceeded the maximum size permitted by your PHP configuration. See "
@@ -13478,20 +13478,20 @@ msgstr ""
 "විශාලත්වය PHP වින්‍යාසයන්හි අනුමත ප්‍රමාණයට වැඩ විශාල වීම මීට හේතු විය හැකිය. "
 "[doc@faq1-16]FAQ 1.16[/doc] බලන්න."
 
-#: src/Controllers/Import/ImportController.php:453
+#: src/Controllers/Import/ImportController.php:452
 #, fuzzy, php-format
 #| msgid "This MySQL server does not support the %s storage engine."
 msgid "The server does not support the character set %s."
 msgstr "මෙම MySQL සේවාදායකයේ %s ගබඩා යන්ත්‍රය භාවිත කල නොහැක."
 
-#: src/Controllers/Import/ImportController.php:524
+#: src/Controllers/Import/ImportController.php:523
 #, php-format
 msgid "Import has been successfully finished, %d query executed."
 msgid_plural "Import has been successfully finished, %d queries executed."
 msgstr[0] "ආනයනය සාර්ථකව අවසන් කරන ලදි, එක් විමසුමක් ක්‍රියාත්මක කරන ලදි."
 msgstr[1] "ආනයනය සාර්ථකව අවසන් කරන ලදි, විමසුම් %dක් ක්‍රියාත්මක කරන ලදි."
 
-#: src/Controllers/Import/ImportController.php:561
+#: src/Controllers/Import/ImportController.php:559
 #, php-format
 msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
@@ -13500,7 +13500,7 @@ msgstr ""
 "විධානාවලිය ක්‍රියාත්මක වීමට ලබා දුන් කාලය අවසන් විය. ඔබට ආනයනය සම්පූර්ණ කිරීමට අවශ්‍ය නම් %sඑම "
 "ආනයන ගොනුවම නැවත ආනයනය සඳහා යොමු කරන්න%s."
 
-#: src/Controllers/Import/ImportController.php:571
+#: src/Controllers/Import/ImportController.php:569
 msgid ""
 "However on last run no data has been parsed, this usually means phpMyAdmin "
 "won't be able to finish this import unless you increase php time limits."
@@ -13508,12 +13508,12 @@ msgstr ""
 "කෙසේ නමුදු අවසන් වාරයේදී කිසිදු දත්තයක් ලබා ගත නොහැකි විය. මෙයින් අදහස් වන්නේ ඔබගේ php කාල "
 "සීමාව වැඩි කිරීමකින් තොරව phpMyAdmin හට මෙම ආනයනය සම්පූර්ණ කිරීමට හැකි නොවන බවය."
 
-#: src/Controllers/Import/ImportController.php:642
+#: src/Controllers/Import/ImportController.php:640
 #: src/Controllers/Sql/SqlController.php:138
 msgid "\"DROP DATABASE\" statements are disabled."
 msgstr "\"DROP DATABASE\" ප්‍රකාශ අක්‍රීය කර ඇත."
 
-#: src/Controllers/Import/ImportController.php:705 src/Sql.php:919
+#: src/Controllers/Import/ImportController.php:703 src/Sql.php:919
 msgid "[ROLLBACK occurred.]"
 msgstr ""
 
@@ -15737,7 +15737,7 @@ msgstr "phpMyAdmin වින්‍යාස ගබඩාවේ අඩු වග�
 msgid "Paste it to your config.inc.php"
 msgstr ""
 
-#: src/Controllers/Preferences/ManageController.php:140
+#: src/Controllers/Preferences/ManageController.php:139
 msgid "Could not import configuration"
 msgstr "වින්‍යාස ආනයනය අසමත් විය"
 
@@ -16629,7 +16629,7 @@ msgstr ""
 msgid "Query error"
 msgstr "විමසුම් දෝෂය"
 
-#: src/Controllers/Table/Structure/ReservedWordCheckController.php:59
+#: src/Controllers/Table/Structure/ReservedWordCheckController.php:64
 #, php-format
 msgid "The name '%s' is a MySQL reserved keyword."
 msgid_plural "The names '%s' are MySQL reserved keywords."
@@ -17733,7 +17733,7 @@ msgstr "නව සිද්ධියක්"
 
 #: src/Navigation/Nodes/NodeFunctionContainer.php:23
 #: src/Navigation/Nodes/NodeFunctionContainer.php:27
-#: src/Plugins/Export/ExportSql.php:630 src/Plugins/Export/ExportXml.php:97
+#: src/Plugins/Export/ExportSql.php:631 src/Plugins/Export/ExportXml.php:97
 msgid "Functions"
 msgstr "ශ්‍රිත"
 
@@ -17753,7 +17753,7 @@ msgstr ""
 
 #: src/Navigation/Nodes/NodeProcedureContainer.php:23
 #: src/Navigation/Nodes/NodeProcedureContainer.php:27
-#: src/Plugins/Export/ExportSql.php:619 src/Plugins/Export/ExportXml.php:102
+#: src/Plugins/Export/ExportSql.php:620 src/Plugins/Export/ExportXml.php:102
 msgid "Procedures"
 msgstr "ක්‍රියාපටිපාටි"
 
@@ -18192,25 +18192,25 @@ msgid "Data dump options"
 msgstr "දත්ත නික්ෂේපන විකල්ප"
 
 #: src/Plugins/Export/ExportHtmlword.php:166
-#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2079
+#: src/Plugins/Export/ExportOdt.php:208 src/Plugins/Export/ExportSql.php:2094
 #: src/Plugins/Export/ExportTexytext.php:136
 msgid "Dumping data for table"
 msgstr "වගු සඳහා නික්ෂේප දත්ත"
 
 #: src/Plugins/Export/ExportHtmlword.php:438
-#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1815
+#: src/Plugins/Export/ExportOdt.php:555 src/Plugins/Export/ExportSql.php:1816
 #: src/Plugins/Export/ExportTexytext.php:400
 msgid "Table structure for table"
 msgstr "වගුවක් සඳහා වගු සැකිල්ල"
 
 #: src/Plugins/Export/ExportHtmlword.php:455
-#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1881
+#: src/Plugins/Export/ExportOdt.php:575 src/Plugins/Export/ExportSql.php:1882
 #: src/Plugins/Export/ExportTexytext.php:413
 msgid "Structure for view"
 msgstr "දසුන සඳහා සැකිල්ල"
 
 #: src/Plugins/Export/ExportHtmlword.php:461
-#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1924
+#: src/Plugins/Export/ExportOdt.php:583 src/Plugins/Export/ExportSql.php:1925
 #: src/Plugins/Export/ExportTexytext.php:417
 msgid "Stand-in structure for view"
 msgstr "දසුන සැදීම සඳහා තාවකාලික සැකිල්ල"
@@ -18236,7 +18236,7 @@ msgid "Structure of table @TABLE@"
 msgstr "වගුවේ සැකිල්ල @TABLE@"
 
 #: src/Plugins/Export/ExportLatex.php:123 src/Plugins/Export/ExportOdt.php:88
-#: src/Plugins/Export/ExportSql.php:267
+#: src/Plugins/Export/ExportSql.php:268
 msgid "Object creation options"
 msgstr "වස්තු නිර්මාණය කිරීමේ විකල්ප"
 
@@ -18256,7 +18256,7 @@ msgid "Label key:"
 msgstr "ලේබල යතුර:"
 
 #: src/Plugins/Export/ExportLatex.php:148 src/Plugins/Export/ExportOdt.php:95
-#: src/Plugins/Export/ExportSql.php:194
+#: src/Plugins/Export/ExportSql.php:195
 msgid "Display foreign key relationships"
 msgstr "අන්‍ය යතුරු සබඳතා පෙන්වන්න"
 
@@ -18265,7 +18265,7 @@ msgid "Display comments"
 msgstr "විස්තර පෙන්වන්න"
 
 #: src/Plugins/Export/ExportLatex.php:161 src/Plugins/Export/ExportOdt.php:108
-#: src/Plugins/Export/ExportSql.php:202
+#: src/Plugins/Export/ExportSql.php:203
 #, fuzzy
 #| msgid "Display MIME types"
 msgid "Display media types"
@@ -18275,17 +18275,17 @@ msgstr "MIME වර්ග පෙන්වන්න"
 msgid "Put columns names in the first row:"
 msgstr "තීර නම් පළමු පේළියේ යොදන්න:"
 
-#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:746
+#: src/Plugins/Export/ExportLatex.php:228 src/Plugins/Export/ExportSql.php:747
 #: src/Plugins/Export/ExportXml.php:201
 msgid "Generation Time:"
 msgstr "උත්පාදන වේලාව:"
 
-#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:752
+#: src/Plugins/Export/ExportLatex.php:231 src/Plugins/Export/ExportSql.php:753
 #: src/Plugins/Export/ExportXml.php:204
 msgid "PHP Version:"
 msgstr "PHP අනුවාදය:"
 
-#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1970
+#: src/Plugins/Export/ExportLatex.php:286 src/Plugins/Export/ExportSql.php:1971
 msgid "Data:"
 msgstr "දත්ත:"
 
@@ -18336,7 +18336,7 @@ msgstr "සැකිල්ල"
 msgid "Stand in"
 msgstr "අනතුරුව"
 
-#: src/Plugins/Export/ExportSql.php:173
+#: src/Plugins/Export/ExportSql.php:174
 msgid ""
 "Display comments <i>(includes info such as export timestamp, PHP version, "
 "and server version)</i>"
@@ -18344,51 +18344,51 @@ msgstr ""
 "විස්තර පෙන්වන්න <i>(අපනයන වේලාව, PHP අනුවාදය සහ සේවාදායකයේ අනුවාදය වැනි තොරතුරු ඇතුලත් "
 "කරන්න)</i>"
 
-#: src/Plugins/Export/ExportSql.php:180
+#: src/Plugins/Export/ExportSql.php:181
 msgid "Additional custom header comment (\\n splits lines):"
 msgstr "හෙඩිමට වෙනත් විස්තර එක් කරන්න (\\n පේළි වි‍භේදනය):"
 
-#: src/Plugins/Export/ExportSql.php:186
+#: src/Plugins/Export/ExportSql.php:187
 msgid ""
 "Include a timestamp of when databases were created, last updated, and last "
 "checked"
 msgstr ""
 "දත්තගබඩා සෑදූ, අවසන් වරට යාවත්කාලීන කල හා අවසන් වරට පරීක්ෂා කල වේලාවන් ඇතුලත් කරන්න"
 
-#: src/Plugins/Export/ExportSql.php:239
+#: src/Plugins/Export/ExportSql.php:240
 #, fuzzy
 #| msgid "Export method"
 msgid "Export metadata"
 msgstr "අපනයන ක්‍රමය"
 
-#: src/Plugins/Export/ExportSql.php:274
+#: src/Plugins/Export/ExportSql.php:275
 msgid "Add statements:"
 msgstr "ප්‍රකාශ එක් කරන්න:"
 
-#: src/Plugins/Export/ExportSql.php:282 src/Plugins/Export/ExportSql.php:291
-#: src/Plugins/Export/ExportSql.php:308 src/Plugins/Export/ExportSql.php:317
-#: src/Plugins/Export/ExportSql.php:341 src/Plugins/Export/ExportSql.php:369
-#: src/Plugins/Export/ExportSql.php:378
+#: src/Plugins/Export/ExportSql.php:283 src/Plugins/Export/ExportSql.php:292
+#: src/Plugins/Export/ExportSql.php:309 src/Plugins/Export/ExportSql.php:318
+#: src/Plugins/Export/ExportSql.php:342 src/Plugins/Export/ExportSql.php:370
+#: src/Plugins/Export/ExportSql.php:379
 #, php-format
 msgid "Add %s statement"
 msgstr "%s ප්‍රකාශය එක්කරන්න"
 
-#: src/Plugins/Export/ExportSql.php:324
+#: src/Plugins/Export/ExportSql.php:325
 msgid "(less efficient as indexes will be generated during table creation)"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:331
+#: src/Plugins/Export/ExportSql.php:332
 #, fuzzy, php-format
 #| msgid "Session value"
 msgid "%s value"
 msgstr "සැසි අගය"
 
 #. l10n: Allow simplifying exported view syntax to only "CREATE VIEW"
-#: src/Plugins/Export/ExportSql.php:348
+#: src/Plugins/Export/ExportSql.php:349
 msgid "Use simple view export"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:387
+#: src/Plugins/Export/ExportSql.php:388
 msgid ""
 "Enclose table and column names with backquotes <i>(Protects column and table "
 "names formed with special characters or keywords)</i>"
@@ -18396,35 +18396,35 @@ msgstr ""
 "වගු සහ තීර නාමයන් පසු උධෘත මගින් අවුරන්න <i>(විශේෂ අනුලකුණු හෝ මූල පද වලින් සැදි වගු සහ තීර "
 "නාමයන් ආරක්ෂා කරයි)</i>"
 
-#: src/Plugins/Export/ExportSql.php:401
+#: src/Plugins/Export/ExportSql.php:402
 msgid "Data creation options"
 msgstr "දත්ත සෑදීමේ විකල්ප"
 
-#: src/Plugins/Export/ExportSql.php:405 src/Plugins/Export/ExportSql.php:2042
+#: src/Plugins/Export/ExportSql.php:406 src/Plugins/Export/ExportSql.php:2057
 msgid "Truncate table before insert"
 msgstr "ඇතුල් කිරීම් වලට පෙර වගුව හිස් කරන්න"
 
-#: src/Plugins/Export/ExportSql.php:413
+#: src/Plugins/Export/ExportSql.php:414
 msgid "Instead of <code>INSERT</code> statements, use:"
 msgstr "<code>INSERT</code> ප්‍රකාශ වෙනුවට භාවිතා කරන්න:"
 
-#: src/Plugins/Export/ExportSql.php:419
+#: src/Plugins/Export/ExportSql.php:420
 msgid "<code>INSERT DELAYED</code> statements"
 msgstr "<code>INSERT DELAYED</code> ප්‍රකාශ"
 
-#: src/Plugins/Export/ExportSql.php:428 src/Plugins/Export/ExportSql.php:455
+#: src/Plugins/Export/ExportSql.php:429 src/Plugins/Export/ExportSql.php:456
 msgid "<code>INSERT IGNORE</code> statements"
 msgstr "<code>INSERT IGNORE</code> ප්‍රකාශ"
 
-#: src/Plugins/Export/ExportSql.php:439
+#: src/Plugins/Export/ExportSql.php:440
 msgid "Function to use when dumping data:"
 msgstr "දත්ත නික්ෂේපනයේදී භාවිතා කල යුතු ශ්‍රිතය:"
 
-#: src/Plugins/Export/ExportSql.php:450
+#: src/Plugins/Export/ExportSql.php:451
 msgid "Syntax to use when inserting data:"
 msgstr "දත්ත ඇතුළු කිරීමේදී භාවිතා කලයුතු වාග් රීතිය:"
 
-#: src/Plugins/Export/ExportSql.php:460
+#: src/Plugins/Export/ExportSql.php:461
 msgid ""
 "include column names in every <code>INSERT</code> statement <br> &nbsp; "
 "&nbsp; &nbsp; Example: <code>INSERT INTO tbl_name (col_A,col_B,col_C) VALUES "
@@ -18433,7 +18433,7 @@ msgstr ""
 "සියලුම <code>INSERT</code> ප්‍රකාශ වල තීර නම් ඇතුලත් කරන්න <br> &nbsp; &nbsp; &nbsp; "
 "උදාහරණ: <code>INSERT INTO tbl_name (col_A,col_B,col_C) VALUES (1,2,3)</code>"
 
-#: src/Plugins/Export/ExportSql.php:465
+#: src/Plugins/Export/ExportSql.php:466
 msgid ""
 "insert multiple rows in every <code>INSERT</code> statement<br> &nbsp; "
 "&nbsp; &nbsp; Example: <code>INSERT INTO tbl_name VALUES (1,2,3), (4,5,6), "
@@ -18443,7 +18443,7 @@ msgstr ""
 "&nbsp; &nbsp; උදාහරණ: <code>INSERT INTO tbl_name VALUES (1,2,3), (4,5,6), "
 "(7,8,9)</code>"
 
-#: src/Plugins/Export/ExportSql.php:470
+#: src/Plugins/Export/ExportSql.php:471
 msgid ""
 "both of the above<br> &nbsp; &nbsp; &nbsp; Example: <code>INSERT INTO "
 "tbl_name (col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
@@ -18451,7 +18451,7 @@ msgstr ""
 "ඉහත දෙවර්ගයම<br>&nbsp; &nbsp; &nbsp; උදාහරණ: <code>INSERT INTO tbl_name "
 "(col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)</code>"
 
-#: src/Plugins/Export/ExportSql.php:475
+#: src/Plugins/Export/ExportSql.php:476
 msgid ""
 "neither of the above<br> &nbsp; &nbsp; &nbsp; Example: <code>INSERT INTO "
 "tbl_name VALUES (1,2,3)</code>"
@@ -18459,14 +18459,14 @@ msgstr ""
 "ඉහත එක් වර්ගයක්වත් නොව<br> &nbsp; &nbsp; &nbsp; උදාහරණ: <code>INSERT INTO "
 "tbl_name VALUES (1,2,3)</code>"
 
-#: src/Plugins/Export/ExportSql.php:494
+#: src/Plugins/Export/ExportSql.php:495
 msgid ""
 "Dump binary columns in hexadecimal notation <i>(for example, \"abc\" becomes "
 "0x616263)</i>"
 msgstr ""
 "ද්වීමය තීර hexadecimal ලෙස නික්ෂේපනය කරන්න <i>(උදාහරණ: \"abc\", 0x616263 ලෙස)</i>"
 
-#: src/Plugins/Export/ExportSql.php:503
+#: src/Plugins/Export/ExportSql.php:504
 msgid ""
 "Dump TIMESTAMP columns in UTC <i>(enables TIMESTAMP columns to be dumped and "
 "reloaded between servers in different time zones)</i>"
@@ -18474,123 +18474,123 @@ msgstr ""
 "TIMESTAMP තීර UTC ලෙස නික්ෂේපනය කරන්න <i>(වෙනස් වේලා කලාපවල ඇති සේවාදායක අතර "
 "TIMESTAMP තීර නික්ෂේපනය හා ප්‍රතිපූරණයට අවස්ථාව ලබා දේ)</i>"
 
-#: src/Plugins/Export/ExportSql.php:579
+#: src/Plugins/Export/ExportSql.php:580
 msgid "It appears your database uses routines;"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:582 src/Plugins/Export/ExportSql.php:1442
-#: src/Plugins/Export/ExportSql.php:1865
+#: src/Plugins/Export/ExportSql.php:583 src/Plugins/Export/ExportSql.php:1443
+#: src/Plugins/Export/ExportSql.php:1866
 msgid "alias export may not work reliably in all cases."
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1037
+#: src/Plugins/Export/ExportSql.php:1038
 #, fuzzy
 #| msgid "Missing data for %s"
 msgid "Metadata"
 msgstr "%s සඳහා දත්ත නොමැත"
 
-#: src/Plugins/Export/ExportSql.php:1096
+#: src/Plugins/Export/ExportSql.php:1097
 #, fuzzy, php-format
 #| msgid "Missing data for %s"
 msgid "Metadata for table %s"
 msgstr "%s සඳහා දත්ත නොමැත"
 
-#: src/Plugins/Export/ExportSql.php:1103
+#: src/Plugins/Export/ExportSql.php:1104
 #, fuzzy, php-format
 #| msgid "Missing data for %s"
 msgid "Metadata for database %s"
 msgstr "%s සඳහා දත්ත නොමැත"
 
-#: src/Plugins/Export/ExportSql.php:1363
+#: src/Plugins/Export/ExportSql.php:1364
 #, fuzzy, php-format
 #| msgid "Table structure for table"
 msgid "Error reading structure for table %s:"
 msgstr "වගුවක් සඳහා වගු සැකිල්ල"
 
-#: src/Plugins/Export/ExportSql.php:1439
+#: src/Plugins/Export/ExportSql.php:1440
 msgid "It appears your database uses views;"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1578
+#: src/Plugins/Export/ExportSql.php:1579
 msgid "Constraints for dumped tables"
 msgstr "නික්ෂේපනය කරන ලද වගු සඳහා සීමා බාධක"
 
-#: src/Plugins/Export/ExportSql.php:1579
+#: src/Plugins/Export/ExportSql.php:1580
 msgid "Constraints for table"
 msgstr "වගුව සඳහා සීමා බාධක"
 
-#: src/Plugins/Export/ExportSql.php:1605
+#: src/Plugins/Export/ExportSql.php:1606
 #, fuzzy
 #| msgid "Constraints for dumped tables"
 msgid "Indexes for dumped tables"
 msgstr "නික්ෂේපනය කරන ලද වගු සඳහා සීමා බාධක"
 
-#: src/Plugins/Export/ExportSql.php:1606
+#: src/Plugins/Export/ExportSql.php:1607
 #, fuzzy
 #| msgid "Inside tables:"
 msgid "Indexes for table"
 msgstr "වගු තුල:"
 
-#: src/Plugins/Export/ExportSql.php:1629
+#: src/Plugins/Export/ExportSql.php:1630
 #, fuzzy
 #| msgid "Do not use AUTO_INCREMENT for zero values"
 msgid "AUTO_INCREMENT for dumped tables"
 msgstr "ශුන්‍ය අගයන් සඳහා AUTO_INCREMENT භාවිතා නොකරන්න"
 
-#: src/Plugins/Export/ExportSql.php:1630
+#: src/Plugins/Export/ExportSql.php:1631
 #, fuzzy
 #| msgid "Add AUTO_INCREMENT value"
 msgid "AUTO_INCREMENT for table"
 msgstr "AUTO_INCREMENT අගයක් එක් කරන්න"
 
-#: src/Plugins/Export/ExportSql.php:1681
+#: src/Plugins/Export/ExportSql.php:1682
 #, fuzzy
 #| msgid "MIME TYPES FOR TABLE"
 msgid "MEDIA TYPES FOR TABLE"
 msgstr "MIME TYPES FOR TABLE"
 
-#: src/Plugins/Export/ExportSql.php:1711
+#: src/Plugins/Export/ExportSql.php:1712
 #, fuzzy
 #| msgid "RELATIONS FOR TABLE"
 msgid "RELATIONSHIPS FOR TABLE"
 msgstr "RELATIONS FOR TABLE"
 
-#: src/Plugins/Export/ExportSql.php:1862
+#: src/Plugins/Export/ExportSql.php:1863
 msgid "It appears your table uses triggers;"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1896
+#: src/Plugins/Export/ExportSql.php:1897
 #, fuzzy, php-format
 #| msgid "Structure for view"
 msgid "Structure for view %s exported as a table"
 msgstr "දසුන සඳහා සැකිල්ල"
 
-#: src/Plugins/Export/ExportSql.php:1927
+#: src/Plugins/Export/ExportSql.php:1928
 msgid "(See below for the actual view)"
 msgstr ""
 
-#: src/Plugins/Export/ExportSql.php:1983
+#: src/Plugins/Export/ExportSql.php:1986
 #, fuzzy, php-format
 #| msgid "Error reading data:"
 msgid "Error reading data for table %s:"
 msgstr "දත්ත කියවීමේදී දෝෂයකි:"
 
-#: src/Plugins/Export/ExportSql.php:2504
+#: src/Plugins/Export/ExportSql.php:2522
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:540
 msgid "Creation:"
 msgstr "සෑදීම:"
 
-#: src/Plugins/Export/ExportSql.php:2512
+#: src/Plugins/Export/ExportSql.php:2530
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:551
 msgid "Last update:"
 msgstr "අවසන් යාවත්කාලීන කිරීම:"
 
-#: src/Plugins/Export/ExportSql.php:2520
+#: src/Plugins/Export/ExportSql.php:2538
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:562
 msgid "Last check:"
 msgstr "අවසන් පරීක්ෂාව:"
 
-#: src/Plugins/Export/ExportSql.php:2540
+#: src/Plugins/Export/ExportSql.php:2558
 msgid ""
 "Database system or older MySQL server to maximize output compatibility with:"
 msgstr "ප්‍රතිදාන අනුකූලතාව උපරිම කල යුතු පැරණි MySQL සේවාදායකය හෝ වෙනත් දත්තගබඩා පද්ධතිය:"
