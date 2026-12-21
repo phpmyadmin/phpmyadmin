@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-20 00:21+0000\n"
-"PO-Revision-Date: 2026-12-21 03:51+0000\n"
+"PO-Revision-Date: 2026-12-22 06:51+0000\n"
 "Last-Translator: ibragimov <ibragimov@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tajik <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "tg/>\n"
@@ -51,12 +51,12 @@ msgstr ""
 #: resources/templates/base.twig:84 resources/templates/home/index.twig:153
 msgctxt "Light color mode of the theme"
 msgid "Light"
-msgstr ""
+msgstr "Равшан"
 
 #: resources/templates/base.twig:86 resources/templates/home/index.twig:155
 msgctxt "Dark color mode of the theme"
 msgid "Dark"
-msgstr ""
+msgstr "Торик"
 
 #: resources/templates/base.twig:99
 #: resources/templates/server/status/monitor/index.twig:8
@@ -364,7 +364,7 @@ msgstr ""
 #: resources/templates/table/zoom_search/result_form.twig:24
 #: resources/templates/table/zoom_search/result_form.twig:95
 msgid "Loading"
-msgstr ""
+msgstr "Бор шуда истодааст"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:174
 #: resources/templates/columns_definitions/column_definitions_form.twig:179
@@ -843,7 +843,7 @@ msgstr ""
 #: src/Html/Generator.php:672 src/Html/MySQLDocumentation.php:53
 #: src/Sanitize.php:183
 msgid "Documentation"
-msgstr ""
+msgstr "Санадҳои расмӣ"
 
 #: resources/templates/config/form_display/input.twig:15
 msgid "This setting is disabled, it will not be applied to your configuration."
@@ -1243,7 +1243,7 @@ msgstr ""
 
 #: resources/templates/console/display.twig:201 src/Config/Descriptions.php:959
 msgid "Switch to dark theme"
-msgstr ""
+msgstr "Гузариш ба мавзуи торик"
 
 #: resources/templates/create_tracking_version.twig:10
 #, php-format
@@ -1373,7 +1373,7 @@ msgstr ""
 #: resources/templates/database/create_table.twig:3
 #: resources/templates/database/operations/index.twig:28
 msgid "Create new table"
-msgstr ""
+msgstr "Эҷод кардани ҷадвали нав"
 
 #: resources/templates/database/create_table.twig:10
 #: resources/templates/database/operations/index.twig:35
@@ -1385,7 +1385,7 @@ msgstr ""
 #: resources/templates/export.twig:29
 #: resources/templates/server/databases/index.twig:47
 msgid "Create"
-msgstr ""
+msgstr "Эҷод кардан"
 
 #: resources/templates/database/data_dictionary/index.twig:4
 msgid "Database comment:"
@@ -1543,13 +1543,13 @@ msgstr ""
 #: resources/templates/database/designer/main.twig:87
 #: resources/templates/database/structure/show_create.twig:12
 msgid "Create table"
-msgstr ""
+msgstr "Эҷод кардани ҷадвал"
 
 #: resources/templates/database/designer/main.twig:91
 #: resources/templates/database/designer/main.twig:94
 #: resources/templates/database/designer/main.twig:269
 msgid "Create relationship"
-msgstr ""
+msgstr "Эҷод кардани муносибат"
 
 #: resources/templates/database/designer/main.twig:98
 #: resources/templates/database/designer/main.twig:101
@@ -1878,7 +1878,7 @@ msgstr ""
 #: resources/templates/database/multi_table_query/form.twig:159
 #: resources/templates/table/relation/foreign_key_row.twig:85
 msgid "+ Add column"
-msgstr ""
+msgstr "+ Илова кардани сутун"
 
 #: resources/templates/database/multi_table_query/form.twig:174
 msgid "Update query"
@@ -1896,21 +1896,21 @@ msgstr ""
 #: resources/templates/database/operations/index.twig:2
 #: src/Navigation/Nodes/NodeDatabase.php:53
 msgid "Database operations"
-msgstr ""
+msgstr "Амалиётҳои махзани маълумот"
 
 #: resources/templates/database/operations/index.twig:10
 #: resources/templates/database/operations/index.twig:14
 msgid "Database comment"
-msgstr ""
+msgstr "Шарҳи махзани маълумот"
 
 #: resources/templates/database/operations/index.twig:55
 msgid "Rename database to"
-msgstr ""
+msgstr "Иваз кардани номи махзани маълумот ба"
 
 #: resources/templates/database/operations/index.twig:59
 #: resources/templates/export.twig:276
 msgid "New database name"
-msgstr ""
+msgstr "Номи нави махзани маълумот"
 
 #: resources/templates/database/operations/index.twig:67
 #: resources/templates/database/operations/index.twig:172
@@ -1924,7 +1924,7 @@ msgstr ""
 
 #: resources/templates/database/operations/index.twig:84
 msgid "Remove database"
-msgstr ""
+msgstr "Тоза кардани махзани маълумот"
 
 #: resources/templates/database/operations/index.twig:90
 #, php-format
@@ -1937,13 +1937,13 @@ msgstr ""
 
 #: resources/templates/database/operations/index.twig:119
 msgid "Copy database to"
-msgstr ""
+msgstr "Нусха бардоштани махзани маълумот ба"
 
 #: resources/templates/database/operations/index.twig:123
 #: resources/templates/server/databases/index.twig:25
 #: src/Config/Descriptions.php:884
 msgid "Database name"
-msgstr ""
+msgstr "Номи махзани маълумот"
 
 #: resources/templates/database/operations/index.twig:132
 #: resources/templates/database/structure/copy_form.twig:21
@@ -2162,7 +2162,7 @@ msgstr ""
 #: resources/templates/table/privileges/index.twig:117
 #: resources/templates/triggers/list.twig:15
 msgid "Check all"
-msgstr ""
+msgstr "Ҳамаро интихоб кардан"
 
 #: resources/templates/database/privileges/index.twig:122
 #: resources/templates/table/privileges/index.twig:126
@@ -2679,7 +2679,7 @@ msgstr ""
 #: src/Controllers/Database/TrackingController.php:117
 #: src/Controllers/Export/ExportController.php:284
 msgid "No tables found in database."
-msgstr ""
+msgstr "Ягон ҷадвал дар махзани маълумот ёфт нашуд."
 
 #: resources/templates/database/structure/show_create.twig:2
 msgid "Showing create queries"
@@ -2729,7 +2729,7 @@ msgstr ""
 #: resources/templates/sql/no_results_returned.twig:14
 #: resources/templates/view_create.twig:13
 msgid "Create view"
-msgstr ""
+msgstr "Эҷод кардани намуд"
 
 #: resources/templates/database/structure/structure_table_row.twig:17
 #: resources/templates/server/databases/index.twig:220
@@ -2820,7 +2820,7 @@ msgstr ""
 #: resources/templates/database/tracking/tables.twig:15
 #: resources/templates/table/tracking/main.twig:29
 msgid "Created"
-msgstr ""
+msgstr "Эҷод шуд"
 
 #: resources/templates/database/tracking/tables.twig:16
 #: resources/templates/table/tracking/main.twig:30
@@ -3141,7 +3141,7 @@ msgstr ""
 
 #: resources/templates/events/index.twig:31
 msgid "Create new event"
-msgstr ""
+msgstr "Эҷод кардани рӯйдоди нав"
 
 #: resources/templates/events/index.twig:40
 msgid "There are no events to display."
@@ -3470,7 +3470,7 @@ msgstr "Тағйир додани ниҳонвожа"
 
 #: resources/templates/home/index.twig:55
 msgid "Server connection collation:"
-msgstr ""
+msgstr "Тартиби муқоисаи аломатҳои пайвастшавӣ:"
 
 #: resources/templates/home/index.twig:81
 #: resources/templates/preferences/manage/main.twig:55
@@ -3492,16 +3492,16 @@ msgstr "Забон"
 
 #: resources/templates/home/index.twig:130
 msgid "Theme"
-msgstr ""
+msgstr "Мавзуъ"
 
 #: resources/templates/home/index.twig:141
 msgctxt "View all themes"
 msgid "View all"
-msgstr ""
+msgstr "Ҳамаро дидан"
 
 #: resources/templates/home/index.twig:177
 msgid "Database server"
-msgstr ""
+msgstr "Сервери махзани маълумот"
 
 #: resources/templates/home/index.twig:181
 #: resources/templates/login/form.twig:63 resources/templates/menu/main.twig:7
@@ -3514,17 +3514,17 @@ msgstr ""
 
 #: resources/templates/home/index.twig:189
 msgid "Server type:"
-msgstr ""
+msgstr "Навъи сервер:"
 
 #: resources/templates/home/index.twig:193
 msgid "Server connection:"
-msgstr ""
+msgstr "Пайвастшавии сервер:"
 
 #: resources/templates/home/index.twig:197
 #: src/Plugins/Export/ExportLatex.php:230 src/Plugins/Export/ExportSql.php:751
 #: src/Plugins/Export/ExportXml.php:203
 msgid "Server version:"
-msgstr ""
+msgstr "Нашри сервер:"
 
 #: resources/templates/home/index.twig:201
 msgid "User:"
@@ -3532,7 +3532,7 @@ msgstr "Корбар:"
 
 #: resources/templates/home/index.twig:205
 msgid "Server charset:"
-msgstr ""
+msgstr "Рамзгузории аломатҳои сервер:"
 
 #: resources/templates/home/index.twig:217
 msgid "Web server"
@@ -3556,28 +3556,28 @@ msgstr ""
 
 #: resources/templates/home/index.twig:259
 msgid "Version information:"
-msgstr ""
+msgstr "Маълумот дар бораи нашр:"
 
 #: resources/templates/home/index.twig:269
 msgid "Official Homepage"
-msgstr ""
+msgstr "Саҳифаи асосии расмӣ"
 
 #: resources/templates/home/index.twig:274
 msgid "Contribute"
-msgstr ""
+msgstr "Саҳми худро гузоред"
 
 #: resources/templates/home/index.twig:279
 msgid "Get support"
-msgstr ""
+msgstr "Гирифтани дастгирӣ"
 
 #: resources/templates/home/index.twig:284
 msgid "List of changes"
-msgstr ""
+msgstr "Рӯйхати тағйирот"
 
 #: resources/templates/home/index.twig:289
 #: resources/templates/server/plugins/index.twig:30
 msgid "License"
-msgstr ""
+msgstr "Иҷозатнома"
 
 #: resources/templates/home/index.twig:300
 #: resources/templates/setup/error.twig:2
@@ -3590,7 +3590,7 @@ msgstr ""
 
 #: resources/templates/home/index.twig:315
 msgid "phpMyAdmin Themes"
-msgstr ""
+msgstr "Мавзуъҳои «phpMyAdmin»"
 
 #: resources/templates/home/index.twig:326
 msgid "Get more themes!"
@@ -4419,7 +4419,7 @@ msgstr "Омори махзанҳои маълумот"
 
 #: resources/templates/server/databases/index.twig:10
 msgid "Create database"
-msgstr ""
+msgstr "Эҷод кардани махзани маълумот"
 
 #: resources/templates/server/databases/index.twig:51
 msgid "No privileges to create databases"
@@ -4629,7 +4629,7 @@ msgstr ""
 #: resources/templates/server/privileges/users_overview.twig:136
 msgctxt "Create new user"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: resources/templates/server/privileges/add_user.twig:13
 msgid "Database for user account"
@@ -4650,7 +4650,7 @@ msgstr ""
 
 #: resources/templates/server/privileges/add_user.twig:38
 msgid "Create user"
-msgstr ""
+msgstr "Эҷод кардани корбар"
 
 #: resources/templates/server/privileges/change_password.twig:18
 msgid "No Password"
@@ -5204,7 +5204,7 @@ msgstr ""
 #: resources/templates/server/privileges/subnav.twig:5
 #: resources/templates/server/privileges/user_overview.twig:5
 msgid "User accounts overview"
-msgstr ""
+msgstr "Маълумоти умумӣ дар бораи ҳисобҳои корбар"
 
 #: resources/templates/server/privileges/subnav.twig:11
 #: resources/templates/server/user_groups/user_groups.twig:1
@@ -13013,7 +13013,7 @@ msgstr ""
 
 #: src/Controllers/JavaScriptMessagesController.php:601
 msgid "up to date"
-msgstr ""
+msgstr "нав аст"
 
 #: src/Controllers/JavaScriptMessagesController.php:602
 msgid "There was an error in loading the Git information."
@@ -15071,6 +15071,9 @@ msgid ""
 "You have been automatically logged out due to inactivity of %s seconds. Once "
 "you log in again, you should be able to resume the work where you left off."
 msgstr ""
+"Шумо ба таври худкор аз низом хориҷ карда шудед, зеро ки шумо дар давоми %s "
+"сония ягон фаъолият анҷом надодед. Пас аз воридшавии дубора ба низом, шумо "
+"метавонед кори худро аз ҳамон ҷое, ки қатъ карда будед, идома диҳед."
 
 #: src/Export/OutputHandler.php:84 src/Export/OutputHandler.php:117
 #: src/Export/OutputHandler.php:232
@@ -15401,7 +15404,7 @@ msgstr ""
 
 #: src/Menu.php:463
 msgid "User accounts"
-msgstr ""
+msgstr "Ҳисобҳои корбар"
 
 #: src/Menu.php:512 src/Util.php:1375
 msgid "Charsets"
