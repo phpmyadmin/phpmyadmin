@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace PhpMyAdmin\Tests\Database;
 
 use PhpMyAdmin\Database\Triggers;
+use PhpMyAdmin\DatabaseInterface;
 use PhpMyAdmin\ResponseRenderer;
 use PhpMyAdmin\Template;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
+
+use function count;
+use function implode;
+use function preg_replace;
 
 /**
  * @covers \PhpMyAdmin\Database\Triggers
@@ -22,6 +27,9 @@ class TriggersTest extends AbstractTestCase
 {
     /** @var Triggers */
     private $triggers;
+
+    /** @var string[] */
+    private $queries = [];
 
     /**
      * Set up
@@ -336,5 +344,148 @@ class TriggersTest extends AbstractTestCase
                 0,
             ],
         ];
+    }
+
+    /**
+     * @param int[]    $errorCodes
+     * @param string[] $expectedQueries
+     *
+     * @dataProvider providerEditTrigger
+     */
+    #[DataProvider('providerEditTrigger')]
+    public function testEditTrigger(string $newName, array $errorCodes, array $expectedQueries, string $error): void
+    {
+        $GLOBALS['errors'] = [];
+        $_POST = $_REQUEST = [
+            'editor_process_edit' => '1',
+            'item_original_name' => 'old',
+            'item_name' => $newName,
+            'item_timing' => 'BEFORE',
+            'item_event' => 'INSERT',
+            'item_table' => 'table1',
+            'item_definition' => 'SET @a=1',
+        ];
+
+        $triggers = new Triggers(
+            $this->getDbiWithErrors($errorCodes),
+            $this->createStub(Template::class),
+            $this->createStub(ResponseRenderer::class)
+        );
+        $this->expectOutputRegex('/^/');
+        $triggers->handleEditor();
+
+        $queries = preg_replace('/pma_[0-9a-f]{16}/', 'pma_trial', $this->queries);
+        self::assertSame($expectedQueries, $queries);
+        self::assertStringContainsString($error, implode('', $GLOBALS['errors']));
+        self::assertCount($error === '' ? 0 : 1, $GLOBALS['errors']);
+    }
+
+    public function testEditMissingTrigger(): void
+    {
+        $GLOBALS['errors'] = [];
+        $_POST = $_REQUEST = [
+            'editor_process_edit' => '1',
+            'item_original_name' => 'missing',
+            'item_name' => 'new',
+            'item_timing' => 'BEFORE',
+            'item_event' => 'INSERT',
+            'item_table' => 'table1',
+            'item_definition' => 'SET @a=1',
+        ];
+
+        $triggers = new Triggers(
+            $this->getDbiWithErrors([]),
+            $this->createStub(Template::class),
+            $this->createStub(ResponseRenderer::class)
+        );
+        $this->expectOutputRegex('/^/');
+        $triggers->handleEditor();
+
+        self::assertSame([], $this->queries);
+        self::assertStringContainsString(
+            'No trigger with name `missing` found in database `pma_test`.',
+            implode('', $GLOBALS['errors'])
+        );
+    }
+
+    /** @return iterable<string, array{string, int[], string[], string}> */
+    public static function providerEditTrigger(): iterable
+    {
+        $options = ' BEFORE INSERT ON `table1` FOR EACH ROW ';
+        $trial = 'CREATE TRIGGER `pma_trial`' . $options . 'FOLLOWS `pma_trial` SET @a=1';
+        $create = 'CREATE TRIGGER `old`' . $options . 'SET @a=1';
+        $trialRename = 'CREATE TRIGGER `new`' . $options . 'FOLLOWS `new` SET @a=1';
+        $rename = 'CREATE TRIGGER `new`' . $options . 'SET @a=1';
+        $show = 'SHOW CREATE TRIGGER `new`;';
+        $drop = 'DROP TRIGGER old;';
+
+        yield 'accepted by MySQL' => ['old', [3011, 0, 0], [$trial, $drop, $create], ''];
+        yield 'accepted by MariaDB' => ['old', [4031, 0, 0], [$trial, $drop, $create], ''];
+        yield 'only the case changes' => [
+            'OLD',
+            [3011, 0, 0],
+            [$trial, $drop, 'CREATE TRIGGER `OLD`' . $options . 'SET @a=1'],
+            '',
+        ];
+
+        yield 'refused' => ['old', [1227], [$trial], '#1227'];
+        yield 'accepted without FOLLOWS' => ['old', [1064, 1359, 0, 0], [$trial, $create, $drop, $create], ''];
+        yield 'accepted by an old server' => ['old', [1064, 1235, 0, 0], [$trial, $create, $drop, $create], ''];
+        yield 'syntax error' => ['old', [1064, 1064], [$trial, $create], '#1064'];
+        yield 'renamed' => ['new', [3011, 1360, 0, 0], [$trialRename, $show, $drop, $rename], ''];
+        yield 'new name is taken on MySQL' => ['new', [1359], [$trialRename], '#1359'];
+        yield 'new name is taken on MariaDB' => ['new', [4031, 0, 1359], [$trialRename, $show, $rename], '#1359'];
+        yield 'renamed without FOLLOWS' => [
+            'new',
+            [1064, 1359, 0, 0],
+            [$trialRename, $create, $drop, $rename],
+            '',
+        ];
+
+        yield 'drop fails' => ['old', [3011, 1142], [$trial, $drop], '#1142'];
+        yield 'old version is restored' => [
+            'old',
+            [3011, 0, 1227, 0],
+            [$trial, $drop, $create, 'CREATE TRIGGER backup'],
+            '#1227',
+        ];
+    }
+
+    /**
+     * @param int[] $errorCodes Error code for each executed query, 0 if it succeeds
+     */
+    private function getDbiWithErrors(array $errorCodes): DatabaseInterface
+    {
+        $dbi = $this->createStub(DatabaseInterface::class);
+        $dbi->method('escapeString')->willReturnArgument(0);
+        $dbi->method('getTables')->willReturn(['table1']);
+        $dbi->method('getTriggers')->willReturn([
+            [
+                'name' => 'old',
+                'table' => 'table1',
+                'action_timing' => 'BEFORE',
+                'event_manipulation' => 'INSERT',
+                'definition' => '',
+                'definer' => '',
+                'create' => 'CREATE TRIGGER backup',
+                'drop' => 'DROP TRIGGER old',
+            ],
+        ]);
+        $dbi->method('tryQuery')->willReturnCallback(
+            function (string $query) use ($errorCodes): bool {
+                $this->queries[] = $query;
+
+                return $errorCodes[count($this->queries) - 1] === 0;
+            }
+        );
+        $dbi->method('getError')->willReturnCallback(
+            function () use ($errorCodes): string {
+                $GLOBALS['errno'] = $errorCodes[count($this->queries) - 1];
+
+                return '#' . $errorCodes[count($this->queries) - 1];
+            }
+        );
+
+        return $dbi;
     }
 }

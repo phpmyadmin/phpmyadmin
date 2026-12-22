@@ -12,11 +12,14 @@ use PhpMyAdmin\Template;
 use PhpMyAdmin\Util;
 
 use function __;
+use function bin2hex;
 use function count;
 use function explode;
 use function htmlspecialchars;
 use function in_array;
+use function mb_strtolower;
 use function mb_strtoupper;
+use function random_bytes;
 use function sprintf;
 use function str_contains;
 use function trim;
@@ -26,6 +29,12 @@ use function trim;
  */
 class Triggers
 {
+    /** MySQL error codes, the last one differs between MySQL and MariaDB */
+    private const ER_PARSE_ERROR = 1064;
+    private const ER_NOT_SUPPORTED_YET = 1235;
+    private const ER_TRG_ALREADY_EXISTS = 1359;
+    private const ER_REFERENCED_TRG_DOES_NOT_EXIST = [3011, 4031];
+
     /** @var array<int, string> */
     private $time = ['BEFORE', 'AFTER'];
 
@@ -109,10 +118,22 @@ class Triggers
                 if (! empty($_POST['editor_process_edit'])) {
                     // Backup the old trigger, in case something goes wrong
                     $trigger = $this->getDataFromName($_POST['item_original_name']);
-                    $create_item = $trigger['create'];
-                    $drop_item = $trigger['drop'] . ';';
-                    $result = $this->dbi->tryQuery($drop_item);
-                    if (! $result) {
+                    $create_item = $trigger['create'] ?? '';
+                    $drop_item = ($trigger['drop'] ?? '') . ';';
+                    if ($trigger === null) {
+                        $errors[] = sprintf(
+                            __('No trigger with name %1$s found in database %2$s.'),
+                            htmlspecialchars(Util::backquote($_POST['item_original_name'])),
+                            htmlspecialchars(Util::backquote($db))
+                        );
+                    } elseif (! $this->isNewVersionAccepted($item_query)) {
+                        $errors[] = sprintf(
+                            __('The following query has failed: "%s"'),
+                            htmlspecialchars($item_query)
+                        )
+                        . '<br>'
+                        . __('MySQL said: ') . $this->dbi->getError();
+                    } elseif (! $this->dbi->tryQuery($drop_item)) {
                         $errors[] = sprintf(
                             __('The following query has failed: "%s"'),
                             htmlspecialchars($drop_item)
@@ -363,11 +384,64 @@ class Triggers
     }
 
     /**
+     * Checks if the server accepts the new version of a trigger, without creating it
+     *
+     * The old trigger can not always be restored once it is dropped, for example when it
+     * belongs to another user. So errors should show up while it still exists.
+     */
+    private function isNewVersionAccepted(string $itemQuery): bool
+    {
+        $isRenamed = mb_strtolower($_POST['item_name']) !== mb_strtolower($_POST['item_original_name']);
+        $trialName = $isRenamed ? $_POST['item_name'] : 'pma_' . bin2hex(random_bytes(8));
+
+        // The trigger to follow is looked up last, so a trigger that follows itself is never created
+        $trialQuery = $this->getQueryFromRequest($trialName, 'FOLLOWS ' . Util::backquote($trialName) . ' ');
+        $errorCode = $this->getErrorCode($trialQuery);
+        if ($errorCode === self::ER_PARSE_ERROR) {
+            // Old servers do not know FOLLOWS, and the definition can already start with it.
+            // So check the syntax alone, using a name that is taken. Old servers also do not
+            // support a second trigger for the same time and event, and look at that first.
+            $syntaxQuery = $this->getQueryFromRequest($_POST['item_original_name']);
+            $expectedErrors = [self::ER_TRG_ALREADY_EXISTS, self::ER_NOT_SUPPORTED_YET];
+
+            return in_array($this->getErrorCode($syntaxQuery), $expectedErrors, true);
+        }
+
+        if (! in_array($errorCode, self::ER_REFERENCED_TRG_DOES_NOT_EXIST, true)) {
+            return false;
+        }
+
+        // MariaDB does not get to check if the new name is already taken
+        if (! $isRenamed || ! $this->dbi->tryQuery('SHOW CREATE TRIGGER ' . Util::backquote($trialName) . ';')) {
+            return true;
+        }
+
+        // It is taken, let the server say so
+        $this->dbi->tryQuery($itemQuery);
+
+        return false;
+    }
+
+    private function getErrorCode(string $query): int
+    {
+        if ($this->dbi->tryQuery($query)) {
+            return 0;
+        }
+
+        $this->dbi->getError();
+
+        return $GLOBALS['errno'];
+    }
+
+    /**
      * Composes the query necessary to create a trigger from an HTTP request.
+     *
+     * @param string|null $name  Name to use instead of the one from the request
+     * @param string      $order FOLLOWS clause to put before the definition
      *
      * @return string  The CREATE TRIGGER query.
      */
-    public function getQueryFromRequest()
+    public function getQueryFromRequest(?string $name = null, string $order = '')
     {
         global $db, $errors;
 
@@ -384,7 +458,7 @@ class Triggers
 
         $query .= 'TRIGGER ';
         if (! empty($_POST['item_name'])) {
-            $query .= Util::backquote($_POST['item_name']) . ' ';
+            $query .= Util::backquote($name ?? $_POST['item_name']) . ' ';
         } else {
             $errors[] = __('You must provide a trigger name!');
         }
@@ -408,7 +482,7 @@ class Triggers
             $errors[] = __('You must provide a valid table name!');
         }
 
-        $query .= ' FOR EACH ROW ';
+        $query .= ' FOR EACH ROW ' . $order;
         if (! empty($_POST['item_definition'])) {
             $query .= $_POST['item_definition'];
         } else {
