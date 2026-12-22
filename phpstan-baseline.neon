@@ -2674,12 +2674,6 @@ parameters:
 			path: src/Controllers/Table/ReplaceController.php
 
 		-
-			message: '#^Binary operation "\." between ''\=\\'''' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Controllers/Table/ReplaceController.php
-
-		-
 			message: '#^Cannot access an offset on bool\|int\|list\<string\>\|string\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -2758,19 +2752,13 @@ parameters:
 			path: src/Controllers/Table/ReplaceController.php
 
 		-
-			message: '#^Parameter \#2 \$relationField of method PhpMyAdmin\\InsertEdit\:\:getLinkForRelationalDisplayField\(\) expects string, \(int\|string\) given\.$#'
+			message: '#^Parameter \#1 \$relationFieldValue of method PhpMyAdmin\\InsertEdit\:\:getDisplayValueForForeignTableColumn\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Controllers/Table/ReplaceController.php
 
 		-
 			message: '#^Parameter \#3 \$columnName of method PhpMyAdmin\\InsertEdit\:\:verifyWhetherValueCanBeTruncatedAndAppendExtraData\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Controllers/Table/ReplaceController.php
-
-		-
-			message: '#^Parameter \#3 \$relationField of method PhpMyAdmin\\InsertEdit\:\:getDisplayValueForForeignTableColumn\(\) expects string, \(int\|string\) given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Controllers/Table/ReplaceController.php
@@ -2794,7 +2782,7 @@ parameters:
 			path: src/Controllers/Table/ReplaceController.php
 
 		-
-			message: '#^Parameter \#5 \$relationFieldValue of method PhpMyAdmin\\InsertEdit\:\:getLinkForRelationalDisplayField\(\) expects string, mixed given\.$#'
+			message: '#^Parameter \#4 \$relationFieldValue of method PhpMyAdmin\\InsertEdit\:\:getLinkForRelationalDisplayField\(\) expects string, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Controllers/Table/ReplaceController.php
