@@ -67,9 +67,14 @@ class ProceduresTest extends TestBase
                 $optionsSelector = '//button[contains(., "Extra options")]';
                 $fullTextSelector = '//label[contains(., "Full texts")]';
                 self::assertTrue($this->isElementPresent('xpath', $optionsSelector));
+                // The query box slides up when the results are displayed, and moves the button while it does
+                $this->webDriver->wait(30, 100)->until(function (): bool {
+                    return $this->webDriver->executeScript(
+                        'return jQuery("#sqlqueryform :animated").length === 0;'
+                    ) === true;
+                });
                 $this->byXPath($optionsSelector)->click();
-                $this->waitForElement('xpath', $fullTextSelector);
-                sleep(2);// Wait for the animation to display the box
+                $this->waitForElement('cssSelector', '#extraOptions.collapse.show');
                 $this->byXPath($fullTextSelector)->click();
                 $this->byCssSelector('.collapse .tblFooters input[type=submit]')->click();
                 $this->waitAjax();
