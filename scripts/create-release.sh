@@ -162,6 +162,7 @@ cleanup_composer_vendors() {
     # Normally already deleted, keep them for some time if they come back (it happens)
     rm -rvf \
         vendor/beberlei/assert/.github/ \
+        vendor/brick/math/CHANGELOG.md \
         vendor/code-lts/u2f-php-server/phpunit.xml \
         vendor/code-lts/u2f-php-server/test/ \
         vendor/dasprid/enum/.github/ \
@@ -244,7 +245,6 @@ cleanup_composer_vendors() {
         vendor/bacon/bacon-qr-code/test/ \
         vendor/brick/math/psalm-baseline.xml \
         vendor/brick/math/psalm.xml \
-        vendor/brick/math/CHANGELOG.md \
         vendor/williamdes/mariadb-mysql-kbs/schemas/ \
         vendor/williamdes/mariadb-mysql-kbs/dist/merged-raw.json \
         vendor/williamdes/mariadb-mysql-kbs/dist/merged-raw.md \
