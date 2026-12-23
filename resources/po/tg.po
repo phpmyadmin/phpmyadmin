@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-20 00:21+0000\n"
-"PO-Revision-Date: 2026-12-22 06:51+0000\n"
+"PO-Revision-Date: 2026-12-23 10:00+0000\n"
 "Last-Translator: ibragimov <ibragimov@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Tajik <https://hosted.weblate.org/projects/phpmyadmin/master/"
 "tg/>\n"
@@ -63,7 +63,7 @@ msgstr "Торик"
 #: src/Controllers/JavaScriptMessagesController.php:220 src/Menu.php:479
 #: src/Util.php:1371
 msgid "Settings"
-msgstr ""
+msgstr "Танзимот"
 
 #: resources/templates/base.twig:103
 #: resources/templates/navigation/main.twig:30
@@ -293,7 +293,7 @@ msgstr ""
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:70
 msgid "Collation:"
-msgstr ""
+msgstr "Тартиби муқоисаи аломатҳо:"
 
 #: resources/templates/columns_definitions/column_definitions_form.twig:73
 msgid "Storage Engine:"
@@ -704,7 +704,7 @@ msgstr ""
 #: resources/templates/table/tracking/structure_snapshot_indexes.twig:16
 #: resources/templates/table/zoom_search/index.twig:38
 msgid "Collation"
-msgstr ""
+msgstr "Тартиби муқоисаи аломатҳо"
 
 #: resources/templates/columns_definitions/table_fields_definitions.twig:39
 #: resources/templates/database/central_columns/edit.twig:13
@@ -1274,7 +1274,7 @@ msgstr ""
 
 #: resources/templates/database/central_columns/main.twig:4
 msgid "Add new column"
-msgstr ""
+msgstr "Илова кардани сутуни нав"
 
 #: resources/templates/database/central_columns/main.twig:24
 #: resources/templates/database/central_columns/main.twig:234
@@ -1340,7 +1340,7 @@ msgstr ""
 #: resources/templates/table/tracking/main.twig:32
 #: resources/templates/table/tracking/report_table.twig:8
 msgid "Action"
-msgstr ""
+msgstr "Амал"
 
 #: resources/templates/database/central_columns/main.twig:275
 #: resources/templates/database/designer/main.twig:337
@@ -1514,7 +1514,7 @@ msgstr ""
 #: resources/templates/database/designer/main.twig:48
 #: resources/templates/database/designer/main.twig:52
 msgid "New page"
-msgstr ""
+msgstr "Саҳифаи нав"
 
 #: resources/templates/database/designer/main.twig:56
 #: resources/templates/database/designer/main.twig:59
@@ -1675,7 +1675,7 @@ msgstr ""
 #: resources/templates/database/designer/main.twig:499
 #: resources/templates/database/designer/main.twig:717
 msgid "New name"
-msgstr ""
+msgstr "Номи нав"
 
 #: resources/templates/database/designer/main.twig:508
 #: resources/templates/database/designer/main.twig:914
@@ -1713,7 +1713,7 @@ msgstr ""
 
 #: resources/templates/database/designer/page_save_as.twig:28
 msgid "New page name"
-msgstr ""
+msgstr "Номи саҳифаи нав"
 
 #: resources/templates/database/designer/page_selector.twig:2
 msgid "Select page"
@@ -1910,7 +1910,7 @@ msgstr "Иваз кардани номи махзани маълумот ба"
 #: resources/templates/database/operations/index.twig:59
 #: resources/templates/export.twig:276
 msgid "New database name"
-msgstr "Номи нави махзани маълумот"
+msgstr "Номи махзани маълумоти нав"
 
 #: resources/templates/database/operations/index.twig:67
 #: resources/templates/database/operations/index.twig:172
@@ -2116,7 +2116,7 @@ msgstr ""
 #: src/Menu.php:347 src/Menu.php:469 src/Server/Privileges.php:1272
 #: src/Util.php:1369 src/Util.php:1384 src/Util.php:1401
 msgid "Export"
-msgstr ""
+msgstr "Содирот"
 
 #: resources/templates/database/privileges/index.twig:102
 #: resources/templates/table/privileges/index.twig:106
@@ -2319,7 +2319,7 @@ msgstr ""
 #: resources/templates/triggers/row.twig:52
 #: resources/templates/triggers/row.twig:58 src/Operations.php:532
 msgid "Drop"
-msgstr ""
+msgstr "Нест кардан"
 
 #: resources/templates/database/routines/index.twig:29
 #: resources/templates/database/routines/index.twig:30
@@ -2332,11 +2332,11 @@ msgstr ""
 #: src/Menu.php:331 src/Navigation/Nodes/NodeTable.php:240 src/Util.php:1060
 #: src/Util.php:1382 src/Util.php:1399
 msgid "Search"
-msgstr ""
+msgstr "Ҷустуҷӯ"
 
 #: resources/templates/database/routines/index.twig:37
 msgid "Create new routine"
-msgstr ""
+msgstr "Эҷод кардани тартиби нав"
 
 #: resources/templates/database/routines/index.twig:50
 msgid "There are no routines to display."
@@ -2395,7 +2395,7 @@ msgstr ""
 
 #: resources/templates/database/search/main.twig:2
 msgid "Search in database"
-msgstr ""
+msgstr "Ҷустуҷӯ дар махзани маълумот"
 
 #: resources/templates/database/search/main.twig:8
 msgid "Words or values to search for (wildcard: \"%\"):"
@@ -3182,7 +3182,7 @@ msgstr ""
 
 #: resources/templates/export.twig:20
 msgid "New template:"
-msgstr ""
+msgstr "Намунаи нав:"
 
 #: resources/templates/export.twig:23 resources/templates/export.twig:26
 msgid "Template name"
@@ -3307,7 +3307,7 @@ msgstr ""
 
 #: resources/templates/export.twig:292
 msgid "New table name"
-msgstr ""
+msgstr "Номи ҷадвали нав"
 
 #: resources/templates/export.twig:300
 msgid "Select column:"
@@ -3315,7 +3315,7 @@ msgstr ""
 
 #: resources/templates/export.twig:308
 msgid "New column name"
-msgstr ""
+msgstr "Номи сутуни нав"
 
 #: resources/templates/export.twig:318
 #: src/Controllers/JavaScriptMessagesController.php:110
@@ -3470,7 +3470,7 @@ msgstr "Тағйир додани ниҳонвожа"
 
 #: resources/templates/home/index.twig:55
 msgid "Server connection collation:"
-msgstr "Тартиби муқоисаи аломатҳои пайвастшавӣ:"
+msgstr "Тартиби муқоисаи аломатҳо дар пайвасти сервер:"
 
 #: resources/templates/home/index.twig:81
 #: resources/templates/preferences/manage/main.twig:55
@@ -3622,7 +3622,7 @@ msgstr ""
 #: src/Config/Forms/User/ImportForm.php:57 src/Menu.php:250 src/Menu.php:357
 #: src/Menu.php:474 src/Util.php:1370 src/Util.php:1385 src/Util.php:1402
 msgid "Import"
-msgstr ""
+msgstr "Воридот"
 
 #: resources/templates/import.twig:23
 msgid "File to import:"
@@ -3980,11 +3980,11 @@ msgstr ""
 
 #: resources/templates/preferences/header.twig:6
 msgid "Manage your settings"
-msgstr ""
+msgstr "Идоракунии танзимоти шахсӣ"
 
 #: resources/templates/preferences/header.twig:12
 msgid "Two-factor authentication"
-msgstr ""
+msgstr "Санҷиши ҳаққонияти дуомила (2FA)"
 
 #: resources/templates/preferences/header.twig:18
 #: src/Config/Forms/User/FeaturesForm.php:80
@@ -4091,15 +4091,15 @@ msgstr ""
 #: resources/templates/preferences/two_factor/main.twig:77
 #: resources/templates/preferences/two_factor/main.twig:98
 msgid "Configure two-factor authentication"
-msgstr ""
+msgstr "Танзимоти санҷиши ҳаққонияти дуомила"
 
 #: resources/templates/preferences/two_factor/configure.twig:12
 msgid "Enable two-factor authentication"
-msgstr ""
+msgstr "Фаъолсозии санҷиши ҳаққонияти дуомила"
 
 #: resources/templates/preferences/two_factor/confirm.twig:5
 msgid "Confirm disabling two-factor authentication"
-msgstr ""
+msgstr "Тасдиқи амали ғайрифаъолсозии санҷиши ҳаққонияти дуомила"
 
 #: resources/templates/preferences/two_factor/confirm.twig:9
 msgid ""
@@ -4110,11 +4110,11 @@ msgstr ""
 #: resources/templates/preferences/two_factor/confirm.twig:13
 #: resources/templates/preferences/two_factor/main.twig:66
 msgid "Disable two-factor authentication"
-msgstr ""
+msgstr "Ғайрифаъолсозии санҷиши ҳаққонияти дуомила"
 
 #: resources/templates/preferences/two_factor/main.twig:5
 msgid "Two-factor authentication status"
-msgstr ""
+msgstr "Вазъияти санҷиши ҳаққонияти дуомила"
 
 #: resources/templates/preferences/two_factor/main.twig:11
 msgid ""
@@ -4411,7 +4411,7 @@ msgstr ""
 #: resources/templates/server/collations/index.twig:23
 msgctxt "The collation is the default one"
 msgid "default"
-msgstr ""
+msgstr "пешфарз"
 
 #: resources/templates/server/databases/index.twig:4
 msgid "Databases statistics"
@@ -4448,7 +4448,7 @@ msgstr ""
 
 #: resources/templates/server/databases/index.twig:240
 msgid "Check privileges"
-msgstr ""
+msgstr "Санҷиши иҷозатҳо"
 
 #: resources/templates/server/databases/index.twig:245
 #, php-format
@@ -4468,18 +4468,21 @@ msgstr ""
 #: resources/templates/server/engines/_innodb_buffer_pool.twig:34
 #: src/Controllers/JavaScriptMessagesController.php:298
 msgid "Total:"
-msgstr ""
+msgstr "Ҳамагӣ:"
 
 #: resources/templates/server/databases/index.twig:301
 msgid ""
 "Note: Enabling the database statistics here might cause heavy traffic "
 "between the web server and the MySQL server."
 msgstr ""
+"Тавзеҳ: Фаъолсозии омори махзани маълумот дар ин бахш метавонад боиси "
+"афзоиши назарраси ҳаҷми мубодилаи маълумот байни сервери веб ва сервери «"
+"MySQL» гардад."
 
 #: resources/templates/server/databases/index.twig:303
 #: resources/templates/server/databases/index.twig:304
 msgid "Enable statistics"
-msgstr ""
+msgstr "Фаъол кардани омор"
 
 #: resources/templates/server/databases/index.twig:311
 msgid "No databases"
@@ -6136,7 +6139,7 @@ msgstr ""
 
 #: resources/templates/setup/home/index.twig:89
 msgid "New server"
-msgstr ""
+msgstr "Сервери нав"
 
 #: resources/templates/setup/home/index.twig:113
 msgid "Default language"
@@ -6180,7 +6183,7 @@ msgstr ""
 
 #: resources/templates/setup/servers/index.twig:11
 msgid "Add a new server"
-msgstr ""
+msgstr "Илова кардани сервери нав"
 
 #: resources/templates/setup/servers/index.twig:17
 msgid "Something went wrong."
@@ -6815,7 +6818,7 @@ msgstr ""
 
 #: resources/templates/table/relation/common_form.twig:16
 msgid "Actions"
-msgstr ""
+msgstr "Амалҳо"
 
 #: resources/templates/table/relation/common_form.twig:17
 msgid "Constraint properties"
@@ -7069,7 +7072,7 @@ msgstr ""
 #: src/Controllers/Server/Status/StatusController.php:141
 #: src/Controllers/Server/Status/StatusController.php:191
 msgid "Total"
-msgstr ""
+msgstr "Ҳамагӣ"
 
 #: resources/templates/table/structure/display_table_stats.twig:77
 msgid "Row statistics"
@@ -7194,7 +7197,7 @@ msgstr ""
 #: resources/templates/triggers/editor_form.twig:41
 msgctxt "Trigger action time"
 msgid "Time"
-msgstr ""
+msgstr "Вақт"
 
 #: resources/templates/triggers/editor_form.twig:51
 #: resources/templates/triggers/list.twig:53
@@ -8329,12 +8332,12 @@ msgstr ""
 
 #: src/BrowseForeigners.php:174
 msgid "Search:"
-msgstr ""
+msgstr "Ҷустуҷӯ:"
 
 #: src/Charsets/Collation.php:84
 msgctxt "Collation"
 msgid "Unknown"
-msgstr ""
+msgstr "Номаълум"
 
 #: src/Charsets/Collation.php:92 src/Charsets/Collation.php:244
 msgctxt "Collation"
@@ -10924,7 +10927,7 @@ msgstr ""
 
 #: src/Config/Descriptions.php:938
 msgid "Use database search"
-msgstr ""
+msgstr "Истифодаи ҷустуҷӯ дар махзани маълумот"
 
 #: src/Config/Descriptions.php:939
 msgid "Enable the Developer tab in settings"
@@ -12467,15 +12470,15 @@ msgstr ""
 
 #: src/Controllers/JavaScriptMessagesController.php:357
 msgid "Searching"
-msgstr ""
+msgstr "Дар ҳоли ҷустуҷӯ"
 
 #: src/Controllers/JavaScriptMessagesController.php:358
 msgid "Hide search results"
-msgstr ""
+msgstr "Пинҳон кардани натиҷаҳои ҷустуҷӯ"
 
 #: src/Controllers/JavaScriptMessagesController.php:359
 msgid "Show search results"
-msgstr ""
+msgstr "Нишон додани натиҷаҳои ҷустуҷӯ"
 
 #: src/Controllers/JavaScriptMessagesController.php:360
 msgid "Browsing"
@@ -12559,7 +12562,7 @@ msgstr ""
 
 #: src/Controllers/JavaScriptMessagesController.php:394
 msgid "Search this list"
-msgstr ""
+msgstr "Ҷустуҷӯ дар ин рӯйхат"
 
 #: src/Controllers/JavaScriptMessagesController.php:396
 #, php-format
@@ -12690,11 +12693,11 @@ msgstr ""
 
 #: src/Controllers/JavaScriptMessagesController.php:439
 msgid "Hide search criteria"
-msgstr ""
+msgstr "Пинҳон кардани меъёрҳои ҷустуҷӯ"
 
 #: src/Controllers/JavaScriptMessagesController.php:440
 msgid "Show search criteria"
-msgstr ""
+msgstr "Нишон додани меъёрҳои ҷустуҷӯ"
 
 #: src/Controllers/JavaScriptMessagesController.php:441
 msgid "Column maximum:"
@@ -15479,12 +15482,12 @@ msgstr ""
 #: src/Navigation/Nodes/NodeColumnContainer.php:34
 msgctxt "Create new column"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeDatabaseContainer.php:43
 msgctxt "Create new database"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeDatabase.php:196
 msgid "Show hidden items"
@@ -15493,7 +15496,7 @@ msgstr ""
 #: src/Navigation/Nodes/NodeEventContainer.php:33
 msgctxt "Create new event"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeFunctionContainer.php:23
 #: src/Navigation/Nodes/NodeFunctionContainer.php:27
@@ -15504,12 +15507,12 @@ msgstr ""
 #: src/Navigation/Nodes/NodeFunctionContainer.php:38
 msgctxt "Create new function"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeIndexContainer.php:34
 msgctxt "Create new index"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/Node.php:562
 msgid "Expand/Collapse"
@@ -15524,7 +15527,7 @@ msgstr ""
 #: src/Navigation/Nodes/NodeProcedureContainer.php:38
 msgctxt "Create new procedure"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeProcedure.php:27
 msgid "Procedure"
@@ -15533,17 +15536,17 @@ msgstr ""
 #: src/Navigation/Nodes/NodeTableContainer.php:34
 msgctxt "Create new table"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeTriggerContainer.php:34
 msgctxt "Create new trigger"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Navigation/Nodes/NodeViewContainer.php:34
 msgctxt "Create new view"
 msgid "New"
-msgstr ""
+msgstr "Нав"
 
 #: src/Normalization.php:205
 msgid "Make all columns atomic"
