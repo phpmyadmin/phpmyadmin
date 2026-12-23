@@ -1,7 +1,12 @@
 import $ from 'jquery';
 import * as bootstrap from 'bootstrap';
 import { AJAX } from '../../modules/ajax.ts';
-import { addDatepicker, prettyProfilingNum } from '../../modules/functions.ts';
+import {
+    addDatepicker,
+    getDateTimePickerDate,
+    prettyProfilingNum,
+    setDateTimePickerDate,
+} from '../../modules/functions.ts';
 import { CommonParams } from '../../modules/common.ts';
 import createProfilingChart from '../../modules/functions/createProfilingChart.ts';
 import { escapeHtml } from '../../modules/functions/escape.ts';
@@ -1410,8 +1415,8 @@ AJAX.registerOnload('server/status/monitor.js', function () {
                 firstDay: window.firstDayOfCalendar
             });
 
-            $dateStart.datepicker('setDate', min);
-            $dateEnd.datepicker('setDate', max);
+            setDateTimePickerDate($dateStart.get(0), min);
+            setDateTimePickerDate($dateEnd.get(0), max);
         });
 
         logAnalyseModal.addEventListener('hidden.bs.modal', function () {
@@ -1426,8 +1431,10 @@ AJAX.registerOnload('server/status/monitor.js', function () {
     }
 
     function loadLog (type: string, min: Date, max: Date) {
-        const dateStart = Date.parse($('#logAnalyseDialog').find('input[name="dateStart"]').datepicker('getDate').toString()) || min;
-        const dateEnd = Date.parse($('#logAnalyseDialog').find('input[name="dateEnd"]').datepicker('getDate').toString()) || max;
+        const selectedStart = getDateTimePickerDate($('#logAnalyseDialog').find('input[name="dateStart"]').get(0));
+        const selectedEnd = getDateTimePickerDate($('#logAnalyseDialog').find('input[name="dateEnd"]').get(0));
+        const dateStart = selectedStart?.getTime() || min.getTime();
+        const dateEnd = selectedEnd?.getTime() || max.getTime();
 
         loadLogStatistics({
             src: type,

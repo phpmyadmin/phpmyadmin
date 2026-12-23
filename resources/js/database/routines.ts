@@ -5,6 +5,7 @@ import { addDatepicker, getSqlEditor, slidingMessage } from '../modules/function
 import { Navigation } from '../modules/navigation.ts';
 import { ajaxRemoveMessage, ajaxShowMessage } from '../modules/ajax-message.ts';
 import getJsConfirmCommonParam from '../modules/functions/getJsConfirmCommonParam.ts';
+import { destroyDateTimePickers } from '../modules/functions/dateTimePicker.ts';
 
 AJAX.registerTeardown('database/routines.js', function () {
     $(document).off('click', 'a.ajax.add_anchor');
@@ -322,9 +323,6 @@ const DatabaseRoutines = {
                     addDatepicker($(this).css('width', '95%'), 'datetime');
                 });
 
-                // @ts-ignore
-                $.datepicker.initialized = false;
-
                 if ($('input[name=editor_process_edit]').length > 0) {
                     isEditMode = true;
                 }
@@ -346,6 +344,7 @@ const DatabaseRoutines = {
             }, { once: true });
 
             routinesEditorModal.addEventListener('hidden.bs.modal', function () {
+                destroyDateTimePickers(routinesEditorModal);
                 const routinesEditorModalSaveButton = document.getElementById('routinesEditorModalSaveButton');
                 routinesEditorModalSaveButton?.removeEventListener('click', routinesEditorModalSaveEventHandler);
                 document.getElementById('routinesEditorModal').querySelector('.modal-body').innerHTML = '<div class="spinner-border" role="status">' +
@@ -830,6 +829,7 @@ const DatabaseRoutines = {
             };
 
             routinesExecuteModal.addEventListener('hidden.bs.modal', function () {
+                destroyDateTimePickers(routinesExecuteModal);
                 routinesExecuteModal.querySelector('.modal-title').textContent = '';
                 routinesExecuteModal.querySelector('.modal-body').innerHTML = '';
 
@@ -895,8 +895,6 @@ const DatabaseRoutines = {
 AJAX.registerOnload('database/routines.js', function () {
     $(document).on('click', 'a.ajax.add_anchor', function (event) {
         event.preventDefault();
-        // @ts-ignore
-        $.datepicker.initialized = false;
         DatabaseRoutines.editorDialog(true, $(this));
     });
 

@@ -3,9 +3,12 @@ import * as bootstrap from 'bootstrap';
 import { AJAX } from './modules/ajax.ts';
 import {
     addDatepicker,
+    closeDatepicker,
     confirmLink,
     copyToClipboard,
+    destroyDatepicker,
     getCellValue,
+    openDatepicker,
     stringifyJSON,
     toggleDatepickerIfInvalid,
     updateCode,
@@ -15,6 +18,12 @@ import { CommonParams } from './modules/common.ts';
 import highlightSql from './modules/sql-highlight.ts';
 import { ajaxShowMessage } from './modules/ajax-message.ts';
 import { escapeHtml } from './modules/functions/escape.ts';
+
+function isDateTimePickerEvent (event: JQuery.TriggeredEvent): boolean {
+    return (event.originalEvent?.composedPath().some(
+        element => element instanceof HTMLElement && element.classList.contains('dtp-popup-portal')
+    ) ?? false) || $(event.target).closest('.dtp-popup-portal').length > 0;
+}
 
 /**
  * Create advanced table (resize, reorder, and show/hide columns; and also grid editing).
@@ -653,7 +662,9 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
             // destroy the date picker instance left if any, see: #17703
             const $datePickerInstance = $(g.cEdit).find('.hasDatepicker');
             if ($datePickerInstance.length > 0) {
-                $datePickerInstance.datepicker('destroy');
+                $datePickerInstance.each(function () {
+                    destroyDatepicker(this);
+                });
             }
 
             if ($(cell).is('.grid_edit') &&
@@ -674,6 +685,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
                     $(g.cEdit).find('.edit_area').empty().hide();
                     // reposition the cEdit element
                     $(g.cEdit).css({
+                        position: 'absolute',
                         top: $cell.position().top,
                         left: $cell.position().left,
                     })
@@ -819,9 +831,9 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
             // destroy datepicker in edit area, if exist
             const $dp = $(g.cEdit).find('.hasDatepicker');
             if ($dp.length > 0) {
-                // @ts-ignore
-                $(document).on('mousedown', $.datepicker._checkExternalClick); // eslint-disable-line no-underscore-dangle
-                $dp.datepicker('refresh');
+                $dp.each(function () {
+                    closeDatepicker(this);
+                });
 
                 // change the cursor in edit box back to normal
                 // (the cursor become a hand pointer when we add datepicker)
@@ -1138,46 +1150,10 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
                 } else if ($td.is('.timefield, .datefield, .datetimefield, .timestampfield')) {
                     const $inputField = $(g.cEdit).find('.edit_box');
 
-                    // remember current datetime value in $input_field, if it is not null
-                    let datetimeValue = ! isNull ? ($inputField.val() as string) : '';
-
-                    let showMillisec = false;
-                    let showMicrosec = false;
-                    let timeFormat = 'HH:mm:ss';
-                    // check for decimal places of seconds
-                    if ((Number($td.attr('data-decimals')) > 0) && ($td.attr('data-type').indexOf('time') !== -1)) {
-                        if (datetimeValue && datetimeValue.indexOf('.') === -1) {
-                            datetimeValue += '.';
-                        }
-
-                        if (Number($td.attr('data-decimals')) > 3) {
-                            showMillisec = true;
-                            showMicrosec = true;
-                            timeFormat = 'HH:mm:ss.lc';
-
-                            if (datetimeValue) {
-                                datetimeValue += '000000';
-                                datetimeValue = datetimeValue.substring(0, datetimeValue.indexOf('.') + 7);
-                                $inputField.val(datetimeValue);
-                            }
-                        } else {
-                            showMillisec = true;
-                            timeFormat = 'HH:mm:ss.l';
-
-                            if (datetimeValue) {
-                                datetimeValue += '000';
-                                datetimeValue = datetimeValue.substring(0, datetimeValue.indexOf('.') + 4);
-                                $inputField.val(datetimeValue);
-                            }
-                        }
-                    }
-
                     // add datetime picker
                     addDatepicker($inputField, $td.attr('data-type'), {
-                        showMillisec: showMillisec,
-                        showMicrosec: showMicrosec,
-                        timeFormat: timeFormat,
-                        firstDay: window.firstDayOfCalendar,
+                        precision: Number($td.attr('data-decimals')) || 0,
+                        firstDayOfWeek: Number(window.firstDayOfCalendar),
                     });
 
                     $inputField.on('keyup', function (e) {
@@ -1191,19 +1167,8 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
                         }
                     });
 
-                    $inputField.datepicker('show');
+                    openDatepicker($inputField.get(0));
                     toggleDatepickerIfInvalid($td, $inputField);
-
-                    // unbind the mousedown event to prevent the problem of
-                    // datepicker getting closed, needs to be checked for any
-                    // change in names when updating
-                    // @ts-ignore
-                    $(document).off('mousedown', $.datepicker._checkExternalClick); // eslint-disable-line no-underscore-dangle
-
-                    // move ui-datepicker-div inside cEdit div
-                    const datepickerDiv = $('#ui-datepicker-div');
-                    datepickerDiv.css({ 'top': 0, 'left': 0, 'position': 'relative' });
-                    $(g.cEdit).append(datepickerDiv);
 
                     // cancel any click on the datepicker element
                     $editArea.find('> *').on('click', function (e) {
@@ -1568,7 +1533,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
             /**
              * @var isNull String capturing whether 'checkbox_null_<field_name>_<row_index>' is checked.
              */
-            const isNull = $(g.cEdit).find('input:checkbox').is(':checked');
+            const isNull = $(g.cEdit).find('.null_div input:checkbox').is(':checked');
 
             if ($(g.cEdit).find('.edit_area').is('.edit_area_loading')) {
                 // the edit area is still loading (retrieving cell data), no need to post
@@ -2258,6 +2223,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
                 // hide edit cell if the click is not fromDat edit area
                 if ($(e.target).parents().index($(g.cEdit)) === -1 &&
                     ! $(e.target).parents('.ui-datepicker-header').length &&
+                    ! isDateTimePickerEvent(e) &&
                     ! $('#browseForeignModal').length &&
                     ! $(e.target).closest('.dismissable').length
                 ) {
@@ -2579,7 +2545,9 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
 
             // Reset selection when clicking outside the table
             $(document).on('mousedown', function (e) {
-                if (!$(e.target).closest(g.t).length) {
+                if (! $(e.target).closest(g.t).length &&
+                    ! isDateTimePickerEvent(e)
+                ) {
                     resetCellSelection();
                 }
             });
