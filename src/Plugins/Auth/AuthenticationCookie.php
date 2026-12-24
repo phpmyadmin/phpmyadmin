@@ -307,7 +307,7 @@ class AuthenticationCookie extends AuthenticationPlugin
             }
 
             /* Secure current session on login to avoid session fixation */
-            Session::secure();
+            Session::secure($this->randomizer);
 
             return true;
         }

@@ -15,6 +15,7 @@ use PhpMyAdmin\Tests\Stubs\ResponseRenderer as ResponseRendererStub;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
+use Random\Randomizer;
 use ReflectionProperty;
 
 use function base64_encode;
@@ -38,7 +39,7 @@ class AuthenticationHttpTest extends AbstractTestCase
         Current::$database = 'db';
         Current::$table = 'table';
         Current::$lang = 'en';
-        $this->object = new AuthenticationHttp(new ResponseRendererStub());
+        $this->object = new AuthenticationHttp(new ResponseRendererStub(), new Randomizer());
     }
 
     public function testAuthLogoutUrl(): void
@@ -241,7 +242,7 @@ class AuthenticationHttpTest extends AbstractTestCase
         (new ReflectionProperty(ResponseRenderer::class, 'instance'))->setValue(null, null);
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(false);
-        $this->object = new AuthenticationHttp($responseRenderer);
+        $this->object = new AuthenticationHttp($responseRenderer, new Randomizer());
 
         $response = $this->object->showFailure(AuthenticationFailure::deniedByDatabaseServer());
 
@@ -255,7 +256,7 @@ class AuthenticationHttpTest extends AbstractTestCase
         (new ReflectionProperty(ResponseRenderer::class, 'instance'))->setValue(null, null);
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(false);
-        $this->object = new AuthenticationHttp($responseRenderer);
+        $this->object = new AuthenticationHttp($responseRenderer, new Randomizer());
 
         $response = $this->object->showFailure(AuthenticationFailure::deniedByDatabaseServer());
         $result = (string) $response->getBody();
@@ -264,7 +265,7 @@ class AuthenticationHttpTest extends AbstractTestCase
         (new ReflectionProperty(ResponseRenderer::class, 'instance'))->setValue(null, null);
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(false);
-        $this->object = new AuthenticationHttp($responseRenderer);
+        $this->object = new AuthenticationHttp($responseRenderer, new Randomizer());
 
         // case 3
         DatabaseInterface::$errorNumber = 1043;
@@ -280,7 +281,7 @@ class AuthenticationHttpTest extends AbstractTestCase
         (new ReflectionProperty(ResponseRenderer::class, 'instance'))->setValue(null, null);
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(true);
-        $response = (new AuthenticationHttp($responseRenderer))->showLoginForm();
+        $response = (new AuthenticationHttp($responseRenderer, new Randomizer()))->showLoginForm();
 
         $body = (string) $response->getBody();
         self::assertJson($body);

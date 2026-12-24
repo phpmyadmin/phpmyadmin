@@ -16,6 +16,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Random\Randomizer;
 
 final readonly class SessionHandling implements MiddlewareInterface
 {
@@ -24,6 +25,7 @@ final readonly class SessionHandling implements MiddlewareInterface
         private ErrorHandler $errorHandler,
         private Template $template,
         private ResponseFactory $responseFactory,
+        private Randomizer $randomizer,
     ) {
     }
 
@@ -35,7 +37,7 @@ final readonly class SessionHandling implements MiddlewareInterface
 
         try {
             // Include session handling after the globals, to prevent overwriting.
-            Session::setUp($this->config, $this->errorHandler);
+            Session::setUp($this->config, $this->errorHandler, $this->randomizer);
         } catch (SessionHandlerException $exception) {
             $response = $this->responseFactory->createResponse(StatusCodeInterface::STATUS_INTERNAL_SERVER_ERROR);
 
