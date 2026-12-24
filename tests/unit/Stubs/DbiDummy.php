@@ -491,9 +491,9 @@ class DbiDummy implements DbiExtension
                     . ' FROM `information_schema`.`CHARACTER_SETS`',
                 'columns' => ['Charset', 'Default collation', 'Description', 'Maxlen'],
                 'result' => [
-                    ['armscii8', 'ARMSCII-8 Armenian', 'armscii8_general_ci', '1'],
+                    ['armscii8', 'armscii8_general_ci', 'ARMSCII-8 Armenian', '1'],
                     ['utf8', 'utf8_general_ci', 'UTF-8 Unicode', '3'],
-                    ['utf8mb4', 'UTF-8 Unicode', 'utf8mb4_0900_ai_ci', '4'],
+                    ['utf8mb4', 'utf8mb4_0900_ai_ci', 'UTF-8 Unicode', '4'],
                     ['latin1', 'latin1_swedish_ci', 'cp1252 West European', '1'],
                 ],
             ],

@@ -227,7 +227,7 @@ class CreateControllerTest extends AbstractTestCase
             'charsets' => [
                 [
                     'name' => 'armscii8',
-                    'description' => 'armscii8_general_ci',
+                    'description' => 'ARMSCII-8 Armenian',
                     'collations' => [['name' => 'armscii8_general_ci', 'description' => 'Armenian, case-insensitive']],
                 ],
                 [
@@ -245,7 +245,7 @@ class CreateControllerTest extends AbstractTestCase
                 ],
                 [
                     'name' => 'utf8mb4',
-                    'description' => 'utf8mb4_0900_ai_ci',
+                    'description' => 'UTF-8 Unicode',
                     'collations' => [
                         ['name' => 'utf8mb4_general_ci', 'description' => 'Unicode (UCA 4.0.0), case-insensitive'],
                     ],

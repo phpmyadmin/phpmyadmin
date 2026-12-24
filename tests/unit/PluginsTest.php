@@ -11,25 +11,42 @@ use PhpMyAdmin\Export\OutputHandler;
 use PhpMyAdmin\Import\Import;
 use PhpMyAdmin\Import\ImportSettings;
 use PhpMyAdmin\Plugins;
+use PhpMyAdmin\Plugins\Export\ExportCodegen;
+use PhpMyAdmin\Plugins\Export\ExportCsv;
+use PhpMyAdmin\Plugins\Export\ExportExcel;
+use PhpMyAdmin\Plugins\Export\ExportHtmlword;
 use PhpMyAdmin\Plugins\Export\ExportJson;
+use PhpMyAdmin\Plugins\Export\ExportLatex;
+use PhpMyAdmin\Plugins\Export\ExportMediawiki;
 use PhpMyAdmin\Plugins\Export\ExportOds;
+use PhpMyAdmin\Plugins\Export\ExportOdt;
+use PhpMyAdmin\Plugins\Export\ExportPdf;
+use PhpMyAdmin\Plugins\Export\ExportPhparray;
 use PhpMyAdmin\Plugins\Export\ExportSql;
+use PhpMyAdmin\Plugins\Export\ExportTexytext;
+use PhpMyAdmin\Plugins\Export\ExportToon;
 use PhpMyAdmin\Plugins\Export\ExportXml;
-use PhpMyAdmin\Plugins\ExportPlugin;
+use PhpMyAdmin\Plugins\Export\ExportYaml;
 use PhpMyAdmin\Plugins\ExportType;
+use PhpMyAdmin\Plugins\Import\ImportCsv;
+use PhpMyAdmin\Plugins\Import\ImportMediawiki;
 use PhpMyAdmin\Plugins\Import\ImportOds;
+use PhpMyAdmin\Plugins\Import\ImportShp;
 use PhpMyAdmin\Plugins\Import\ImportSql;
 use PhpMyAdmin\Plugins\Import\ImportXml;
-use PhpMyAdmin\Plugins\ImportPlugin;
 use PhpMyAdmin\Plugins\PluginType;
+use PhpMyAdmin\Plugins\Schema\SchemaDia;
+use PhpMyAdmin\Plugins\Schema\SchemaEps;
 use PhpMyAdmin\Plugins\Schema\SchemaPdf;
-use PhpMyAdmin\Plugins\SchemaPlugin;
+use PhpMyAdmin\Plugins\Schema\SchemaSvg;
 use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function array_map;
 use function extension_loaded;
+use function get_class;
 
 #[CoversClass(Plugins::class)]
 class PluginsTest extends AbstractTestCase
@@ -45,10 +62,23 @@ class PluginsTest extends AbstractTestCase
     {
         $pluginFactory = $this->createPluginFactory($this->createDatabaseInterface());
         $plugins = $pluginFactory->getAllExportPlugins(ExportType::Database, false);
-        $isCurl = extension_loaded('curl');
-        $pluginCount = $isCurl ? 15 : 14;
-        self::assertCount($pluginCount, $plugins);
-        self::assertContainsOnlyInstancesOf(ExportPlugin::class, $plugins);
+        self::assertSame([
+            ExportCodegen::class,
+            ExportCsv::class,
+            ExportExcel::class,
+            ExportJson::class,
+            ExportLatex::class,
+            ExportMediawiki::class,
+            ExportHtmlword::class,
+            ExportOds::class,
+            ExportOdt::class,
+            ...(extension_loaded('curl') ? [ExportPdf::class] : []),
+            ExportPhparray::class,
+            ExportSql::class,
+            ExportTexytext::class,
+            ExportToon::class,
+            ExportYaml::class,
+        ], array_map(get_class(...), $plugins));
     }
 
     public function testGetExportPluginUsesExportTypeAndSingleTable(): void
@@ -68,15 +98,23 @@ class PluginsTest extends AbstractTestCase
     {
         ImportSettings::$importType = 'database';
         $plugins = $this->createPluginFactory($this->createDatabaseInterface())->getAllImportPlugins();
-        self::assertCount(6, $plugins);
-        self::assertContainsOnlyInstancesOf(ImportPlugin::class, $plugins);
+        self::assertSame([
+            ImportCsv::class,
+            ImportShp::class,
+            ImportMediawiki::class,
+            ImportOds::class,
+            ImportSql::class,
+            ImportXml::class,
+        ], array_map(get_class(...), $plugins));
     }
 
     public function testGetSchema(): void
     {
         $plugins = $this->createPluginFactory($this->createDatabaseInterface())->getAllSchemaPlugins();
-        self::assertCount(4, $plugins);
-        self::assertContainsOnlyInstancesOf(SchemaPlugin::class, $plugins);
+        self::assertSame(
+            [SchemaDia::class, SchemaEps::class, SchemaPdf::class, SchemaSvg::class],
+            array_map(get_class(...), $plugins),
+        );
     }
 
     #[DataProvider('providerForTestGetDefault')]
