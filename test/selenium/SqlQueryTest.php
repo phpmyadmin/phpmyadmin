@@ -103,7 +103,14 @@ class SqlQueryTest extends TestBase
 
     private function assertInlineEdit(): void
     {
-        $this->waitForElement('cssSelector', 'a.inline_edit_sql')->click();
+        $inlineEditLink = $this->waitForElement('cssSelector', 'a.inline_edit_sql');
+        // The query box slides up when the results are displayed, and moves the link while it does
+        $this->webDriver->wait(30, 100)->until(function (): bool {
+            return $this->webDriver->executeScript(
+                'return jQuery("#sqlqueryform :animated").length === 0;'
+            ) === true;
+        });
+        $inlineEditLink->click();
         // empty current query
         $this->typeInTextArea('', 1);
 
