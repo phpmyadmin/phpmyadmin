@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Controllers\Database;
 
+use DateMalformedStringException;
 use DateTimeImmutable;
 use PhpMyAdmin\Charsets;
 use PhpMyAdmin\Config;
@@ -35,7 +36,6 @@ use PhpMyAdmin\Tracking\Tracker;
 use PhpMyAdmin\Tracking\TrackingChecker;
 use PhpMyAdmin\Url;
 use PhpMyAdmin\Util;
-use Throwable;
 
 use function __;
 use function array_column;
@@ -924,7 +924,7 @@ final class StructureController implements InvocableController
 
         try {
             return new DateTimeImmutable($dateTime);
-        } catch (Throwable) {
+        } catch (DateMalformedStringException) {
             return null;
         }
     }
