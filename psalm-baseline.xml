@@ -3524,11 +3524,7 @@
     </MixedAssignment>
     <PossiblyUnusedMethod>
       <code><![CDATA[getExpression]]></code>
-      <code><![CDATA[hasExpression]]></code>
     </PossiblyUnusedMethod>
-    <UnusedProperty>
-      <code><![CDATA[$expression]]></code>
-    </UnusedProperty>
   </file>
   <file src="src/InsertEdit.php">
     <InvalidArgument>

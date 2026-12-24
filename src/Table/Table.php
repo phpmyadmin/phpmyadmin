@@ -29,8 +29,6 @@ use PhpMyAdmin\Util;
 use Stringable;
 
 use function __;
-use function array_keys;
-use function array_merge;
 use function count;
 use function end;
 use function explode;
@@ -383,23 +381,23 @@ class Table implements Stringable
     /**
      * generates column specification for ALTER or CREATE TABLE syntax
      *
-     * @param string              $name             name
-     * @param string              $type             type ('INT', 'VARCHAR', 'BIT', ...)
-     * @param string              $length           length ('2', '5,2', '', ...)
-     * @param string              $attribute        attribute
-     * @param string              $collation        collation
-     * @param bool|string         $null             with 'NULL' or 'NOT NULL'
-     * @param string              $defaultType      whether default is CURRENT_TIMESTAMP,
-     *                                               NULL, NONE, USER_DEFINED, UUID
-     * @param string              $defaultValue     default value for USER_DEFINED
-     *                                               default type
-     * @param string              $extra            'AUTO_INCREMENT'
-     * @param string              $comment          field comment
-     * @param string              $virtuality       virtuality of the column
-     * @param string              $expression       expression for the virtual column
-     * @param string              $moveTo           new position for column
-     * @param (string|int)[]|null $columnsWithIndex Fields having PRIMARY or UNIQUE KEY indexes
-     * @param string|null         $oldColumnName    Old column name
+     * @param string        $name             name
+     * @param string        $type             type ('INT', 'VARCHAR', 'BIT', ...)
+     * @param string        $length           length ('2', '5,2', '', ...)
+     * @param string        $attribute        attribute
+     * @param string        $collation        collation
+     * @param bool|string   $null             with 'NULL' or 'NOT NULL'
+     * @param string        $defaultType      whether default is CURRENT_TIMESTAMP,
+     *                                         NULL, NONE, USER_DEFINED, UUID
+     * @param string        $defaultValue     default value for USER_DEFINED
+     *                                         default type
+     * @param string        $extra            'AUTO_INCREMENT'
+     * @param string        $comment          field comment
+     * @param string        $virtuality       virtuality of the column
+     * @param string        $expression       expression for the virtual column
+     * @param string        $moveTo           new position for column
+     * @param string[]|null $columnsWithIndex Fields having PRIMARY or UNIQUE KEY indexes
+     * @param string|null   $oldColumnName    Old column name
      *
      * @return string  field specification
      *
@@ -597,10 +595,10 @@ class Table implements Stringable
 
         if ($virtuality === '' && $extra !== '') {
             if ($oldColumnName === null) {
-                if (is_array($columnsWithIndex) && ! in_array($name, $columnsWithIndex)) {
+                if (is_array($columnsWithIndex) && ! in_array($name, $columnsWithIndex, true)) {
                     $query .= ', ADD PRIMARY KEY (' . Util::backquote($name) . ')';
                 }
-            } elseif (is_array($columnsWithIndex) && ! in_array($oldColumnName, $columnsWithIndex)) {
+            } elseif (is_array($columnsWithIndex) && ! in_array($oldColumnName, $columnsWithIndex, true)) {
                 $query .= ', ADD PRIMARY KEY (' . Util::backquote($name) . ')';
             }
         }
@@ -720,23 +718,23 @@ class Table implements Stringable
      *
      * @see Table::generateFieldSpec()
      *
-     * @param string              $oldcol           old column name
-     * @param string              $newcol           new column name
-     * @param string              $type             type ('INT', 'VARCHAR', 'BIT', ...)
-     * @param string              $length           length ('2', '5,2', '', ...)
-     * @param string              $attribute        attribute
-     * @param string              $collation        collation
-     * @param bool|string         $null             with 'NULL' or 'NOT NULL'
-     * @param string              $defaultType      whether default is CURRENT_TIMESTAMP,
-     *                                               NULL, NONE, USER_DEFINED
-     * @param string              $defaultValue     default value for USER_DEFINED default
-     *                                               type
-     * @param string              $extra            'AUTO_INCREMENT'
-     * @param string              $comment          field comment
-     * @param string              $virtuality       virtuality of the column
-     * @param string              $expression       expression for the virtual column
-     * @param string              $moveTo           new position for column
-     * @param (string|int)[]|null $columnsWithIndex Fields having PRIMARY or UNIQUE KEY indexes
+     * @param string        $oldcol           old column name
+     * @param string        $newcol           new column name
+     * @param string        $type             type ('INT', 'VARCHAR', 'BIT', ...)
+     * @param string        $length           length ('2', '5,2', '', ...)
+     * @param string        $attribute        attribute
+     * @param string        $collation        collation
+     * @param bool|string   $null             with 'NULL' or 'NOT NULL'
+     * @param string        $defaultType      whether default is CURRENT_TIMESTAMP,
+     *                                         NULL, NONE, USER_DEFINED
+     * @param string        $defaultValue     default value for USER_DEFINED default
+     *                                         type
+     * @param string        $extra            'AUTO_INCREMENT'
+     * @param string        $comment          field comment
+     * @param string        $virtuality       virtuality of the column
+     * @param string        $expression       expression for the virtual column
+     * @param string        $moveTo           new position for column
+     * @param string[]|null $columnsWithIndex Fields having PRIMARY or UNIQUE KEY indexes
      *
      * @return string  field specification
      */
@@ -1838,7 +1836,7 @@ class Table implements Stringable
      *
      * @param int $types types bitmask
      *
-     * @return (string|int)[] an array of columns
+     * @return list<string> an array of columns
      */
     public function getColumnsWithIndex(int $types): array
     {
@@ -1846,8 +1844,13 @@ class Table implements Stringable
         foreach (
             Index::getFromTableByChoice($this->name, $this->dbName, $types) as $index
         ) {
-            $columns = $index->getColumns();
-            $columnsWithIndex = array_merge($columnsWithIndex, array_keys($columns));
+            foreach ($index->getColumns() as $column) {
+                if ($column->hasExpression()) {
+                    continue;
+                }
+
+                $columnsWithIndex[] = $column->getName();
+            }
         }
 
         return $columnsWithIndex;

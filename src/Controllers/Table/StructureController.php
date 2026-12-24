@@ -117,8 +117,8 @@ readonly class StructureController implements InvocableController
     /**
      * Displays the table structure ('show table' works correct since 3.23.03)
      *
-     * @param Column[]       $fields           Fields
-     * @param (string|int)[] $columnsWithIndex Columns with index
+     * @param Column[] $fields           Fields
+     * @param string[] $columnsWithIndex Columns with index
      * @psalm-param non-empty-string $route
      */
     private function displayStructure(
@@ -200,7 +200,7 @@ readonly class StructureController implements InvocableController
                 $displayedFields[$rownum]->icon .= Generator::getImage('b_primary', __('Primary'));
             }
 
-            if (in_array($field->field, $columnsWithIndex)) {
+            if (in_array($field->field, $columnsWithIndex, true)) {
                 $displayedFields[$rownum]->icon .= Generator::getImage('bd_primary', __('Index'));
             }
 
