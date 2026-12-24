@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Selenium\Table;
 
+use Facebook\WebDriver\WebDriverExpectedCondition;
 use PhpMyAdmin\Tests\Selenium\TestBase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Large;
@@ -79,10 +80,14 @@ class StructureTest extends TestBase
         $this->byId('field_0_1')->sendKeys('val3');
         $this->byCssSelector("input[name='do_save_data']")->click();
 
-        $this->byPartialLinkText('Structure')->click();
-        $this->waitAjax();
+        // Saving loads a new page, which shows the structure: wait for it before using its menu
+        $savedStructure = $this->waitForElement('id', 'tablestructure');
 
+        $this->byPartialLinkText('Structure')->click();
+        // The link loads a new page too: wait until the previous one is gone
+        $this->webDriver->wait(30, 500)->until(WebDriverExpectedCondition::stalenessOf($savedStructure));
         $this->waitForElement('id', 'tablestructure');
+        $this->waitAjax();
 
         self::assertEquals('val3', $this->waitForElement('cssSelector', 'label[for=checkbox_row_2]')->getText());
     }
