@@ -396,17 +396,15 @@ final readonly class ReplaceController implements InvocableController
             // loop for each relation cell
             foreach ($relationFields as $cellIndex => $currRelField) {
                 foreach ($currRelField as $relationField => $relationFieldValue) {
-                    $whereComparison = "='" . $relationFieldValue . "'";
                     $dispval = $this->insertEdit->getDisplayValueForForeignTableColumn(
-                        $whereComparison,
+                        $relationFieldValue,
                         $foreigners,
-                        $relationField,
+                        (string) $relationField,
                     );
 
                     $extraData['relations'][$cellIndex] = $this->insertEdit->getLinkForRelationalDisplayField(
                         $foreigners,
-                        $relationField,
-                        $whereComparison,
+                        (string) $relationField,
                         $dispval,
                         $relationFieldValue,
                     );
