@@ -9,12 +9,14 @@ on:
     paths:
       - 'src/**.php'
       - 'tests/unit/**.php'
+      - 'infection.json5'
   pull_request:
     branches:
       - master
     paths:
       - 'src/**.php'
       - 'tests/unit/**.php'
+      - 'infection.json5'
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * *'
@@ -56,7 +58,7 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           coverage: pcov
-          tools: infection:0.27.11
+          tools: infection
 
       - name: Install Composer dependencies
         uses: ramsey/composer-install@v4
