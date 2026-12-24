@@ -11,6 +11,8 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 use function bin2hex;
 use function file_get_contents;
+use function sys_get_temp_dir;
+use function tempnam;
 
 /**
  * @covers \PhpMyAdmin\File
@@ -76,6 +78,20 @@ class FileTest extends AbstractTestCase
         $file->open();
         self::assertSame("TEST FILE\n", $file->read(100));
         $file->close();
+    }
+
+    public function testRepeatedCleanUpAfterClose(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'pma');
+        self::assertIsString($path);
+
+        $file = new File($path);
+        $file->isTemp(true);
+        $file->close();
+
+        self::assertFileDoesNotExist($path);
+        self::assertTrue($file->cleanUp());
+        unset($file);
     }
 
     public static function compressedFiles(): array
