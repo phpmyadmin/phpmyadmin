@@ -60,7 +60,7 @@ class OperationsTest extends TestBase
 
         $this->byCssSelector("form#rename_db_form input[type='submit']")->click();
 
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->dbQuery(
             'SHOW DATABASES LIKE \'' . $newDbName . '\'',
