@@ -4,253 +4,178 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Utils;
 
+use Composer\CaBundle\CaBundle;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Utils\HttpRequest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
-use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
-use function curl_version;
-use function ini_get;
-use function stripos;
+use function is_dir;
 
 use const CURLOPT_CAINFO;
 use const CURLOPT_CAPATH;
+use const CURLOPT_CUSTOMREQUEST;
+use const CURLOPT_HTTPHEADER;
+use const CURLOPT_POSTFIELDS;
+use const CURLOPT_PROXY;
+use const CURLOPT_PROXYUSERPWD;
+use const CURLOPT_SSL_VERIFYHOST;
+use const CURLOPT_SSL_VERIFYPEER;
 
 /**
+ * No test sends a request: they check what is given to curl and to the HTTP stream wrapper,
+ * and how the answer is read.
+ *
  * @covers \PhpMyAdmin\Utils\HttpRequest
- * @medium
  */
 #[CoversClass(HttpRequest::class)]
-#[Medium]
 class HttpRequestTest extends AbstractTestCase
 {
-    /** @var HttpRequest */
-    private $httpRequest;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        parent::setProxySettings();
-        $this->httpRequest = new HttpRequest();
-    }
-
     /**
-     * Skip test if CURL extension does not support SSL flags
-     */
-    private function checkCurlSslFlagsSupport(): void
-    {
-        $curl = curl_version();
-        /*
-         * Some SSL engines in CURL do not support CURLOPT_CAPATH
-         * and CURLOPT_CAINFO flags, see
-         * https://curl.haxx.se/docs/ssl-compared.html
-         */
-        if (
-            $curl !== false && stripos($curl['ssl_version'], 'WinSSL') === false
-            && stripos($curl['ssl_version'], 'SecureTransport') === false
-        ) {
-            return;
-        }
-
-        $this->markTestSkipped('Not supported in CURL SSL backend: ' . ($curl !== false ? $curl['ssl_version'] : '?'));
-    }
-
-    /**
-     * Test for http request using Curl
-     *
-     * @param string           $url                url
-     * @param string           $method             method
-     * @param bool             $return_only_status return only status
-     * @param bool|string|null $expected           expected result
-     *
-     * @dataProvider httpRequests
-     * @group network
      * @requires extension curl
      */
-    #[DataProvider('httpRequests')]
     #[RequiresPhpExtension('curl')]
-    #[Group('network')]
-    public function testCurl(string $url, string $method, bool $return_only_status, $expected): void
+    public function testCurlOptionsForGet(): void
     {
-        $result = $this->callFunction(
-            $this->httpRequest,
-            HttpRequest::class,
-            'curl',
-            [$url, $method, $return_only_status]
+        $options = $this->getOptions('getCurlOptions', 'GET', null, '');
+
+        self::assertArrayNotHasKey(CURLOPT_CUSTOMREQUEST, $options);
+        self::assertArrayNotHasKey(CURLOPT_POSTFIELDS, $options);
+        self::assertArrayNotHasKey(CURLOPT_HTTPHEADER, $options);
+        self::assertArrayNotHasKey(CURLOPT_PROXY, $options);
+        self::assertTrue($options[CURLOPT_SSL_VERIFYPEER]);
+        self::assertSame(2, $options[CURLOPT_SSL_VERIFYHOST]);
+        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
+        self::assertSame($caPathOrFile, $options[is_dir($caPathOrFile) ? CURLOPT_CAPATH : CURLOPT_CAINFO]);
+    }
+
+    /**
+     * @requires extension curl
+     */
+    #[RequiresPhpExtension('curl')]
+    public function testCurlOptionsForPostThroughProxy(): void
+    {
+        $this->setProxy();
+        $options = $this->getOptions('getCurlOptions', 'POST', '{"a":1}', 'Content-Type: application/json');
+
+        self::assertSame('POST', $options[CURLOPT_CUSTOMREQUEST]);
+        self::assertSame('{"a":1}', $options[CURLOPT_POSTFIELDS]);
+        self::assertSame(['Content-Type: application/json'], $options[CURLOPT_HTTPHEADER]);
+        self::assertSame('proxy.example.com:3128', $options[CURLOPT_PROXY]);
+        self::assertSame('user:pass', $options[CURLOPT_PROXYUSERPWD]);
+    }
+
+    public function testStreamContextOptionsForGet(): void
+    {
+        $options = $this->getOptions('getStreamContextOptions', 'GET', null, '');
+
+        self::assertSame('GET', $options['http']['method']);
+        self::assertSame(['Accept: */*'], $options['http']['header']);
+        self::assertArrayNotHasKey('content', $options['http']);
+        self::assertArrayNotHasKey('proxy', $options['http']);
+        self::assertTrue($options['ssl']['verify_peer']);
+        self::assertTrue($options['ssl']['verify_peer_name']);
+        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
+        self::assertSame($caPathOrFile, $options['ssl'][is_dir($caPathOrFile) ? 'capath' : 'cafile']);
+    }
+
+    /**
+     * The proxy settings must not replace the rest of the request.
+     */
+    public function testStreamContextOptionsForPostThroughProxy(): void
+    {
+        $this->setProxy();
+        $options = $this->getOptions('getStreamContextOptions', 'POST', '{"a":1}', 'Content-Type: application/json');
+
+        self::assertSame('POST', $options['http']['method']);
+        self::assertSame('{"a":1}', $options['http']['content']);
+        self::assertSame(10, $options['http']['timeout']);
+        self::assertSame('proxy.example.com:3128', $options['http']['proxy']);
+        self::assertSame([
+            'Accept: */*',
+            'Content-Type: application/json',
+            'Proxy-Authorization: Basic dXNlcjpwYXNz',
+        ], $options['http']['header']);
+    }
+
+    /**
+     * @param string[] $headers
+     *
+     * @dataProvider providerForTestGetStatusCode
+     */
+    #[DataProvider('providerForTestGetStatusCode')]
+    public function testGetStatusCode(array $headers, ?int $expected): void
+    {
+        self::assertSame(
+            $expected,
+            $this->callFunction(new HttpRequest(), HttpRequest::class, 'getStatusCode', [$headers])
         );
-        $this->validateHttp($result, $expected);
     }
 
     /**
-     * Test for http request using Curl with CURLOPT_CAPATH
-     *
-     * @param string $url                url
-     * @param string $method             method
-     * @param bool   $return_only_status return only status
-     * @param bool   $expected           expected result
-     *
-     * @dataProvider httpRequests
-     * @group network
-     * @requires extension curl
+     * @return array<string, array{string[], int|null}>
      */
-    #[DataProvider('httpRequests')]
-    #[RequiresPhpExtension('curl')]
-    #[Group('network')]
-    public function testCurlCAPath(string $url, string $method, bool $return_only_status, $expected): void
-    {
-        $this->checkCurlSslFlagsSupport();
-        $result = $this->callFunction($this->httpRequest, HttpRequest::class, 'curl', [
-            $url,
-            $method,
-            $return_only_status,
-            null,
-            '',
-            CURLOPT_CAPATH,
-        ]);
-        $this->validateHttp($result, $expected);
-    }
-
-    /**
-     * Test for http request using Curl with CURLOPT_CAINFO
-     *
-     * @param string           $url                url
-     * @param string           $method             method
-     * @param bool             $return_only_status return only status
-     * @param bool|string|null $expected           expected result
-     *
-     * @dataProvider httpRequests
-     * @group network
-     * @requires extension curl
-     */
-    #[DataProvider('httpRequests')]
-    #[RequiresPhpExtension('curl')]
-    #[Group('network')]
-    public function testCurlCAInfo(string $url, string $method, bool $return_only_status, $expected): void
-    {
-        $this->checkCurlSslFlagsSupport();
-        $result = $this->callFunction($this->httpRequest, HttpRequest::class, 'curl', [
-            $url,
-            $method,
-            $return_only_status,
-            null,
-            '',
-            CURLOPT_CAINFO,
-        ]);
-        $this->validateHttp($result, $expected);
-    }
-
-    /**
-     * Test for http request using fopen
-     *
-     * @param string           $url                url
-     * @param string           $method             method
-     * @param bool             $return_only_status return only status
-     * @param bool|string|null $expected           expected result
-     *
-     * @dataProvider httpRequests
-     * @group network
-     */
-    #[DataProvider('httpRequests')]
-    #[Group('network')]
-    public function testFopen(string $url, string $method, bool $return_only_status, $expected): void
-    {
-        if (! ini_get('allow_url_fopen')) {
-            $this->markTestSkipped('Configuration directive allow_url_fopen is not enabled.');
-        }
-
-        $result = $this->callFunction(
-            $this->httpRequest,
-            HttpRequest::class,
-            'fopen',
-            [$url, $method, $return_only_status]
-        );
-        $this->validateHttp($result, $expected);
-    }
-
-    /**
-     * Test for http request using generic interface
-     *
-     * @param string           $url                url
-     * @param string           $method             method
-     * @param bool             $return_only_status return only status
-     * @param bool|string|null $expected           expected result
-     *
-     * @dataProvider httpRequests
-     * @group network
-     * @requires extension curl
-     */
-    #[DataProvider('httpRequests')]
-    #[RequiresPhpExtension('curl')]
-    #[Group('network')]
-    public function testCreate(string $url, string $method, bool $return_only_status, $expected): void
-    {
-        if (! ini_get('allow_url_fopen')) {
-            $this->markTestSkipped('Configuration directive allow_url_fopen is not enabled.');
-        }
-
-        $result = $this->httpRequest->create($url, $method, $return_only_status);
-        $this->validateHttp($result, $expected);
-    }
-
-    /**
-     * Method to check http test results
-     *
-     * @param mixed $result   Result of HTTP request
-     * @param mixed $expected Expected match
-     */
-    private function validateHttp($result, $expected): void
-    {
-        if ($expected === true) {
-            self::assertTrue($result);
-        } elseif ($expected === false) {
-            self::assertFalse($result);
-        } elseif ($expected === null) {
-            self::assertNull($result);
-        } else {
-            self::assertNotNull($result, 'The request maybe has failed');
-            self::assertStringContainsString($expected, $result);
-        }
-    }
-
-    /**
-     * Data provider for HTTP tests
-     */
-    public static function httpRequests(): array
+    public static function providerForTestGetStatusCode(): array
     {
         return [
-            [
-                'https://www.phpmyadmin.net/test/data',
-                'GET',
-                true,
-                true,
-            ],
-            [
-                'https://www.phpmyadmin.net/test/data',
-                'POST',
-                true,
-                null,
-            ],
-            [
-                'https://nonexisting.phpmyadmin.net/test/data',
-                'GET',
-                true,
-                null,
-            ],
-            [
-                'https://www.phpmyadmin.net/test/data',
-                'GET',
-                false,
-                'TEST DATA',
-            ],
-            [
-                'https://www.phpmyadmin.net/test/nothing',
-                'GET',
-                true,
-                false,
-            ],
+            'HTTP/1.1' => [['HTTP/1.1 200 OK', 'Content-Length: 404'], 200],
+            'HTTP/2 without reason' => [['HTTP/2 404'], 404],
+            'no response' => [[], null],
+            'not a status line' => [['Content-Length: 200'], null],
         ];
+    }
+
+    /**
+     * @param string|false     $body
+     * @param string|bool|null $expected
+     *
+     * @dataProvider providerForTestResponse
+     */
+    #[DataProvider('providerForTestResponse')]
+    public function testResponse($body, ?int $status, bool $returnOnlyStatus, $expected): void
+    {
+        self::assertSame(
+            $expected,
+            $this->callFunction(
+                new HttpRequest(),
+                HttpRequest::class,
+                'response',
+                [$body, $status, $returnOnlyStatus]
+            )
+        );
+    }
+
+    /**
+     * @return array<string, array{string|false, int|null, bool, string|bool|null}>
+     */
+    public static function providerForTestResponse(): array
+    {
+        return [
+            'found' => ['TEST DATA', 200, false, 'TEST DATA'],
+            'found, status only' => ['TEST DATA', 200, true, true],
+            'not found' => ['Not Found', 404, false, false],
+            'not found, status only' => ['Not Found', 404, true, false],
+            'refused' => ['Forbidden', 403, true, null],
+            'server error' => ['Error', 500, false, null],
+            'no response' => [false, null, false, null],
+        ];
+    }
+
+    private function setProxy(): void
+    {
+        $GLOBALS['cfg']['ProxyUrl'] = 'proxy.example.com:3128';
+        $GLOBALS['cfg']['ProxyUser'] = 'user';
+        $GLOBALS['cfg']['ProxyPass'] = 'pass';
+    }
+
+    private function getOptions(string $function, string $method, ?string $content, string $header): array
+    {
+        return $this->callFunction(
+            new HttpRequest(),
+            HttpRequest::class,
+            $function,
+            [$method, $content, $header]
+        );
     }
 }
