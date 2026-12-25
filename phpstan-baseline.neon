@@ -48763,11 +48763,16 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'VersionCheck' on mixed\\.$#"
-			count: 1
+			count: 2
 			path: test/classes/VersionInformationTest.php
 
 		-
 			message: "#^Cannot access offset 'version_check' on mixed\\.$#"
+			count: 3
+			path: test/classes/VersionInformationTest.php
+
+		-
+			message: "#^Dynamic call to static method PHPUnit\\\\Framework\\\\TestCase\\:\\:once\\(\\)\\.$#"
 			count: 1
 			path: test/classes/VersionInformationTest.php
 
