@@ -16374,7 +16374,8 @@
     </MixedArrayAccess>
   </file>
   <file src="test/classes/VersionInformationTest.php">
-    <MixedArrayAccess occurrences="1">
+    <MixedArrayAccess occurrences="2">
+      <code>$_SESSION['cache']['version_check']</code>
       <code>$_SESSION['cache']['version_check']</code>
     </MixedArrayAccess>
     <MixedInferredReturnType occurrences="1">
