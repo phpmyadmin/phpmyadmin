@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.1.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2022-04-21 15:39-0300\n"
-"PO-Revision-Date: 2026-12-25 23:51+0000\n"
-"Last-Translator: SeyhaLite <seyhalite@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 00:39+0000\n"
+"Last-Translator: liviuconcioiu "
+"<liviuconcioiu@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Khmer (Central) <https://hosted.weblate.org/projects/"
 "phpmyadmin/5-1/km/>\n"
 "Language: km\n"
@@ -13856,9 +13857,9 @@ msgid "Create version %1$s of %2$s"
 msgstr "បង្កើតជំនាន់ %1$s នៃ %2$s"
 
 #: templates/create_tracking_version.twig:16
-#, php-format
+#, fuzzy, php-format
 msgid "Create version %1$s"
-msgstr "កំណែចុងក្រោយ"
+msgstr "កំណែចុងក្រោយ %1$s"
 
 #: templates/create_tracking_version.twig:20
 msgid "Track these data definition statements:"
@@ -14001,9 +14002,9 @@ msgid "See table structure"
 msgstr "មើលរចនាសម្ព័ន្ធតារាង"
 
 #: templates/database/designer/database_tables.twig:91
-#, php-format
+#, fuzzy, php-format
 msgid "Select \"%s\""
-msgstr "ជ្រើសយកទាំងអស់"
+msgstr "ជ្រើសយកទាំងអស់ \"%s\""
 
 #: templates/database/designer/database_tables.twig:109
 #, php-format
