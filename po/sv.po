@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 4.9.7-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2020-10-10 13:32-0300\n"
-"PO-Revision-Date: 2026-12-26 09:04+0000\n"
+"PO-Revision-Date: 2026-12-26 09:06+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/4-9/"
@@ -533,16 +533,12 @@ msgid "Output"
 msgstr "Utdata"
 
 #: gis_data_editor.php:423
-#, fuzzy
-#| msgid ""
-#| "Choose \"GeomFromText\" from the \"Function\" column and paste the string "
-#| "below into the \"Value\" field."
 msgid ""
 "Choose \"ST_GeomFromText\" from the \"Function\" column and paste the string "
 "below into the \"Value\" field."
 msgstr ""
-"Välj \"GeomFromText\" i kolumnen \"Funktion\" och klistra in strängen i "
-"fältet \"Värde\"."
+"Välj \"ST_GeomFromText\" i kolumnen \"Funktion\" och klistra in strängen "
+"nedan i fältet \"Värde\"."
 
 #: import.php:73
 msgid "Succeeded"
@@ -2695,12 +2691,12 @@ msgstr "Stark"
 
 #: js/messages.php:751
 msgid "Timed out waiting for security key activation."
-msgstr ""
+msgstr "Tidsgränsen för aktivering av säkerhetsnyckeln överskreds."
 
 #: js/messages.php:752
 #, php-format
 msgid "Failed security key activation (%s)."
-msgstr ""
+msgstr "Aktiveringen av säkerhetsnyckeln misslyckades (%s)."
 
 #: js/messages.php:755
 #, php-format
@@ -5785,16 +5781,12 @@ msgid "Show hint"
 msgstr "Visa tips"
 
 #: libraries/classes/Config/Descriptions.php:1305
-#, fuzzy
-#| msgid ""
-#| "Shows link to [a@https://secure.php.net/manual/function.phpinfo."
-#| "php]phpinfo()[/a] output."
 msgid ""
 "Shows link to [a@https://php.net/manual/function.phpinfo.php]phpinfo()[/a] "
 "output."
 msgstr ""
-"Visar länk till resultatet av [a@https://secure.php.net/manual/function."
-"phpinfo.php]phpinfo()[/a]."
+"Visar en länk till resultatet från [a@https://php.net/manual/"
+"function.phpinfo.php]phpinfo()[/a]."
 
 #: libraries/classes/Config/Descriptions.php:1309
 msgid "Show phpinfo() link"
@@ -6330,22 +6322,17 @@ msgid "You should use SSL connections if your database server supports it."
 msgstr "Du ska använda SSL-anslutning om din databasserver stödjer det."
 
 #: libraries/classes/Config/ServerConfigChecks.php:176
-#, fuzzy
-#| msgid ""
-#| "If you feel this is necessary, use additional protection settings - "
-#| "%shost authentication%s settings and %strusted proxies list%s. However, "
-#| "IP-based protection may not be reliable if your IP belongs to an ISP "
-#| "where thousands of users, including you, are connected to."
 msgid ""
 "If you feel this is necessary, use additional protection settings - %1$shost "
 "authentication%2$s settings and %3$strusted proxies list%4%s. However, IP-"
 "based protection may not be reliable if your IP belongs to an ISP where "
 "thousands of users, including you, are connected to."
 msgstr ""
-"Om du känner att det är nödvändigt, använd extra skyddsinställningar - "
-"%shost authentication%s-inställningar  och %strusted proxies list%s. Dock "
-"kan IP-baserat skydd inte vara tillförlitligt om din IP tillhör en ISP som "
-"tusentals användare, inklusive dig, är anslutna till."
+"Om du anser att det är nödvändigt kan du använda ytterligare "
+"skyddsinställningar, till exempel %1$svärdautentisering%2$s och %3$slistan "
+"över betrodda proxyservrar%4%s. IP-baserat skydd kan dock vara "
+"otillförlitligt om din IP-adress tillhör en internetleverantör som tusentals "
+"användare, däribland du, är anslutna till."
 
 #: libraries/classes/Config/ServerConfigChecks.php:203
 #, php-format
@@ -6828,18 +6815,12 @@ msgstr ""
 "skadas!"
 
 #: libraries/classes/Core.php:1231
-#, fuzzy
-#| msgid ""
-#| "You have enabled mbstring.func_overload in your PHP configuration. This "
-#| "option is incompatible with phpMyAdmin and might cause some data to be "
-#| "corrupted!"
 msgid ""
 "You have disabled ini_get and/or ini_set in php.ini. This option is "
 "incompatible with phpMyAdmin!"
 msgstr ""
-"Du har aktiverat mbstring.func_overload i din PHP-konfiguration. Detta "
-"alternativ är inkompatibelt med phpMyAdmin och kan leda till att data kan "
-"skadas!"
+"Du har inaktiverat ini_get och/eller ini_set i php.ini. Det här alternativet "
+"är inkompatibelt med phpMyAdmin!"
 
 #: libraries/classes/Core.php:1282
 msgid "GLOBALS overwrite attempt"
@@ -7092,6 +7073,8 @@ msgid ""
 "Please disable mysql.allow_local_infile in your PHP configuration or install "
 "the mysqli extension."
 msgstr ""
+"Inaktivera mysql.allow_local_infile i PHP-konfigurationen eller installera "
+"tillägget mysqli."
 
 #: libraries/classes/Dbi/DbiMysqli.php:178
 msgid "SSL connection enforced by server, automatically enabling it."
@@ -8089,7 +8072,7 @@ msgstr "Vy"
 #: libraries/classes/Menu.php:296 libraries/classes/Menu.php:315
 #, php-format
 msgid "“%s”"
-msgstr ""
+msgstr "”%s”"
 
 #: libraries/classes/Menu.php:350
 #: libraries/classes/Navigation/Nodes/NodeTable.php:300
@@ -10118,7 +10101,7 @@ msgstr "Formaterar text som en XML-fråga med syntaxmarkering."
 msgid ""
 "The gd PHP extension was not found. The QRcode can not be displayed without "
 "the gd PHP extension."
-msgstr ""
+msgstr "PHP-tillägget gd hittades inte. QR-koden kan inte visas utan tillägget."
 
 #: libraries/classes/Plugins/TwoFactor/Application.php:146
 msgid "Authentication Application (2FA)"
@@ -10162,7 +10145,7 @@ msgstr "Tvåfaktorsautentiseringen misslyckades."
 
 #: libraries/classes/Plugins/TwoFactorPlugin.php:127
 msgid "No Two-Factor"
-msgstr ""
+msgstr "Ingen tvåfaktorsautentisering"
 
 #: libraries/classes/Plugins/TwoFactorPlugin.php:137
 msgid "Login using password only."
@@ -11057,10 +11040,8 @@ msgid "routine"
 msgstr "Rutin"
 
 #: libraries/classes/Rte/Words.php:37
-#, fuzzy
-#| msgid "You do not have the necessary privileges to create a routine"
 msgid "You do not have the necessary privileges to create a routine."
-msgstr "Du har inte den nödvändiga behörigheten för att skapa en rutin"
+msgstr "Du har inte behörighet att skapa en rutin."
 
 #: libraries/classes/Rte/Words.php:40
 #, php-format
@@ -11077,6 +11058,8 @@ msgid ""
 "No routine with name %1$s found in database %2$s. You might be lacking the "
 "necessary privileges to view/export this routine."
 msgstr ""
+"Ingen rutin med namnet %1$s hittades i databasen %2$s. Du kanske saknar "
+"behörighet att visa eller exportera rutinen."
 
 #: libraries/classes/Rte/Words.php:47
 #, php-format
@@ -11101,10 +11084,8 @@ msgid "trigger"
 msgstr "trigger"
 
 #: libraries/classes/Rte/Words.php:59
-#, fuzzy
-#| msgid "You do not have the necessary privileges to create a trigger"
 msgid "You do not have the necessary privileges to create a trigger."
-msgstr "Du har inte den nödvändiga behörigheten att skapa en trigger"
+msgstr "Du har inte behörighet att skapa en utlösare."
 
 #: libraries/classes/Rte/Words.php:61
 #, php-format
@@ -11129,10 +11110,8 @@ msgid "event"
 msgstr "händelse"
 
 #: libraries/classes/Rte/Words.php:73
-#, fuzzy
-#| msgid "You do not have the necessary privileges to create an event"
 msgid "You do not have the necessary privileges to create an event."
-msgstr "Du har inte tillräcklig behörighet för att skapa en händelse"
+msgstr "Du har inte behörighet att skapa en händelse."
 
 #: libraries/classes/Rte/Words.php:75
 #, php-format
@@ -14055,10 +14034,8 @@ msgid "No Privileges"
 msgstr "Inga privilegier"
 
 #: server_privileges.php:152
-#, fuzzy
-#| msgid "You do not have the necessary privileges to create a trigger"
 msgid "You do not have privileges to manipulate with the users!"
-msgstr "Du har inte den nödvändiga behörigheten att skapa en trigger"
+msgstr "Du har inte behörighet att hantera användarna!"
 
 #: server_privileges.php:166
 msgid ""
@@ -14138,10 +14115,8 @@ msgstr ""
 "använda den."
 
 #: setup/frames/index.inc.php:97
-#, fuzzy
-#| msgid "Configuration saved."
 msgid "Configuration not saved!"
-msgstr "Konfigurationen sparad."
+msgstr "Konfigurationen sparades inte!"
 
 #: setup/frames/index.inc.php:100
 msgid ""
@@ -14588,6 +14563,9 @@ msgid ""
 "lead to non working phpMyAdmin or a security risk. Please fix your server "
 "configuration to indicate HTTPS properly."
 msgstr ""
+"Serverns och klientens uppgifter om HTTPS stämmer inte överens. Det kan leda "
+"till att phpMyAdmin inte fungerar eller till en säkerhetsrisk. Korrigera "
+"serverkonfigurationen så att HTTPS anges korrekt."
 
 #: templates/login/twofactor/key-https-warning.twig:3
 msgid ""
@@ -15018,10 +14996,9 @@ msgstr ""
 "Anm: Genom att sätta dessa alternativ till 0 (noll) tas begränsningarna bort."
 
 #: templates/database/structure/show_create_row.twig:7
-#, fuzzy, php-format
-#| msgid "Create User"
+#, php-format
 msgid "Create %s"
-msgstr "Skapa Användare"
+msgstr "Skapa %s"
 
 #: templates/database/tracking/tracked_tables.twig:2
 msgid "Tracked tables"
@@ -15645,22 +15622,17 @@ msgstr[0] "<strong>Totalt:</strong> <em>%count%</em> träff"
 msgstr[1] "<strong>Totalt:</strong> <em>%count%</em> träffar"
 
 #: templates/columns_definitions/table_fields_definitions.twig:17
-#, fuzzy
-#| msgid ""
-#| "If column type is \"enum\" or \"set\", please enter the values using this "
-#| "format: 'a','b','c'…<br />If you ever need to put a backslash (\"\\\") or "
-#| "a single quote (\"'\") amongst those values, precede it with a backslash "
-#| "(for example '\\\\xyz' or 'a\\'b')."
 msgid ""
 "If column type is \"enum\" or \"set\", please enter the values using this "
 "format: 'a','b','c'…<br />If you ever need to put a backslash (\"\") or a "
 "single quote (\"'\") amongst those values, precede it with a backslash (for "
 "example '\\\\xyz' or 'a\\'b')."
 msgstr ""
-"Om en fälttyp är \"enum\" eller \"set\", ange värden enligt följande format: "
-"'a','b','c'…<br />Om du behöver lägga till ett backslash (\"\\\") eller ett "
-"enkelcitat (\"'\") i värdena, skriv ett backslash före tecknet (t.ex. '\\"
-"\\xyz' eller 'a\\'b')."
+"Om kolumntypen är \"enum\" eller \"set\", ange värdena i formatet \\'a\\',\\"
+"'b\\',\\'c\\'…<br />Om du behöver ange ett omvänt snedstreck (\"\") eller "
+"ett enkelt citattecken (\"\\'\") bland värdena måste du sätta ett omvänt "
+"snedstreck före tecknet (till exempel \\'\\\\\\\\xyz\\' eller \\'a\\\\\\'b\\"
+"')."
 
 #: templates/columns_definitions/table_fields_definitions.twig:21
 msgid ""
@@ -15689,22 +15661,16 @@ msgstr "Webbläsaromvandling"
 
 #: templates/columns_definitions/table_fields_definitions.twig:83
 #: templates/columns_definitions/table_fields_definitions.twig:94
-#, fuzzy
-#| msgid ""
-#| "Please enter the values for transformation options using this format: "
-#| "'a', 100, b,'c'…<br />If you ever need to put a backslash (\"\\\") or a "
-#| "single quote (\"'\") amongst those values, precede it with a backslash "
-#| "(for example '\\\\xyz' or 'a\\'b')."
 msgid ""
 "Please enter the values for transformation options using this format: 'a', "
 "100, b,'c'…<br />If you ever need to put a backslash (\"\\\") or a single "
 "quote (\"'\") amongst those values, precede it with a backslash (for example "
 "'\\\\xyz' or 'a\\'b')."
 msgstr ""
-"Ange värdena för omvandlingsparametrar enligt följande format: 'a', 100, "
-"b,'c'…<br />Om du behöver lägga till ett bakåtstreck (\"\\\") eller ett "
-"enkelcitat (\"'\") i värdena, skriv ett bakåtstreck före tecknet (t.ex. '\\"
-"\\xyz' eller 'a\\'b')."
+"Ange värdena för omvandlingsalternativen i formatet \\'a\\', 100, b,\\'c\\"
+"'…<br />Om du behöver ange ett omvänt snedstreck (\"\\\\\") eller ett enkelt "
+"citattecken (\"\\'\") bland värdena måste du sätta ett omvänt snedstreck "
+"före tecknet (till exempel \\'\\\\\\\\xyz\\' eller \\'a\\\\\\'b\\')."
 
 #: templates/columns_definitions/table_fields_definitions.twig:93
 msgid "Input transformation options"
@@ -16055,10 +16021,12 @@ msgid ""
 "Please enter following secret/key into the two-factor authentication app on "
 "your device and enter authentication code it generates."
 msgstr ""
+"Ange följande hemliga nyckel i appen för tvåfaktorsautentisering på din "
+"enhet och ange sedan autentiseringskoden som appen skapar."
 
 #: templates/login/twofactor/application_configure.twig:14
 msgid "OTP url:"
-msgstr ""
+msgstr "URL för engångslösenord:"
 
 #: templates/login/twofactor/application_configure.twig:18
 msgid "Secret/key:"
@@ -16201,10 +16169,8 @@ msgid "Index choice:"
 msgstr "Index val:"
 
 #: templates/table/index_form.twig:42
-#, fuzzy
-#| msgid "Active options"
 msgid "Advanced Options"
-msgstr "Aktiva alternativ"
+msgstr "Avancerade alternativ"
 
 #: templates/table/index_form.twig:48
 msgid "Key block size:"
@@ -17289,14 +17255,14 @@ msgid ""
 "\"https://mysqldatabaseadministration.blogspot.com/2007/01/increase-"
 "innodblogfilesize-proper-way.html\">this blog entry</a>"
 msgstr ""
-"Det är vanligen tillräckligt att ställa in {innodb_log_file_size5M} till 25 "
-"%% av storleken på {innodb_buffer_pool_size16M}. En mycket stor "
-"{innodb_log_file_size5M} saktar ner tiden för återhämtning efter en databas "
+"Det är vanligen tillräckligt att ställa in {innodb_log_file_size} till 25 %% "
+"av storleken på {innodb_buffer_pool_size}. En mycket stor "
+"{innodb_log_file_size} saktar ner tiden för återhämtning efter en databas "
 "krasch avsevärt. Se även <a href=\"https://www.percona.com/blog/2006/07/03/"
 "choosing-proper-innodb_log_file_size/\"> denna artikel</a>. Du behöver "
 "stänga servern, ta bort loggfiler InnoDB, ange det nya värdet i my.cnf, "
-"starta servern och kontrollera felloggar om allt gick bra. Se även <a href="
-"\"https://mysqldatabaseadministration.blogspot.com/2007/01/increase-"
+"starta servern och kontrollera felloggar om allt gick bra. Se även <a "
+"href=\"https://mysqldatabaseadministration.blogspot.com/2007/01/increase-"
 "innodblogfilesize-proper-way.html\"> denna bloggpost</a>"
 
 #: libraries/advisory_rules_generic.txt:380
