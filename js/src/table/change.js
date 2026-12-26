@@ -469,7 +469,18 @@ AJAX.registerTeardown('table/change.js', function () {
 AJAX.registerOnload('table/change.js', function () {
     if ($('#insertForm').length) {
         // validate the comment form when it is submitted
-        $('#insertForm').validate();
+        $('#insertForm').validate({
+            ignore: function (index, element) {
+                if ($(element).is(':hidden')) {
+                    return true;
+                }
+
+                // Ignored insert rows are skipped on the server, so their fields must not block submission.
+                var row = (element.name || '').match(/\[multi_edit\]\[(\d+)\]/);
+
+                return row !== null && ! checkForCheckbox(row[1]);
+            }
+        });
         jQuery.validator.addMethod('validationFunctionForHex', function (value) {
             return value.match(/^[a-f0-9]*$/i) !== null;
         });
