@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.1.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2022-04-21 15:39-0300\n"
-"PO-Revision-Date: 2026-12-26 09:04+0000\n"
+"PO-Revision-Date: 2026-12-27 00:39+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/5-1/"
@@ -10110,7 +10110,7 @@ msgstr "Kolumn"
 #: templates/table/tracking/structure_snapshot_indexes.twig:12
 #: templates/table/zoom_search/result_form.twig:33
 msgid "Null"
-msgstr "nolläge"
+msgstr "NULL"
 
 #: libraries/classes/InsertEdit.php:2407 libraries/classes/Sql.php:1042
 msgid "Showing SQL query"
@@ -18126,7 +18126,7 @@ msgstr "tabellspecifik"
 
 #: templates/table/relation/common_form.twig:9
 msgid "Foreign key constraints"
-msgstr "Begränsningar av främmande nyckel"
+msgstr "Villkor för främmande nycklar"
 
 #: templates/table/relation/common_form.twig:14
 msgid "Actions"
@@ -18153,7 +18153,7 @@ msgstr "Endast kolumner med index visas. Du kan definiera ett index nedan."
 
 #: templates/table/relation/common_form.twig:28
 msgid "Foreign key constraint"
-msgstr "Begränsning av främmande nyckel"
+msgstr "Villkor för främmande nyckel"
 
 #: templates/table/relation/common_form.twig:93
 msgid "+ Add constraint"
