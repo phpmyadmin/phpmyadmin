@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-20 00:21+0000\n"
-"PO-Revision-Date: 2026-11-24 14:51+0000\n"
+"PO-Revision-Date: 2026-12-26 09:00+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -1868,8 +1868,6 @@ msgstr "Lägg till som"
 
 #. l10n: Short label for the comparison operator of a criteria row (=, >, LIKE, IN, BETWEEN…)
 #: resources/templates/database/multi_table_query/form.twig:90
-#, fuzzy
-#| msgid "Open"
 msgid "Op"
 msgstr "Öppen"
 
@@ -2476,10 +2474,9 @@ msgid "Inside column:"
 msgstr "Inuti kolumnen:"
 
 #: resources/templates/database/search/results.twig:3
-#, fuzzy, php-format
-#| msgid "Search results for \"<i>%s</i>\" %s:"
+#, php-format
 msgid "Search results for \"%s\" %s:"
-msgstr "Sök resultat för \"<i>%s</i>\"%s:"
+msgstr "Sökresultat för ”%s” %s:"
 
 #: resources/templates/database/search/results.twig:11
 #, php-format
@@ -3085,10 +3082,8 @@ msgid "Error"
 msgstr "Fel"
 
 #: resources/templates/error/get_display.twig:9
-#, fuzzy
-#| msgid "Back"
 msgid "Backtrace"
-msgstr "Återgå"
+msgstr "Stackspårning"
 
 #: resources/templates/error/report_form.twig:3
 msgid ""
@@ -3202,10 +3197,8 @@ msgid "Export event"
 msgstr "Exportera händelse"
 
 #: resources/templates/events/index.twig:147
-#, fuzzy
-#| msgid "The event scheduler is disabled"
 msgid "The event scheduler is disabled."
-msgstr "Schemaläggaren är avaktiverad"
+msgstr "Händelseschemaläggaren är avaktiverad."
 
 #: resources/templates/export/template_options.twig:1
 #: resources/templates/export.twig:44
@@ -7983,13 +7976,13 @@ msgid ""
 "mentioned in the beginning of an <a href=\"https://www.facebook.com/note.php?"
 "note_id=10150111255065841&comments\">Article by the Pythian Group</a>"
 msgstr ""
-"Att öka {max_heap_table_size:} och {tmp_table_size:} kan hjälpa. Men vissa "
-"temporära tabeller skrivs alltid till disk, oberoende av värdet på dessa "
-"variabler. För att eliminera dessa måste du skriva om dina frågor för att "
-"undvika dessa villkor (Inom en temporär tabell: Förekomst av en BLOB- eller "
-"TEXT-kolumn eller förekomsten av en kolumn större än 512 byte) som nämns i "
-"början av en artikel av Pythian group: <a href=\"https://www.facebook.com/"
-"note.php?note_id=10150111255065841&comments\">"
+"Det kan hjälpa att öka {max_heap_table_size} och {tmp_table_size}. Vissa "
+"temporära tabeller skrivs dock alltid till disk, oavsett värdet på dessa "
+"variabler. För att undvika detta måste du skriva om frågorna så att "
+"villkoren inte uppfylls (en temporär tabell innehåller en BLOB- eller TEXT-"
+"kolumn eller en kolumn som är större än 512 byte). Se början av <a "
+"href=\"https://www.facebook.com/"
+"note.php?note_id=10150111255065841&comments\">artikeln av Pythian Group</a>"
 
 #: src/Advisory/Rules.php:362
 #, php-format
@@ -8014,12 +8007,12 @@ msgid ""
 "mentioned in the <a href=\"https://dev.mysql.com/doc/refman/8.0/en/internal-"
 "temporary-tables.html\">MySQL Documentation</a>"
 msgstr ""
-"Att öka {max_heap_table_size} och {tmp_table_size} kan hjälpa. Men vissa "
-"temporära tabeller skrivs alltid till disk, oberoende av vilka värden dessa "
-"variabler har. För att eliminera dessa måste du skriva om dina frågor för "
-"att undvika dessa villkor (Inom en temporär tabell: Förekomst av en BLOB- "
-"eller TEXT-kolumn eller förekomsten av en kolumn större än 512 byte) som "
-"nämns i <a href=\"https://dev.mysql.com/doc/refman/8.0/en/internal-temporary-"
+"Det kan hjälpa att öka {max_heap_table_size} och {tmp_table_size}. Vissa "
+"temporära tabeller skrivs dock alltid till disk, oavsett värdet på dessa "
+"variabler. För att undvika detta måste du skriva om frågorna så att "
+"villkoren inte uppfylls (en temporär tabell innehåller en BLOB- eller TEXT-"
+"kolumn eller en kolumn som är större än 512 byte). Se början av <a "
+"href=\"https://dev.mysql.com/doc/refman/8.0/en/internal-temporary-"
 "tables.html\">MySQL-dokumentationen</a>"
 
 #: src/Advisory/Rules.php:383
@@ -8620,13 +8613,13 @@ msgid ""
 "using this formula: (query_cache_size - qcache_free_memory) / "
 "qcache_queries_in_cache"
 msgstr ""
-"Kraftig fragmentering kommer sannolikt öka Qcache_lowmem_prunes. Detta kan "
-"bero på många låga Query cache prune på grund av att query_cache_size är för "
-"liten. För en omedelbar, men kortlivad fix du kan rensa frågecache (kan låsa "
-"frågecachen under lång tid). Justera försiktigt {query_cache_min_res_unit} "
-"till ett lägre värde kan hjälpa, Du kan t.ex. sätta den till den "
-"genomsnittliga storleken på dina frågor i cachen med följande formel: "
-"(query_cache_size - qcache_free_memory) / qcache_queries_in_cache"
+"Kraftig fragmentering kan öka Qcache_lowmem_prunes ytterligare. Det kan bero "
+"på att {query_cache_size} är för liten, vilket gör att många poster rensas "
+"ur frågecachen på grund av minnesbrist. Som en kortsiktig lösning kan du "
+"tömma frågecachen (den kan då låsas under en längre tid). Det kan också "
+"hjälpa att försiktigt sänka {query_cache_min_res_unit}, till exempel till "
+"frågornas genomsnittliga storlek i cachen enligt formeln (query_cache_size - "
+"qcache_free_memory) / qcache_queries_in_cache"
 
 #: src/Advisory/Rules.php:829
 #, php-format
@@ -8770,7 +8763,7 @@ msgstr "Kyrillisk"
 #: src/Charsets/Collation.php:166
 msgctxt "Collation"
 msgid "Latin"
-msgstr ""
+msgstr "Latin"
 
 #: src/Charsets/Collation.php:178
 msgctxt "Collation variant"
@@ -8918,12 +8911,9 @@ msgid "Thai"
 msgstr "Thailändsk"
 
 #: src/Charsets/Collation.php:240
-#, fuzzy
-#| msgctxt "Collation"
-#| msgid "Estonian"
 msgctxt "Collation"
 msgid "Bosnian"
-msgstr "Estnisk"
+msgstr "Bosniska"
 
 #: src/Charsets/Collation.php:241
 msgctxt "Collation"
@@ -8958,7 +8948,7 @@ msgstr "Estnisk"
 #: src/Charsets/Collation.php:249
 msgctxt "Collation"
 msgid "Galician"
-msgstr ""
+msgstr "Galiciska"
 
 #: src/Charsets/Collation.php:252
 msgctxt "Collation"
@@ -8988,7 +8978,7 @@ msgstr "Litauisk"
 #: src/Charsets/Collation.php:259
 msgctxt "Collation"
 msgid "Mongolian"
-msgstr ""
+msgstr "Mongoliska"
 
 #: src/Charsets/Collation.php:260
 msgctxt "Collation"
@@ -8998,12 +8988,12 @@ msgstr "Burmesisk"
 #: src/Charsets/Collation.php:261
 msgctxt "Collation"
 msgid "Norwegian Bokmål"
-msgstr ""
+msgstr "Norskt bokmål"
 
 #: src/Charsets/Collation.php:262
 msgctxt "Collation"
 msgid "Norwegian Nynorsk"
-msgstr ""
+msgstr "Norsk nynorska"
 
 #: src/Charsets/Collation.php:263
 msgctxt "Collation"
@@ -9023,7 +9013,7 @@ msgstr "Rumänsk"
 #: src/Charsets/Collation.php:268
 msgctxt "Collation"
 msgid "Serbian"
-msgstr ""
+msgstr "Serbiska"
 
 #: src/Charsets/Collation.php:269
 msgctxt "Collation"
@@ -12059,10 +12049,8 @@ msgstr "Det finns redan en sida med namnet ”%s”. Byt namn till något annat.
 #: src/Controllers/Table/ZoomSearchController.php:73
 #: src/Controllers/Triggers/IndexController.php:54
 #: src/Controllers/View/CreateController.php:66
-#, fuzzy
-#| msgid "No databases selected."
 msgid "No database selected."
-msgstr "Inga databaser markerade."
+msgstr "Ingen databas har valts."
 
 #: src/Controllers/Database/ExportController.php:121
 #: src/Controllers/Server/ExportController.php:58
@@ -12370,33 +12358,24 @@ msgstr ""
 "doc]."
 
 #: src/Controllers/HomeController.php:350
-#, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for query encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"Konfigurationsfilen behöver en giltig nyckel för frågekryptering. En "
-"tillfällig nyckel skapades automatiskt åt dig. Se "
+"Konfigurationsfilen behöver en giltig nyckel för kryptering av URL-"
+"frågesträngen. En tillfällig nyckel skapades automatiskt. Se "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentationen[/doc]."
 
 #: src/Controllers/HomeController.php:360
-#, fuzzy, php-format
-#| msgid ""
-#| "The query encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
+#, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"Frågekrypteringsnyckeln i konfigurationsfilen är längre än nödvändigt. Den "
-"bör bara vara %d byte lång. Se "
+"Nyckeln för kryptering av URL-frågesträngen i konfigurationsfilen är längre "
+"än nödvändigt. Den ska bara vara %d byte lång. Se "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentationen[/doc]."
 
 #: src/Controllers/HomeController.php:378
@@ -12486,10 +12465,9 @@ msgstr ""
 "konfiguration. Se [doc@faq1-16]FAQ 1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:452
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "Denna MySQL-server stödjer inte lagringsmotorn %s."
+msgstr "Servern stöder inte teckenuppsättningen %s."
 
 #: src/Controllers/Import/ImportController.php:523
 #, php-format
@@ -12756,16 +12734,12 @@ msgid "Please enter the SQL query first."
 msgstr "Skriv in SQL-frågan först."
 
 #: src/Controllers/JavaScriptMessagesController.php:144
-#, fuzzy
-#| msgid "With selected:"
 msgid "Nothing selected"
-msgstr "Med markerade:"
+msgstr "Inget valt"
 
 #: src/Controllers/JavaScriptMessagesController.php:146
-#, fuzzy
-#| msgid "Extra options"
 msgid "Enter an option"
-msgstr "Extra alternativ"
+msgstr "Ange ett alternativ"
 
 #: src/Controllers/JavaScriptMessagesController.php:149
 msgid "The host name is empty!"
@@ -13363,7 +13337,7 @@ msgstr "Lägg till primär nyckel"
 
 #: src/Controllers/JavaScriptMessagesController.php:403
 msgid "Primary key added."
-msgstr "En primär nyckel har lagts till för %s."
+msgstr "En primärnyckel har lagts till."
 
 #: src/Controllers/JavaScriptMessagesController.php:404
 #: src/Normalization.php:263
@@ -13446,16 +13420,12 @@ msgid "Create the following table"
 msgstr "Skapa följande tabell"
 
 #: src/Controllers/JavaScriptMessagesController.php:426
-#, fuzzy
-#| msgid "New table name"
 msgid "Enter new table name"
-msgstr "Nytt tabellnamn"
+msgstr "Ange ett nytt tabellnamn"
 
 #: src/Controllers/JavaScriptMessagesController.php:427
-#, fuzzy
-#| msgid "New column name"
 msgid "Enter column name"
-msgstr "Nytt kolumnnamn"
+msgstr "Ange ett kolumnnamn"
 
 #: src/Controllers/JavaScriptMessagesController.php:428
 msgid "Third step of normalization (3NF)"
@@ -13531,10 +13501,8 @@ msgid "The plot can be resized by dragging it along the bottom right corner."
 msgstr "Kan ändra storlek genom att dra den längs nedre högra hörnet."
 
 #: src/Controllers/JavaScriptMessagesController.php:462
-#, fuzzy
-#| msgid "Zoom search"
 msgid "Zoom search instructions"
-msgstr "Zoom sökning"
+msgstr "Instruktioner för zoomsökning"
 
 #: src/Controllers/JavaScriptMessagesController.php:463
 msgid "Select two columns"
@@ -15749,7 +15717,7 @@ msgstr "Länken hittades inte!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "Texten kunde inte konverteras från %s till %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -16041,10 +16009,8 @@ msgid "Event %1$s has been created."
 msgstr "Händelsen %1$s har skapats."
 
 #: src/Events/Events.php:99
-#, fuzzy
-#| msgid "Session not found."
 msgid "Event not found."
-msgstr "Sessionen hittades inte."
+msgstr "Händelsen hittades inte."
 
 #: src/Events/Events.php:128
 msgid "Sorry, we failed to restore the dropped event."
@@ -16345,10 +16311,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "Triggernamnet får inte sluta med ett blanksteg."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "The table name cannot end with a space character."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "Tabellnamnet får inte sluta med ett blanksteg."
+msgstr "Filen är inte giltig i teckenuppsättningen %s."
 
 #: src/Import/Import.php:957
 msgid ""
@@ -18494,10 +18459,8 @@ msgid "Trigger %1$s has been created."
 msgstr "Triggern %1$s har skapats."
 
 #: src/Triggers/Triggers.php:102
-#, fuzzy
-#| msgid "Session not found."
 msgid "Trigger not found."
-msgstr "Sessionen hittades inte."
+msgstr "Utlösaren hittades inte."
 
 #: src/Triggers/Triggers.php:131
 msgid "Sorry, we failed to restore the dropped trigger."
