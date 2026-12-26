@@ -2576,18 +2576,27 @@ Browse mode
     :type: string
     :default: ``'both'``
 
-    If set to ``icons``, will display icons instead of text for db and table
-    properties links (like :guilabel:`Browse`, :guilabel:`Select`,
-    :guilabel:`Insert`, ...). Can be set to ``'both'``
-    if you want icons AND text. When set to ``text``, will only show text.
+    Controls whether action links, such as :guilabel:`Browse`,
+    :guilabel:`Select` and :guilabel:`Insert`, display ``'icons'``, ``'text'``
+    or ``'both'`` (icons and text). This setting also determines the appearance
+    of row action links when :config:option:`$cfg['RowActionType']` is ``'both'``.
 
 .. config:option:: $cfg['RowActionType']
 
     :type: string
     :default: ``'both'``
 
-    Whether to display icons or text or both icons and text in table row action
-    segment. Value can be either of ``'icons'``, ``'text'`` or ``'both'``.
+    Controls the :guilabel:`Edit`, :guilabel:`Copy` and :guilabel:`Delete`
+    links next to each row in Browse mode. Set it to ``'icons'`` for icons
+    only or ``'text'`` for text only, regardless of
+    :config:option:`$cfg['ActionLinksMode']`.
+
+    The default ``'both'`` follows :config:option:`$cfg['ActionLinksMode']`
+    rather than forcing both icons and text. For example, if
+    :config:option:`$cfg['ActionLinksMode']` is ``'text'`` and
+    :config:option:`$cfg['RowActionType']` is ``'both'``, the row action
+    links display only text. Set :config:option:`$cfg['ActionLinksMode']`
+    to ``'both'`` as well to display both icons and text in those links.
 
 .. config:option:: $cfg['ShowAll']
 
