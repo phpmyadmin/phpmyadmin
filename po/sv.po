@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.1.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2022-04-21 15:39-0300\n"
-"PO-Revision-Date: 2026-12-26 09:02+0000\n"
+"PO-Revision-Date: 2026-12-26 09:04+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/5-1/"
@@ -284,22 +284,15 @@ msgid "Suboptimal caching method."
 msgstr "Ej optimal cache-metod."
 
 #: libraries/advisory_rules_generic.php:192
-#, fuzzy
-#| msgid ""
-#| "You are using the MySQL Query cache with a fairly high traffic database. "
-#| "It might be worth considering to use <a href=\"https://dev.mysql.com/doc/"
-#| "refman/5.5/en/ha-memcached.html\">memcached</a> instead of the MySQL "
-#| "Query cache, especially if you have multiple slaves."
 msgid ""
 "You are using the MySQL Query cache with a fairly high traffic database. It "
 "might be worth considering to use <a href=\"https://dev.mysql.com/doc/"
 "refman/5.6/en/ha-memcached.html\">memcached</a> instead of the MySQL Query "
 "cache, especially if you have multiple slaves."
 msgstr ""
-"Du använder MySQL:s frågecache med en ganska högbelastad databas. Det kan "
-"vara värt att överväga att använda <a href=\"https://dev.mysql.com/doc/"
-"refman/5.6/en/ha-memcached.html\">memcached</a> istället för frågecachen, "
-"speciellt om du har flera slavar."
+"Du använder MySQL:s frågecache för en databas med relativt hög trafik. "
+"Överväg att använda <a href=\"https://dev.mysql.com/doc/refman/5.6/en/ha-"
+"memcached.html\">memcached</a> i stället, särskilt om du har flera repliker."
 
 #: libraries/advisory_rules_generic.php:198
 #, php-format
@@ -1754,24 +1747,24 @@ msgid "Enable bzip2 compression for import operations."
 msgstr "Aktivera bzip2-komprimering av importoperationer."
 
 #: libraries/classes/Config/Descriptions.php:88
-#, fuzzy
-#| msgid "Enter your private key for your domain reCaptcha service."
 msgid "Enter the URL for your reCaptcha v2 compatible API."
-msgstr "Ange din privata nyckel för din domäns reCaptcha-tjänst."
+msgstr "Ange URL:en för ditt reCAPTCHA v2-kompatibla API."
 
 #: libraries/classes/Config/Descriptions.php:89
 msgid ""
 "Enter the Content-Security-Policy snippet for your reCaptcha v2 compatible "
 "API."
 msgstr ""
+"Ange Content-Security-Policy-avsnittet för ditt reCAPTCHA v2-kompatibla API."
 
 #: libraries/classes/Config/Descriptions.php:90
 msgid "Enter the request parameter used by your reCaptcha v2 compatible API."
 msgstr ""
+"Ange förfrågningsparametern som ditt reCAPTCHA v2-kompatibla API använder."
 
 #: libraries/classes/Config/Descriptions.php:91
 msgid "Enter the response parameter used by your reCaptcha v2 compatible API."
-msgstr ""
+msgstr "Ange svarsparametern som ditt reCAPTCHA v2-kompatibla API använder."
 
 #: libraries/classes/Config/Descriptions.php:92
 msgid "Enter your public key for your domain reCaptcha service."
@@ -1782,10 +1775,8 @@ msgid "Enter your private key for your domain reCaptcha service."
 msgstr "Ange din privata nyckel för din domäns reCaptcha-tjänst."
 
 #: libraries/classes/Config/Descriptions.php:94
-#, fuzzy
-#| msgid "Enter your private key for your domain reCaptcha service."
 msgid "Enter your siteverify URL for your reCaptcha service."
-msgstr "Ange din privata nyckel för din domäns reCaptcha-tjänst."
+msgstr "Ange URL:en för siteverify för din reCAPTCHA-tjänst."
 
 #: libraries/classes/Config/Descriptions.php:96
 msgid ""
@@ -4347,19 +4338,19 @@ msgstr "ZIP"
 
 #: libraries/classes/Config/Descriptions.php:976
 msgid "URL for reCaptcha v2 API"
-msgstr ""
+msgstr "URL för reCAPTCHA v2-API"
 
 #: libraries/classes/Config/Descriptions.php:977
 msgid "Content-Security-Policy snippet for reCaptcha v2 API"
-msgstr ""
+msgstr "Content-Security-Policy-avsnitt för reCAPTCHA v2-API"
 
 #: libraries/classes/Config/Descriptions.php:978
 msgid "Request parameter for reCaptcha v2 API"
-msgstr ""
+msgstr "Förfrågningsparameter för reCAPTCHA v2-API"
 
 #: libraries/classes/Config/Descriptions.php:979
 msgid "Response parameter for reCaptcha v2 API"
-msgstr ""
+msgstr "Svarsparameter för reCAPTCHA v2-API"
 
 #: libraries/classes/Config/Descriptions.php:980
 msgid "Public key for reCaptcha"
@@ -4371,7 +4362,7 @@ msgstr "Privat nyckel för reCaptcha"
 
 #: libraries/classes/Config/Descriptions.php:982
 msgid "URL for reCaptcha siteverify"
-msgstr ""
+msgstr "URL för reCAPTCHA siteverify"
 
 #: libraries/classes/Config/Descriptions.php:983
 msgid "Send error reports"
@@ -4401,14 +4392,8 @@ msgid "Show current browsing query"
 msgstr "Visa sökningar under denna session"
 
 #: libraries/classes/Config/Descriptions.php:989
-#, fuzzy
-#| msgid ""
-#| "Execute queries on Enter and insert new line with Shift + Enter. To make "
-#| "this permanent, view settings."
 msgid "Execute queries on Enter and insert new line with Shift + Enter"
-msgstr ""
-"Köra sökningar med RETUR och Infoga ny rad med SKIFT+RETUR. Visa "
-"inställningar för att göra detta permanent."
+msgstr "Kör frågor med Retur och infoga en ny rad med Skift + Retur"
 
 #: libraries/classes/Config/Descriptions.php:990
 #: templates/console/display.twig:168
@@ -6528,16 +6513,12 @@ msgid "Are you sure?"
 msgstr "Är du säker?"
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:410
-#, fuzzy
-#| msgid ""
-#| "This action may change some of the columns definition.<br/>Are you sure "
-#| "you want to continue?"
 msgid ""
 "This action may change some of the columns definition.<br>Are you sure you "
 "want to continue?"
 msgstr ""
-"Den här åtgärden kan ändra några av kolumnerna definitionen. <br/> Är du "
-"säker på att du vill fortsätta?"
+"Åtgärden kan ändra vissa kolumndefinitioner.<br>Är du säker på att du vill "
+"fortsätta?"
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:413
 msgid "Continue"
@@ -10930,6 +10911,8 @@ msgid ""
 "Your password is too long. To prevent denial-of-service attacks, phpMyAdmin "
 "restricts passwords to less than 1000 characters."
 msgstr ""
+"Ditt lösenord är för långt. För att förhindra överbelastningsattacker "
+"begränsar phpMyAdmin lösenord till färre än 1 000 tecken."
 
 #: libraries/classes/Plugins/Auth/AuthenticationCookie.php:372
 msgid "You are not allowed to log in to this MySQL server!"
@@ -12046,6 +12029,8 @@ msgstr "Maskinvarusäkerhetsnyckel (FIDO U2F)"
 msgid ""
 "Provides authentication using hardware security tokens supporting FIDO U2F."
 msgstr ""
+"Tillhandahåller autentisering med fysiska säkerhetsnycklar som stöder FIDO "
+"U2F."
 
 #: libraries/classes/Plugins/TwoFactorPlugin.php:73
 #, php-format
@@ -14936,9 +14921,6 @@ msgid "Returns"
 msgstr "Returnerar"
 
 #: templates/database/routines/index.twig:62
-#, fuzzy
-#| msgctxt "Create new column"
-#| msgid "New"
 msgctxt "Create new routine"
 msgid "New"
 msgstr "Ny"
@@ -15489,10 +15471,9 @@ msgid "View output as text"
 msgstr "Visa utdata som text"
 
 #: templates/export.twig:400
-#, fuzzy, php-format
-#| msgid "Skip tables larger than"
+#, php-format
 msgid "Skip tables larger than %s MiB"
-msgstr "Hoppa över tabeller större än"
+msgstr "Hoppa över tabeller större än %s MiB"
 
 #: templates/export.twig:406 templates/import.twig:204
 msgid "Format-specific options:"
@@ -15784,10 +15765,8 @@ msgid "Browse your computer:"
 msgstr "Gå igenom din dator:"
 
 #: templates/import.twig:62
-#, fuzzy
-#| msgid "Browse your computer:"
 msgid "Browse your computer"
-msgstr "Gå igenom din dator:"
+msgstr "Bläddra på datorn"
 
 #: templates/import.twig:68 templates/import.twig:101
 msgid "You may also drag and drop a file on any page."
@@ -15823,19 +15802,14 @@ msgstr ""
 "fortsätta från position %d."
 
 #: templates/import.twig:165
-#, fuzzy
-#| msgid ""
-#| "Allow the interruption of an import in case the script detects it is "
-#| "close to the PHP timeout limit. <i>(This might be a good way to import "
-#| "large files, however it can break transactions.)</i>"
 msgid ""
 "Allow the interruption of an import in case the script detects it is close "
 "to the PHP timeout limit. <em>(This might be a good way to import large "
 "files, however it can break transactions.)</em>"
 msgstr ""
-"Tillåt avbrytande av import ifall skriptet upptäcker att det är nära till "
-"PHP timeout. <i>(Detta kan vara bra sätt att importera stora filer, men det "
-"kan bryta transaktioner.)</i>"
+"Tillåt att en import avbryts om skriptet upptäcker att PHP:s tidsgräns snart "
+"nås. <em>(Det kan vara ett bra sätt att importera stora filer, men det kan "
+"avbryta transaktioner.)</em>"
 
 #: templates/import.twig:172
 msgid "Skip this number of queries (for SQL) starting from the first one:"
@@ -16469,10 +16443,8 @@ msgid "Character sets and collations"
 msgstr "Teckenuppsättningar och sorteringsordningar"
 
 #: templates/server/collations/index.twig:32
-#, fuzzy
-#| msgid "Default"
 msgid "(default)"
-msgstr "Standardvärde"
+msgstr "(standard)"
 
 #: templates/server/databases/index.twig:6
 msgid "Databases statistics"
@@ -17016,16 +16988,13 @@ msgid "Port:"
 msgstr "Port:"
 
 #: templates/server/replication/index.twig:21
-#, fuzzy, php-format
-#| msgid ""
-#| "This server is not configured as master in a replication process. Would "
-#| "you like to <a href=\"%s\">configure</a> it?"
+#, php-format
 msgid ""
 "This server is not configured as master in a replication process. Would you "
 "like to %sconfigure%s it?"
 msgstr ""
-"Denna server är inte konfigurerad som master i en replikerings-process. Vill "
-"du <a href=\"%s\">konfigurera</a> den?"
+"Servern är inte konfigurerad som huvudserver i en replikeringsprocess. Vill "
+"du %skonfigurera%s den?"
 
 #: templates/server/replication/index.twig:43
 msgid "No privileges"
@@ -17085,19 +17054,14 @@ msgstr ""
 "starta om MySQL-servern efteråt."
 
 #: templates/server/replication/master_configuration.twig:21
-#, fuzzy
-#| msgid ""
-#| "Once you restarted MySQL server, please click on Go button. Afterwards, "
-#| "you should see a message informing you, that this server <b>is</b> "
-#| "configured as master."
 msgid ""
 "Once you restarted MySQL server, please click on Go button. Afterwards, you "
 "should see a message informing you, that this server <strong>is</strong> "
 "configured as master."
 msgstr ""
-"När du startat om MySQL-servern, klicka på Kör-knappen. Därefter bör du se "
-"ett meddelande som informerar dig om att denna server <b>är</b> konfigurerad "
-"som master."
+"När du har startat om MySQL-servern klickar du på knappen Kör. Därefter bör "
+"ett meddelande visas som anger att servern <strong>är</strong> konfigurerad "
+"som huvudserver."
 
 #: templates/server/replication/master_replication.twig:5
 msgid "This server is configured as master in a replication process."
@@ -17177,16 +17141,13 @@ msgid "Skip next %s errors."
 msgstr "Hoppa över nästa %s fel."
 
 #: templates/server/replication/slave_configuration.twig:107
-#, fuzzy, php-format
-#| msgid ""
-#| "This server is not configured as slave in a replication process. Would "
-#| "you like to <a href=\"%s\">configure</a> it?"
+#, php-format
 msgid ""
 "This server is not configured as slave in a replication process. Would you "
 "like to %sconfigure%s it?"
 msgstr ""
-"Denna server är inte konfigurerad som slav i en replikeringsprocess. Vill du "
-"<a href=\"%s\">konfigurera</a> den?"
+"Servern är inte konfigurerad som replik i en replikeringsprocess. Vill du "
+"%skonfigurera%s den?"
 
 #: templates/server/replication/status_table.twig:6
 msgid "Master status"
