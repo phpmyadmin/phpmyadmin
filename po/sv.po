@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-12-26 09:00+0000\n"
+"PO-Revision-Date: 2026-12-26 09:01+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
@@ -9078,22 +9078,17 @@ msgstr ""
 "databasen %2$s."
 
 #: libraries/classes/Dbal/DatabaseName.php:41
-#, fuzzy
-#| msgid "The database name is empty!"
 msgid "The database name must be a non-empty string."
-msgstr "Databasens namn är tomt!"
+msgstr "Databasnamnet får inte vara tomt."
 
 #: libraries/classes/Dbal/DatabaseName.php:49
-#, fuzzy, php-format
-#| msgid "Please enter no more than {0} characters"
+#, php-format
 msgid "The database name cannot be longer than %d characters."
-msgstr "Ange inte mer än {0} tecken"
+msgstr "Databasnamnet får inte vara längre än %d tecken."
 
 #: libraries/classes/Dbal/DatabaseName.php:57
-#, fuzzy
-#| msgid "Words are separated by a space character (\" \")."
 msgid "The database name cannot end with a space character."
-msgstr "Ord separeras av ett mellanslag (\" \")."
+msgstr "Databasnamnet får inte sluta med ett blanksteg."
 
 #: libraries/classes/Dbal/DbiMysqli.php:154
 msgid "SSL connection enforced by server, automatically enabling it."
@@ -9109,22 +9104,17 @@ msgstr ""
 "finnas, men döljs av konfigurationsdirektivet %s."
 
 #: libraries/classes/Dbal/TableName.php:41
-#, fuzzy
-#| msgid "The table name is empty!"
 msgid "The table name must be a non-empty string."
-msgstr "Tabellnamnet är tomt!"
+msgstr "Tabellnamnet får inte vara tomt."
 
 #: libraries/classes/Dbal/TableName.php:49
-#, fuzzy, php-format
-#| msgid "Please enter no more than {0} characters"
+#, php-format
 msgid "The table name cannot be longer than %d characters."
-msgstr "Ange inte mer än {0} tecken"
+msgstr "Tabellnamnet får inte vara längre än %d tecken."
 
 #: libraries/classes/Dbal/TableName.php:57
-#, fuzzy
-#| msgid "Words are separated by a space character (\" \")."
 msgid "The table name cannot end with a space character."
-msgstr "Ord separeras av ett mellanslag (\" \")."
+msgstr "Tabellnamnet får inte sluta med ett blanksteg."
 
 #: libraries/classes/Display/Results.php:914 templates/list_navigator.twig:8
 #: templates/list_navigator.twig:13
@@ -13208,10 +13198,8 @@ msgstr ""
 "Notation) -dokument"
 
 #: libraries/classes/Types.php:441
-#, fuzzy
-#| msgid "Intended for storage of XML data"
 msgid "Intended for storage of IPv4 addresses"
-msgstr "Avsedd för lagring av XML-data"
+msgstr "Avsedd för lagring av IPv4-adresser"
 
 #: libraries/classes/Types.php:444
 msgid ""
