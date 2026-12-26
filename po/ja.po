@@ -4,8 +4,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 4.9.7-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2020-10-10 13:32-0300\n"
-"PO-Revision-Date: 2026-02-03 19:01+0000\n"
-"Last-Translator: liviuconcioiu <liviu.concioiu@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 09:04+0000\n"
+"Last-Translator: Fujiwara Software "
+"<fujisoft@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/phpmyadmin/4-9/"
 "ja/>\n"
 "Language: ja\n"
@@ -13,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ajax.php:21 ajax.php:50 export.php:196 libraries/classes/Export.php:1095
 msgid "Bad type!"
@@ -948,9 +949,8 @@ msgstr ""
 "データが失われますが、続行しますか？"
 
 #: js/messages.php:74
-#, fuzzy
 msgid "Do you really want to revoke the selected user(s) ?"
-msgstr "選択されたユーザー「%s」を本当に無効にしますか？"
+msgstr "選択されたユーザを本当に無効にしますか？"
 
 #: js/messages.php:76
 msgid "Do you really want to delete this central column?"
