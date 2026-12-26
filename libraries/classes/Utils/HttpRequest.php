@@ -10,18 +10,16 @@ use function base64_encode;
 use function curl_exec;
 use function curl_getinfo;
 use function curl_init;
-use function curl_setopt;
+use function curl_setopt_array;
 use function file_get_contents;
 use function function_exists;
 use function getenv;
 use function ini_get;
-use function intval;
 use function is_array;
 use function is_dir;
 use function parse_url;
 use function preg_match;
 use function stream_context_create;
-use function strlen;
 
 use const CURL_IPRESOLVE_V4;
 use const CURLINFO_HTTP_CODE;
@@ -82,36 +80,11 @@ class HttpRequest
     }
 
     /**
-     * Returns information with regards to handling the http request
+     * Converts an HTTP response to the return value of create()
      *
-     * @param array $context Data about the context for which
-     *                       to http request is sent
-     *
-     * @return array of updated context information
-     */
-    private function handleContext(array $context)
-    {
-        if (strlen($this->proxyUrl) > 0) {
-            $context['http'] = [
-                'proxy' => $this->proxyUrl,
-                'request_fulluri' => true,
-            ];
-            if (strlen($this->proxyUser) > 0) {
-                $auth = base64_encode($this->proxyUser . ':' . $this->proxyPass);
-                $context['http']['header'] = 'Proxy-Authorization: Basic '
-                    . $auth . "\r\n";
-            }
-        }
-
-        return $context;
-    }
-
-    /**
-     * Creates HTTP request using curl
-     *
-     * @param mixed $response         HTTP response
-     * @param int   $httpStatus       HTTP response status code
-     * @param bool  $returnOnlyStatus If set to true, the method would only return response status
+     * @param mixed    $response         HTTP response
+     * @param int|null $httpStatus       HTTP response status code, null when there was no response
+     * @param bool     $returnOnlyStatus If set to true, the method would only return response status
      *
      * @return string|bool|null
      */
@@ -133,6 +106,115 @@ class HttpRequest
         }
 
         return $response;
+    }
+
+    /**
+     * Returns the options of the curl request
+     *
+     * @param string $method  HTTP request method (GET, POST, PUT, DELETE, etc)
+     * @param mixed  $content Content to be sent with HTTP request
+     * @param string $header  Header to be set for the HTTP request
+     *
+     * @return array<int, mixed>
+     */
+    private function getCurlOptions(string $method, $content, string $header): array
+    {
+        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
+        $options = [
+            CURLOPT_USERAGENT => 'phpMyAdmin',
+            CURLOPT_SSL_VERIFYHOST => 2,
+            CURLOPT_SSL_VERIFYPEER => true,
+            is_dir($caPathOrFile) ? CURLOPT_CAPATH : CURLOPT_CAINFO => $caPathOrFile,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_CONNECTTIMEOUT => 10,
+        ];
+
+        if ($this->proxyUrl !== '') {
+            $options[CURLOPT_PROXY] = $this->proxyUrl;
+            if ($this->proxyUser !== '') {
+                $options[CURLOPT_PROXYUSERPWD] = $this->proxyUser . ':' . $this->proxyPass;
+            }
+        }
+
+        if ($method !== 'GET') {
+            $options[CURLOPT_CUSTOMREQUEST] = $method;
+        }
+
+        if ($header !== '') {
+            $options[CURLOPT_HTTPHEADER] = [$header];
+        }
+
+        if ($method === 'POST') {
+            $options[CURLOPT_POSTFIELDS] = $content;
+        }
+
+        return $options;
+    }
+
+    /**
+     * Returns the stream context options of the file_get_contents request
+     *
+     * @param string $method  HTTP request method (GET, POST, PUT, DELETE, etc)
+     * @param mixed  $content Content to be sent with HTTP request
+     * @param string $header  Header to be set for the HTTP request
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function getStreamContextOptions(string $method, $content, string $header): array
+    {
+        $headers = ['Accept: */*'];
+        if ($header !== '') {
+            $headers[] = $header;
+        }
+
+        $http = [
+            'method' => $method,
+            'request_fulluri' => true,
+            'timeout' => 10,
+            'user_agent' => 'phpMyAdmin',
+        ];
+
+        if ($method === 'POST') {
+            $http['content'] = $content;
+        }
+
+        if ($this->proxyUrl !== '') {
+            $http['proxy'] = $this->proxyUrl;
+            if ($this->proxyUser !== '') {
+                $headers[] = 'Proxy-Authorization: Basic '
+                    . base64_encode($this->proxyUser . ':' . $this->proxyPass);
+            }
+        }
+
+        $http['header'] = $headers;
+
+        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
+
+        return [
+            'http' => $http,
+            'ssl' => [
+                'verify_peer' => true,
+                'verify_peer_name' => true,
+                is_dir($caPathOrFile) ? 'capath' : 'cafile' => $caPathOrFile,
+            ],
+        ];
+    }
+
+    /**
+     * Returns the status code of the response, or null when there was no response
+     *
+     * @param string[] $responseHeaders Headers as set by the HTTP stream wrapper
+     */
+    private function getStatusCode(array $responseHeaders): ?int
+    {
+        if (preg_match('#^HTTP/[0-9.]+\s+([0-9]+)#', $responseHeaders[0] ?? '', $matches) !== 1) {
+            return null;
+        }
+
+        return (int) $matches[1];
     }
 
     /**
@@ -158,49 +240,7 @@ class HttpRequest
             return null;
         }
 
-        $curlStatus = 1;
-        if (strlen($this->proxyUrl) > 0) {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_PROXY, $this->proxyUrl);
-            if (strlen($this->proxyUser) > 0) {
-                $curlStatus &= (int) curl_setopt(
-                    $curlHandle,
-                    CURLOPT_PROXYUSERPWD,
-                    $this->proxyUser . ':' . $this->proxyPass
-                );
-            }
-        }
-
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_USERAGENT, 'phpMyAdmin');
-
-        if ($method !== 'GET') {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CUSTOMREQUEST, $method);
-        }
-
-        if ($header) {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_HTTPHEADER, [$header]);
-        }
-
-        if ($method === 'POST') {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_POSTFIELDS, $content);
-        }
-
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_SSL_VERIFYHOST, 2);
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_SSL_VERIFYPEER, true);
-
-        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
-        if (is_dir($caPathOrFile)) {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAPATH, $caPathOrFile);
-        } else {
-            $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CAINFO, $caPathOrFile);
-        }
-
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_RETURNTRANSFER, true);
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_FOLLOWLOCATION, 0);
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_TIMEOUT, 10);
-        $curlStatus &= (int) curl_setopt($curlHandle, CURLOPT_CONNECTTIMEOUT, 10);
-
-        if (! $curlStatus) {
+        if (! curl_setopt_array($curlHandle, $this->getCurlOptions($method, $content, $header))) {
             return null;
         }
 
@@ -209,9 +249,7 @@ class HttpRequest
             return null;
         }
 
-        $httpStatus = curl_getinfo($curlHandle, CURLINFO_HTTP_CODE);
-
-        return $this->response($response, $httpStatus, $returnOnlyStatus);
+        return $this->response($response, curl_getinfo($curlHandle, CURLINFO_HTTP_CODE), $returnOnlyStatus);
     }
 
     /**
@@ -232,54 +270,15 @@ class HttpRequest
         $content = null,
         $header = ''
     ) {
-        $context = [
-            'http' => [
-                'method' => $method,
-                'request_fulluri' => true,
-                'timeout' => 10,
-                'user_agent' => 'phpMyAdmin',
-                'header' => 'Accept: */*',
-            ],
-            'ssl' => [
-                'verify_peer' => true,
-                'verify_peer_name' => true,
-            ],
-        ];
-        if ($header) {
-            $context['http']['header'] .= "\n" . $header;
-        }
-
-        if ($method === 'POST') {
-            $context['http']['content'] = $content;
-        }
-
-        $caPathOrFile = CaBundle::getSystemCaRootBundlePath();
-        if (is_dir($caPathOrFile)) {
-            $context['ssl']['capath'] = $caPathOrFile;
-        } else {
-            $context['ssl']['cafile'] = $caPathOrFile;
-        }
-
-        $context = $this->handleContext($context);
-        $response = @file_get_contents(
-            $url,
-            false,
-            stream_context_create($context)
-        );
+        $context = stream_context_create($this->getStreamContextOptions($method, $content, $header));
+        $response = @file_get_contents($url, false, $context);
 
         if (function_exists('http_get_last_response_headers')) {
             // phpcs:ignore SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly.ReferenceViaFullyQualifiedName
             $http_response_header = \http_get_last_response_headers();
         }
 
-        if (! isset($http_response_header[0])) {
-            return null;
-        }
-
-        preg_match('#HTTP/[0-9\.]+\s+([0-9]+)#', $http_response_header[0], $out);
-        $httpStatus = intval($out[1]);
-
-        return $this->response($response, $httpStatus, $returnOnlyStatus);
+        return $this->response($response, $this->getStatusCode($http_response_header ?? []), $returnOnlyStatus);
     }
 
     /**

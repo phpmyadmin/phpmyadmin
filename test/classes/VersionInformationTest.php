@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests;
 
+use PhpMyAdmin\Utils\HttpRequest;
 use PhpMyAdmin\VersionInformation;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Large;
 use stdClass;
 
@@ -33,7 +33,6 @@ class VersionInformationTest extends AbstractTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        parent::setProxySettings();
         $this->releases = [];
 
         // phpcs:disable Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
@@ -60,22 +59,55 @@ class VersionInformationTest extends AbstractTestCase
         // phpcs:enable
     }
 
-    /**
-     * Test version checking
-     *
-     * @group network
-     */
-    #[Group('network')]
     public function testGetLatestVersion(): void
     {
-        $this->setProxySettings();
         $GLOBALS['cfg']['VersionCheck'] = true;
         unset($_SESSION['cache']['version_check']);
-        $versionInformation = new VersionInformation();
+        $response = '{"version":"5.2.3","date":"2025-10-08","releases":[{"version":"5.2.3"}]}';
+        $httpRequest = $this->createMock(HttpRequest::class);
+        $httpRequest->expects($this->once())
+            ->method('create')
+            ->with('https://www.phpmyadmin.net/home_page/version.json', 'GET')
+            ->willReturn($response);
+        $versionInformation = new VersionInformation($httpRequest);
+
         $version = $versionInformation->getLatestVersion();
         self::assertIsObject($version);
-        self::assertNotEmpty($version->version);
-        self::assertNotEmpty($version->date);
+        self::assertSame('5.2.3', $version->version);
+        self::assertSame('2025-10-08', $version->date);
+
+        // The second call is answered from the session.
+        self::assertEquals($version, $versionInformation->getLatestVersion());
+    }
+
+    /**
+     * @param string|bool|null $response
+     *
+     * @dataProvider providerForTestGetLatestVersionWithoutData
+     */
+    #[DataProvider('providerForTestGetLatestVersionWithoutData')]
+    public function testGetLatestVersionWithoutData($response): void
+    {
+        $GLOBALS['cfg']['VersionCheck'] = true;
+        unset($_SESSION['cache']['version_check']);
+        $httpRequest = $this->createMock(HttpRequest::class);
+        $httpRequest->method('create')->willReturn($response);
+
+        self::assertNull((new VersionInformation($httpRequest))->getLatestVersion());
+        self::assertFalse(isset($_SESSION['cache']['version_check']));
+    }
+
+    /**
+     * @return array<string, array{string|bool|null}>
+     */
+    public static function providerForTestGetLatestVersionWithoutData(): array
+    {
+        return [
+            'no answer' => [null],
+            'not found' => [false],
+            'not JSON' => ['<html>'],
+            'incomplete' => ['{"version":"5.2.3"}'],
+        ];
     }
 
     /**

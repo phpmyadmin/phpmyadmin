@@ -14227,12 +14227,12 @@
   </file>
   <file src="libraries/classes/Utils/HttpRequest.php">
     <MixedArgument occurrences="1">
-      <code>$httpStatus</code>
+      <code>curl_getinfo($curlHandle, CURLINFO_HTTP_CODE)</code>
     </MixedArgument>
     <MixedAssignment occurrences="3">
-      <code>$context['http']['content']</code>
-      <code>$httpStatus</code>
+      <code>$http['content']</code>
       <code>$http_response_header</code>
+      <code>$options[CURLOPT_POSTFIELDS]</code>
     </MixedAssignment>
     <MixedInferredReturnType occurrences="1">
       <code>string|bool|null</code>
@@ -14240,8 +14240,11 @@
     <MixedReturnStatement occurrences="1">
       <code>$response</code>
     </MixedReturnStatement>
+    <RedundantCondition occurrences="1">
+      <code>$http_response_header</code>
+    </RedundantCondition>
     <TypeDoesNotContainNull occurrences="1">
-      <code>isset($http_response_header)</code>
+      <code>[]</code>
     </TypeDoesNotContainNull>
   </file>
   <file src="libraries/classes/Utils/SessionCache.php">
@@ -16331,31 +16334,26 @@
     </MixedInferredReturnType>
   </file>
   <file src="test/classes/Utils/HttpRequestTest.php">
-    <MixedArgument occurrences="4">
-      <code>$curl['ssl_version']</code>
-      <code>$curl['ssl_version']</code>
-      <code>$expected</code>
-      <code>$result</code>
+    <MixedArgument occurrences="2">
+      <code>$options['http']</code>
+      <code>$options['http']</code>
     </MixedArgument>
-    <MixedAssignment occurrences="4">
-      <code>$result</code>
-      <code>$result</code>
-      <code>$result</code>
-      <code>$result</code>
-    </MixedAssignment>
+    <MixedArrayAccess occurrences="10">
+      <code>$options['http']['content']</code>
+      <code>$options['http']['header']</code>
+      <code>$options['http']['header']</code>
+      <code>$options['http']['method']</code>
+      <code>$options['http']['method']</code>
+      <code>$options['http']['proxy']</code>
+      <code>$options['http']['timeout']</code>
+      <code>$options['ssl']['verify_peer']</code>
+      <code>$options['ssl']['verify_peer_name']</code>
+      <code>$options['ssl'][is_dir($caPathOrFile) ? 'capath' : 'cafile']</code>
+    </MixedArrayAccess>
     <MixedInferredReturnType occurrences="1">
       <code>array</code>
     </MixedInferredReturnType>
-    <MixedOperand occurrences="1">
-      <code>$curl !== false ? $curl['ssl_version'] : '?'</code>
-    </MixedOperand>
-    <RedundantCondition occurrences="2">
-      <code>$curl !== false</code>
-      <code>$curl !== false</code>
-    </RedundantCondition>
-    <TypeDoesNotContainType occurrences="1">
-      <code>'?'</code>
-    </TypeDoesNotContainType>
+    <MixedReturnStatement occurrences="1"/>
   </file>
   <file src="test/classes/Utils/SessionCacheTest.php">
     <EmptyArrayAccess occurrences="4">
@@ -16376,7 +16374,8 @@
     </MixedArrayAccess>
   </file>
   <file src="test/classes/VersionInformationTest.php">
-    <MixedArrayAccess occurrences="1">
+    <MixedArrayAccess occurrences="2">
+      <code>$_SESSION['cache']['version_check']</code>
       <code>$_SESSION['cache']['version_check']</code>
     </MixedArrayAccess>
     <MixedInferredReturnType occurrences="1">
