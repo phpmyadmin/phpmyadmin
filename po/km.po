@@ -13732,7 +13732,7 @@ msgid "Create version %1$s of %2$s"
 msgstr "បង្កើតជំនាន់ %1$s នៃ %2$s"
 
 #: templates/create_tracking_version.twig:15
-#, php-format
+#, fuzzy, php-format
 msgid "Create version %1$s"
 msgstr "កំណែចុងក្រោយ"
 
@@ -13891,7 +13891,7 @@ msgid "See table structure"
 msgstr "មើលរចនាសម្ព័ន្ធតារាង"
 
 #: templates/database/designer/database_tables.twig:91
-#, php-format
+#, fuzzy, php-format
 msgid "Select \"%s\""
 msgstr "ជ្រើសយកទាំងអស់"
 
