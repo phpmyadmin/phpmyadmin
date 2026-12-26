@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-20 00:21+0000\n"
-"PO-Revision-Date: 2026-12-26 09:00+0000\n"
+"PO-Revision-Date: 2026-12-27 00:23+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/"
@@ -744,7 +744,7 @@ msgstr "Attribut"
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:579
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:601
 msgid "Null"
-msgstr "nolläge"
+msgstr "NULL"
 
 #: resources/templates/columns_definitions/table_fields_definitions.twig:48
 #: resources/templates/database/operations/index.twig:69
@@ -7000,7 +7000,7 @@ msgstr "tabellspecifik"
 
 #: resources/templates/table/relation/common_form.twig:10
 msgid "Foreign key constraints"
-msgstr "Begränsningar av främmande nyckel"
+msgstr "Villkor för främmande nycklar"
 
 #: resources/templates/table/relation/common_form.twig:16
 msgid "Actions"
@@ -7027,7 +7027,7 @@ msgstr "Endast kolumner med index visas. Du kan definiera ett index nedan."
 
 #: resources/templates/table/relation/common_form.twig:30
 msgid "Foreign key constraint"
-msgstr "Begränsning av främmande nyckel"
+msgstr "Villkor för främmande nyckel"
 
 #: resources/templates/table/relation/common_form.twig:47
 msgid "+ Add constraint"
@@ -16273,7 +16273,7 @@ msgstr "Ignorera kod från icke-supportrade språk."
 
 #: src/Identifiers/InvalidDatabaseName.php:14
 msgid "The database name must be a non-empty string."
-msgstr "Databasnamnet måste vara en icke-tom sträng."
+msgstr "Databasnamnet får inte vara tomt."
 
 #: src/Identifiers/InvalidDatabaseName.php:20
 #, php-format
@@ -16286,7 +16286,7 @@ msgstr "Databasnamnet får inte sluta med ett blanksteg."
 
 #: src/Identifiers/InvalidTableName.php:14
 msgid "The table name must be a non-empty string."
-msgstr "Tabellnamnet måste vara en icke-tom sträng."
+msgstr "Tabellnamnet får inte vara tomt."
 
 #: src/Identifiers/InvalidTableName.php:20
 #, php-format
