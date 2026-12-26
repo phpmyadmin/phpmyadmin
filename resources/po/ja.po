@@ -4,8 +4,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-20 00:21+0000\n"
-"PO-Revision-Date: 2026-04-27 16:31+0000\n"
-"Last-Translator: Sandra Swift <nolamiller1203+weblate@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 09:00+0000\n"
+"Last-Translator: Fujiwara Software "
+"<fujisoft@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/phpmyadmin/"
 "master/ja/>\n"
 "Language: ja\n"
@@ -13,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -2471,10 +2472,9 @@ msgid "Inside column:"
 msgstr "検索するカラム:"
 
 #: resources/templates/database/search/results.twig:3
-#, fuzzy, php-format
-#| msgid "Search results for \"<i>%s</i>\" %s:"
+#, php-format
 msgid "Search results for \"%s\" %s:"
-msgstr "\"<i>%s</i>\" の検索結果 %s:"
+msgstr "\"%s\" の検索結果 %s:"
 
 #: resources/templates/database/search/results.twig:11
 #, php-format
@@ -3074,10 +3074,8 @@ msgid "Error"
 msgstr "エラー"
 
 #: resources/templates/error/get_display.twig:9
-#, fuzzy
-#| msgid "Back"
 msgid "Backtrace"
-msgstr "戻る"
+msgstr "バックトレース"
 
 #: resources/templates/error/report_form.twig:3
 msgid ""
@@ -3189,10 +3187,8 @@ msgid "Export event"
 msgstr "イベントのエクスポート"
 
 #: resources/templates/events/index.twig:147
-#, fuzzy
-#| msgid "The slow query log is disabled."
 msgid "The event scheduler is disabled."
-msgstr "スロークエリログが無効になっています。"
+msgstr "イベントスケジューラが無効になっています。"
 
 #: resources/templates/export/template_options.twig:1
 #: resources/templates/export.twig:44
@@ -4594,8 +4590,6 @@ msgid "Description"
 msgstr "説明"
 
 #: resources/templates/server/engines/_innodb_buffer_pool.twig:2
-#, fuzzy
-#| msgid "Buffer Pool Usage"
 msgid "Buffer pool usage"
 msgstr "バッファプールの使用量"
 
@@ -4629,8 +4623,6 @@ msgid "%s pages"
 msgstr "%s ページ"
 
 #: resources/templates/server/engines/_innodb_buffer_pool.twig:41
-#, fuzzy
-#| msgid "Buffer Pool Activity"
 msgid "Buffer pool activity"
 msgstr "バッファプールの利用状況"
 
@@ -8943,12 +8935,9 @@ msgid "Thai"
 msgstr "タイ語"
 
 #: src/Charsets/Collation.php:240
-#, fuzzy
-#| msgctxt "Collation"
-#| msgid "Estonian"
 msgctxt "Collation"
 msgid "Bosnian"
-msgstr "エストニア語"
+msgstr "ボスニア語"
 
 #: src/Charsets/Collation.php:241
 msgctxt "Collation"
@@ -12056,8 +12045,6 @@ msgstr "\"%s\" という名前のページが既にあるので、他の名前�
 #: src/Controllers/Table/ZoomSearchController.php:73
 #: src/Controllers/Triggers/IndexController.php:54
 #: src/Controllers/View/CreateController.php:66
-#, fuzzy
-#| msgid "No databases selected."
 msgid "No database selected."
 msgstr "データベースが選択されていません。"
 
@@ -12366,34 +12353,25 @@ msgstr ""
 "い。"
 
 #: src/Controllers/HomeController.php:350
-#, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for cookie encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"クッキーの暗号化のために、構成ファイルに有効なキーが必要です。一時的なキーが"
-"自動的に作成されました。[doc@cfg_blowfish_secret]ドキュメント[/doc]を参照して"
-"ください。"
+"URLクエリの暗号化のために、構成ファイルに有効なキーが必要です。一時的なキーが"
+"自動的に作成されました。[doc@cfg_URLQueryEncryptionSecretKey]ドキュメント[/"
+"doc]を参照してください。"
 
 #: src/Controllers/HomeController.php:360
-#, fuzzy, php-format
-#| msgid ""
-#| "The cookie encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_blowfish_secret]documentation[/doc]."
+#, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"構成ファイル内にあるクッキーの暗号化キーが必要以上に長いです。必要なのは %d "
-"バイトだけです。[doc@cfg_blowfish_secret]ドキュメント[/doc]を参照してくださ"
-"い。"
+"構成ファイル内にあるURLクエリの暗号化キーが必要以上に長いです。必要なのは %d "
+"バイトだけです。[doc@cfg_URLQueryEncryptionSecretKey]ドキュメント[/doc]を参照"
+"してください。"
 
 #: src/Controllers/HomeController.php:378
 msgid ""
@@ -12483,10 +12461,9 @@ msgstr ""
 "[doc@faq1-16]FAQ 1.16[/doc] をご覧ください。"
 
 #: src/Controllers/Import/ImportController.php:452
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "この MySQL サーバは %s ストレージエンジンをサポートしていません。"
+msgstr "このサーバは文字セット %s をサポートしていません。"
 
 #: src/Controllers/Import/ImportController.php:523
 #, php-format
@@ -12605,9 +12582,8 @@ msgstr ""
 "データが失われますが、続行しますか？"
 
 #: src/Controllers/JavaScriptMessagesController.php:77
-#, fuzzy
 msgid "Do you really want to revoke the selected user(s) ?"
-msgstr "選択されたユーザー「%s」を本当に無効にしますか？"
+msgstr "選択されたユーザを本当に無効にしますか？"
 
 #: src/Controllers/JavaScriptMessagesController.php:78
 msgid "Do you really want to delete this central column?"
@@ -12746,16 +12722,12 @@ msgid "Please enter the SQL query first."
 msgstr "SQLクエリを最初に入力してください。"
 
 #: src/Controllers/JavaScriptMessagesController.php:144
-#, fuzzy
-#| msgid "With selected:"
 msgid "Nothing selected"
-msgstr "チェックしたものを:"
+msgstr "選択なし"
 
 #: src/Controllers/JavaScriptMessagesController.php:146
-#, fuzzy
-#| msgid "Extra options"
 msgid "Enter an option"
-msgstr "拡張オプション"
+msgstr "オプションを入力"
 
 #: src/Controllers/JavaScriptMessagesController.php:149
 msgid "The host name is empty!"
@@ -13441,16 +13413,12 @@ msgid "Create the following table"
 msgstr "以下のテーブルを作成します"
 
 #: src/Controllers/JavaScriptMessagesController.php:426
-#, fuzzy
-#| msgid "New table name"
 msgid "Enter new table name"
-msgstr "新しいテーブル名"
+msgstr "新しいテーブル名を入力"
 
 #: src/Controllers/JavaScriptMessagesController.php:427
-#, fuzzy
-#| msgid "New column name"
 msgid "Enter column name"
-msgstr "新しいカラム名"
+msgstr "カラム名を入力"
 
 #: src/Controllers/JavaScriptMessagesController.php:428
 msgid "Third step of normalization (3NF)"
@@ -16001,10 +15969,8 @@ msgid "Event %1$s has been created."
 msgstr "イベント %1$s を作成しました。"
 
 #: src/Events/Events.php:99
-#, fuzzy
-#| msgid "Session not found."
 msgid "Event not found."
-msgstr "セッションが見つかりません。"
+msgstr "イベントが見つかりません。"
 
 #: src/Events/Events.php:128
 msgid "Sorry, we failed to restore the dropped event."
@@ -16205,10 +16171,8 @@ msgid "Skip Explain SQL"
 msgstr "SQL の EXPLAIN 解析をスキップ"
 
 #: src/Html/Generator.php:504
-#, fuzzy
-#| msgid "Skip Validate SQL"
 msgid "Skip Analyze SQL"
-msgstr "SQL の検証をスキップ"
+msgstr "SQL の分析をスキップ"
 
 #: src/Html/Generator.php:536
 msgid "Without PHP code"
