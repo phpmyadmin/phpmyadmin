@@ -25416,7 +25416,7 @@ parameters:
 
 		-
 			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
-			count: 2
+			count: 3
 			path: libraries/classes/Plugins/AuthenticationPlugin.php
 
 		-

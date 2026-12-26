@@ -10,6 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 use function bin2hex;
+use function file_exists;
 use function file_get_contents;
 use function sys_get_temp_dir;
 use function tempnam;
@@ -89,7 +90,7 @@ class FileTest extends AbstractTestCase
         $file->isTemp(true);
         $file->close();
 
-        self::assertFileDoesNotExist($path);
+        self::assertFalse(file_exists($path));
         self::assertTrue($file->cleanUp());
         unset($file);
     }
