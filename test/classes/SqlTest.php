@@ -17,6 +17,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use stdClass;
 
+use function sprintf;
+
 use const MYSQLI_TYPE_SHORT;
 use const MYSQLI_TYPE_TIMESTAMP;
 use const MYSQLI_TYPE_VAR_STRING;
@@ -777,6 +779,84 @@ class SqlTest extends AbstractTestCase
         self::assertStringContainsString('data-type="int"', $actual);
         self::assertStringContainsString('data-type="string"', $actual);
         self::assertStringContainsString('data-type="timestamp"', $actual);
+    }
+
+    public function testGetDefaultSqlQueryForBrowse(): void
+    {
+        $GLOBALS['cfg']['Server']['user'] = 'user';
+        $GLOBALS['cfg']['TablePrimaryKeyOrder'] = 'ASC';
+        $this->dummyDbi->addResult(
+            'SELECT `PRIVILEGE_TYPE` FROM `INFORMATION_SCHEMA`.`USER_PRIVILEGES`'
+            . " WHERE GRANTEE='''pma_test''@''localhost''' AND PRIVILEGE_TYPE='SELECT'",
+            [['SELECT']]
+        );
+        $this->dummyDbi->addResult(
+            'SHOW INDEXES FROM `sakila`.`customer`',
+            [['customer', '0', 'PRIMARY', 'customer_id']],
+            ['Table', 'Non_unique', 'Key_name', 'Column_name']
+        );
+
+        self::assertSame(
+            'SELECT * FROM `customer` ORDER BY `customer`.`customer_id` ASC',
+            $this->sql->getDefaultSqlQueryForBrowse('sakila', 'customer')
+        );
+        $this->assertAllQueriesConsumed();
+    }
+
+    public function testGetDefaultSqlQueryForBrowseWithColumnPrivileges(): void
+    {
+        $GLOBALS['cfg']['Server']['user'] = 'user';
+        $GLOBALS['cfg']['TablePrimaryKeyOrder'] = 'ASC';
+        $this->addNoSelectPrivilegeResults('staff');
+        $this->dummyDbi->addResult(
+            'SHOW COLUMNS FROM `sakila`.`staff`',
+            [['staff_id'], ['first_name'], ['email']],
+            ['Field']
+        );
+        $this->dummyDbi->addResult(
+            'SHOW INDEXES FROM `sakila`.`staff`',
+            [['staff', '0', 'PRIMARY', 'staff_id']],
+            ['Table', 'Non_unique', 'Key_name', 'Column_name']
+        );
+
+        self::assertSame(
+            'SELECT `staff_id`, `first_name`, `email` FROM `staff` ORDER BY `staff`.`staff_id` ASC',
+            $this->sql->getDefaultSqlQueryForBrowse('sakila', 'staff')
+        );
+        $this->assertAllQueriesConsumed();
+    }
+
+    public function testGetDefaultSqlQueryForBrowseWithoutPrivilegeOnPrimaryKey(): void
+    {
+        $GLOBALS['cfg']['Server']['user'] = 'user';
+        $GLOBALS['cfg']['TablePrimaryKeyOrder'] = 'ASC';
+        $this->addNoSelectPrivilegeResults('payment');
+        $this->dummyDbi->addResult(
+            'SHOW COLUMNS FROM `sakila`.`payment`',
+            [['amount'], ['payment_date']],
+            ['Field']
+        );
+        $this->dummyDbi->addResult(
+            'SHOW INDEXES FROM `sakila`.`payment`',
+            [['payment', '0', 'PRIMARY', 'payment_id']],
+            ['Table', 'Non_unique', 'Key_name', 'Column_name']
+        );
+
+        self::assertSame(
+            'SELECT `amount`, `payment_date` FROM `payment`',
+            $this->sql->getDefaultSqlQueryForBrowse('sakila', 'payment')
+        );
+        $this->assertAllQueriesConsumed();
+    }
+
+    private function addNoSelectPrivilegeResults(string $table): void
+    {
+        $query = 'SELECT `PRIVILEGE_TYPE` FROM `INFORMATION_SCHEMA`.`%s`'
+            . " WHERE GRANTEE='''pma_test''@''localhost''' AND PRIVILEGE_TYPE='SELECT'";
+        $this->dummyDbi->addResult(sprintf($query, 'USER_PRIVILEGES'), []);
+        $query .= " AND 'sakila' LIKE `TABLE_SCHEMA`";
+        $this->dummyDbi->addResult(sprintf($query, 'SCHEMA_PRIVILEGES'), []);
+        $this->dummyDbi->addResult(sprintf($query, 'TABLE_PRIVILEGES') . " AND TABLE_NAME='" . $table . "'", []);
     }
 
     public function testGetDetailedProfilingStatsWithoutData(): void

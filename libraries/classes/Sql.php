@@ -32,6 +32,7 @@ use function count;
 use function defined;
 use function explode;
 use function htmlspecialchars;
+use function implode;
 use function in_array;
 use function is_array;
 use function is_bool;
@@ -515,6 +516,12 @@ class Sql
             return $bookmark->getQuery();
         }
 
+        // SELECT * is denied when the user can only read some of the columns
+        $columns = [];
+        if (! Util::currentUserHasPrivilege('SELECT', $db, $table)) {
+            $columns = $this->dbi->getColumnNames($db, $table);
+        }
+
         $defaultOrderByClause = '';
 
         if (
@@ -532,7 +539,7 @@ class Sql
                     break;
                 }
 
-                if ($primaryKey !== null) {
+                if ($primaryKey !== null && ($columns === [] || in_array($primaryKey, $columns, true))) {
                     $defaultOrderByClause = ' ORDER BY '
                         . Util::backquote($table) . '.'
                         . Util::backquote($primaryKey) . ' '
@@ -541,7 +548,9 @@ class Sql
             }
         }
 
-        return 'SELECT * FROM ' . Util::backquote($table) . $defaultOrderByClause;
+        $selectExpression = $columns === [] ? '*' : implode(', ', array_map([Util::class, 'backquote'], $columns));
+
+        return 'SELECT ' . $selectExpression . ' FROM ' . Util::backquote($table) . $defaultOrderByClause;
     }
 
     /**
