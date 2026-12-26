@@ -96,7 +96,7 @@ class CreateRemoveUserTest extends TestBase
         $this->byId('dropUsersDbCheckbox')->click();
 
         $this->byId('buttonGo')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
         $this->acceptAlert();
 
         $success = $this->waitForElement('cssSelector', '.alert-success');
