@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-11-24 14:51+0000\n"
+"PO-Revision-Date: 2026-12-26 09:00+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -517,13 +517,13 @@ msgid ""
 "mentioned in the beginning of an <a href=\"https://www.facebook.com/note.php?"
 "note_id=10150111255065841&comments\">Article by the Pythian Group</a>"
 msgstr ""
-"Att öka {max_heap_table_size:} och {tmp_table_size:} kan hjälpa. Men vissa "
-"temporära tabeller skrivs alltid till disk, oberoende av värdet på dessa "
-"variabler. För att eliminera dessa måste du skriva om dina frågor för att "
-"undvika dessa villkor (Inom en temporär tabell: Förekomst av en BLOB- eller "
-"TEXT-kolumn eller förekomsten av en kolumn större än 512 byte) som nämns i "
-"början av en artikel av Pythian group: <a href=\"https://www.facebook.com/"
-"note.php?note_id=10150111255065841&comments\">"
+"Det kan hjälpa att öka {max_heap_table_size} och {tmp_table_size}. Vissa "
+"temporära tabeller skrivs dock alltid till disk, oavsett värdet på dessa "
+"variabler. För att undvika detta måste du skriva om frågorna så att "
+"villkoren inte uppfylls (en temporär tabell innehåller en BLOB- eller TEXT-"
+"kolumn eller en kolumn som är större än 512 byte). Se början av <a "
+"href=\"https://www.facebook.com/"
+"note.php?note_id=10150111255065841&comments\">artikeln av Pythian Group</a>"
 
 #: libraries/advisory_rules_generic.php:331
 #, php-format
@@ -548,12 +548,12 @@ msgid ""
 "mentioned in the <a href=\"https://dev.mysql.com/doc/refman/8.0/en/internal-"
 "temporary-tables.html\">MySQL Documentation</a>"
 msgstr ""
-"Att öka {max_heap_table_size} och {tmp_table_size} kan hjälpa. Men vissa "
-"temporära tabeller skrivs alltid till disk, oberoende av vilka värden dessa "
-"variabler har. För att eliminera dessa måste du skriva om dina frågor för "
-"att undvika dessa villkor (Inom en temporär tabell: Förekomst av en BLOB- "
-"eller TEXT-kolumn eller förekomsten av en kolumn större än 512 byte) som "
-"nämns i <a href=\"https://dev.mysql.com/doc/refman/8.0/en/internal-temporary-"
+"Det kan hjälpa att öka {max_heap_table_size} och {tmp_table_size}. Vissa "
+"temporära tabeller skrivs dock alltid till disk, oavsett värdet på dessa "
+"variabler. För att undvika detta måste du skriva om frågorna så att "
+"villkoren inte uppfylls (en temporär tabell innehåller en BLOB- eller TEXT-"
+"kolumn eller en kolumn som är större än 512 byte). Se början av <a "
+"href=\"https://dev.mysql.com/doc/refman/8.0/en/internal-temporary-"
 "tables.html\">MySQL-dokumentationen</a>"
 
 #: libraries/advisory_rules_generic.php:352
@@ -1167,13 +1167,13 @@ msgid ""
 "using this formula: (query_cache_size - qcache_free_memory) / "
 "qcache_queries_in_cache"
 msgstr ""
-"Kraftig fragmentering kommer sannolikt öka Qcache_lowmem_prunes. Detta kan "
-"bero på många låga Query cache prune på grund av att query_cache_size är för "
-"liten. För en omedelbar, men kortlivad fix du kan rensa frågecache (kan låsa "
-"frågecachen under lång tid). Justera försiktigt {query_cache_min_res_unit} "
-"till ett lägre värde kan hjälpa, Du kan t.ex. sätta den till den "
-"genomsnittliga storleken på dina frågor i cachen med följande formel: "
-"(query_cache_size - qcache_free_memory) / qcache_queries_in_cache"
+"Kraftig fragmentering kan öka Qcache_lowmem_prunes ytterligare. Det kan bero "
+"på att {query_cache_size} är för liten, vilket gör att många poster rensas "
+"ur frågecachen på grund av minnesbrist. Som en kortsiktig lösning kan du "
+"tömma frågecachen (den kan då låsas under en längre tid). Det kan också "
+"hjälpa att försiktigt sänka {query_cache_min_res_unit}, till exempel till "
+"frågornas genomsnittliga storlek i cachen enligt formeln (query_cache_size - "
+"qcache_free_memory) / qcache_queries_in_cache"
 
 #: libraries/advisory_rules_mysql_before80003.php:66
 #, php-format
@@ -5270,33 +5270,24 @@ msgstr ""
 "doc]."
 
 #: libraries/classes/Controllers/HomeController.php:363
-#, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for query encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"Konfigurationsfilen behöver en giltig nyckel för frågekryptering. En "
-"tillfällig nyckel skapades automatiskt åt dig. Se "
+"Konfigurationsfilen behöver en giltig nyckel för kryptering av URL-"
+"frågesträngen. En tillfällig nyckel skapades automatiskt. Se "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentationen[/doc]."
 
 #: libraries/classes/Controllers/HomeController.php:373
-#, fuzzy, php-format
-#| msgid ""
-#| "The query encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
+#, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"Frågekrypteringsnyckeln i konfigurationsfilen är längre än nödvändigt. Den "
-"bör bara vara %d byte lång. Se "
+"Nyckeln för kryptering av URL-frågesträngen i konfigurationsfilen är längre "
+"än nödvändigt. Den ska bara vara %d byte lång. Se "
 "[doc@cfg_URLQueryEncryptionSecretKey]dokumentationen[/doc]."
 
 #: libraries/classes/Controllers/HomeController.php:391
@@ -6697,7 +6688,7 @@ msgstr "Lägg till primär nyckel"
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:410
 msgid "Primary key added."
-msgstr "En primär nyckel har lagts till för %s."
+msgstr "En primärnyckel har lagts till."
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:411
 #: libraries/classes/Normalization.php:284
@@ -14551,10 +14542,8 @@ msgid "OFF"
 msgstr "OFF"
 
 #: templates/database/events/index.twig:158
-#, fuzzy
-#| msgid "The event scheduler is disabled"
 msgid "The event scheduler is disabled."
-msgstr "Schemaläggaren är avaktiverad"
+msgstr "Händelseschemaläggaren är avaktiverad."
 
 #: templates/database/export/index.twig:61
 msgid ""
