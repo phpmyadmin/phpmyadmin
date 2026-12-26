@@ -4,8 +4,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-06-02 06:01+0000\n"
-"Last-Translator: Sandra Swift <nolamiller1203+weblate@gmail.com>\n"
+"PO-Revision-Date: 2026-12-26 09:00+0000\n"
+"Last-Translator: Fujiwara Software "
+"<fujisoft@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
 "ja/>\n"
 "Language: ja\n"
@@ -13,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -5287,34 +5288,25 @@ msgstr ""
 "い。"
 
 #: libraries/classes/Controllers/HomeController.php:363
-#, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for cookie encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_blowfish_secret]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"クッキーの暗号化のために、構成ファイルに有効なキーが必要です。一時的なキーが"
-"自動的に作成されました。[doc@cfg_blowfish_secret]ドキュメント[/doc]を参照して"
-"ください。"
+"URLクエリの暗号化のために、構成ファイルに有効なキーが必要です。一時的なキーが"
+"自動的に作成されました。[doc@cfg_URLQueryEncryptionSecretKey]ドキュメント[/"
+"doc]を参照してください。"
 
 #: libraries/classes/Controllers/HomeController.php:373
-#, fuzzy, php-format
-#| msgid ""
-#| "The cookie encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_blowfish_secret]documentation[/doc]."
+#, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"構成ファイル内にあるクッキーの暗号化キーが必要以上に長いです。必要なのは %d "
-"バイトだけです。[doc@cfg_blowfish_secret]ドキュメント[/doc]を参照してくださ"
-"い。"
+"構成ファイル内にあるURLクエリの暗号化キーが必要以上に長いです。必要なのは %d "
+"バイトだけです。[doc@cfg_URLQueryEncryptionSecretKey]ドキュメント[/doc]を参照"
+"してください。"
 
 #: libraries/classes/Controllers/HomeController.php:391
 msgid ""
@@ -5549,7 +5541,7 @@ msgstr ""
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:64
 msgid "Do you really want to revoke the selected user(s) ?"
-msgstr "選択されたユーザーを本当に無効にしますか？"
+msgstr "選択されたユーザを本当に無効にしますか？"
 
 #: libraries/classes/Controllers/JavaScriptMessagesController.php:65
 msgid "Do you really want to delete this central column?"
@@ -9064,22 +9056,17 @@ msgstr ""
 "前のトリガはありません。"
 
 #: libraries/classes/Dbal/DatabaseName.php:41
-#, fuzzy
-#| msgid "The database name is empty!"
 msgid "The database name must be a non-empty string."
-msgstr "データベース名が空です!"
+msgstr "データベース名を空文字列にすることはできません。"
 
 #: libraries/classes/Dbal/DatabaseName.php:49
-#, fuzzy, php-format
-#| msgid "Please enter no more than {0} characters"
+#, php-format
 msgid "The database name cannot be longer than %d characters."
-msgstr "{0}文字以上を入力してください"
+msgstr "データベース名を %d 文字より長くすることはできません。"
 
 #: libraries/classes/Dbal/DatabaseName.php:57
-#, fuzzy
-#| msgid "Words are separated by a space character (\" \")."
 msgid "The database name cannot end with a space character."
-msgstr "各単語は空白文字 (\" \") で区切ってください。"
+msgstr "データベース名を空白文字で終えることはできません。"
 
 #: libraries/classes/Dbal/DbiMysqli.php:154
 msgid "SSL connection enforced by server, automatically enabling it."
@@ -9095,22 +9082,17 @@ msgstr ""
 "場合がありますが、%s 構成ディレクティブによって隠されています。"
 
 #: libraries/classes/Dbal/TableName.php:41
-#, fuzzy
-#| msgid "The table name is empty!"
 msgid "The table name must be a non-empty string."
-msgstr "テーブル名が空です!"
+msgstr "テーブル名を空文字列にすることはできません。"
 
 #: libraries/classes/Dbal/TableName.php:49
-#, fuzzy, php-format
-#| msgid "Please enter no more than {0} characters"
+#, php-format
 msgid "The table name cannot be longer than %d characters."
-msgstr "{0}文字以上を入力してください"
+msgstr "テーブル名を %d 文字より長くすることはできません。"
 
 #: libraries/classes/Dbal/TableName.php:57
-#, fuzzy
-#| msgid "Words are separated by a space character (\" \")."
 msgid "The table name cannot end with a space character."
-msgstr "各単語は空白文字 (\" \") で区切ってください。"
+msgstr "テーブル名を空白文字で終えることはできません。"
 
 #: libraries/classes/Display/Results.php:914 templates/list_navigator.twig:8
 #: templates/list_navigator.twig:13
@@ -13165,10 +13147,8 @@ msgstr ""
 "クセスする"
 
 #: libraries/classes/Types.php:441
-#, fuzzy
-#| msgid "Intended for storage of XML data"
 msgid "Intended for storage of IPv4 addresses"
-msgstr "XMLデータの保存を目的としています"
+msgstr "IPv4アドレスの保存を目的としています"
 
 #: libraries/classes/Types.php:444
 msgid ""
@@ -14492,10 +14472,8 @@ msgid "OFF"
 msgstr "オフ"
 
 #: templates/database/events/index.twig:158
-#, fuzzy
-#| msgid "The slow query log is disabled."
 msgid "The event scheduler is disabled."
-msgstr "スロークエリログが無効になっています。"
+msgstr "イベントスケジューラが無効になっています。"
 
 #: templates/database/export/index.twig:61
 msgid ""
