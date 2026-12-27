@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-27 00:23+0000\n"
-"PO-Revision-Date: 2026-12-25 23:51+0000\n"
-"Last-Translator: SeyhaLite <seyhalite@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 09:54+0000\n"
+"Last-Translator: William Desportes "
+"<williamdes@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Khmer (Central) <https://hosted.weblate.org/projects/"
 "phpmyadmin/master/km/>\n"
 "Language: km\n"
@@ -1259,9 +1260,9 @@ msgid "Create version %1$s of %2$s"
 msgstr "បង្កើតជំនាន់ %1$s នៃ %2$s"
 
 #: resources/templates/create_tracking_version.twig:15
-#, php-format
+#, fuzzy, php-format
 msgid "Create version %1$s"
-msgstr "កំណែចុងក្រោយ"
+msgstr "បង្កើតកំណែ %1$s"
 
 #: resources/templates/create_tracking_version.twig:21
 msgid "Track these data definition statements:"
@@ -1560,7 +1561,7 @@ msgstr "បង្កើតតារាង"
 #: resources/templates/database/designer/main.twig:94
 #: resources/templates/database/designer/main.twig:269
 msgid "Create relationship"
-msgstr "កំណែចុងក្រោយ"
+msgstr ""
 
 #: resources/templates/database/designer/main.twig:98
 #: resources/templates/database/designer/main.twig:101
@@ -6184,7 +6185,7 @@ msgstr "ផ្ទាំងកម្រិតតារាង"
 #: resources/templates/server/user_groups/user_groups.twig:50
 #, fuzzy
 msgid "Delete user group"
-msgstr "កំណែចុងក្រោយ"
+msgstr "លុបក្រុមអ្នកប្រើ"
 
 #: resources/templates/server/user_groups/user_listings.twig:1
 #, php-format
@@ -7259,7 +7260,7 @@ msgstr "ការ​លុប​ជួរ​ឈរ"
 #: resources/templates/table/tracking/main.twig:90
 #: resources/templates/table/tracking/main.twig:91
 msgid "Delete version"
-msgstr "កំណែចុងក្រោយ"
+msgstr ""
 
 #: resources/templates/table/tracking/main.twig:99
 #, php-format
