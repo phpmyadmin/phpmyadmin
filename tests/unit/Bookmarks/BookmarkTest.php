@@ -48,7 +48,12 @@ class BookmarkTest extends AbstractTestCase
         $dbi = $this->createDatabaseInterface($dbiDummy, $config);
         $bookmarkRepository = new BookmarkRepository($dbi, new Relation($dbi, $config), $config);
         $actual = $bookmarkRepository->getList($config->selectedServer['user'], 'sakila');
-        self::assertContainsOnlyInstancesOf(Bookmark::class, $actual);
+        self::assertCount(1, $actual);
+        self::assertSame(1, $actual[0]->getId());
+        self::assertSame('sakila', $actual[0]->getDatabase());
+        self::assertSame('root', $actual[0]->getUser());
+        self::assertSame('label', $actual[0]->getLabel());
+        self::assertSame('SELECT * FROM `actor` WHERE `actor_id` < 10;', $actual[0]->getQuery());
         $dbiDummy->assertAllSelectsConsumed();
     }
 
