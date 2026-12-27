@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
-"POT-Creation-Date: 2026-12-20 00:21+0000\n"
+"POT-Creation-Date: 2026-12-27 00:23+0000\n"
 "PO-Revision-Date: 2026-12-25 23:51+0000\n"
 "Last-Translator: SeyhaLite <seyhalite@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Khmer (Central) <https://hosted.weblate.org/projects/"
@@ -686,8 +686,7 @@ msgstr "លំនាំដើម"
 msgid ""
 "For default values, please enter just a single value, without backslash "
 "escaping or quotes, using this format: a"
-msgstr ""
-"សម្រាប់តម្លៃលំនាំដើម សូមបញ្ចូលតម្លៃតែមួយគត់ ដោយគ្មានសញ្ញា  ឬសញ្ញាសម្រង់ តាមទម្រង់នេះ៖ a"
+msgstr "សម្រាប់តម្លៃលំនាំដើម សូមបញ្ចូលតម្លៃតែមួយគត់ ដោយគ្មានសញ្ញា  ឬសញ្ញាសម្រង់ តាមទម្រង់នេះ៖ a"
 
 #: resources/templates/columns_definitions/table_fields_definitions.twig:36
 #: resources/templates/database/central_columns/edit.twig:12
@@ -855,8 +854,7 @@ msgstr "ឯកសារ​ជំនួយ​"
 
 #: resources/templates/config/form_display/input.twig:15
 msgid "This setting is disabled, it will not be applied to your configuration."
-msgstr ""
-"ការកំណត់នេះត្រូវបានបិទដំណើរការ វានឹងមិនត្រូវបានអនុវត្តចំពោះការកំណត់រចនាសម្ព័ន្ធរបស់អ្នកទេ។"
+msgstr "ការកំណត់នេះត្រូវបានបិទដំណើរការ វានឹងមិនត្រូវបានអនុវត្តចំពោះការកំណត់រចនាសម្ព័ន្ធរបស់អ្នកទេ។"
 
 #: resources/templates/config/form_display/input.twig:16
 #: resources/templates/relation/check_relations.twig:15
@@ -3089,15 +3087,14 @@ msgid ""
 "about relevant configuration settings. It will be sent to the phpMyAdmin "
 "team for debugging the error."
 msgstr ""
-"របាយការណ៍នេះរួមបញ្ចូលទិន្នន័យអំពីកំហុស និងព័ត៌មានអំពីការកំណត់រចនាសម្ព័ន្ធដែលពាក់ព័ន្ធដោយស្វ័យប្រវត្តិ។ វានឹ"
-"ងត្រូវផ្ញើទៅកាន់ក្រុមការងារ phpMyAdmin ដើម្បីកែបញ្ហាកំហុសនេះ។"
+"របាយការណ៍នេះរួមបញ្ចូលទិន្នន័យអំពីកំហុស និងព័ត៌មានអំពីការកំណត់រចនាសម្ព័ន្ធដែលពាក់ព័ន្ធដោយស្វ័យប្រវត្តិ។ "
+"វានឹងត្រូវផ្ញើទៅកាន់ក្រុមការងារ phpMyAdmin ដើម្បីកែបញ្ហាកំហុសនេះ។"
 
 #: resources/templates/error/report_form.twig:9
 msgid ""
 "Can you tell us the steps leading to this error? It decisively helps in "
 "debugging:"
-msgstr ""
-"តើអ្នកអាចប្រាប់យើងពីជំហានដែលនាំឱ្យមានកំហុសនេះបានទេ? វាជួយយ៉ាងសំខាន់ក្នុងការកែបញ្ហា៖"
+msgstr "តើអ្នកអាចប្រាប់យើងពីជំហានដែលនាំឱ្យមានកំហុសនេះបានទេ? វាជួយយ៉ាងសំខាន់ក្នុងការកែបញ្ហា៖"
 
 #: resources/templates/error/report_form.twig:16
 msgid "You may examine the data in the error report:"
@@ -3672,8 +3669,8 @@ msgid ""
 "A compressed file's name must end in <strong>.[format].[compression]</"
 "strong>. Example: <strong>.sql.zip</strong>"
 msgstr ""
-"ឈ្មោះឯកសារដែលបានបង្រួមត្រូវតែបញ្ចប់ដោយ <strong>.[format].[compression]</strong>។ ឧទា"
-"ហរណ៍៖ <strong>.sql.zip</strong>"
+"ឈ្មោះឯកសារដែលបានបង្រួមត្រូវតែបញ្ចប់ដោយ <strong>.[format].[compression]</strong>។ "
+"ឧទាហរណ៍៖ <strong>.sql.zip</strong>"
 
 #: resources/templates/import.twig:37
 msgid "Upload a file"
@@ -3720,8 +3717,7 @@ msgstr "ការនាំចូលដោយផ្នែក៖"
 #, php-format
 msgid ""
 "Previous import timed out, after resubmitting will continue from position %d."
-msgstr ""
-"ការនាំចូលលើកមុនបានអស់ពេលហើយ បន្ទាប់ពីដាក់ស្នើម្តងទៀត វានឹងបន្តពីទីតាំង %d។"
+msgstr "ការនាំចូលលើកមុនបានអស់ពេលហើយ បន្ទាប់ពីដាក់ស្នើម្តងទៀត វានឹងបន្តពីទីតាំង %d។"
 
 #: resources/templates/import.twig:133
 msgid ""
@@ -3819,8 +3815,8 @@ msgid ""
 "Please scan following QR code into the two-factor authentication app on your "
 "device and enter authentication code it generates."
 msgstr ""
-"សូមស្កេនកូដ QR ខាងក្រោមចូលទៅក្នុងកម្មវិធីផ្ទៀងផ្ទាត់ពីរជាន់នៅលើឧបករណ៍របស់អ្នក ហើយបញ្ចូលកូដផ្ទៀងផ្ទាត់"
-"ដែលវាបង្កើត។"
+"សូមស្កេនកូដ QR ខាងក្រោមចូលទៅក្នុងកម្មវិធីផ្ទៀងផ្ទាត់ពីរជាន់នៅលើឧបករណ៍របស់អ្នក "
+"ហើយបញ្ចូលកូដផ្ទៀងផ្ទាត់ដែលវាបង្កើត។"
 
 #: resources/templates/login/twofactor/application_configure.twig:13
 msgid "Secret/key:"
@@ -3836,15 +3832,14 @@ msgid ""
 "Open the two-factor authentication app on your device to view your "
 "authentication code and verify your identity."
 msgstr ""
-"បើកកម្មវិធីផ្ទៀងផ្ទាត់ពីរជាន់នៅលើឧបករណ៍របស់អ្នក ដើម្បីមើលកូដផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងផ្ទៀងផ្ទាត់អត្តស"
-"ញ្ញាណរបស់អ្នក។"
+"បើកកម្មវិធីផ្ទៀងផ្ទាត់ពីរជាន់នៅលើឧបករណ៍របស់អ្នក ដើម្បីមើលកូដផ្ទៀងផ្ទាត់អត្តសញ្ញាណ "
+"និងផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នក។"
 
 #: resources/templates/login/twofactor/invalid.twig:2
 msgid ""
 "The configured two factor authentication is not available, please install "
 "missing dependencies."
-msgstr ""
-"ការផ្ទៀងផ្ទាត់ពីរជាន់ដែលបានកំណត់រចនាសម្ព័ន្ធមិនអាចប្រើបានទេ។ សូមដំឡើងផ្នែកជំនួយដែលខ្វះ។"
+msgstr "ការផ្ទៀងផ្ទាត់ពីរជាន់ដែលបានកំណត់រចនាសម្ព័ន្ធមិនអាចប្រើបានទេ។ សូមដំឡើងផ្នែកជំនួយដែលខ្វះ។"
 
 #: resources/templates/login/twofactor/key_configure.twig:3
 #: resources/templates/login/twofactor/key.twig:3
@@ -3876,24 +3871,24 @@ msgid ""
 "Please connect your FIDO U2F device into your computer's USB port. Then "
 "confirm registration on the device."
 msgstr ""
-"សូមភ្ជាប់ឧបករណ៍ FIDO U2F របស់អ្នកទៅច្រក USB នៃកុំព្យូទ័ររបស់អ្នក។ បន្ទាប់មកបញ្ជាក់ការចុះឈ្មោះនៅលើ"
-"ឧបករណ៍។"
+"សូមភ្ជាប់ឧបករណ៍ FIDO U2F របស់អ្នកទៅច្រក USB នៃកុំព្យូទ័ររបស់អ្នក។ "
+"បន្ទាប់មកបញ្ជាក់ការចុះឈ្មោះនៅលើឧបករណ៍។"
 
 #: resources/templates/login/twofactor/key-https-warning.twig:3
 msgid ""
 "You are not using https to access phpMyAdmin, therefore FIDO U2F device will "
 "most likely refuse to authenticate you."
 msgstr ""
-"អ្នកមិនកំពុងប្រើ https ដើម្បីចូលទៅកាន់ phpMyAdmin ទេ ដូច្នេះឧបករណ៍ FIDO U2F ទំនងជានឹងបដិសេធមិ"
-"នផ្ទៀងផ្ទាត់អត្តសញ្ញាណអ្នកឡើយ។"
+"អ្នកមិនកំពុងប្រើ https ដើម្បីចូលទៅកាន់ phpMyAdmin ទេ ដូច្នេះឧបករណ៍ FIDO U2F "
+"ទំនងជានឹងបដិសេធមិនផ្ទៀងផ្ទាត់អត្តសញ្ញាណអ្នកឡើយ។"
 
 #: resources/templates/login/twofactor/key.twig:10
 msgid ""
 "Please connect your FIDO U2F device into your computer's USB port. Then "
 "confirm login on the device."
 msgstr ""
-"សូមភ្ជាប់ឧបករណ៍ FIDO U2F របស់អ្នកទៅក្នុងរន្ធ USB របស់កុំព្យូទ័រ។ បន្ទាប់មកបញ្ជាក់ការចូលប្រព័ន្ធនៅលើឧ"
-"បករណ៍។"
+"សូមភ្ជាប់ឧបករណ៍ FIDO U2F របស់អ្នកទៅក្នុងរន្ធ USB របស់កុំព្យូទ័រ។ "
+"បន្ទាប់មកបញ្ជាក់ការចូលប្រព័ន្ធនៅលើឧបករណ៍។"
 
 #: resources/templates/login/twofactor.twig:10
 msgid "Verify"
@@ -4023,8 +4018,8 @@ msgid ""
 "Your browser has phpMyAdmin configuration for this domain. Would you like to "
 "import it for current session?"
 msgstr ""
-"កម្មវិធីរុករករបស់អ្នកមានការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin សម្រាប់ដែននេះ។ តើអ្នកចង់នាំចូលវាសម្រាប់ស"
-"ម័យប្រើប្រាស់បច្ចុប្បន្នឬទេ?"
+"កម្មវិធីរុករករបស់អ្នកមានការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin សម្រាប់ដែននេះ។ "
+"តើអ្នកចង់នាំចូលវាសម្រាប់សម័យប្រើប្រាស់បច្ចុប្បន្នឬទេ?"
 
 #: resources/templates/preferences/autoload.twig:11
 msgid "Delete settings"
@@ -4073,8 +4068,8 @@ msgid ""
 "Your preferences will be saved for current session only. Storing them "
 "permanently requires %sphpMyAdmin configuration storage%s."
 msgstr ""
-"ចំណូលចិត្តរបស់អ្នកនឹងត្រូវបានរក្សាទុកសម្រាប់តែសម័យប្រើប្រាស់បច្ចុប្បន្នប៉ុណ្ណោះ។ ការរក្សាទុកជាអចិន្ត្រៃយ៍ទា"
-"មទារ %sឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin%s។"
+"ចំណូលចិត្តរបស់អ្នកនឹងត្រូវបានរក្សាទុកសម្រាប់តែសម័យប្រើប្រាស់បច្ចុប្បន្នប៉ុណ្ណោះ។ "
+"ការរក្សាទុកជាអចិន្ត្រៃយ៍ទាមទារ %sឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin%s។"
 
 #: resources/templates/preferences/manage/error.twig:1
 msgid "Configuration contains incorrect data for some fields."
@@ -4119,8 +4114,7 @@ msgstr "បញ្ចូលគ្នាជាមួយការកំណត់រ
 msgid ""
 "You can set more settings by modifying config.inc.php, eg. by using %sSetup "
 "script%s."
-msgstr ""
-"អ្នកអាចកំណត់ការកំណត់បន្ថែមដោយកែប្រែ config.inc.php ឧទាហរណ៍ដោយប្រើ %sស្គ្រីបដំឡើង%s។"
+msgstr "អ្នកអាចកំណត់ការកំណត់បន្ថែមដោយកែប្រែ config.inc.php ឧទាហរណ៍ដោយប្រើ %sស្គ្រីបដំឡើង%s។"
 
 #: resources/templates/preferences/manage/main.twig:80
 msgid "Save as JSON file"
@@ -4136,8 +4130,7 @@ msgstr "រក្សាទុកទៅកន្លែងផ្ទុកកម្
 
 #: resources/templates/preferences/manage/main.twig:95
 msgid "Settings will be saved in your browser's local storage."
-msgstr ""
-"ការកំណត់នឹងត្រូវបានរក្សាទុកនៅក្នុងកន្លែងផ្ទុកមូលដ្ឋាននៃកម្មវិធីរុករករបស់អ្នក។"
+msgstr "ការកំណត់នឹងត្រូវបានរក្សាទុកនៅក្នុងកន្លែងផ្ទុកមូលដ្ឋាននៃកម្មវិធីរុករករបស់អ្នក។"
 
 #: resources/templates/preferences/manage/main.twig:98
 msgid "Existing settings will be overwritten!"
@@ -4182,8 +4175,8 @@ msgid ""
 "Two-factor authentication is not available, please install optional "
 "dependencies to enable authentication backends."
 msgstr ""
-"ការផ្ទៀងផ្ទាត់ពីរជាន់មិនអាចប្រើបានទេ សូមដំឡើងកញ្ចប់ពឹងផ្អែកស្រេចចិត្តដើម្បីបើកដំណើរការប្រព័ន្ធផ្ទៀងផ្"
-"ទាត់អត្តសញ្ញាណខាងក្រោយ។"
+"ការផ្ទៀងផ្ទាត់ពីរជាន់មិនអាចប្រើបានទេ "
+"សូមដំឡើងកញ្ចប់ពឹងផ្អែកស្រេចចិត្តដើម្បីបើកដំណើរការប្រព័ន្ធផ្ទៀងផ្ទាត់អត្តសញ្ញាណខាងក្រោយ។"
 
 #: resources/templates/preferences/two_factor/main.twig:12
 #: resources/templates/preferences/two_factor/main.twig:27
@@ -4192,14 +4185,12 @@ msgstr "កញ្ចប់ composer ខាងក្រោមត្រូវប�
 
 #: resources/templates/preferences/two_factor/main.twig:20
 msgid "Two-factor authentication is available and configured for this account."
-msgstr ""
-"ការផ្ទៀងផ្ទាត់ពីរជាន់អាចប្រើបាន និងបានកំណត់រចនាសម្ព័ន្ធសម្រាប់គណនីនេះហើយ។"
+msgstr "ការផ្ទៀងផ្ទាត់ពីរជាន់អាចប្រើបាន និងបានកំណត់រចនាសម្ព័ន្ធសម្រាប់គណនីនេះហើយ។"
 
 #: resources/templates/preferences/two_factor/main.twig:22
 msgid ""
 "Two-factor authentication is available, but not configured for this account."
-msgstr ""
-"ការផ្ទៀងផ្ទាត់ពីរជាន់អាចប្រើបាន ប៉ុន្តែមិនទាន់បានកំណត់រចនាសម្ព័ន្ធសម្រាប់គណនីនេះទេ។"
+msgstr "ការផ្ទៀងផ្ទាត់ពីរជាន់អាចប្រើបាន ប៉ុន្តែមិនទាន់បានកំណត់រចនាសម្ព័ន្ធសម្រាប់គណនីនេះទេ។"
 
 #: resources/templates/preferences/two_factor/main.twig:26
 msgid ""
@@ -4273,8 +4264,7 @@ msgstr ""
 #, php-format
 msgid ""
 "%sCreate%s the phpMyAdmin configuration storage in the current database."
-msgstr ""
-"%sបង្កើត%s ឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin នៅក្នុងមូលដ្ឋានទិន្នន័យបច្ចុប្បន្ន។"
+msgstr "%sបង្កើត%s ឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin នៅក្នុងមូលដ្ឋានទិន្នន័យបច្ចុប្បន្ន។"
 
 #: resources/templates/relation/check_relations.twig:31
 #, php-format
@@ -4428,13 +4418,12 @@ msgid ""
 "Enable advanced features in configuration file (<code>config.inc.php</"
 "code>), for example by starting from <code>config.sample.inc.php</code>."
 msgstr ""
-"បើកដំណើរការមុខងារកម្រិតខ្ពស់នៅក្នុងឯកសារកំណត់រចនាសម្ព័ន្ធ <code>config.inc.php</code> ឧទាហ"
-"រណ៍ដោយចាប់ផ្តើមពី <code>config.sample.inc.php</code>។"
+"បើកដំណើរការមុខងារកម្រិតខ្ពស់នៅក្នុងឯកសារកំណត់រចនាសម្ព័ន្ធ <code>config.inc.php</code> "
+"ឧទាហរណ៍ដោយចាប់ផ្តើមពី <code>config.sample.inc.php</code>។"
 
 #: resources/templates/relation/check_relations.twig:535
 msgid "Re-login to phpMyAdmin to load the updated configuration file."
-msgstr ""
-"ចូលប្រើ phpMyAdmin ឡើងវិញដើម្បីផ្ទុកឯកសារកំណត់រចនាសម្ព័ន្ធដែលបានធ្វើបច្ចុប្បន្នភាព។"
+msgstr "ចូលប្រើ phpMyAdmin ឡើងវិញដើម្បីផ្ទុកឯកសារកំណត់រចនាសម្ព័ន្ធដែលបានធ្វើបច្ចុប្បន្នភាព។"
 
 #: resources/templates/server/binlog/index.twig:3 src/Menu.php:494
 #: src/Server/Status/Data.php:119 src/Util.php:1372
@@ -4557,8 +4546,8 @@ msgid ""
 "Note: Enabling the database statistics here might cause heavy traffic "
 "between the web server and the MySQL server."
 msgstr ""
-"ចំណាំ៖ ការបើកដំណើរការស្ថិតិមូលដ្ឋានទិន្នន័យនៅទីនេះ អាចបង្កឱ្យមានចរាចរណ៍ទិន្នន័យធ្ងន់ធ្ងររវាងម៉ាស៊ីនបម្"
-"រើវែប និងម៉ាស៊ីនបម្រើ MySQL។"
+"ចំណាំ៖ ការបើកដំណើរការស្ថិតិមូលដ្ឋានទិន្នន័យនៅទីនេះ "
+"អាចបង្កឱ្យមានចរាចរណ៍ទិន្នន័យធ្ងន់ធ្ងររវាងម៉ាស៊ីនបម្រើវែប និងម៉ាស៊ីនបម្រើ MySQL។"
 
 #: resources/templates/server/databases/index.twig:303
 #: resources/templates/server/databases/index.twig:304
@@ -4799,8 +4788,7 @@ msgstr "ទម្លាប់ដំណើរការ"
 msgid ""
 "Note: You are attempting to edit privileges of the user with which you are "
 "currently logged in."
-msgstr ""
-"ចំណាំ៖ អ្នកកំពុងព្យាយាមកែសម្រួលសិទ្ធិរបស់អ្នកប្រើដែលអ្នកកំពុងចូលប្រើបច្ចុប្បន្ន។"
+msgstr "ចំណាំ៖ អ្នកកំពុងព្យាយាមកែសម្រួលសិទ្ធិរបស់អ្នកប្រើដែលអ្នកកំពុងចូលប្រើបច្ចុប្បន្ន។"
 
 #: resources/templates/server/privileges/edit_routine_privileges.twig:47
 #: src/Server/Privileges.php:1570
@@ -4864,8 +4852,7 @@ msgstr "ប្រើប្រអប់អត្ថបទ"
 msgid ""
 "An account already exists with the same username but possibly a different "
 "hostname."
-msgstr ""
-"មានគណនីដែលប្រើឈ្មោះអ្នកប្រើដូចគ្នារួចហើយ ប៉ុន្តែអាចមានឈ្មោះម៉ាស៊ីនមេខុសគ្នា។"
+msgstr "មានគណនីដែលប្រើឈ្មោះអ្នកប្រើដូចគ្នារួចហើយ ប៉ុន្តែអាចមានឈ្មោះម៉ាស៊ីនមេខុសគ្នា។"
 
 #: resources/templates/server/privileges/login_information_fields.twig:23
 msgid "Host name:"
@@ -4898,8 +4885,8 @@ msgid ""
 "When Host table is used, this field is ignored and values stored in Host "
 "table are used instead."
 msgstr ""
-"នៅពេលប្រើតារាង Host ប្រអប់នេះត្រូវបានរំលង ហើយតម្លៃដែលរក្សាទុកក្នុងតារាង Host នឹងត្រូវបានប្រើ"
-"ជំនួសវិញ។"
+"នៅពេលប្រើតារាង Host ប្រអប់នេះត្រូវបានរំលង ហើយតម្លៃដែលរក្សាទុកក្នុងតារាង Host "
+"នឹងត្រូវបានប្រើជំនួសវិញ។"
 
 #: resources/templates/server/privileges/login_information_fields.twig:46
 #: resources/templates/server/privileges/login_information_fields.twig:54
@@ -4958,8 +4945,7 @@ msgstr "បន្ថែមសិទ្ធិលើមូលដ្ឋានទិ
 
 #: resources/templates/server/privileges/privileges_summary.twig:68
 msgid "Wildcards % and _ should be escaped with a \\ to use them literally."
-msgstr ""
-"តួអក្សរជំនួស % និង _ គួរតែត្រូវបានគេចដោយប្រើ \\ ដើម្បីប្រើវាតាមន័យត្រង់។"
+msgstr "តួអក្សរជំនួស % និង _ គួរតែត្រូវបានគេចដោយប្រើ \\ ដើម្បីប្រើវាតាមន័យត្រង់។"
 
 #: resources/templates/server/privileges/privileges_summary.twig:72
 msgid "Add privileges on the following table:"
@@ -5047,8 +5033,7 @@ msgstr "អនុញ្ញាតឱ្យទម្លាក់តារាង។
 msgid ""
 "Allows user to give to other users or remove from other users the privileges "
 "that user possess yourself."
-msgstr ""
-"អនុញ្ញាតឱ្យអ្នកប្រើផ្តល់ ឬដកសិទ្ធិពីអ្នកប្រើផ្សេងទៀត ចំពោះសិទ្ធិដែលអ្នកមាន។"
+msgstr "អនុញ្ញាតឱ្យអ្នកប្រើផ្តល់ ឬដកសិទ្ធិពីអ្នកប្រើផ្សេងទៀត ចំពោះសិទ្ធិដែលអ្នកមាន។"
 
 #: resources/templates/server/privileges/privileges_table.twig:174
 #: resources/templates/server/privileges/privileges_table.twig:177
@@ -5181,8 +5166,9 @@ msgid ""
 "required for most administrative operations like setting global variables or "
 "killing threads of other users."
 msgstr ""
-"អនុញ្ញាតឱ្យតភ្ជាប់ ទោះបីជាដល់ចំនួនការតភ្ជាប់អតិបរមាក៏ដោយ។ ចាំបាច់សម្រាប់ប្រតិបត្តិការគ្រប់គ្រងភាគច្រើ"
-"ន ដូចជាការកំណត់អថេរសកល ឬបញ្ឈប់ខ្សែដំណើរការរបស់អ្នកប្រើផ្សេងទៀត។"
+"អនុញ្ញាតឱ្យតភ្ជាប់ ទោះបីជាដល់ចំនួនការតភ្ជាប់អតិបរមាក៏ដោយ។ "
+"ចាំបាច់សម្រាប់ប្រតិបត្តិការគ្រប់គ្រងភាគច្រើន ដូចជាការកំណត់អថេរសកល "
+"ឬបញ្ឈប់ខ្សែដំណើរការរបស់អ្នកប្រើផ្សេងទៀត។"
 
 #: resources/templates/server/privileges/privileges_table.twig:597
 #: resources/templates/server/privileges/privileges_table.twig:600
@@ -5194,8 +5180,7 @@ msgstr "អនុញ្ញាតឱ្យមើលដំណើរការរប
 #: resources/templates/server/privileges/privileges_table.twig:613
 #: src/Server/Privileges.php:322
 msgid "Allows reloading server settings and flushing the server's caches."
-msgstr ""
-"អនុញ្ញាតឱ្យផ្ទុកឡើងវិញនូវការកំណត់ម៉ាស៊ីនបម្រើ និងសម្អាតឃ្លាំងសម្ងាត់របស់ម៉ាស៊ីនបម្រើ។"
+msgstr "អនុញ្ញាតឱ្យផ្ទុកឡើងវិញនូវការកំណត់ម៉ាស៊ីនបម្រើ និងសម្អាតឃ្លាំងសម្ងាត់របស់ម៉ាស៊ីនបម្រើ។"
 
 #: resources/templates/server/privileges/privileges_table.twig:623
 #: resources/templates/server/privileges/privileges_table.twig:626
@@ -5397,8 +5382,8 @@ msgid ""
 "Make sure you have a unique server-id in your configuration file (my.cnf). "
 "If not, please add the following line into [mysqld] section:"
 msgstr ""
-"សូមប្រាកដថាអ្នកមាន server-id តែមួយគត់នៅក្នុងឯកសារកំណត់រចនាសម្ព័ន្ធ my.cnf របស់អ្នក។ ប្រសិនបើគ្"
-"មានទេ សូមបន្ថែមបន្ទាត់ខាងក្រោមទៅក្នុងផ្នែក [mysqld]៖"
+"សូមប្រាកដថាអ្នកមាន server-id តែមួយគត់នៅក្នុងឯកសារកំណត់រចនាសម្ព័ន្ធ my.cnf របស់អ្នក។ "
+"ប្រសិនបើគ្មានទេ សូមបន្ថែមបន្ទាត់ខាងក្រោមទៅក្នុងផ្នែក [mysqld]៖"
 
 #: resources/templates/server/replication/change_primary.twig:25
 #: resources/templates/server/replication/primary_add_replica_user.twig:29
@@ -5480,8 +5465,8 @@ msgid ""
 "Now, add the following lines at the end of [mysqld] section in your my.cnf "
 "and please restart the MySQL server afterwards."
 msgstr ""
-"ឥឡូវនេះ សូមបន្ថែមបន្ទាត់ខាងក្រោមនៅខាងចុងផ្នែក [mysqld] ក្នុងឯកសារ my.cnf របស់អ្នក ហើយសូមចា"
-"ប់ផ្តើមម៉ាស៊ីនបម្រើ MySQL ឡើងវិញបន្ទាប់ពីនោះ។"
+"ឥឡូវនេះ សូមបន្ថែមបន្ទាត់ខាងក្រោមនៅខាងចុងផ្នែក [mysqld] ក្នុងឯកសារ my.cnf របស់អ្នក "
+"ហើយសូមចាប់ផ្តើមម៉ាស៊ីនបម្រើ MySQL ឡើងវិញបន្ទាប់ពីនោះ។"
 
 #: resources/templates/server/replication/primary_configuration.twig:19
 msgid ""
@@ -5628,8 +5613,7 @@ msgstr "សេចក្តីណែនាំ"
 msgid ""
 "The Advisor system can provide recommendations on server variables by "
 "analyzing the server status variables."
-msgstr ""
-"ប្រព័ន្ធណែនាំអាចផ្តល់អនុសាសន៍លើអថេរម៉ាស៊ីនបម្រើ ដោយវិភាគអថេរស្ថានភាពរបស់ម៉ាស៊ីនបម្រើ។"
+msgstr "ប្រព័ន្ធណែនាំអាចផ្តល់អនុសាសន៍លើអថេរម៉ាស៊ីនបម្រើ ដោយវិភាគអថេរស្ថានភាពរបស់ម៉ាស៊ីនបម្រើ។"
 
 #: resources/templates/server/status/advisor/index.twig:27
 msgid ""
@@ -5637,8 +5621,8 @@ msgid ""
 "calculations and by rule of thumb which may not necessarily apply to your "
 "system."
 msgstr ""
-"ទោះជាយ៉ាងណា សូមចំណាំថាប្រព័ន្ធនេះផ្តល់អនុសាសន៍ផ្អែកលើការគណនាសាមញ្ញ និងបទពិសោធន៍ទូទៅ ដែលមិនប្រាកដ"
-"ថាសមស្របនឹងប្រព័ន្ធរបស់អ្នកទេ។"
+"ទោះជាយ៉ាងណា សូមចំណាំថាប្រព័ន្ធនេះផ្តល់អនុសាសន៍ផ្អែកលើការគណនាសាមញ្ញ និងបទពិសោធន៍ទូទៅ "
+"ដែលមិនប្រាកដថាសមស្របនឹងប្រព័ន្ធរបស់អ្នកទេ។"
 
 #: resources/templates/server/status/advisor/index.twig:30
 msgid ""
@@ -5646,8 +5630,9 @@ msgid ""
 "changing (by reading the documentation) and how to undo the change. Wrong "
 "tuning can have a very negative effect on performance."
 msgstr ""
-"មុនពេលផ្លាស់ប្តូរការកំណត់រចនាសម្ព័ន្ធណាមួយ សូមប្រាកដថាអ្នកដឹងពីអ្វីដែលអ្នកកំពុងផ្លាស់ប្តូរ ដោយអានឯកសារ"
-"ជំនួយ និងដឹងពីរបៀបត្រឡប់ការផ្លាស់ប្តូរនោះវិញ។ ការកែតម្រូវខុសអាចប៉ះពាល់អវិជ្ជមានខ្លាំងដល់ដំណើរការ។"
+"មុនពេលផ្លាស់ប្តូរការកំណត់រចនាសម្ព័ន្ធណាមួយ សូមប្រាកដថាអ្នកដឹងពីអ្វីដែលអ្នកកំពុងផ្លាស់ប្តូរ "
+"ដោយអានឯកសារជំនួយ និងដឹងពីរបៀបត្រឡប់ការផ្លាស់ប្តូរនោះវិញ។ "
+"ការកែតម្រូវខុសអាចប៉ះពាល់អវិជ្ជមានខ្លាំងដល់ដំណើរការ។"
 
 #: resources/templates/server/status/advisor/index.twig:33
 msgid ""
@@ -5655,8 +5640,9 @@ msgid ""
 "time, observe or benchmark your database, and undo the change if there was "
 "no clearly measurable improvement."
 msgstr ""
-"វិធីល្អបំផុតដើម្បីកែតម្រូវប្រព័ន្ធរបស់អ្នក គឺផ្លាស់ប្តូរតែការកំណត់មួយក្នុងពេលតែមួយ សង្កេត ឬវាស់ស្ទង់ដំណើរកា"
-"រមូលដ្ឋានទិន្នន័យរបស់អ្នក ហើយត្រឡប់ការផ្លាស់ប្តូរវិញប្រសិនបើមិនមានភាពប្រសើរឡើងច្បាស់លាស់។"
+"វិធីល្អបំផុតដើម្បីកែតម្រូវប្រព័ន្ធរបស់អ្នក គឺផ្លាស់ប្តូរតែការកំណត់មួយក្នុងពេលតែមួយ សង្កេត "
+"ឬវាស់ស្ទង់ដំណើរការមូលដ្ឋានទិន្នន័យរបស់អ្នក "
+"ហើយត្រឡប់ការផ្លាស់ប្តូរវិញប្រសិនបើមិនមានភាពប្រសើរឡើងច្បាស់លាស់។"
 
 #: resources/templates/server/status/advisor/index.twig:45
 msgid "Errors occurred while executing rule expressions:"
@@ -5773,8 +5759,8 @@ msgid ""
 "The arrangement of the charts is stored to the browsers local storage. You "
 "may want to export it if you have a complicated set up."
 msgstr ""
-"ការរៀបចំគំនូសតាងត្រូវបានរក្សាទុកក្នុងឃ្លាំងផ្ទុកមូលដ្ឋាននៃកម្មវិធីរុករក។ អ្នកប្រហែលជាចង់នាំចេញវា ប្រសិ"
-"នបើអ្នកមានការកំណត់ស្មុគស្មាញ។"
+"ការរៀបចំគំនូសតាងត្រូវបានរក្សាទុកក្នុងឃ្លាំងផ្ទុកមូលដ្ឋាននៃកម្មវិធីរុករក។ អ្នកប្រហែលជាចង់នាំចេញវា "
+"ប្រសិនបើអ្នកមានការកំណត់ស្មុគស្មាញ។"
 
 #: resources/templates/server/status/monitor/index.twig:58
 msgid "Importing system monitor configuration"
@@ -5802,8 +5788,8 @@ msgid ""
 "enabled. Note however, that the general_log produces a lot of data and "
 "increases server load by up to 15%."
 msgstr ""
-"កម្មវិធីតាមដាន phpMyAdmin អាចជួយអ្នកក្នុងការបង្កើនប្រសិទ្ធភាពការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើ និង"
-"តាមដានសំណួរ SQL ដែលប្រើពេលច្រើន។ សម្រាប់ចំណុចចុងក្រោយ អ្នកត្រូវកំណត់ log_output ទៅជា "
+"កម្មវិធីតាមដាន phpMyAdmin អាចជួយអ្នកក្នុងការបង្កើនប្រសិទ្ធភាពការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើ "
+"និងតាមដានសំណួរ SQL ដែលប្រើពេលច្រើន។ សម្រាប់ចំណុចចុងក្រោយ អ្នកត្រូវកំណត់ log_output ទៅជា "
 "'TABLE' ហើយបើកដំណើរការ slow_query_log ឬ general_log។ ទោះជាយ៉ាងណា សូមចំណាំថា "
 "general_log បង្កើតទិន្នន័យយ៉ាងច្រើន និងបង្កើនបន្ទុកម៉ាស៊ីនបម្រើរហូតដល់ 15%។"
 
@@ -5817,9 +5803,9 @@ msgid ""
 "may add charts and change the refresh rate under 'Settings', or remove any "
 "chart using the cog icon on each respective chart."
 msgstr ""
-"កម្មវិធីរុករករបស់អ្នកនឹងផ្ទុកឡើងវិញនូវគំនូសតាងទាំងអស់ដែលបានបង្ហាញតាមចន្លោះពេលទៀងទាត់។ អ្នកអាចបន្"
-"ថែមគំនូសតាង និងប្តូរអត្រាផ្ទុកឡើងវិញនៅក្រោម 'ការកំណត់' ឬយកគំនូសតាងណាមួយចេញដោយប្រើរូបតំណាងស្ពឺនៅលើ"
-"គំនូសតាងនីមួយៗ។"
+"កម្មវិធីរុករករបស់អ្នកនឹងផ្ទុកឡើងវិញនូវគំនូសតាងទាំងអស់ដែលបានបង្ហាញតាមចន្លោះពេលទៀងទាត់។ "
+"អ្នកអាចបន្ថែមគំនូសតាង និងប្តូរអត្រាផ្ទុកឡើងវិញនៅក្រោម 'ការកំណត់' "
+"ឬយកគំនូសតាងណាមួយចេញដោយប្រើរូបតំណាងស្ពឺនៅលើគំនូសតាងនីមួយៗ។"
 
 #: resources/templates/server/status/monitor/index.twig:104
 msgid ""
@@ -5839,9 +5825,9 @@ msgid ""
 "it is advisable to select only a small time span and to disable the "
 "general_log and empty its table once monitoring is not required any more."
 msgstr ""
-"ការបើកដំណើរការ general_log អាចបង្កើនបន្ទុកម៉ាស៊ីនបម្រើពី 5-15%។ សូមប្រុងប្រយ័ត្នផងដែរថា ការប"
-"ង្កើតស្ថិតិពីកំណត់ត្រាគឺជាកិច្ចការដែលប្រើធនធានច្រើន ដូច្នេះគួរជ្រើសរើសតែចន្លោះពេលខ្លី ហើយបិទដំណើរកា"
-"រ general_log និងសម្អាតតារាងរបស់វាពេលលែងត្រូវការតាមដាន។"
+"ការបើកដំណើរការ general_log អាចបង្កើនបន្ទុកម៉ាស៊ីនបម្រើពី 5-15%។ សូមប្រុងប្រយ័ត្នផងដែរថា "
+"ការបង្កើតស្ថិតិពីកំណត់ត្រាគឺជាកិច្ចការដែលប្រើធនធានច្រើន ដូច្នេះគួរជ្រើសរើសតែចន្លោះពេលខ្លី "
+"ហើយបិទដំណើរការ general_log និងសម្អាតតារាងរបស់វាពេលលែងត្រូវការតាមដាន។"
 
 #: resources/templates/server/status/monitor/index.twig:123
 #: resources/templates/server/status/monitor/index.twig:129
@@ -6002,8 +5988,9 @@ msgid ""
 "This is most likely because your session expired. Reloading the page and "
 "reentering your credentials should help."
 msgstr ""
-"នៅពេលស្នើសុំទិន្នន័យគំនូសតាងថ្មី ម៉ាស៊ីនបម្រើបានឆ្លើយតបមិនត្រឹមត្រូវ។ នេះទំនងជាដោយសារសម័យប្រើប្រាស់របស់"
-"អ្នកបានផុតកំណត់។ ការផ្ទុកទំព័រឡើងវិញ និងបញ្ចូលព័ត៌មានសម្ងាត់របស់អ្នកម្តងទៀតគួរតែជួយបាន។"
+"នៅពេលស្នើសុំទិន្នន័យគំនូសតាងថ្មី ម៉ាស៊ីនបម្រើបានឆ្លើយតបមិនត្រឹមត្រូវ។ "
+"នេះទំនងជាដោយសារសម័យប្រើប្រាស់របស់អ្នកបានផុតកំណត់។ ការផ្ទុកទំព័រឡើងវិញ "
+"និងបញ្ចូលព័ត៌មានសម្ងាត់របស់អ្នកម្តងទៀតគួរតែជួយបាន។"
 
 #: resources/templates/server/status/monitor/index.twig:355
 msgid "Reload page"
@@ -6030,8 +6017,9 @@ msgid ""
 "Note: Enabling the auto refresh here might cause heavy traffic between the "
 "web server and the MySQL server."
 msgstr ""
-"ចំណាំ៖ ការបើកដំណើរការផ្ទុកឡើងវិញដោយស្វ័យប្រវត្តិនៅទីនេះអាចបណ្តាលឱ្យមានចរាចរណ៍ច្រើនរវាងម៉ាស៊ីនបម្"
-"រើវែប និងម៉ាស៊ីនបម្រើ MySQL។"
+"ចំណាំ៖ "
+"ការបើកដំណើរការផ្ទុកឡើងវិញដោយស្វ័យប្រវត្តិនៅទីនេះអាចបណ្តាលឱ្យមានចរាចរណ៍ច្រើនរវាងម៉ាស៊ីនបម្រើវែប "
+"និងម៉ាស៊ីនបម្រើ MySQL។"
 
 #: resources/templates/server/status/processes/index.twig:49
 #: src/Controllers/JavaScriptMessagesController.php:228
@@ -6098,8 +6086,7 @@ msgstr "ចរាចរណ៍បណ្តាញចាប់តាំងពីព
 #: resources/templates/server/status/status/index.twig:7
 #, php-format
 msgid "This MySQL server has been running for %1$s. It started up on %2$s."
-msgstr ""
-"ម៉ាស៊ីនបម្រើ MySQL នេះបានដំណើរការអស់រយៈពេល %1$s ហើយ។ វាបានចាប់ផ្តើមនៅ %2$s។"
+msgstr "ម៉ាស៊ីនបម្រើ MySQL នេះបានដំណើរការអស់រយៈពេល %1$s ហើយ។ វាបានចាប់ផ្តើមនៅ %2$s។"
 
 #: resources/templates/server/status/status/index.twig:14
 #: src/Controllers/JavaScriptMessagesController.php:219
@@ -6673,8 +6660,7 @@ msgstr "ឈ្មោះសន្ទស្សន៍៖"
 #: resources/templates/table/index_rename_form.twig:12
 msgid ""
 "\"PRIMARY\" <b>must</b> be the name of and <b>only of</b> a primary key!"
-msgstr ""
-"\"PRIMARY\" <b>ត្រូវតែ</b> ជាឈ្មោះរបស់សោបឋម ហើយ <b>សម្រាប់តែ</b> សោបឋមប៉ុណ្ណោះ!"
+msgstr "\"PRIMARY\" <b>ត្រូវតែ</b> ជាឈ្មោះរបស់សោបឋម ហើយ <b>សម្រាប់តែ</b> សោបឋមប៉ុណ្ណោះ!"
 
 #: resources/templates/table/index_form.twig:37
 msgid "Index choice:"
@@ -6801,8 +6787,7 @@ msgstr "ជ្រើសរើសជំហានដែលអ្នកចង់ធ
 msgid ""
 "Hint: Please follow the procedure carefully in order to obtain correct "
 "normalization"
-msgstr ""
-"គន្លឹះ៖ សូមអនុវត្តតាមនីតិវិធីដោយប្រុងប្រយ័ត្ន ដើម្បីទទួលបានការធ្វើឱ្យមានស្តង់ដារត្រឹមត្រូវ"
+msgstr "គន្លឹះ៖ សូមអនុវត្តតាមនីតិវិធីដោយប្រុងប្រយ័ត្ន ដើម្បីទទួលបានការធ្វើឱ្យមានស្តង់ដារត្រឹមត្រូវ"
 
 #: resources/templates/table/normalization/normalization.twig:13
 #: src/Normalization.php:206
@@ -6991,14 +6976,13 @@ msgid ""
 "an index on it. Alternatively, you can define an index below, before "
 "creating the foreign key."
 msgstr ""
-"ការបង្កើតសោក្រៅលើជួរឈរដែលគ្មានសន្ទស្សន៍ នឹងបង្កើតសន្ទស្សន៍លើវាដោយស្វ័យប្រវត្តិ។ ម្យ៉ាងទៀត អ្នកអាច"
-"កំណត់សន្ទស្សន៍ខាងក្រោម មុនពេលបង្កើតសោក្រៅ។"
+"ការបង្កើតសោក្រៅលើជួរឈរដែលគ្មានសន្ទស្សន៍ នឹងបង្កើតសន្ទស្សន៍លើវាដោយស្វ័យប្រវត្តិ។ ម្យ៉ាងទៀត "
+"អ្នកអាចកំណត់សន្ទស្សន៍ខាងក្រោម មុនពេលបង្កើតសោក្រៅ។"
 
 #: resources/templates/table/relation/common_form.twig:26
 msgid ""
 "Only columns with index will be displayed. You can define an index below."
-msgstr ""
-"មានតែជួរឈរដែលមានសន្ទស្សន៍ប៉ុណ្ណោះដែលនឹងត្រូវបង្ហាញ។ អ្នកអាចកំណត់សន្ទស្សន៍ខាងក្រោមបាន។"
+msgstr "មានតែជួរឈរដែលមានសន្ទស្សន៍ប៉ុណ្ណោះដែលនឹងត្រូវបង្ហាញ។ អ្នកអាចកំណត់សន្ទស្សន៍ខាងក្រោមបាន។"
 
 #: resources/templates/table/relation/common_form.twig:30
 msgid "Foreign key constraint"
@@ -7021,8 +7005,7 @@ msgstr "ទំនាក់ទំនងខាងក្នុង"
 msgid ""
 "An internal relation is not necessary when a corresponding FOREIGN KEY "
 "relation exists."
-msgstr ""
-"ទំនាក់ទំនងខាងក្នុងមិនចាំបាច់ទេ នៅពេលដែលមានទំនាក់ទំនង FOREIGN KEY ដែលត្រូវគ្នារួចហើយ។"
+msgstr "ទំនាក់ទំនងខាងក្នុងមិនចាំបាច់ទេ នៅពេលដែលមានទំនាក់ទំនង FOREIGN KEY ដែលត្រូវគ្នារួចហើយ។"
 
 #: resources/templates/table/relation/common_form.twig:128
 msgid "Choose column to display:"
@@ -7313,8 +7296,7 @@ msgstr "ឈ្មោះអ្នកប្រើ"
 
 #: resources/templates/table/zoom_search/index.twig:27
 msgid "Do a \"query by example\" (wildcard: \"%\") for two different columns"
-msgstr ""
-"ធ្វើ \"សំណួរ SQL តាមគំរូ\" (តួអក្សរជំនួស៖ \"%\") សម្រាប់ជួរឈរពីរផ្សេងគ្នា"
+msgstr "ធ្វើ \"សំណួរ SQL តាមគំរូ\" (តួអក្សរជំនួស៖ \"%\") សម្រាប់ជួរឈរពីរផ្សេងគ្នា"
 
 #: resources/templates/table/zoom_search/index.twig:54
 msgid "Additional search criteria"
@@ -7469,16 +7451,15 @@ msgstr "រយៈពេលដំណើរការតិចជាងមួយថ
 
 #: src/Advisory/Rules.php:37
 msgid "Uptime is less than 1 day, performance tuning may not be accurate."
-msgstr ""
-"រយៈពេលដំណើរការតិចជាង 1 ថ្ងៃ ដូច្នេះការកែសម្រួលប្រសិទ្ធភាពអាចមិនត្រឹមត្រូវ។"
+msgstr "រយៈពេលដំណើរការតិចជាង 1 ថ្ងៃ ដូច្នេះការកែសម្រួលប្រសិទ្ធភាពអាចមិនត្រឹមត្រូវ។"
 
 #: src/Advisory/Rules.php:39
 msgid ""
 "To have more accurate averages it is recommended to let the server run for "
 "longer than a day before running this analyzer"
 msgstr ""
-"ដើម្បីទទួលបានមធ្យមភាគត្រឹមត្រូវជាងមុន គួរតែទុកឱ្យម៉ាស៊ីនបម្រើដំណើរការលើសពីមួយថ្ងៃមុនពេលដំណើរការកម្មវិ"
-"ធីវិភាគនេះ"
+"ដើម្បីទទួលបានមធ្យមភាគត្រឹមត្រូវជាងមុន "
+"គួរតែទុកឱ្យម៉ាស៊ីនបម្រើដំណើរការលើសពីមួយថ្ងៃមុនពេលដំណើរការកម្មវិធីវិភាគនេះ"
 
 #: src/Advisory/Rules.php:42
 #, php-format
@@ -7500,8 +7481,7 @@ msgstr ""
 msgid ""
 "Let the server run for a longer time until it has executed a greater amount "
 "of queries."
-msgstr ""
-"ទុកឱ្យម៉ាស៊ីនបម្រើដំណើរការយូរជាងនេះ រហូតដល់វាអនុវត្តសំណួរ SQL បានច្រើនជាងមុន។"
+msgstr "ទុកឱ្យម៉ាស៊ីនបម្រើដំណើរការយូរជាងនេះ រហូតដល់វាអនុវត្តសំណួរ SQL បានច្រើនជាងមុន។"
 
 #: src/Advisory/Rules.php:57
 #, php-format
@@ -7522,8 +7502,8 @@ msgid ""
 "You might want to increase {long_query_time} or optimize the queries listed "
 "in the slow query log"
 msgstr ""
-"អ្នកអាចបង្កើនតម្លៃ {long_query_time} ឬបង្កើនប្រសិទ្ធភាពសំណួរ SQL ដែលមានរាយក្នុងកំណត់ត្រាសំណួ"
-"រ SQL យឺត"
+"អ្នកអាចបង្កើនតម្លៃ {long_query_time} ឬបង្កើនប្រសិទ្ធភាពសំណួរ SQL "
+"ដែលមានរាយក្នុងកំណត់ត្រាសំណួរ SQL យឺត"
 
 #: src/Advisory/Rules.php:70
 #, php-format
@@ -7544,8 +7524,7 @@ msgstr "មានភាគរយខ្ពស់នៃសំណួរ SQL យឺ�
 msgid ""
 "You have a slow query rate of %s per hour, you should have less than 1%% per "
 "hour."
-msgstr ""
-"អ្នកមានអត្រាសំណួរ SQL យឺត %s ក្នុងមួយម៉ោង ប៉ុន្តែគួរតែតិចជាង 1%% ក្នុងមួយម៉ោង។"
+msgstr "អ្នកមានអត្រាសំណួរ SQL យឺត %s ក្នុងមួយម៉ោង ប៉ុន្តែគួរតែតិចជាង 1%% ក្នុងមួយម៉ោង។"
 
 #: src/Advisory/Rules.php:90
 msgid "Long query time"
@@ -7556,16 +7535,16 @@ msgid ""
 "{long_query_time} is set to 10 seconds or more, thus only slow queries that "
 "take above 10 seconds are logged."
 msgstr ""
-"{long_query_time} ត្រូវបានកំណត់ត្រឹម 10 វិនាទី ឬច្រើនជាងនេះ ដូច្នេះមានតែសំណួរ SQL យឺតដែលចំណា"
-"យពេលលើស 10 វិនាទីប៉ុណ្ណោះដែលត្រូវបានកត់ត្រា។"
+"{long_query_time} ត្រូវបានកំណត់ត្រឹម 10 វិនាទី ឬច្រើនជាងនេះ ដូច្នេះមានតែសំណួរ SQL "
+"យឺតដែលចំណាយពេលលើស 10 វិនាទីប៉ុណ្ណោះដែលត្រូវបានកត់ត្រា។"
 
 #: src/Advisory/Rules.php:98
 msgid ""
 "It is suggested to set {long_query_time} to a lower value, depending on your "
 "environment. Usually a value of 1-5 seconds is suggested."
 msgstr ""
-"គួរកំណត់ {long_query_time} ទៅតម្លៃទាបជាងនេះ អាស្រ័យលើបរិស្ថានរបស់អ្នក។ ជាទូទៅ តម្លៃដែលត្រូវ"
-"បានណែនាំគឺ 1-5 វិនាទី។"
+"គួរកំណត់ {long_query_time} ទៅតម្លៃទាបជាងនេះ អាស្រ័យលើបរិស្ថានរបស់អ្នក។ ជាទូទៅ "
+"តម្លៃដែលត្រូវបានណែនាំគឺ 1-5 វិនាទី។"
 
 #: src/Advisory/Rules.php:101
 #, php-format
@@ -7585,8 +7564,8 @@ msgid ""
 "Enable slow query logging by setting {log_slow_queries} to 'ON'. This will "
 "help troubleshooting badly performing queries."
 msgstr ""
-"បើកដំណើរការការកត់ត្រាសំណួរ SQL យឺតដោយកំណត់ {log_slow_queries} ទៅ 'ON' ។ វានឹងជួយដោះស្រាយ"
-"បញ្ហាសំណួរ SQL ដែលដំណើរការមិនល្អ។"
+"បើកដំណើរការការកត់ត្រាសំណួរ SQL យឺតដោយកំណត់ {log_slow_queries} ទៅ 'ON' ។ "
+"វានឹងជួយដោះស្រាយបញ្ហាសំណួរ SQL ដែលដំណើរការមិនល្អ។"
 
 #: src/Advisory/Rules.php:115
 msgid "log_slow_queries is set to 'OFF'"
@@ -7597,8 +7576,8 @@ msgid ""
 "Enable slow query logging by setting {slow_query_log} to 'ON'. This will "
 "help troubleshooting badly performing queries."
 msgstr ""
-"បើកដំណើរការការកត់ត្រាសំណួរ SQL យឺតដោយកំណត់ {slow_query_log} ទៅ 'ON' ។ វានឹងជួយដោះស្រាយបញ្"
-"ហាសំណួរ SQL ដែលដំណើរការមិនល្អ។"
+"បើកដំណើរការការកត់ត្រាសំណួរ SQL យឺតដោយកំណត់ {slow_query_log} ទៅ 'ON' ។ "
+"វានឹងជួយដោះស្រាយបញ្ហាសំណួរ SQL ដែលដំណើរការមិនល្អ។"
 
 #: src/Advisory/Rules.php:128
 msgid "slow_query_log is set to 'OFF'"
@@ -7617,8 +7596,8 @@ msgid ""
 "You should upgrade, as MySQL 5.1 has improved performance, and MySQL 5.5 "
 "even more so."
 msgstr ""
-"អ្នកគួរតែដំឡើងជំនាន់ ព្រោះ MySQL 5.1 មានប្រសិទ្ធភាពប្រសើរជាងមុន ហើយ MySQL 5.5 កាន់តែប្រសើរ"
-"ជាងនេះទៅទៀត។"
+"អ្នកគួរតែដំឡើងជំនាន់ ព្រោះ MySQL 5.1 មានប្រសិទ្ធភាពប្រសើរជាងមុន ហើយ MySQL 5.5 "
+"កាន់តែប្រសើរជាងនេះទៅទៀត។"
 
 #: src/Advisory/Rules.php:140 src/Advisory/Rules.php:154
 #: src/Advisory/Rules.php:165
@@ -7656,8 +7635,7 @@ msgstr "ការចែកចាយ"
 
 #: src/Advisory/Rules.php:173
 msgid "Version is compiled from source, not a MySQL official binary."
-msgstr ""
-"ជំនាន់នេះត្រូវបានចងក្រងពីកូដប្រភព មិនមែនជាឯកសារប្រតិបត្តិផ្លូវការរបស់ MySQL ទេ។"
+msgstr "ជំនាន់នេះត្រូវបានចងក្រងពីកូដប្រភព មិនមែនជាឯកសារប្រតិបត្តិផ្លូវការរបស់ MySQL ទេ។"
 
 #: src/Advisory/Rules.php:175
 msgid ""
@@ -7665,9 +7643,9 @@ msgid ""
 "distribution. The MySQL manual only is accurate for official MySQL binaries, "
 "not any package distributions (such as RedHat, Debian/Ubuntu etc)."
 msgstr ""
-"ប្រសិនបើអ្នកមិនបានចងក្រងពីកូដប្រភពទេ អ្នកប្រហែលជាកំពុងប្រើកញ្ចប់ដែលបានកែប្រែដោយអ្នកចែកចាយ។ សៀវ"
-"ភៅណែនាំ MySQL ត្រឹមត្រូវសម្រាប់តែឯកសារប្រតិបត្តិផ្លូវការរបស់ MySQL ប៉ុណ្ណោះ មិនមែនសម្រាប់កញ្ចប់ចែក"
-"ចាយណាមួយឡើយ ដូចជា RedHat និង Debian/Ubuntu ជាដើម។"
+"ប្រសិនបើអ្នកមិនបានចងក្រងពីកូដប្រភពទេ អ្នកប្រហែលជាកំពុងប្រើកញ្ចប់ដែលបានកែប្រែដោយអ្នកចែកចាយ។ "
+"សៀវភៅណែនាំ MySQL ត្រឹមត្រូវសម្រាប់តែឯកសារប្រតិបត្តិផ្លូវការរបស់ MySQL ប៉ុណ្ណោះ "
+"មិនមែនសម្រាប់កញ្ចប់ចែកចាយណាមួយឡើយ ដូចជា RedHat និង Debian/Ubuntu ជាដើម។"
 
 #: src/Advisory/Rules.php:179
 msgid "'source' found in version_comment"
@@ -7675,8 +7653,7 @@ msgstr "រកឃើញ 'source' នៅក្នុង version_comment"
 
 #: src/Advisory/Rules.php:186
 msgid "The MySQL manual only is accurate for official MySQL binaries."
-msgstr ""
-"សៀវភៅណែនាំ MySQL ត្រឹមត្រូវសម្រាប់តែឯកសារប្រតិបត្តិផ្លូវការរបស់ MySQL ប៉ុណ្ណោះ។"
+msgstr "សៀវភៅណែនាំ MySQL ត្រឹមត្រូវសម្រាប់តែឯកសារប្រតិបត្តិផ្លូវការរបស់ MySQL ប៉ុណ្ណោះ។"
 
 #: src/Advisory/Rules.php:188
 msgid ""
@@ -7704,8 +7681,8 @@ msgid ""
 "so MySQL might not be able to access all of your memory. You might want to "
 "consider installing the 64-bit version of MySQL."
 msgstr ""
-"ទំហំអង្គចងចាំរបស់អ្នកលើសពី 3 GiB ដោយសន្មតថាម៉ាស៊ីនបម្រើនៅលើ localhost ដូច្នេះ MySQL ប្រហែលជា"
-"មិនអាចចូលប្រើអង្គចងចាំទាំងអស់របស់អ្នកបានទេ។ អ្នកគួរពិចារណាដំឡើង MySQL ជំនាន់ 64-bit ។"
+"ទំហំអង្គចងចាំរបស់អ្នកលើសពី 3 GiB ដោយសន្មតថាម៉ាស៊ីនបម្រើនៅលើ localhost ដូច្នេះ MySQL "
+"ប្រហែលជាមិនអាចចូលប្រើអង្គចងចាំទាំងអស់របស់អ្នកបានទេ។ អ្នកគួរពិចារណាដំឡើង MySQL ជំនាន់ 64-bit ។"
 
 #: src/Advisory/Rules.php:205
 #, php-format
@@ -7734,8 +7711,8 @@ msgid ""
 "The query cache is enabled and the server receives %d queries per second. "
 "This rule fires if there is more than 100 queries per second."
 msgstr ""
-"ឃ្លាំងសម្ងាត់សំណួរ SQL ត្រូវបានបើកដំណើរការ ហើយម៉ាស៊ីនបម្រើទទួលបាន %d សំណួរ SQL ក្នុងមួយវិនាទី។ ច្បា"
-"ប់នេះនឹងដំណើរការប្រសិនបើមានលើសពី 100 សំណួរ SQL ក្នុងមួយវិនាទី។"
+"ឃ្លាំងសម្ងាត់សំណួរ SQL ត្រូវបានបើកដំណើរការ ហើយម៉ាស៊ីនបម្រើទទួលបាន %d សំណួរ SQL ក្នុងមួយវិនាទី។ "
+"ច្បាប់នេះនឹងដំណើរការប្រសិនបើមានលើសពី 100 សំណួរ SQL ក្នុងមួយវិនាទី។"
 
 #: src/Advisory/Rules.php:231
 msgid "Percentage of sorts that cause temporary tables"
@@ -7750,16 +7727,15 @@ msgid ""
 "Consider increasing {sort_buffer_size} and/or {read_rnd_buffer_size}, "
 "depending on your system memory limits."
 msgstr ""
-"សូមពិចារណាបង្កើន {sort_buffer_size} និង/ឬ {read_rnd_buffer_size} អាស្រ័យលើដែនកំណត់អង្គ"
-"ចងចាំនៃប្រព័ន្ធរបស់អ្នក។"
+"សូមពិចារណាបង្កើន {sort_buffer_size} និង/ឬ {read_rnd_buffer_size} "
+"អាស្រ័យលើដែនកំណត់អង្គចងចាំនៃប្រព័ន្ធរបស់អ្នក។"
 
 #: src/Advisory/Rules.php:241
 #, php-format
 msgid ""
 "%s%% of all sorts cause temporary tables, this value should be lower than "
 "10%%."
-msgstr ""
-"%s%% នៃការតម្រៀបទាំងអស់បង្កឱ្យមានតារាងបណ្តោះអាសន្ន តម្លៃនេះគួរតែទាបជាង 10%% ។"
+msgstr "%s%% នៃការតម្រៀបទាំងអស់បង្កឱ្យមានតារាងបណ្តោះអាសន្ន តម្លៃនេះគួរតែទាបជាង 10%% ។"
 
 #: src/Advisory/Rules.php:247
 msgid "Rate of sorts that cause temporary tables"
@@ -7786,8 +7762,9 @@ msgid ""
 "indexed columns in the ORDER BY clause, as this will result in much faster "
 "sorting."
 msgstr ""
-"ទោះបីជាគ្មានអ្វីខុសឆ្គងជាមួយការតម្រៀបជួរដេកច្រើនក៏ដោយ អ្នកគួរប្រាកដថាសំណួរ SQL ដែលត្រូវការការតម្"
-"រៀបច្រើនប្រើជួរឈរដែលមានសន្ទស្សន៍ក្នុងឃ្លា ORDER BY ព្រោះវានឹងធ្វើឱ្យការតម្រៀបលឿនជាងមុនច្រើន។"
+"ទោះបីជាគ្មានអ្វីខុសឆ្គងជាមួយការតម្រៀបជួរដេកច្រើនក៏ដោយ អ្នកគួរប្រាកដថាសំណួរ SQL "
+"ដែលត្រូវការការតម្រៀបច្រើនប្រើជួរឈរដែលមានសន្ទស្សន៍ក្នុងឃ្លា ORDER BY "
+"ព្រោះវានឹងធ្វើឱ្យការតម្រៀបលឿនជាងមុនច្រើន។"
 
 #: src/Advisory/Rules.php:269
 #, php-format
@@ -7832,11 +7809,11 @@ msgid ""
 "scans. Other than that full index scans can only be reduced by rewriting "
 "queries."
 msgstr ""
-"ជាទូទៅនេះបង្ហាញពីការស្កេនសន្ទស្សន៍ពេញញឹកញាប់។ ការស្កេនសន្ទស្សន៍ពេញលឿនជាងការស្កេនតារាង ប៉ុន្តែត្"
-"រូវការការប្រើប្រាស់ CPU ច្រើននៅក្នុងតារាងធំៗ។ ប្រសិនបើតារាងទាំងនោះមាន ឬធ្លាប់មានបរិមាណ "
-"UPDATE និង DELETE ខ្ពស់ ការដំណើរការ 'OPTIMIZE TABLE' អាចកាត់បន្ថយចំនួន និង/ឬ បង្កើនល្បឿន"
-"ការស្កេនសន្ទស្សន៍ពេញ។ ក្រៅពីនេះ ការស្កេនសន្ទស្សន៍ពេញអាចត្រូវបានកាត់បន្ថយបានតែដោយការសរសេរសំណួ"
-"រ SQL ឡើងវិញប៉ុណ្ណោះ។"
+"ជាទូទៅនេះបង្ហាញពីការស្កេនសន្ទស្សន៍ពេញញឹកញាប់។ ការស្កេនសន្ទស្សន៍ពេញលឿនជាងការស្កេនតារាង "
+"ប៉ុន្តែត្រូវការការប្រើប្រាស់ CPU ច្រើននៅក្នុងតារាងធំៗ។ ប្រសិនបើតារាងទាំងនោះមាន "
+"ឬធ្លាប់មានបរិមាណ UPDATE និង DELETE ខ្ពស់ ការដំណើរការ 'OPTIMIZE TABLE' អាចកាត់បន្ថយចំនួន "
+"និង/ឬ បង្កើនល្បឿនការស្កេនសន្ទស្សន៍ពេញ។ ក្រៅពីនេះ "
+"ការស្កេនសន្ទស្សន៍ពេញអាចត្រូវបានកាត់បន្ថយបានតែដោយការសរសេរសំណួរ SQL ឡើងវិញប៉ុណ្ណោះ។"
 
 #: src/Advisory/Rules.php:299
 #, php-format
@@ -7886,8 +7863,7 @@ msgstr ""
 #, php-format
 msgid ""
 "Rate of reading next table row: %s, this value should be less than 1 per hour"
-msgstr ""
-"អត្រានៃការអានជួរដេកបន្ទាប់នៃតារាង៖ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
+msgstr "អត្រានៃការអានជួរដេកបន្ទាប់នៃតារាង៖ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
 
 #: src/Advisory/Rules.php:332
 msgid "Different tmp_table_size and max_heap_table_size"
@@ -7904,9 +7880,9 @@ msgid ""
 "wish to increase the in-memory table limit you will have to increase the "
 "other value as well."
 msgstr ""
-"ប្រសិនបើអ្នកបានផ្លាស់ប្តូរតម្លៃណាមួយដោយចេតនា៖ ម៉ាស៊ីនបម្រើប្រើតម្លៃទាបជាងគេដើម្បីកំណត់ទំហំអតិបរមានៃ"
-"តារាងក្នុងអង្គចងចាំ។ ដូច្នេះប្រសិនបើអ្នកចង់បង្កើនដែនកំណត់តារាងក្នុងអង្គចងចាំ អ្នកត្រូវបង្កើនតម្លៃមួយ"
-"ទៀតផងដែរ។"
+"ប្រសិនបើអ្នកបានផ្លាស់ប្តូរតម្លៃណាមួយដោយចេតនា៖ "
+"ម៉ាស៊ីនបម្រើប្រើតម្លៃទាបជាងគេដើម្បីកំណត់ទំហំអតិបរមានៃតារាងក្នុងអង្គចងចាំ។ "
+"ដូច្នេះប្រសិនបើអ្នកចង់បង្កើនដែនកំណត់តារាងក្នុងអង្គចងចាំ អ្នកត្រូវបង្កើនតម្លៃមួយទៀតផងដែរ។"
 
 #: src/Advisory/Rules.php:341
 #, php-format
@@ -7921,8 +7897,7 @@ msgstr "ភាគរយនៃតារាងបណ្តោះអាសន្ន
 msgid ""
 "Many temporary tables are being written to disk instead of being kept in "
 "memory."
-msgstr ""
-"តារាងបណ្តោះអាសន្នជាច្រើនកំពុងត្រូវបានសរសេរទៅលើថាសជំនួសឱ្យការរក្សាទុកក្នុងអង្គចងចាំ។"
+msgstr "តារាងបណ្តោះអាសន្នជាច្រើនកំពុងត្រូវបានសរសេរទៅលើថាសជំនួសឱ្យការរក្សាទុកក្នុងអង្គចងចាំ។"
 
 #: src/Advisory/Rules.php:353
 msgid ""
@@ -7934,12 +7909,12 @@ msgid ""
 "mentioned in the beginning of an <a href=\"https://www.facebook.com/note.php?"
 "note_id=10150111255065841&comments\">Article by the Pythian Group</a>"
 msgstr ""
-"ការបង្កើន {max_heap_table_size} និង {tmp_table_size} អាចជួយបាន។ ទោះជាយ៉ាងណា តារាង"
-"បណ្តោះអាសន្នមួយចំនួនតែងតែត្រូវបានសរសេរទៅក្នុងថាសរឹង ដោយមិនគិតពីតម្លៃនៃអថេរទាំងនេះទេ។ ដើម្បីលុបបំ"
-"បាត់បញ្ហានេះ អ្នកត្រូវសរសេរសំណួរ SQL របស់អ្នកឡើងវិញដើម្បីជៀសវាងលក្ខខណ្ឌទាំងនោះ (នៅក្នុងតារាងបណ្"
-"តោះអាសន្ន៖ មានជួរឈរ BLOB ឬ TEXT ឬមានជួរឈរដែលធំជាង 512 បៃ) ដូចដែលបានរៀបរាប់នៅដើមនៃ "
-"<a href=\"https://www.facebook.com/"
-"note.php?note_id=10150111255065841&comments\">អត្ថបទរបស់ក្រុម Pythian Group</a>"
+"ការបង្កើន {max_heap_table_size} និង {tmp_table_size} អាចជួយបាន។ ទោះជាយ៉ាងណា "
+"តារាងបណ្តោះអាសន្នមួយចំនួនតែងតែត្រូវបានសរសេរទៅក្នុងថាសរឹង ដោយមិនគិតពីតម្លៃនៃអថេរទាំងនេះទេ។ "
+"ដើម្បីលុបបំបាត់បញ្ហានេះ អ្នកត្រូវសរសេរសំណួរ SQL របស់អ្នកឡើងវិញដើម្បីជៀសវាងលក្ខខណ្ឌទាំងនោះ "
+"(នៅក្នុងតារាងបណ្តោះអាសន្ន៖ មានជួរឈរ BLOB ឬ TEXT ឬមានជួរឈរដែលធំជាង 512 បៃ) "
+"ដូចដែលបានរៀបរាប់នៅដើមនៃ <a href=\"https://www.facebook.com/note.php?"
+"note_id=10150111255065841&comments\">អត្ថបទរបស់ក្រុម Pythian Group</a>"
 
 #: src/Advisory/Rules.php:362
 #, php-format
@@ -7969,8 +7944,7 @@ msgstr ""
 msgid ""
 "Rate of temporary tables being written to disk: %s, this value should be "
 "less than 1 per hour"
-msgstr ""
-"អត្រាតារាងបណ្តោះអាសន្នដែលកំពុងសរសេរទៅលើថាស៖ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
+msgstr "អត្រាតារាងបណ្តោះអាសន្នដែលកំពុងសរសេរទៅលើថាស៖ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
 
 #: src/Advisory/Rules.php:390
 msgid "MyISAM key buffer size"
@@ -7979,8 +7953,8 @@ msgstr "ទំហំ MyISAM key buffer"
 #: src/Advisory/Rules.php:393
 msgid "Key buffer is not initialized. No MyISAM indexes will be cached."
 msgstr ""
-"Key buffer មិនត្រូវបានចាប់ផ្តើមទេ។ គ្មានសន្ទស្សន៍ MyISAM ណានឹងត្រូវបានរក្សាទុកក្នុងឃ្លាំងសម្ងាត់"
-"ឡើយ។"
+"Key buffer មិនត្រូវបានចាប់ផ្តើមទេ។ គ្មានសន្ទស្សន៍ MyISAM "
+"ណានឹងត្រូវបានរក្សាទុកក្នុងឃ្លាំងសម្ងាត់ឡើយ។"
 
 #: src/Advisory/Rules.php:395
 msgid ""
@@ -8009,8 +7983,9 @@ msgid ""
 "tables to see if indexes have been removed, or examine queries and "
 "expectations about what indexes are being used."
 msgstr ""
-"អ្នកប្រហែលជាត្រូវកាត់បន្ថយទំហំ {key_buffer_size} ពិនិត្យតារាងរបស់អ្នកឡើងវិញដើម្បីមើលថាតើសន្ទស្ស"
-"ន៍ត្រូវបានលុបចេញឬអត់ ឬពិនិត្យសំណួរ SQL និងការរំពឹងទុកអំពីសន្ទស្សន៍ដែលកំពុងប្រើប្រាស់។"
+"អ្នកប្រហែលជាត្រូវកាត់បន្ថយទំហំ {key_buffer_size} "
+"ពិនិត្យតារាងរបស់អ្នកឡើងវិញដើម្បីមើលថាតើសន្ទស្សន៍ត្រូវបានលុបចេញឬអត់ ឬពិនិត្យសំណួរ SQL "
+"និងការរំពឹងទុកអំពីសន្ទស្សន៍ដែលកំពុងប្រើប្រាស់។"
 
 #: src/Advisory/Rules.php:413
 #, php-format
@@ -8059,8 +8034,8 @@ msgid ""
 "Opening tables requires disk I/O which is costly. Increasing "
 "{table_open_cache} might avoid this."
 msgstr ""
-"ការបើកតារាងត្រូវការ I/O លើថាសដែលចំណាយធនធានច្រើន។ ការបង្កើន {table_open_cache} អាច"
-"ជៀសវាងបញ្ហានេះបាន។"
+"ការបើកតារាងត្រូវការ I/O លើថាសដែលចំណាយធនធានច្រើន។ ការបង្កើន {table_open_cache} "
+"អាចជៀសវាងបញ្ហានេះបាន។"
 
 #: src/Advisory/Rules.php:455
 #, php-format
@@ -8082,8 +8057,8 @@ msgid ""
 "Consider increasing {open_files_limit}, and check the error log when "
 "restarting after changing {open_files_limit}."
 msgstr ""
-"សូមពិចារណាបង្កើន {open_files_limit} ហើយពិនិត្យកំណត់ត្រាកំហុសនៅពេលចាប់ផ្តើមឡើងវិញបន្ទាប់ពីផ្លាស់ប្"
-"តូរ {open_files_limit} ។"
+"សូមពិចារណាបង្កើន {open_files_limit} "
+"ហើយពិនិត្យកំណត់ត្រាកំហុសនៅពេលចាប់ផ្តើមឡើងវិញបន្ទាប់ពីផ្លាស់ប្តូរ {open_files_limit} ។"
 
 #: src/Advisory/Rules.php:471
 #, php-format
@@ -8115,8 +8090,7 @@ msgstr "ការចាក់សោតារាងច្រើនពេកមិ
 
 #: src/Advisory/Rules.php:495 src/Advisory/Rules.php:505
 msgid "Optimize queries and/or use InnoDB to reduce lock wait."
-msgstr ""
-"បង្កើនប្រសិទ្ធភាពសំណួរ SQL និង/ឬ ប្រើ InnoDB ដើម្បីកាត់បន្ថយការរង់ចាំសោ។"
+msgstr "បង្កើនប្រសិទ្ធភាពសំណួរ SQL និង/ឬ ប្រើ InnoDB ដើម្បីកាត់បន្ថយការរង់ចាំសោ។"
 
 #: src/Advisory/Rules.php:496
 #, php-format
@@ -8183,8 +8157,8 @@ msgid ""
 "This generally happens in case of general system overload as it is pretty "
 "simple operations. You might want to monitor your system load carefully."
 msgstr ""
-"ជាទូទៅបញ្ហានេះកើតឡើងនៅពេលប្រព័ន្ធផ្ទុកលើសទម្ងន់ ព្រោះវាជាប្រតិបត្តិការសាមញ្ញប៉ុណ្ណោះ។ អ្នកគួរតាម"
-"ដានបន្ទុកប្រព័ន្ធរបស់អ្នកដោយប្រុងប្រយ័ត្ន។"
+"ជាទូទៅបញ្ហានេះកើតឡើងនៅពេលប្រព័ន្ធផ្ទុកលើសទម្ងន់ ព្រោះវាជាប្រតិបត្តិការសាមញ្ញប៉ុណ្ណោះ។ "
+"អ្នកគួរតាមដានបន្ទុកប្រព័ន្ធរបស់អ្នកដោយប្រុងប្រយ័ត្ន។"
 
 #: src/Advisory/Rules.php:541
 #, php-format
@@ -8227,9 +8201,9 @@ msgid ""
 "that do not close database handlers properly get killed sooner. Make sure "
 "the code closes database handlers properly."
 msgstr ""
-"បង្កើន {max_connections} ឬបន្ថយ {wait_timeout} ដើម្បីឱ្យការតភ្ជាប់ដែលមិនបិទកម្មវិធីគ្រប់គ្រង"
-"មូលដ្ឋានទិន្នន័យឱ្យបានត្រឹមត្រូវត្រូវបានបញ្ឈប់លឿនជាងមុន។ សូមប្រាកដថាកូដបិទកម្មវិធីគ្រប់គ្រងមូលដ្ឋានទិន្នន័យ"
-"ឱ្យបានត្រឹមត្រូវ។"
+"បង្កើន {max_connections} ឬបន្ថយ {wait_timeout} "
+"ដើម្បីឱ្យការតភ្ជាប់ដែលមិនបិទកម្មវិធីគ្រប់គ្រងមូលដ្ឋានទិន្នន័យឱ្យបានត្រឹមត្រូវត្រូវបានបញ្ឈប់លឿនជាងមុន។ "
+"សូមប្រាកដថាកូដបិទកម្មវិធីគ្រប់គ្រងមូលដ្ឋានទិន្នន័យឱ្យបានត្រឹមត្រូវ។"
 
 #: src/Advisory/Rules.php:570
 #, php-format
@@ -8268,8 +8242,7 @@ msgstr "អត្រានៃការតភ្ជាប់ដែលត្រូ
 #, php-format
 msgid ""
 "Aborted connections rate is at %s, this value should be less than 1 per hour"
-msgstr ""
-"អត្រានៃការតភ្ជាប់ដែលត្រូវបានបោះបង់ស្ថិតនៅ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
+msgstr "អត្រានៃការតភ្ជាប់ដែលត្រូវបានបោះបង់ស្ថិតនៅ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
 
 #: src/Advisory/Rules.php:603
 msgid "Percentage of aborted clients"
@@ -8286,8 +8259,8 @@ msgid ""
 "database handler properly. Check your network and code."
 msgstr ""
 "ជាទូទៅ ម៉ាស៊ីនភ្ញៀវត្រូវបានបោះបង់នៅពេលដែលពួកគេមិនបានបិទការតភ្ជាប់ទៅកាន់ MySQL ឱ្យបានត្រឹមត្រូវ។ "
-"នេះអាចបណ្តាលមកពីបញ្ហាបណ្តាញ ឬកូដមិនបានបិទកម្មវិធីគ្រប់គ្រងមូលដ្ឋានទិន្នន័យឱ្យបានត្រឹមត្រូវ។ សូមពិនិត្យបណ្"
-"តាញ និងកូដរបស់អ្នក។"
+"នេះអាចបណ្តាលមកពីបញ្ហាបណ្តាញ ឬកូដមិនបានបិទកម្មវិធីគ្រប់គ្រងមូលដ្ឋានទិន្នន័យឱ្យបានត្រឹមត្រូវ។ "
+"សូមពិនិត្យបណ្តាញ និងកូដរបស់អ្នក។"
 
 #: src/Advisory/Rules.php:612
 #, php-format
@@ -8301,8 +8274,7 @@ msgstr "អត្រានៃម៉ាស៊ីនភ្ញៀវដែលត្
 #: src/Advisory/Rules.php:626
 #, php-format
 msgid "Aborted client rate is at %s, this value should be less than 1 per hour"
-msgstr ""
-"អត្រាម៉ាស៊ីនភ្ញៀវដែលត្រូវបានបោះបង់ស្ថិតនៅ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
+msgstr "អត្រាម៉ាស៊ីនភ្ញៀវដែលត្រូវបានបោះបង់ស្ថិតនៅ %s តម្លៃនេះគួរតែតិចជាង 1 ក្នុងមួយម៉ោង"
 
 #: src/Advisory/Rules.php:632
 msgid "Is InnoDB disabled?"
@@ -8328,8 +8300,7 @@ msgstr "ទំហំកំណត់ត្រា InnoDB"
 msgid ""
 "The InnoDB log file size is not an appropriate size, in relation to the "
 "InnoDB buffer pool."
-msgstr ""
-"ទំហំឯកសារកំណត់ត្រា InnoDB មិនសមស្របបើធៀបនឹងអាងផ្ទុកបណ្តោះអាសន្ន InnoDB ទេ។"
+msgstr "ទំហំឯកសារកំណត់ត្រា InnoDB មិនសមស្របបើធៀបនឹងអាងផ្ទុកបណ្តោះអាសន្ន InnoDB ទេ។"
 
 #: src/Advisory/Rules.php:650 src/Advisory/Rules.php:680
 #, no-php-format
@@ -8351,8 +8322,8 @@ msgid ""
 "Your InnoDB log size is at %s%% in relation to the InnoDB buffer pool size, "
 "it should not be below 20%%"
 msgstr ""
-"ទំហំកំណត់ត្រា InnoDB របស់អ្នកស្ថិតនៅ %s%% បើធៀបនឹងទំហំអាងផ្ទុកបណ្តោះអាសន្ន InnoDB វាមិនគួរទាបជា"
-"ង 20%% ទេ"
+"ទំហំកំណត់ត្រា InnoDB របស់អ្នកស្ថិតនៅ %s%% បើធៀបនឹងទំហំអាងផ្ទុកបណ្តោះអាសន្ន InnoDB "
+"វាមិនគួរទាបជាង 20%% ទេ"
 
 #: src/Advisory/Rules.php:699
 msgid "Max InnoDB log size"
@@ -8412,9 +8383,10 @@ msgid ""
 "perfectly adequate for your system if you don't have much InnoDB tables or "
 "other services running on the same machine."
 msgstr ""
-"បច្ចុប្បន្នអ្នកកំពុងប្រើ %s%% នៃអង្គចងចាំរបស់អ្នកសម្រាប់អាងផ្ទុកបណ្តោះអាសន្ន InnoDB ។ ច្បាប់នេះដំ"
-"ណើរការប្រសិនបើអ្នកកំណត់តិចជាង 60%% ទោះជាយ៉ាងណាក៏ដោយ វាអាចគ្រប់គ្រាន់ល្អឥតខ្ចោះសម្រាប់ប្រព័ន្ធរបស់"
-"អ្នកប្រសិនបើអ្នកមិនមានតារាង InnoDB ច្រើន ឬមានសេវាកម្មផ្សេងទៀតកំពុងដំណើរការនៅលើម៉ាស៊ីនតែមួយ។"
+"បច្ចុប្បន្នអ្នកកំពុងប្រើ %s%% នៃអង្គចងចាំរបស់អ្នកសម្រាប់អាងផ្ទុកបណ្តោះអាសន្ន InnoDB ។ "
+"ច្បាប់នេះដំណើរការប្រសិនបើអ្នកកំណត់តិចជាង 60%% ទោះជាយ៉ាងណាក៏ដោយ "
+"វាអាចគ្រប់គ្រាន់ល្អឥតខ្ចោះសម្រាប់ប្រព័ន្ធរបស់អ្នកប្រសិនបើអ្នកមិនមានតារាង InnoDB ច្រើន "
+"ឬមានសេវាកម្មផ្សេងទៀតកំពុងដំណើរការនៅលើម៉ាស៊ីនតែមួយ។"
 
 #: src/Advisory/Rules.php:748
 msgid "MyISAM concurrent inserts"
@@ -8430,9 +8402,9 @@ msgid ""
 "writers for a given table. See also <a href=\"https://dev.mysql.com/doc/"
 "refman/5.5/en/concurrent-inserts.html\">MySQL Documentation</a>"
 msgstr ""
-"ការកំណត់ {concurrent_insert} ទៅជា 1 ជួយកាត់បន្ថយការប្រជែងគ្នារវាងអ្នកអាន និងអ្នកសរសេរសម្"
-"រាប់តារាងណាមួយ។ សូមមើលផងដែរ <a href=\"https://dev.mysql.com/doc/refman/5.5/en/"
-"concurrent-inserts.html\">ឯកសារជំនួយ MySQL</a>"
+"ការកំណត់ {concurrent_insert} ទៅជា 1 ជួយកាត់បន្ថយការប្រជែងគ្នារវាងអ្នកអាន "
+"និងអ្នកសរសេរសម្រាប់តារាងណាមួយ។ សូមមើលផងដែរ <a href=\"https://dev.mysql.com/doc/"
+"refman/5.5/en/concurrent-inserts.html\">ឯកសារជំនួយ MySQL</a>"
 
 #: src/Advisory/Rules.php:757
 msgid "concurrent_insert is set to 0"
@@ -8453,15 +8425,15 @@ msgid ""
 "and setting {query_cache_type} to 'ON'. <b>Note:</b> If you are using "
 "memcached, ignore this recommendation."
 msgstr ""
-"ឃ្លាំងសម្ងាត់សំណួរ SQL ត្រូវបានគេស្គាល់ថាជួយបង្កើនប្រសិទ្ធភាពបានយ៉ាងច្រើនប្រសិនបើកំណត់រចនាសម្ព័ន្ធបាន"
-"ត្រឹមត្រូវ។ បើកដំណើរការវាដោយកំណត់ {query_cache_size} ទៅតម្លៃ MiB ពីរខ្ទង់ និងកំណត់ "
-"{query_cache_type} ទៅ 'ON' ។ <b>ចំណាំ៖</b> ប្រសិនបើអ្នកកំពុងប្រើ memcached សូមមិនអើពើនឹង"
-"ការណែនាំនេះ។"
+"ឃ្លាំងសម្ងាត់សំណួរ SQL "
+"ត្រូវបានគេស្គាល់ថាជួយបង្កើនប្រសិទ្ធភាពបានយ៉ាងច្រើនប្រសិនបើកំណត់រចនាសម្ព័ន្ធបានត្រឹមត្រូវ។ "
+"បើកដំណើរការវាដោយកំណត់ {query_cache_size} ទៅតម្លៃ MiB ពីរខ្ទង់ និងកំណត់ "
+"{query_cache_type} ទៅ 'ON' ។ <b>ចំណាំ៖</b> ប្រសិនបើអ្នកកំពុងប្រើ memcached "
+"សូមមិនអើពើនឹងការណែនាំនេះ។"
 
 #: src/Advisory/Rules.php:781
 msgid "query_cache_size is set to 0 or query_cache_type is set to 'OFF'"
-msgstr ""
-"query_cache_size ត្រូវបានកំណត់ទៅ 0 ឬ query_cache_type ត្រូវបានកំណត់ទៅ 'OFF'"
+msgstr "query_cache_size ត្រូវបានកំណត់ទៅ 0 ឬ query_cache_type ត្រូវបានកំណត់ទៅ 'OFF'"
 
 #: src/Advisory/Rules.php:786
 #, no-php-format
@@ -8470,8 +8442,7 @@ msgstr ""
 
 #: src/Advisory/Rules.php:790
 msgid "Query cache not running efficiently, it has a low hit rate."
-msgstr ""
-"ឃ្លាំងសម្ងាត់សំណួរ SQL មិនដំណើរការប្រកបដោយប្រសិទ្ធភាពទេ វាមានអត្រាជោគជ័យទាប។"
+msgstr "ឃ្លាំងសម្ងាត់សំណួរ SQL មិនដំណើរការប្រកបដោយប្រសិទ្ធភាពទេ វាមានអត្រាជោគជ័យទាប។"
 
 #: src/Advisory/Rules.php:791
 msgid "Consider increasing {query_cache_limit}."
@@ -8496,8 +8467,8 @@ msgid ""
 "This might be caused by {query_cache_limit} being too low. Flushing the "
 "query cache might help as well."
 msgstr ""
-"នេះអាចបណ្តាលមកពី {query_cache_limit} ទាបពេក។ ការសម្អាតឃ្លាំងសម្ងាត់សំណួរ SQL ក៏អាចជួយបាន"
-"ដែរ។"
+"នេះអាចបណ្តាលមកពី {query_cache_limit} ទាបពេក។ ការសម្អាតឃ្លាំងសម្ងាត់សំណួរ SQL "
+"ក៏អាចជួយបានដែរ។"
 
 #: src/Advisory/Rules.php:808
 #, php-format
@@ -8527,13 +8498,13 @@ msgid ""
 "using this formula: (query_cache_size - qcache_free_memory) / "
 "qcache_queries_in_cache"
 msgstr ""
-"ការបំបែកប្លុកធ្ងន់ធ្ងរទំនងជានឹងបង្កើន Qcache_lowmem_prunes បន្ថែមទៀត។ នេះអាចបណ្តាលមកពីការ"
-"លុបសំណួរ SQL ចេញដោយសារអង្គចងចាំឃ្លាំងសម្ងាត់ទាបជាច្រើនដង ដោយសារ {query_cache_size} តូចពេ"
-"ក។ សម្រាប់ដំណោះស្រាយភ្លាមៗប៉ុន្តែរយៈពេលខ្លី អ្នកអាចសម្អាតឃ្លាំងសម្ងាត់សំណួរ SQL ដែលអាចចាក់សោឃ្លាំង"
-"សម្ងាត់សំណួរ SQL រយៈពេលយូរ។ ការកែតម្រូវ {query_cache_min_res_unit} ដោយប្រុងប្រយ័ត្នទៅតម្លៃ"
-"ទាបជាងនេះក៏អាចជួយបានដែរ ឧទាហរណ៍ អ្នកអាចកំណត់វាទៅទំហំមធ្យមនៃសំណួរ SQL របស់អ្នកក្នុងឃ្លាំងសម្ងាត់"
-"ដោយប្រើរូបមន្តនេះ៖ (query_cache_size - qcache_free_memory) / "
-"qcache_queries_in_cache"
+"ការបំបែកប្លុកធ្ងន់ធ្ងរទំនងជានឹងបង្កើន Qcache_lowmem_prunes បន្ថែមទៀត។ "
+"នេះអាចបណ្តាលមកពីការលុបសំណួរ SQL ចេញដោយសារអង្គចងចាំឃ្លាំងសម្ងាត់ទាបជាច្រើនដង ដោយសារ "
+"{query_cache_size} តូចពេក។ សម្រាប់ដំណោះស្រាយភ្លាមៗប៉ុន្តែរយៈពេលខ្លី "
+"អ្នកអាចសម្អាតឃ្លាំងសម្ងាត់សំណួរ SQL ដែលអាចចាក់សោឃ្លាំងសម្ងាត់សំណួរ SQL រយៈពេលយូរ។ ការកែតម្រូវ "
+"{query_cache_min_res_unit} ដោយប្រុងប្រយ័ត្នទៅតម្លៃទាបជាងនេះក៏អាចជួយបានដែរ ឧទាហរណ៍ "
+"អ្នកអាចកំណត់វាទៅទំហំមធ្យមនៃសំណួរ SQL របស់អ្នកក្នុងឃ្លាំងសម្ងាត់ដោយប្រើរូបមន្តនេះ៖ "
+"(query_cache_size - qcache_free_memory) / qcache_queries_in_cache"
 
 #: src/Advisory/Rules.php:829
 #, php-format
@@ -8554,8 +8525,8 @@ msgid ""
 "Cached queries are removed due to low query cache memory from the query "
 "cache."
 msgstr ""
-"សំណួរ SQL ដែលបានរក្សាទុកក្នុងឃ្លាំងសម្ងាត់ត្រូវបានលុបចេញពីឃ្លាំងសម្ងាត់សំណួរ SQL ដោយសារអង្គចងចាំឃ្លាំ"
-"ងសម្ងាត់ទាប។"
+"សំណួរ SQL ដែលបានរក្សាទុកក្នុងឃ្លាំងសម្ងាត់ត្រូវបានលុបចេញពីឃ្លាំងសម្ងាត់សំណួរ SQL "
+"ដោយសារអង្គចងចាំឃ្លាំងសម្ងាត់ទាប។"
 
 #: src/Advisory/Rules.php:842
 msgid ""
@@ -8563,8 +8534,9 @@ msgid ""
 "overhead of maintaining the cache is likely to increase with its size, so do "
 "this in small increments and monitor the results."
 msgstr ""
-"អ្នកអាចបង្កើន {query_cache_size} ទោះជាយ៉ាងណាក៏ដោយ សូមចងចាំថាទំហំលើសនៃការថែទាំឃ្លាំងសម្ងាត់"
-"ទំនងជានឹងកើនឡើងតាមទំហំរបស់វា ដូច្នេះសូមធ្វើបែបនេះជាជំហានតូចៗ ហើយតាមដានលទ្ធផល។"
+"អ្នកអាចបង្កើន {query_cache_size} ទោះជាយ៉ាងណាក៏ដោយ "
+"សូមចងចាំថាទំហំលើសនៃការថែទាំឃ្លាំងសម្ងាត់ទំនងជានឹងកើនឡើងតាមទំហំរបស់វា "
+"ដូច្នេះសូមធ្វើបែបនេះជាជំហានតូចៗ ហើយតាមដានលទ្ធផល។"
 
 #: src/Advisory/Rules.php:847
 #, php-format
@@ -8572,8 +8544,8 @@ msgid ""
 "The ratio of removed queries to inserted queries is %s%%. The lower this "
 "value is, the better (This rules firing limit: 0.1%%)"
 msgstr ""
-"សមាមាត្រនៃសំណួរ SQL ដែលបានលុបធៀបនឹងសំណួរ SQL ដែលបានបញ្ចូលគឺ %s%% ។ តម្លៃនេះកាន់តែទាបកាន់តែ"
-"ល្អ (ដែនកំណត់ដំណើរការច្បាប់នេះ៖ 0.1%%)"
+"សមាមាត្រនៃសំណួរ SQL ដែលបានលុបធៀបនឹងសំណួរ SQL ដែលបានបញ្ចូលគឺ %s%% ។ "
+"តម្លៃនេះកាន់តែទាបកាន់តែល្អ (ដែនកំណត់ដំណើរការច្បាប់នេះ៖ 0.1%%)"
 
 #: src/Advisory/Rules.php:854
 msgid "Query cache max size"
@@ -8584,8 +8556,8 @@ msgid ""
 "The query cache size is above 128 MiB. Big query caches may cause "
 "significant overhead that is required to maintain the cache."
 msgstr ""
-"ទំហំឃ្លាំងសម្ងាត់សំណួរ SQL ខ្ពស់ជាង 128 MiB ។ ឃ្លាំងសម្ងាត់សំណួរ SQL ធំៗអាចបង្កឱ្យមានទំហំលើសយ៉ាងសំខា"
-"ន់ដែលត្រូវការសម្រាប់ថែទាំឃ្លាំងសម្ងាត់។"
+"ទំហំឃ្លាំងសម្ងាត់សំណួរ SQL ខ្ពស់ជាង 128 MiB ។ ឃ្លាំងសម្ងាត់សំណួរ SQL "
+"ធំៗអាចបង្កឱ្យមានទំហំលើសយ៉ាងសំខាន់ដែលត្រូវការសម្រាប់ថែទាំឃ្លាំងសម្ងាត់។"
 
 #: src/Advisory/Rules.php:863
 msgid ""
@@ -8605,8 +8577,7 @@ msgstr "ទំហំលទ្ធផលអប្បបរមាឃ្លាំង
 #: src/Advisory/Rules.php:874
 msgid ""
 "The max size of the result set in the query cache is the default of 1 MiB."
-msgstr ""
-"ទំហំអតិបរមានៃសំណុំលទ្ធផលក្នុងឃ្លាំងសម្ងាត់សំណួរ SQL គឺជាលំនាំដើម 1 MiB ។"
+msgstr "ទំហំអតិបរមានៃសំណុំលទ្ធផលក្នុងឃ្លាំងសម្ងាត់សំណួរ SQL គឺជាលំនាំដើម 1 MiB ។"
 
 #: src/Advisory/Rules.php:876
 msgid ""
@@ -8619,12 +8590,13 @@ msgid ""
 "(often invalidated due to table updates) increasing {query_cache_limit} "
 "might reduce efficiency."
 msgstr ""
-"ការផ្លាស់ប្តូរ {query_cache_limit} (ជាទូទៅដោយការបង្កើន) អាចបង្កើនប្រសិទ្ធភាព។ អថេរនេះកំណ"
-"ត់ទំហំអតិបរមាដែលលទ្ធផលសំណួរ SQL អាចមានដើម្បីបញ្ចូលទៅក្នុងឃ្លាំងសម្ងាត់សំណួរ SQL ។ ប្រសិនបើមានលទ្ធផល"
-"សំណួរ SQL ជាច្រើនលើសពី 1 MiB ដែលអាចរក្សាទុកក្នុងឃ្លាំងសម្ងាត់បានល្អ (អានច្រើន សរសេរតិច) នោះ"
-"ការបង្កើន {query_cache_limit} នឹងបង្កើនប្រសិទ្ធភាព។ ចំណែកឯក្នុងករណីមានលទ្ធផលសំណួរ SQL ជាច្"
-"រើនលើសពី 1 MiB ដែលមិនអាចរក្សាទុកក្នុងឃ្លាំងសម្ងាត់បានល្អ (ជារឿយៗត្រូវបានធ្វើឱ្យអស់សុពលភាពដោយសា"
-"រការធ្វើបច្ចុប្បន្នភាពតារាង) ការបង្កើន {query_cache_limit} អាចកាត់បន្ថយប្រសិទ្ធភាព។"
+"ការផ្លាស់ប្តូរ {query_cache_limit} (ជាទូទៅដោយការបង្កើន) អាចបង្កើនប្រសិទ្ធភាព។ "
+"អថេរនេះកំណត់ទំហំអតិបរមាដែលលទ្ធផលសំណួរ SQL អាចមានដើម្បីបញ្ចូលទៅក្នុងឃ្លាំងសម្ងាត់សំណួរ SQL ។ "
+"ប្រសិនបើមានលទ្ធផលសំណួរ SQL ជាច្រើនលើសពី 1 MiB ដែលអាចរក្សាទុកក្នុងឃ្លាំងសម្ងាត់បានល្អ "
+"(អានច្រើន សរសេរតិច) នោះការបង្កើន {query_cache_limit} នឹងបង្កើនប្រសិទ្ធភាព។ "
+"ចំណែកឯក្នុងករណីមានលទ្ធផលសំណួរ SQL ជាច្រើនលើសពី 1 MiB ដែលមិនអាចរក្សាទុកក្នុងឃ្លាំងសម្ងាត់បានល្អ "
+"(ជារឿយៗត្រូវបានធ្វើឱ្យអស់សុពលភាពដោយសារការធ្វើបច្ចុប្បន្នភាពតារាង) ការបង្កើន "
+"{query_cache_limit} អាចកាត់បន្ថយប្រសិទ្ធភាព។"
 
 #: src/Advisory/Rules.php:883
 msgid "query_cache_limit is set to 1 MiB"
@@ -9134,8 +9106,8 @@ msgstr "អ្នកប្រើមិនអាចកំណត់តម្លៃ
 msgid ""
 "If enabled, user can enter any MySQL server in login form for cookie auth."
 msgstr ""
-"ប្រសិនបើបានបើកដំណើរការ អ្នកប្រើអាចបញ្ចូលម៉ាស៊ីនបម្រើ MySQL ណាមួយនៅក្នុងទម្រង់ចូលប្រព័ន្ធសម្រាប់ការផ្"
-"ទៀងផ្ទាត់អត្តសញ្ញាណតាមខូគី។"
+"ប្រសិនបើបានបើកដំណើរការ អ្នកប្រើអាចបញ្ចូលម៉ាស៊ីនបម្រើ MySQL "
+"ណាមួយនៅក្នុងទម្រង់ចូលប្រព័ន្ធសម្រាប់ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណតាមខូគី។"
 
 #: src/Config/Descriptions.php:80
 msgid ""
@@ -9202,45 +9174,42 @@ msgid ""
 "columns; [kbd]input[/kbd] - allows limiting of input length, [kbd]textarea[/"
 "kbd] - allows newlines in columns."
 msgstr ""
-"កំណត់ប្រភេទឧបករណ៍កែសម្រួលដែលគួរប្រើសម្រាប់ជួរឈរ CHAR និង VARCHAR៖ [kbd]input[/kbd] - អនុញ្"
-"ញាតឱ្យកំណត់ប្រវែងទិន្នន័យបញ្ចូល [kbd]textarea[/kbd] - អនុញ្ញាតឱ្យចុះបន្ទាត់ថ្មីក្នុងជួរឈរ។"
+"កំណត់ប្រភេទឧបករណ៍កែសម្រួលដែលគួរប្រើសម្រាប់ជួរឈរ CHAR និង VARCHAR៖ [kbd]input[/kbd] - "
+"អនុញ្ញាតឱ្យកំណត់ប្រវែងទិន្នន័យបញ្ចូល [kbd]textarea[/kbd] - អនុញ្ញាតឱ្យចុះបន្ទាត់ថ្មីក្នុងជួរឈរ។"
 
 #: src/Config/Descriptions.php:106
 msgid ""
 "Use user-friendly editor for editing SQL queries (CodeMirror) with syntax "
 "highlighting and line numbers."
 msgstr ""
-"ប្រើកម្មវិធីកែសម្រួលងាយស្រួលប្រើសម្រាប់កែសម្រួលសំណួរ SQL (CodeMirror) ដោយមានការរំលេចពណ៌វេយ្យាករ"
-"ណ៍ និងលេខបន្ទាត់។"
+"ប្រើកម្មវិធីកែសម្រួលងាយស្រួលប្រើសម្រាប់កែសម្រួលសំណួរ SQL (CodeMirror) "
+"ដោយមានការរំលេចពណ៌វេយ្យាករណ៍ និងលេខបន្ទាត់។"
 
 #: src/Config/Descriptions.php:111
 msgid ""
 "Find any errors in the query before executing it. Requires CodeMirror to be "
 "enabled."
-msgstr ""
-"ស្វែងរកកំហុសណាមួយនៅក្នុងសំណួរ SQL មុនពេលអនុវត្តវា។ តម្រូវឱ្យបើកដំណើរការ CodeMirror។"
+msgstr "ស្វែងរកកំហុសណាមួយនៅក្នុងសំណួរ SQL មុនពេលអនុវត្តវា។ តម្រូវឱ្យបើកដំណើរការ CodeMirror។"
 
 #: src/Config/Descriptions.php:114
 msgid ""
 "Defines the minimum size for input fields generated for CHAR and VARCHAR "
 "columns."
-msgstr ""
-"កំណត់ទំហំអប្បបរមាសម្រាប់ប្រអប់បញ្ចូលទិន្នន័យដែលបានបង្កើតសម្រាប់ជួរឈរ CHAR និង VARCHAR។"
+msgstr "កំណត់ទំហំអប្បបរមាសម្រាប់ប្រអប់បញ្ចូលទិន្នន័យដែលបានបង្កើតសម្រាប់ជួរឈរ CHAR និង VARCHAR។"
 
 #: src/Config/Descriptions.php:117
 msgid ""
 "Defines the maximum size for input fields generated for CHAR and VARCHAR "
 "columns."
-msgstr ""
-"កំណត់ទំហំអតិបរមាសម្រាប់ប្រអប់បញ្ចូលទិន្នន័យដែលបានបង្កើតសម្រាប់ជួរឈរ CHAR និង VARCHAR។"
+msgstr "កំណត់ទំហំអតិបរមាសម្រាប់ប្រអប់បញ្ចូលទិន្នន័យដែលបានបង្កើតសម្រាប់ជួរឈរ CHAR និង VARCHAR។"
 
 #: src/Config/Descriptions.php:120
 msgid ""
 "Compress gzip exports on the fly without the need for much memory; if you "
 "encounter problems with created gzip files disable this feature."
 msgstr ""
-"បង្រួមការនាំចេញ gzip ភ្លាមៗដោយមិនចាំបាច់ប្រើអង្គចងចាំច្រើន។ ប្រសិនបើអ្នកជួបប្រទះបញ្ហាជាមួយឯកសា"
-"រ gzip ដែលបានបង្កើត សូមបិទដំណើរការមុខងារនេះ។"
+"បង្រួមការនាំចេញ gzip ភ្លាមៗដោយមិនចាំបាច់ប្រើអង្គចងចាំច្រើន។ "
+"ប្រសិនបើអ្នកជួបប្រទះបញ្ហាជាមួយឯកសារ gzip ដែលបានបង្កើត សូមបិទដំណើរការមុខងារនេះ។"
 
 #: src/Config/Descriptions.php:124
 msgid ""
@@ -9262,23 +9231,22 @@ msgid ""
 "Values for options list for default transformations. These will be "
 "overwritten if transformation is filled in at table structure page."
 msgstr ""
-"តម្លៃសម្រាប់បញ្ជីជម្រើសនៃការបម្លែងលំនាំដើម។ តម្លៃទាំងនេះនឹងត្រូវសរសេរជាន់លើ ប្រសិនបើការបម្លែងត្រូ"
-"វបានបំពេញនៅក្នុងទំព័ររចនាសម្ព័ន្ធតារាង។"
+"តម្លៃសម្រាប់បញ្ជីជម្រើសនៃការបម្លែងលំនាំដើម។ តម្លៃទាំងនេះនឹងត្រូវសរសេរជាន់លើ "
+"ប្រសិនបើការបម្លែងត្រូវបានបំពេញនៅក្នុងទំព័ររចនាសម្ព័ន្ធតារាង។"
 
 #: src/Config/Descriptions.php:166
 msgid ""
 "Disable the table maintenance mass operations, like optimizing or repairing "
 "the selected tables of a database."
 msgstr ""
-"បិទដំណើរការប្រតិបត្តិការថែទាំតារាងច្រើនក្នុងពេលតែមួយ ដូចជាការបង្កើនប្រសិទ្ធភាព ឬការជួសជុលតារាង"
-"ដែលបានជ្រើសរើសនៅក្នុងមូលដ្ឋានទិន្នន័យ។"
+"បិទដំណើរការប្រតិបត្តិការថែទាំតារាងច្រើនក្នុងពេលតែមួយ ដូចជាការបង្កើនប្រសិទ្ធភាព "
+"ឬការជួសជុលតារាងដែលបានជ្រើសរើសនៅក្នុងមូលដ្ឋានទិន្នន័យ។"
 
 #: src/Config/Descriptions.php:170
 msgid ""
 "Set the number of seconds a script is allowed to run ([kbd]0[/kbd] for no "
 "limit)."
-msgstr ""
-"កំណត់ចំនួនវិនាទីដែលស្គ្រីបត្រូវបានអនុញ្ញាតឱ្យដំណើរការ ([kbd]0[/kbd] សម្រាប់គ្មានកំណត់)។"
+msgstr "កំណត់ចំនួនវិនាទីដែលស្គ្រីបត្រូវបានអនុញ្ញាតឱ្យដំណើរការ ([kbd]0[/kbd] សម្រាប់គ្មានកំណត់)។"
 
 #: src/Config/Descriptions.php:172 src/Config/Descriptions.php:706
 #: src/Plugins/Export/ExportSql.php:355
@@ -9298,8 +9266,8 @@ msgid ""
 "Specify browser's title bar text. Refer to [doc@faq6-27]documentation[/doc] "
 "for magic strings that can be used to get special values."
 msgstr ""
-"កំណត់អត្ថបទរបារចំណងជើងរបស់កម្មវិធីរុករក។ សូមមើល [doc@faq6-27]ឯកសារជំនួយ[/doc] សម្រាប់ឃ្លាពិសេ"
-"សដែលអាចប្រើដើម្បីទទួលបានតម្លៃពិសេស។"
+"កំណត់អត្ថបទរបារចំណងជើងរបស់កម្មវិធីរុករក។ សូមមើល [doc@faq6-27]ឯកសារជំនួយ[/doc] "
+"សម្រាប់ឃ្លាពិសេសដែលអាចប្រើដើម្បីទទួលបានតម្លៃពិសេស។"
 
 #: src/Config/Descriptions.php:183
 msgid ""
@@ -9314,8 +9282,8 @@ msgid ""
 "Advanced server configuration, do not change these options unless you know "
 "what they are for."
 msgstr ""
-"ការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើកម្រិតខ្ពស់ កុំផ្លាស់ប្តូរជម្រើសទាំងនេះ លុះត្រាតែអ្នកដឹងថាវាប្រើសម្រាប់អ្វី"
-"។"
+"ការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនបម្រើកម្រិតខ្ពស់ កុំផ្លាស់ប្តូរជម្រើសទាំងនេះ "
+"លុះត្រាតែអ្នកដឹងថាវាប្រើសម្រាប់អ្វី។"
 
 #: src/Config/Descriptions.php:189
 msgid ""
@@ -9331,8 +9299,8 @@ msgid ""
 "Tracking of changes made in database. Requires the phpMyAdmin configuration "
 "storage."
 msgstr ""
-"ការតាមដានការផ្លាស់ប្តូរដែលបានធ្វើឡើងនៅក្នុងមូលដ្ឋានទិន្នន័យ។ ទាមទារឱ្យមានឃ្លាំងផ្ទុកការកំណត់រចនា"
-"សម្ព័ន្ធ phpMyAdmin។"
+"ការតាមដានការផ្លាស់ប្តូរដែលបានធ្វើឡើងនៅក្នុងមូលដ្ឋានទិន្នន័យ។ "
+"ទាមទារឱ្យមានឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin។"
 
 #: src/Config/Descriptions.php:197
 msgid "Customize browse mode."
@@ -9415,8 +9383,7 @@ msgstr "ប្ដូរទំព័រចាប់ផ្តើមតាមបំ
 #: src/Config/Descriptions.php:221
 msgid ""
 "Choose which details to show in the database structure (list of tables)."
-msgstr ""
-"ជ្រើសរើសព័ត៌មានលម្អិតដែលត្រូវបង្ហាញនៅក្នុងរចនាសម្ព័ន្ធមូលដ្ឋានទិន្នន័យ ដែលជាបញ្ជីតារាង។"
+msgstr "ជ្រើសរើសព័ត៌មានលម្អិតដែលត្រូវបង្ហាញនៅក្នុងរចនាសម្ព័ន្ធមូលដ្ឋានទិន្នន័យ ដែលជាបញ្ជីតារាង។"
 
 #: src/Config/Descriptions.php:222
 msgid "Settings for the table structure (list of columns)."
@@ -9447,8 +9414,8 @@ msgid ""
 "If enabled, phpMyAdmin continues computing multiple-statement queries even "
 "if one of the queries failed."
 msgstr ""
-"ប្រសិនបើបានបើកដំណើរការ phpMyAdmin នឹងបន្តដំណើរការសំណួរ SQL ច្រើនពាក្យបញ្ជា ទោះបីជាសំណួរណាមួយ"
-"បានបរាជ័យក៏ដោយ។"
+"ប្រសិនបើបានបើកដំណើរការ phpMyAdmin នឹងបន្តដំណើរការសំណួរ SQL ច្រើនពាក្យបញ្ជា "
+"ទោះបីជាសំណួរណាមួយបានបរាជ័យក៏ដោយ។"
 
 #: src/Config/Descriptions.php:234
 msgid ""
@@ -9456,16 +9423,16 @@ msgid ""
 "This might be a good way to import large files, however it can break "
 "transactions."
 msgstr ""
-"អនុញ្ញាតឱ្យផ្អាកការនាំចូល ក្នុងករណីស្គ្រីបរកឃើញថាជិតដល់ដែនកំណត់ពេលវេលា។ នេះអាចជាវិធីល្អដើម្បីនាំចូលឯ"
-"កសារធំៗ ប៉ុន្តែវាអាចធ្វើឱ្យខូចប្រតិបត្តិការទិន្នន័យ។"
+"អនុញ្ញាតឱ្យផ្អាកការនាំចូល ក្នុងករណីស្គ្រីបរកឃើញថាជិតដល់ដែនកំណត់ពេលវេលា។ "
+"នេះអាចជាវិធីល្អដើម្បីនាំចូលឯកសារធំៗ ប៉ុន្តែវាអាចធ្វើឱ្យខូចប្រតិបត្តិការទិន្នន័យ។"
 
 #: src/Config/Descriptions.php:239
 msgid ""
 "Default format; be aware that this list depends on location (database, "
 "table) and only SQL is always available."
 msgstr ""
-"ទម្រង់លំនាំដើម។ សូមជ្រាបថាបញ្ជីនេះអាស្រ័យលើទីតាំងមូលដ្ឋានទិន្នន័យ ឬតារាង ហើយមានតែ SQL ប៉ុណ្ណោះដែល"
-"អាចប្រើបានជានិច្ច។"
+"ទម្រង់លំនាំដើម។ សូមជ្រាបថាបញ្ជីនេះអាស្រ័យលើទីតាំងមូលដ្ឋានទិន្នន័យ ឬតារាង ហើយមានតែ SQL "
+"ប៉ុណ្ណោះដែលអាចប្រើបានជានិច្ច។"
 
 #: src/Config/Descriptions.php:242 src/Config/Descriptions.php:243
 msgid "Update data when duplicate keys found on import"
@@ -9481,9 +9448,9 @@ msgid ""
 "only occurs for the current server. Setting this to FALSE makes it easy to "
 "forget to log out from other servers when connected to multiple servers."
 msgstr ""
-"ប្រសិនបើជា TRUE ការចាកចេញនឹងលុបខូគីសម្រាប់ម៉ាស៊ីនបម្រើទាំងអស់។ ប្រសិនបើកំណត់ជា FALSE ការចាកចេញនឹ"
-"ងកើតឡើងតែលើម៉ាស៊ីនបម្រើបច្ចុប្បន្នប៉ុណ្ណោះ។ ការកំណត់ជា FALSE ធ្វើឱ្យងាយភ្លេចចាកចេញពីម៉ាស៊ីនបម្រើផ្"
-"សេងទៀត នៅពេលភ្ជាប់ទៅម៉ាស៊ីនបម្រើច្រើន។"
+"ប្រសិនបើជា TRUE ការចាកចេញនឹងលុបខូគីសម្រាប់ម៉ាស៊ីនបម្រើទាំងអស់។ ប្រសិនបើកំណត់ជា FALSE "
+"ការចាកចេញនឹងកើតឡើងតែលើម៉ាស៊ីនបម្រើបច្ចុប្បន្នប៉ុណ្ណោះ។ ការកំណត់ជា FALSE "
+"ធ្វើឱ្យងាយភ្លេចចាកចេញពីម៉ាស៊ីនបម្រើផ្សេងទៀត នៅពេលភ្ជាប់ទៅម៉ាស៊ីនបម្រើច្រើន។"
 
 #: src/Config/Descriptions.php:251
 msgid ""
@@ -9499,9 +9466,9 @@ msgid ""
 "and will be deleted as soon as you close the browser window. This is "
 "recommended for non-trusted environments."
 msgstr ""
-"កំណត់រយៈពេលជាវិនាទី ដែលខូគីចូលប្រើគួរត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករក។ តម្លៃលំនាំដើម 0 មានន័យថាវានឹ"
-"ងត្រូវបានរក្សាទុកសម្រាប់សម័យប្រើប្រាស់បច្ចុប្បន្នប៉ុណ្ណោះ ហើយនឹងត្រូវលុបភ្លាមៗពេលអ្នកបិទបង្អួចកម្មវិធីរុករក"
-"។ នេះត្រូវបានណែនាំសម្រាប់បរិយាកាសដែលមិនទុកចិត្ត។"
+"កំណត់រយៈពេលជាវិនាទី ដែលខូគីចូលប្រើគួរត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករក។ តម្លៃលំនាំដើម 0 "
+"មានន័យថាវានឹងត្រូវបានរក្សាទុកសម្រាប់សម័យប្រើប្រាស់បច្ចុប្បន្នប៉ុណ្ណោះ "
+"ហើយនឹងត្រូវលុបភ្លាមៗពេលអ្នកបិទបង្អួចកម្មវិធីរុករក។ នេះត្រូវបានណែនាំសម្រាប់បរិយាកាសដែលមិនទុកចិត្ត។"
 
 #: src/Config/Descriptions.php:261
 msgid "Maximum number of characters used when a SQL query is displayed."
@@ -9559,8 +9526,8 @@ msgid ""
 "Group items in the navigation tree (determined by the separator defined in "
 "the Databases and Tables tabs above)."
 msgstr ""
-"ដាក់ធាតុជាក្រុមនៅក្នុងមែកធាងរុករក ដែលកំណត់ដោយសញ្ញាបំបែកដែលបានបញ្ជាក់នៅក្នុងផ្ទាំងមូលដ្ឋានទិន្នន័យ និ"
-"ងតារាងខាងលើ។"
+"ដាក់ធាតុជាក្រុមនៅក្នុងមែកធាងរុករក ដែលកំណត់ដោយសញ្ញាបំបែកដែលបានបញ្ជាក់នៅក្នុងផ្ទាំងមូលដ្ឋានទិន្នន័យ "
+"និងតារាងខាងលើ។"
 
 #: src/Config/Descriptions.php:295
 msgid ""
@@ -9633,16 +9600,16 @@ msgid ""
 "Structure page if any of the required tables for the phpMyAdmin "
 "configuration storage could not be found."
 msgstr ""
-"បិទដំណើរការការព្រមានលំនាំដើមដែលបង្ហាញនៅលើទំព័ររចនាសម្ព័ន្ធព័ត៌មានលម្អិតមូលដ្ឋានទិន្នន័យ ប្រសិនបើរកមិ"
-"នឃើញតារាងដែលត្រូវការណាមួយសម្រាប់ឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin។"
+"បិទដំណើរការការព្រមានលំនាំដើមដែលបង្ហាញនៅលើទំព័ររចនាសម្ព័ន្ធព័ត៌មានលម្អិតមូលដ្ឋានទិន្នន័យ "
+"ប្រសិនបើរកមិនឃើញតារាងដែលត្រូវការណាមួយសម្រាប់ឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin។"
 
 #: src/Config/Descriptions.php:324
 msgid ""
 "Disable the default warning that is displayed on the Structure page if "
 "column names in a table are reserved MySQL words."
 msgstr ""
-"បិទដំណើរការការព្រមានលំនាំដើមដែលបង្ហាញនៅលើទំព័ររចនាសម្ព័ន្ធ ប្រសិនបើឈ្មោះជួរឈរនៅក្នុងតារាងជាពាក្"
-"យបម្រុងទុករបស់ MySQL។"
+"បិទដំណើរការការព្រមានលំនាំដើមដែលបង្ហាញនៅលើទំព័ររចនាសម្ព័ន្ធ "
+"ប្រសិនបើឈ្មោះជួរឈរនៅក្នុងតារាងជាពាក្យបម្រុងទុករបស់ MySQL។"
 
 #: src/Config/Descriptions.php:328
 msgid ""
@@ -9650,9 +9617,9 @@ msgid ""
 "storage). If disabled, this utilizes JS-routines to display query history "
 "(lost by window close)."
 msgstr ""
-"បើកដំណើរការប្រសិនបើអ្នកចង់បានប្រវត្តិសំណួរ SQL ដែលរក្សាទុកក្នុង DB ដែលទាមទារឃ្លាំងផ្ទុកការកំណត់រច"
-"នាសម្ព័ន្ធ phpMyAdmin។ ប្រសិនបើបានបិទដំណើរការ វានឹងប្រើវិធីសាស្ត្រ JS ដើម្បីបង្ហាញប្រវត្តិសំណួរ "
-"SQL ហើយនឹងបាត់បង់ពេលបិទបង្អួច។"
+"បើកដំណើរការប្រសិនបើអ្នកចង់បានប្រវត្តិសំណួរ SQL ដែលរក្សាទុកក្នុង DB "
+"ដែលទាមទារឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin។ ប្រសិនបើបានបិទដំណើរការ "
+"វានឹងប្រើវិធីសាស្ត្រ JS ដើម្បីបង្ហាញប្រវត្តិសំណួរ SQL ហើយនឹងបាត់បង់ពេលបិទបង្អួច។"
 
 #: src/Config/Descriptions.php:332
 msgid "Allow users to create bookmarks that are available for all other users"
@@ -9709,8 +9676,9 @@ msgid ""
 "8970]phpMyAdmin issue tracker[/a] and [a@https://bugs.mysql.com/19588]MySQL "
 "Bugs[/a]"
 msgstr ""
-"ព័ត៌មានបន្ថែមមាននៅលើ [a@https://github.com/phpmyadmin/phpmyadmin/issues/8970]កម្ម"
-"វិធីតាមដានបញ្ហា phpMyAdmin[/a] និង [a@https://bugs.mysql.com/19588]MySQL Bugs[/a]"
+"ព័ត៌មានបន្ថែមមាននៅលើ [a@https://github.com/phpmyadmin/phpmyadmin/issues/"
+"8970]កម្មវិធីតាមដានបញ្ហា phpMyAdmin[/a] និង [a@https://bugs.mysql.com/19588]MySQL "
+"Bugs[/a]"
 
 #: src/Config/Descriptions.php:359
 msgid ""
@@ -9724,8 +9692,8 @@ msgid ""
 "Limits number of table preferences which are stored in database, the oldest "
 "records are automatically removed."
 msgstr ""
-"កំណត់ចំនួនការកំណត់ផ្ទាល់ខ្លួនរបស់តារាងដែលត្រូវរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ ហើយកំណត់ត្រាចាស់បំផុតនឹងត្រូវលុប"
-"ដោយស្វ័យប្រវត្តិ។"
+"កំណត់ចំនួនការកំណត់ផ្ទាល់ខ្លួនរបស់តារាងដែលត្រូវរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ "
+"ហើយកំណត់ត្រាចាស់បំផុតនឹងត្រូវលុបដោយស្វ័យប្រវត្តិ។"
 
 #: src/Config/Descriptions.php:366
 msgid ""
@@ -9749,8 +9717,9 @@ msgid ""
 "use their literal instances, i.e. use [kbd]'my\\_db'[/kbd] and not "
 "[kbd]'my_db'[/kbd]."
 msgstr ""
-"អ្នកអាចប្រើតួអក្សរជំនួសរបស់ MySQL (% និង _) ដោយប្រើសញ្ញា  នាំមុខ ប្រសិនបើអ្នកចង់ប្រើវាជាតួអក្សរពិ"
-"ត ឧទាហរណ៍ប្រើ [kbd]'my\\_db'[/kbd] ជំនួសឱ្យ [kbd]'my_db'[/kbd]។"
+"អ្នកអាចប្រើតួអក្សរជំនួសរបស់ MySQL (% និង _) ដោយប្រើសញ្ញា  នាំមុខ "
+"ប្រសិនបើអ្នកចង់ប្រើវាជាតួអក្សរពិត ឧទាហរណ៍ប្រើ [kbd]'my\\_db'[/kbd] ជំនួសឱ្យ [kbd]'my_db'[/"
+"kbd]។"
 
 #: src/Config/Descriptions.php:377
 msgid ""
@@ -9820,37 +9789,36 @@ msgid ""
 "Leave blank for no \"persistent\" tables' UI preferences across sessions, "
 "suggested: [kbd]pma__table_uiprefs[/kbd]."
 msgstr ""
-"ទុកទទេប្រសិនបើមិនចង់រក្សាទុកចំណូលចិត្តចំណុចប្រទាក់អ្នកប្រើរបស់តារាង \"ជាប់លាប់\" ឆ្លងកាត់សម័យប្រើប្រា"
-"ស់ តម្លៃដែលណែនាំ៖ [kbd]pma__table_uiprefs[/kbd]។"
+"ទុកទទេប្រសិនបើមិនចង់រក្សាទុកចំណូលចិត្តចំណុចប្រទាក់អ្នកប្រើរបស់តារាង \"ជាប់លាប់\" "
+"ឆ្លងកាត់សម័យប្រើប្រាស់ តម្លៃដែលណែនាំ៖ [kbd]pma__table_uiprefs[/kbd]។"
 
 #: src/Config/Descriptions.php:412
 msgid ""
 "Whether a DROP DATABASE IF EXISTS statement will be added as first line to "
 "the log when creating a database."
 msgstr ""
-"កំណត់ថាតើសេចក្តីថ្លែងការណ៍ DROP DATABASE IF EXISTS នឹងត្រូវបានបន្ថែមជាបន្ទាត់ដំបូងក្នុងកំណត់ត្"
-"រា នៅពេលបង្កើតមូលដ្ឋានទិន្នន័យឬអត់។"
+"កំណត់ថាតើសេចក្តីថ្លែងការណ៍ DROP DATABASE IF EXISTS "
+"នឹងត្រូវបានបន្ថែមជាបន្ទាត់ដំបូងក្នុងកំណត់ត្រា នៅពេលបង្កើតមូលដ្ឋានទិន្នន័យឬអត់។"
 
 #: src/Config/Descriptions.php:416
 msgid ""
 "Whether a DROP TABLE IF EXISTS statement will be added as first line to the "
 "log when creating a table."
 msgstr ""
-"កំណត់ថាតើសេចក្តីថ្លែងការណ៍ DROP TABLE IF EXISTS នឹងត្រូវបានបន្ថែមជាបន្ទាត់ដំបូងក្នុងកំណត់ត្រា នៅ"
-"ពេលបង្កើតតារាងឬអត់។"
+"កំណត់ថាតើសេចក្តីថ្លែងការណ៍ DROP TABLE IF EXISTS នឹងត្រូវបានបន្ថែមជាបន្ទាត់ដំបូងក្នុងកំណត់ត្រា "
+"នៅពេលបង្កើតតារាងឬអត់។"
 
 #: src/Config/Descriptions.php:420
 msgid ""
 "Whether a DROP VIEW IF EXISTS statement will be added as first line to the "
 "log when creating a view."
 msgstr ""
-"កំណត់ថាតើសេចក្តីថ្លែងការណ៍ DROP VIEW IF EXISTS នឹងត្រូវបានបន្ថែមជាបន្ទាត់ដំបូងក្នុងកំណត់ត្រា នៅ"
-"ពេលបង្កើតទិដ្ឋភាពឬអត់។"
+"កំណត់ថាតើសេចក្តីថ្លែងការណ៍ DROP VIEW IF EXISTS នឹងត្រូវបានបន្ថែមជាបន្ទាត់ដំបូងក្នុងកំណត់ត្រា "
+"នៅពេលបង្កើតទិដ្ឋភាពឬអត់។"
 
 #: src/Config/Descriptions.php:424
 msgid "Defines the list of statements the auto-creation uses for new versions."
-msgstr ""
-"កំណត់បញ្ជីសេចក្តីថ្លែងការណ៍ដែលការបង្កើតស្វ័យប្រវត្តិប្រើសម្រាប់ជំនាន់ថ្មី។"
+msgstr "កំណត់បញ្ជីសេចក្តីថ្លែងការណ៍ដែលការបង្កើតស្វ័យប្រវត្តិប្រើសម្រាប់ជំនាន់ថ្មី។"
 
 #: src/Config/Descriptions.php:427
 msgid ""
@@ -9864,8 +9832,7 @@ msgstr ""
 msgid ""
 "Whether the tracking mechanism creates versions for tables and views "
 "automatically."
-msgstr ""
-"កំណត់ថាតើយន្តការតាមដានបង្កើតជំនាន់សម្រាប់តារាង និងទិដ្ឋភាពដោយស្វ័យប្រវត្តិឬអត់។"
+msgstr "កំណត់ថាតើយន្តការតាមដានបង្កើតជំនាន់សម្រាប់តារាង និងទិដ្ឋភាពដោយស្វ័យប្រវត្តិឬអត់។"
 
 #: src/Config/Descriptions.php:433
 msgid ""
@@ -9881,9 +9848,9 @@ msgid ""
 "configurable menus feature; leaving either one of them blank will disable "
 "this feature, suggested: [kbd]pma__users[/kbd]."
 msgstr ""
-"ទាំងតារាងនេះ និងតារាងក្រុមអ្នកប្រើ គឺត្រូវបានទាមទារដើម្បីបើកដំណើរការមុខងារម៉ឺនុយដែលអាចកំណត់រចនា"
-"សម្ព័ន្ធបាន។ ការទុកតារាងណាមួយឱ្យទទេ នឹងបិទដំណើរការមុខងារនេះ។ តម្លៃដែលណែនាំ៖ "
-"[kbd]pma__users[/kbd]។"
+"ទាំងតារាងនេះ និងតារាងក្រុមអ្នកប្រើ "
+"គឺត្រូវបានទាមទារដើម្បីបើកដំណើរការមុខងារម៉ឺនុយដែលអាចកំណត់រចនាសម្ព័ន្ធបាន។ "
+"ការទុកតារាងណាមួយឱ្យទទេ នឹងបិទដំណើរការមុខងារនេះ។ តម្លៃដែលណែនាំ៖ [kbd]pma__users[/kbd]។"
 
 #: src/Config/Descriptions.php:441
 msgid ""
@@ -9891,9 +9858,10 @@ msgid ""
 "menus feature; leaving either one of them blank will disable this feature, "
 "suggested: [kbd]pma__usergroups[/kbd]."
 msgstr ""
-"ទាំងតារាងនេះ និងតារាងអ្នកប្រើ គឺត្រូវបានទាមទារដើម្បីបើកដំណើរការមុខងារម៉ឺនុយដែលអាចកំណត់រចនាសម្ព័"
-"ន្ធបាន។ ការទុកតារាងណាមួយឱ្យទទេ នឹងបិទដំណើរការមុខងារនេះ។ តម្លៃដែលណែនាំ៖ "
-"[kbd]pma__usergroups[/kbd]។"
+"ទាំងតារាងនេះ និងតារាងអ្នកប្រើ "
+"គឺត្រូវបានទាមទារដើម្បីបើកដំណើរការមុខងារម៉ឺនុយដែលអាចកំណត់រចនាសម្ព័ន្ធបាន។ "
+"ការទុកតារាងណាមួយឱ្យទទេ នឹងបិទដំណើរការមុខងារនេះ។ តម្លៃដែលណែនាំ៖ [kbd]pma__usergroups[/"
+"kbd]។"
 
 #: src/Config/Descriptions.php:446
 msgid ""
@@ -9907,8 +9875,7 @@ msgstr ""
 msgid ""
 "A user-friendly description of this server. Leave blank to display the "
 "hostname instead."
-msgstr ""
-"ការពិពណ៌នាងាយស្រួលអានសម្រាប់ម៉ាស៊ីនបម្រើនេះ។ ទុកឱ្យទទេដើម្បីបង្ហាញឈ្មោះម៉ាស៊ីនមេជំនួសវិញ។"
+msgstr "ការពិពណ៌នាងាយស្រួលអានសម្រាប់ម៉ាស៊ីនបម្រើនេះ។ ទុកឱ្យទទេដើម្បីបង្ហាញឈ្មោះម៉ាស៊ីនមេជំនួសវិញ។"
 
 #: src/Config/Descriptions.php:452
 msgid "Leave blank if not used."
@@ -9961,8 +9928,8 @@ msgid ""
 "file; this does not limit the ability to execute the same command directly."
 msgstr ""
 "សូមចំណាំថា ការបើកដំណើរការជម្រើសនេះមិនមានឥទ្ធិពលជាមួយរបៀបផ្ទៀងផ្ទាត់អត្តសញ្ញាណ [kbd]config[/"
-"kbd] ទេ ព្រោះពាក្យសម្ងាត់ត្រូវបានសរសេរផ្ទាល់ក្នុងឯកសារកំណត់រចនាសម្ព័ន្ធ។ ទោះយ៉ាងណា វាមិនកម្រិតសម"
-"ត្ថភាពក្នុងការអនុវត្តពាក្យបញ្ជាដូចគ្នាដោយផ្ទាល់ឡើយ។"
+"kbd] ទេ ព្រោះពាក្យសម្ងាត់ត្រូវបានសរសេរផ្ទាល់ក្នុងឯកសារកំណត់រចនាសម្ព័ន្ធ។ ទោះយ៉ាងណា "
+"វាមិនកម្រិតសមត្ថភាពក្នុងការអនុវត្តពាក្យបញ្ជាដូចគ្នាដោយផ្ទាល់ឡើយ។"
 
 #: src/Config/Descriptions.php:470
 msgid "Show or hide a column displaying the Creation timestamp for all tables."
@@ -9971,21 +9938,18 @@ msgstr "បង្ហាញ ឬលាក់ជួរឈរដែលបង្ហ�
 #: src/Config/Descriptions.php:473
 msgid ""
 "Show or hide a column displaying the Last update timestamp for all tables."
-msgstr ""
-"បង្ហាញ ឬលាក់ជួរឈរដែលបង្ហាញត្រាពេលវេលាធ្វើបច្ចុប្បន្នភាពចុងក្រោយសម្រាប់តារាងទាំងអស់។"
+msgstr "បង្ហាញ ឬលាក់ជួរឈរដែលបង្ហាញត្រាពេលវេលាធ្វើបច្ចុប្បន្នភាពចុងក្រោយសម្រាប់តារាងទាំងអស់។"
 
 #: src/Config/Descriptions.php:476
 msgid ""
 "Show or hide a column displaying the Last check timestamp for all tables."
-msgstr ""
-"បង្ហាញ ឬលាក់ជួរឈរដែលបង្ហាញត្រាពេលវេលាពិនិត្យចុងក្រោយសម្រាប់តារាងទាំងអស់។"
+msgstr "បង្ហាញ ឬលាក់ជួរឈរដែលបង្ហាញត្រាពេលវេលាពិនិត្យចុងក្រោយសម្រាប់តារាងទាំងអស់។"
 
 #: src/Config/Descriptions.php:479
 msgid ""
 "Defines whether or not type fields should be initially displayed in edit/"
 "insert mode."
-msgstr ""
-"កំណត់ថាតើប្រអប់ប្រភេទទិន្នន័យគួរត្រូវបានបង្ហាញដំបូងក្នុងរបៀបកែសម្រួល និងបញ្ចូលឬអត់។"
+msgstr "កំណត់ថាតើប្រអប់ប្រភេទទិន្នន័យគួរត្រូវបានបង្ហាញដំបូងក្នុងរបៀបកែសម្រួល និងបញ្ចូលឬអត់។"
 
 #: src/Config/Descriptions.php:482
 msgid ""
@@ -10025,8 +9989,7 @@ msgstr ""
 #: src/Config/Descriptions.php:492
 msgid ""
 "Mark used tables and make it possible to show databases with locked tables."
-msgstr ""
-"សម្គាល់តារាងដែលបានប្រើ និងអាចឱ្យបង្ហាញមូលដ្ឋានទិន្នន័យដែលមានតារាងជាប់សោ។"
+msgstr "សម្គាល់តារាងដែលបានប្រើ និងអាចឱ្យបង្ហាញមូលដ្ឋានទិន្នន័យដែលមានតារាងជាប់សោ។"
 
 #: src/Config/Descriptions.php:495
 msgid ""
@@ -10083,9 +10046,10 @@ msgid ""
 "authentication is performed. If a username is supplied, Basic Authentication "
 "will be performed. No other types of authentication are currently supported."
 msgstr ""
-"ឈ្មោះអ្នកប្រើសម្រាប់ផ្ទៀងផ្ទាត់អត្តសញ្ញាណជាមួយប្រូកស៊ី។ តាមលំនាំដើម មិនមានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណទេ"
-"។ ប្រសិនបើផ្តល់ឈ្មោះអ្នកប្រើ នោះការផ្ទៀងផ្ទាត់អត្តសញ្ញាណមូលដ្ឋាននឹងត្រូវបានប្រើ។ បច្ចុប្បន្នមិនទាន់គាំ"
-"ទ្រប្រភេទផ្ទៀងផ្ទាត់អត្តសញ្ញាណផ្សេងទៀតឡើយ។"
+"ឈ្មោះអ្នកប្រើសម្រាប់ផ្ទៀងផ្ទាត់អត្តសញ្ញាណជាមួយប្រូកស៊ី។ តាមលំនាំដើម "
+"មិនមានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណទេ។ ប្រសិនបើផ្តល់ឈ្មោះអ្នកប្រើ "
+"នោះការផ្ទៀងផ្ទាត់អត្តសញ្ញាណមូលដ្ឋាននឹងត្រូវបានប្រើ។ "
+"បច្ចុប្បន្នមិនទាន់គាំទ្រប្រភេទផ្ទៀងផ្ទាត់អត្តសញ្ញាណផ្សេងទៀតឡើយ។"
 
 #: src/Config/Descriptions.php:527
 msgid ""
@@ -10214,8 +10178,7 @@ msgstr "ប្រើតែរូបតំណាង ប្រើតែអត្�
 
 #: src/Config/Descriptions.php:561
 msgid "Use GZip output buffering for increased speed in HTTP transfers."
-msgstr ""
-"ប្រើការផ្ទុកទិន្នន័យបណ្តោះអាសន្ន GZip សម្រាប់បង្កើនល្បឿនក្នុងការផ្ទេរតាម HTTP។"
+msgstr "ប្រើការផ្ទុកទិន្នន័យបណ្តោះអាសន្ន GZip សម្រាប់បង្កើនល្បឿនក្នុងការផ្ទេរតាម HTTP។"
 
 #: src/Config/Descriptions.php:562
 msgid "Use persistent connections to MySQL databases."
@@ -10602,8 +10565,7 @@ msgstr "នាំចេញទិដ្ឋភាពជាតារាង"
 
 #: src/Config/Descriptions.php:692
 msgid "Export related metadata from phpMyAdmin configuration storage"
-msgstr ""
-"នាំចេញទិន្នន័យមេតាដែលពាក់ព័ន្ធពីឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin"
+msgstr "នាំចេញទិន្នន័យមេតាដែលពាក់ព័ន្ធពីឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin"
 
 #: src/Config/Descriptions.php:702
 msgid "Use hexadecimal for BINARY & BLOB"
@@ -11541,8 +11503,7 @@ msgstr "ព័ត៌មាន​អំពី​កំណែ៖"
 
 #: src/Config/PageSettings.php:124
 msgid "Cannot save settings, submitted configuration form contains errors!"
-msgstr ""
-"មិនអាចរក្សាទុកការកំណត់បានទេ ទម្រង់ការកំណត់រចនាសម្ព័ន្ធដែលបានដាក់ស្នើមានកំហុស!"
+msgstr "មិនអាចរក្សាទុកការកំណត់បានទេ ទម្រង់ការកំណត់រចនាសម្ព័ន្ធដែលបានដាក់ស្នើមានកំហុស!"
 
 #: src/Config.php:246
 #, php-format
@@ -11551,8 +11512,7 @@ msgstr "មិនអាចអានឯកសារកំណត់រចនាស
 
 #: src/Config.php:279
 msgid "Wrong permissions on configuration file, should not be world writable!"
-msgstr ""
-"សិទ្ធិអនុញ្ញាតលើឯកសារកំណត់រចនាសម្ព័ន្ធមិនត្រឹមត្រូវទេ មិនគួរអនុញ្ញាតឱ្យគ្រប់គ្នាសរសេរបានឡើយ!"
+msgstr "សិទ្ធិអនុញ្ញាតលើឯកសារកំណត់រចនាសម្ព័ន្ធមិនត្រឹមត្រូវទេ មិនគួរអនុញ្ញាតឱ្យគ្រប់គ្នាសរសេរបានឡើយ!"
 
 #: src/Config/ServerConfigChecks.php:52
 #, php-format
@@ -11563,24 +11523,24 @@ msgid ""
 "protection with trusted proxies list may not be reliable if your IP belongs "
 "to an ISP where thousands of users, including you, are connected to."
 msgstr ""
-"គួរបិទដំណើរការ %sជម្រើស%s នេះ ព្រោះវាអនុញ្ញាតឱ្យអ្នកវាយប្រហារសាកល្បងពាក្យសម្ងាត់ដោយបង្ខំចូលទៅ"
-"កាន់ម៉ាស៊ីនបម្រើ MySQL ណាមួយ។ ប្រសិនបើអ្នកយល់ថាវាចាំបាច់ សូមប្រើ %sកម្រិតការចូលប្រើម៉ាស៊ីនបម្រើ "
-"MySQL%s ឬ %sបញ្ជីប្រូកស៊ីដែលទុកចិត្ត%s។ ទោះយ៉ាងណា ការការពារផ្អែកលើ IP ជាមួយបញ្ជីប្រូកស៊ីដែលទុកចិត្"
-"តអាចមិនគួរឱ្យទុកចិត្តទេ ប្រសិនបើ IP របស់អ្នកជាកម្មសិទ្ធិរបស់ ISP ដែលមានអ្នកប្រើរាប់ពាន់នាក់រួមទាំងអ្"
-"នកកំពុងតភ្ជាប់ជាមួយ។"
+"គួរបិទដំណើរការ %sជម្រើស%s នេះ "
+"ព្រោះវាអនុញ្ញាតឱ្យអ្នកវាយប្រហារសាកល្បងពាក្យសម្ងាត់ដោយបង្ខំចូលទៅកាន់ម៉ាស៊ីនបម្រើ MySQL ណាមួយ។ "
+"ប្រសិនបើអ្នកយល់ថាវាចាំបាច់ សូមប្រើ %sកម្រិតការចូលប្រើម៉ាស៊ីនបម្រើ MySQL%s ឬ "
+"%sបញ្ជីប្រូកស៊ីដែលទុកចិត្ត%s។ ទោះយ៉ាងណា ការការពារផ្អែកលើ IP "
+"ជាមួយបញ្ជីប្រូកស៊ីដែលទុកចិត្តអាចមិនគួរឱ្យទុកចិត្តទេ ប្រសិនបើ IP របស់អ្នកជាកម្មសិទ្ធិរបស់ ISP "
+"ដែលមានអ្នកប្រើរាប់ពាន់នាក់រួមទាំងអ្នកកំពុងតភ្ជាប់ជាមួយ។"
 
 #: src/Config/ServerConfigChecks.php:77
 msgid ""
 "This value should be double checked to ensure that this directory is neither "
 "world accessible nor readable or writable by other users on your server."
 msgstr ""
-"គួរពិនិត្យតម្លៃនេះម្តងទៀតដើម្បីប្រាកដថា ថតនេះមិនអាចចូលប្រើបានជាសាធារណៈ និងមិនអាចអាន ឬសរសេរ"
-"បានដោយអ្នកប្រើផ្សេងទៀតនៅលើម៉ាស៊ីនបម្រើរបស់អ្នកទេ។"
+"គួរពិនិត្យតម្លៃនេះម្តងទៀតដើម្បីប្រាកដថា ថតនេះមិនអាចចូលប្រើបានជាសាធារណៈ និងមិនអាចអាន "
+"ឬសរសេរបានដោយអ្នកប្រើផ្សេងទៀតនៅលើម៉ាស៊ីនបម្រើរបស់អ្នកទេ។"
 
 #: src/Config/ServerConfigChecks.php:142
 msgid "You should use SSL connections if your database server supports it."
-msgstr ""
-"អ្នកគួរប្រើការតភ្ជាប់ SSL ប្រសិនបើម៉ាស៊ីនបម្រើមូលដ្ឋានទិន្នន័យរបស់អ្នកគាំទ្រវា។"
+msgstr "អ្នកគួរប្រើការតភ្ជាប់ SSL ប្រសិនបើម៉ាស៊ីនបម្រើមូលដ្ឋានទិន្នន័យរបស់អ្នកគាំទ្រវា។"
 
 #: src/Config/ServerConfigChecks.php:149
 #, php-format
@@ -11600,10 +11560,11 @@ msgid ""
 "phpMyAdmin panel. Set %1$sauthentication type%2$s to [kbd]cookie[/kbd] or "
 "[kbd]http[/kbd]."
 msgstr ""
-"អ្នកបានកំណត់ប្រភេទការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ [kbd]config[/kbd] ហើយបានបញ្ចូលឈ្មោះអ្នកប្រើ និងពា"
-"ក្យសម្ងាត់សម្រាប់ចូលដោយស្វ័យប្រវត្តិ ដែលមិនមែនជាជម្រើសល្អសម្រាប់ម៉ាស៊ីនមេពិតប្រាកដទេ។ អ្នកណាដែលដឹង ឬ"
-"ទាយ URL phpMyAdmin របស់អ្នក អាចចូលប្រើផ្ទាំង phpMyAdmin របស់អ្នកបានដោយផ្ទាល់។ សូមកំណត់ "
-"%1$sប្រភេទការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ%2$s ទៅជា [kbd]cookie[/kbd] ឬ [kbd]http[/kbd]។"
+"អ្នកបានកំណត់ប្រភេទការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ [kbd]config[/kbd] ហើយបានបញ្ចូលឈ្មោះអ្នកប្រើ "
+"និងពាក្យសម្ងាត់សម្រាប់ចូលដោយស្វ័យប្រវត្តិ ដែលមិនមែនជាជម្រើសល្អសម្រាប់ម៉ាស៊ីនមេពិតប្រាកដទេ។ "
+"អ្នកណាដែលដឹង ឬទាយ URL phpMyAdmin របស់អ្នក អាចចូលប្រើផ្ទាំង phpMyAdmin "
+"របស់អ្នកបានដោយផ្ទាល់។ សូមកំណត់ %1$sប្រភេទការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ%2$s ទៅជា [kbd]cookie[/"
+"kbd] ឬ [kbd]http[/kbd]។"
 
 #: src/Config/ServerConfigChecks.php:204
 msgid "You allow for connecting to the server without a password."
@@ -11616,8 +11577,8 @@ msgid ""
 "encrypt cookies; you don't need to remember it."
 msgstr ""
 "អ្នកមិនបានកំណត់ blowfish secret ហើយបានបើកដំណើរការការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ [kbd]cookie[/"
-"kbd] ដូច្នេះសោមួយត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិសម្រាប់អ្នក។ វាត្រូវបានប្រើដើម្បីអ៊ិនគ្រីបខូគី ហើយអ្នកមិន"
-"ចាំបាច់ចងចាំវាទេ។"
+"kbd] ដូច្នេះសោមួយត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិសម្រាប់អ្នក។ វាត្រូវបានប្រើដើម្បីអ៊ិនគ្រីបខូគី "
+"ហើយអ្នកមិនចាំបាច់ចងចាំវាទេ។"
 
 #: src/Config/ServerConfigChecks.php:272
 #, php-format
@@ -11640,8 +11601,8 @@ msgid ""
 "may cause random session invalidation (currently session.gc_maxlifetime is "
 "%5$d)."
 msgstr ""
-"%1$sសុពលភាពខូគីចូលប្រើ%2$s ដែលធំជាង %3$ssession.gc_maxlifetime%4$s អាចបណ្តាលឱ្យសម័យប្រើ"
-"ប្រាស់ផុតសុពលភាពដោយចៃដន្យ។ បច្ចុប្បន្ន session.gc_maxlifetime គឺ %5$d។"
+"%1$sសុពលភាពខូគីចូលប្រើ%2$s ដែលធំជាង %3$ssession.gc_maxlifetime%4$s "
+"អាចបណ្តាលឱ្យសម័យប្រើប្រាស់ផុតសុពលភាពដោយចៃដន្យ។ បច្ចុប្បន្ន session.gc_maxlifetime គឺ %5$d។"
 
 #: src/Config/ServerConfigChecks.php:340
 #, php-format
@@ -11649,8 +11610,8 @@ msgid ""
 "%sLogin cookie validity%s should be set to 1800 seconds (30 minutes) at "
 "most. Values larger than 1800 may pose a security risk such as impersonation."
 msgstr ""
-"%sសុពលភាពខូគីចូលប្រើ%s គួរត្រូវបានកំណត់ត្រឹមអតិបរមា 1800 វិនាទី ឬ 30 នាទី។ តម្លៃធំជាង 1800 អាចប"
-"ង្កហានិភ័យសុវត្ថិភាព ដូចជាការក្លែងបន្លំអត្តសញ្ញាណ។"
+"%sសុពលភាពខូគីចូលប្រើ%s គួរត្រូវបានកំណត់ត្រឹមអតិបរមា 1800 វិនាទី ឬ 30 នាទី។ តម្លៃធំជាង 1800 "
+"អាចបង្កហានិភ័យសុវត្ថិភាព ដូចជាការក្លែងបន្លំអត្តសញ្ញាណ។"
 
 #: src/Config/ServerConfigChecks.php:366
 #, php-format
@@ -11674,8 +11635,7 @@ msgstr ""
 msgid ""
 "%1$sGZip compression and decompression%2$s requires functions (%3$s) which "
 "are unavailable on this system."
-msgstr ""
-"%1$sការបង្រួម និងពន្លា GZip%2$s ទាមទារអនុគមន៍ (%3$s) ដែលមិនមាននៅលើប្រព័ន្ធនេះទេ។"
+msgstr "%1$sការបង្រួម និងពន្លា GZip%2$s ទាមទារអនុគមន៍ (%3$s) ដែលមិនមាននៅលើប្រព័ន្ធនេះទេ។"
 
 #: src/Config/Settings.php:3144
 #, php-format
@@ -11733,8 +11693,7 @@ msgstr "ប្រភេទ​នាំ​ចេញ​មិន​ត្រឹម
 
 #: src/Config/Validator.php:289
 msgid "Empty username while using [kbd]config[/kbd] authentication method!"
-msgstr ""
-"ឈ្មោះអ្នកប្រើនៅទទេ ខណៈពេលប្រើវិធីសាស្ត្រផ្ទៀងផ្ទាត់អត្តសញ្ញាណ [kbd]config[/kbd]!"
+msgstr "ឈ្មោះអ្នកប្រើនៅទទេ ខណៈពេលប្រើវិធីសាស្ត្រផ្ទៀងផ្ទាត់អត្តសញ្ញាណ [kbd]config[/kbd]!"
 
 #: src/Config/Validator.php:295
 msgid ""
@@ -11972,8 +11931,8 @@ msgid ""
 "No routine with name %1$s found in database %2$s. You might be lacking the "
 "necessary privileges to edit this routine."
 msgstr ""
-"រកមិនឃើញទម្លាប់ដំណើរការឈ្មោះ %1$s នៅក្នុងមូលដ្ឋានទិន្នន័យ %2$s ទេ។ អ្នកប្រហែលជាខ្វះសិទ្ធិចាំបាច់"
-"ដើម្បីកែសម្រួលទម្លាប់ដំណើរការនេះ។"
+"រកមិនឃើញទម្លាប់ដំណើរការឈ្មោះ %1$s នៅក្នុងមូលដ្ឋានទិន្នន័យ %2$s ទេ។ "
+"អ្នកប្រហែលជាខ្វះសិទ្ធិចាំបាច់ដើម្បីកែសម្រួលទម្លាប់ដំណើរការនេះ។"
 
 #: src/Controllers/Database/RoutinesController.php:281
 #: src/Controllers/Database/RoutinesController.php:347
@@ -12109,8 +12068,8 @@ msgid ""
 "You were logged out from one server, to logout completely from phpMyAdmin, "
 "you need to logout from all servers."
 msgstr ""
-"អ្នកត្រូវបានចាកចេញពីម៉ាស៊ីនបម្រើមួយ ដើម្បីចាកចេញពី phpMyAdmin ទាំងស្រុង អ្នកត្រូវចាកចេញពីម៉ាស៊ីនបម្"
-"រើទាំងអស់។"
+"អ្នកត្រូវបានចាកចេញពីម៉ាស៊ីនបម្រើមួយ ដើម្បីចាកចេញពី phpMyAdmin ទាំងស្រុង "
+"អ្នកត្រូវចាកចេញពីម៉ាស៊ីនបម្រើទាំងអស់។"
 
 #: src/Controllers/HomeController.php:192
 #, php-format
@@ -12118,14 +12077,13 @@ msgid ""
 "The phpMyAdmin configuration storage is not completely configured, some "
 "extended features have been deactivated. %sFind out why%s. "
 msgstr ""
-"ការ​កំណត់​រចនា​សម្ព័ន្ធ​ឃ្លាំង​ផ្ទុក phpMyAdmin ត្រូវ​បាន​បិទ​ដំណើរ​ការ។ សូម​ចុច %shere%s ដើម្បី​ស្វែងរក​មូល"
-"ហេតុ។ "
+"ការ​កំណត់​រចនា​សម្ព័ន្ធ​ឃ្លាំង​ផ្ទុក phpMyAdmin ត្រូវ​បាន​បិទ​ដំណើរ​ការ។ សូម​ចុច %shere%s ដើម្បី​ស្វែងរក​"
+"មូលហេតុ។ "
 
 #: src/Controllers/HomeController.php:198
 msgid ""
 "Or alternately go to 'Operations' tab of any database to set it up there."
-msgstr ""
-"ឬម្យ៉ាងទៀត សូមចូលទៅកាន់ផ្ទាំង ប្រតិបត្តិការ នៃមូលដ្ឋានទិន្នន័យណាមួយដើម្បីដំឡើងវានៅទីនោះ។"
+msgstr "ឬម្យ៉ាងទៀត សូមចូលទៅកាន់ផ្ទាំង ប្រតិបត្តិការ នៃមូលដ្ឋានទិន្នន័យណាមួយដើម្បីដំឡើងវានៅទីនោះ។"
 
 #: src/Controllers/HomeController.php:262
 msgid ""
@@ -12146,8 +12104,8 @@ msgid ""
 "Login cookie store is lower than cookie validity configured in phpMyAdmin, "
 "because of this, your login will expire sooner than configured in phpMyAdmin."
 msgstr ""
-"រយៈពេលរក្សាទុកខូគីចូលគណនីខ្លីជាងសុពលភាពខូគីដែលបានកំណត់រចនាសម្ព័ន្ធក្នុង phpMyAdmin ដូច្នេះការចូលគណ"
-"នីរបស់អ្នកនឹងផុតកំណត់លឿនជាងការកំណត់រចនាសម្ព័ន្ធក្នុង phpMyAdmin។"
+"រយៈពេលរក្សាទុកខូគីចូលគណនីខ្លីជាងសុពលភាពខូគីដែលបានកំណត់រចនាសម្ព័ន្ធក្នុង phpMyAdmin "
+"ដូច្នេះការចូលគណនីរបស់អ្នកនឹងផុតកំណត់លឿនជាងការកំណត់រចនាសម្ព័ន្ធក្នុង phpMyAdmin។"
 
 #: src/Controllers/HomeController.php:301
 msgid ""
@@ -12194,9 +12152,9 @@ msgid ""
 "may be compromised by unauthorized people downloading your configuration."
 msgstr ""
 "ថតឯកសារ [code]config[/code] ដែលត្រូវបានប្រើដោយស្គ្រីបដំឡើង នៅតែមាននៅក្នុងថត "
-"phpMyAdmin របស់អ្នក។ សូមណែនាំយ៉ាងខ្លាំងឱ្យលុបវាចោលបន្ទាប់ពីបានកំណត់រចនាសម្ព័ន្ធ phpMyAdmin រួច"
-"រាល់។ បើមិនដូច្នោះទេ សុវត្ថិភាពម៉ាស៊ីនបម្រើរបស់អ្នកអាចរងការប៉ះពាល់ដោយសារអ្នកដែលគ្មានសិទ្ធិអាចទាញយ"
-"កការកំណត់រចនាសម្ព័ន្ធរបស់អ្នកបាន។"
+"phpMyAdmin របស់អ្នក។ សូមណែនាំយ៉ាងខ្លាំងឱ្យលុបវាចោលបន្ទាប់ពីបានកំណត់រចនាសម្ព័ន្ធ phpMyAdmin "
+"រួចរាល់។ បើមិនដូច្នោះទេ "
+"សុវត្ថិភាពម៉ាស៊ីនបម្រើរបស់អ្នកអាចរងការប៉ះពាល់ដោយសារអ្នកដែលគ្មានសិទ្ធិអាចទាញយកការកំណត់រចនាសម្ព័ន្ធរបស់អ្នកបាន។"
 
 #: src/Controllers/HomeController.php:393
 #, php-format
@@ -12204,8 +12162,8 @@ msgid ""
 "The $cfg['TempDir'] (%s) is not accessible. phpMyAdmin is not able to cache "
 "templates and will be slow because of this."
 msgstr ""
-"មិនអាចចូលប្រើ $cfg['TempDir'] (%s) បានទេ។ phpMyAdmin មិនអាចរក្សាទុកគំរូក្នុងឃ្លាំងសម្ងាត់បា"
-"នឡើយ ហើយនឹងដំណើរការយឺតដោយសារបញ្ហានេះ។"
+"មិនអាចចូលប្រើ $cfg['TempDir'] (%s) បានទេ។ phpMyAdmin "
+"មិនអាចរក្សាទុកគំរូក្នុងឃ្លាំងសម្ងាត់បានឡើយ ហើយនឹងដំណើរការយឺតដោយសារបញ្ហានេះ។"
 
 #: src/Controllers/HomeController.php:410
 msgid ""
@@ -12220,17 +12178,17 @@ msgid ""
 "multibyte charset. Without the mbstring extension phpMyAdmin is unable to "
 "split strings correctly and it may result in unexpected results."
 msgstr ""
-"រកមិនឃើញកម្មវិធីបន្ថែម mbstring របស់ PHP ហើយអ្នកហាក់ដូចជាកំពុងប្រើសំណុំតួអក្សរពហុបៃ។ ដោយគ្មានកម្ម"
-"វិធីបន្ថែម mbstring ទេ phpMyAdmin មិនអាចបំបែកខ្សែអក្សរបានត្រឹមត្រូវឡើយ ហើយអាចបង្កឱ្យមានលទ្ធ"
-"ផលមិននឹកស្មានដល់។"
+"រកមិនឃើញកម្មវិធីបន្ថែម mbstring របស់ PHP ហើយអ្នកហាក់ដូចជាកំពុងប្រើសំណុំតួអក្សរពហុបៃ។ "
+"ដោយគ្មានកម្មវិធីបន្ថែម mbstring ទេ phpMyAdmin មិនអាចបំបែកខ្សែអក្សរបានត្រឹមត្រូវឡើយ "
+"ហើយអាចបង្កឱ្យមានលទ្ធផលមិននឹកស្មានដល់។"
 
 #: src/Controllers/HomeController.php:481
 msgid ""
 "The curl extension was not found and allow_url_fopen is disabled. Due to "
 "this some features such as error reporting or version check are disabled."
 msgstr ""
-"រកមិនឃើញកម្មវិធីបន្ថែម curl ហើយ allow_url_fopen ត្រូវបានបិទដំណើរការ។ ដោយសារបញ្ហានេះ មុខ"
-"ងារមួយចំនួនដូចជាការរាយការណ៍កំហុស ឬការពិនិត្យជំនាន់ ត្រូវបានបិទដំណើរការ។"
+"រកមិនឃើញកម្មវិធីបន្ថែម curl ហើយ allow_url_fopen ត្រូវបានបិទដំណើរការ។ ដោយសារបញ្ហានេះ "
+"មុខងារមួយចំនួនដូចជាការរាយការណ៍កំហុស ឬការពិនិត្យជំនាន់ ត្រូវបានបិទដំណើរការ។"
 
 #: src/Controllers/Import/ImportController.php:170
 #, php-format
@@ -12238,8 +12196,8 @@ msgid ""
 "You probably tried to upload a file that is too large. Please refer to "
 "%sdocumentation%s for a workaround for this limit."
 msgstr ""
-"អ្នកប្រហែលជាបានព្យាយាមផ្ទុកឡើងឯកសារដែលមានទំហំធំពេក។ សូមមើល %sឯកសារជំនួយ%s សម្រាប់ដំណោះស្រាយចំ"
-"ពោះដែនកំណត់នេះ។"
+"អ្នកប្រហែលជាបានព្យាយាមផ្ទុកឡើងឯកសារដែលមានទំហំធំពេក។ សូមមើល %sឯកសារជំនួយ%s "
+"សម្រាប់ដំណោះស្រាយចំពោះដែនកំណត់នេះ។"
 
 #: src/Controllers/Import/ImportController.php:195
 msgid "Incorrect format parameter"
@@ -12285,8 +12243,8 @@ msgid ""
 "Script timeout passed, if you want to finish import, please %sresubmit the "
 "same file%s and import will resume."
 msgstr ""
-"ពេលវេលាដំណើរការស្គ្រីបបានផុតកំណត់ ប្រសិនបើអ្នកចង់បញ្ចប់ការនាំចូល សូម %sដាក់ស្នើឯកសារដដែលឡើងវិ"
-"ញ%s នោះការនាំចូលនឹងបន្តដំណើរការ។"
+"ពេលវេលាដំណើរការស្គ្រីបបានផុតកំណត់ ប្រសិនបើអ្នកចង់បញ្ចប់ការនាំចូល សូម "
+"%sដាក់ស្នើឯកសារដដែលឡើងវិញ%s នោះការនាំចូលនឹងបន្តដំណើរការ។"
 
 #: src/Controllers/Import/ImportController.php:569
 msgid ""
@@ -12308,8 +12266,8 @@ msgstr "[ROLLBACK បានកើតឡើង។]"
 #: src/Controllers/Import/SimulateDmlController.php:92
 msgid "Only single-table UPDATE and DELETE queries can be simulated."
 msgstr ""
-"មានតែសំណួរ SQL ប្រភេទ UPDATE និង DELETE សម្រាប់តារាងតែមួយប៉ុណ្ណោះដែលអាចធ្វើតេស្តសាកល្បងបាន"
-"។"
+"មានតែសំណួរ SQL ប្រភេទ UPDATE និង DELETE "
+"សម្រាប់តារាងតែមួយប៉ុណ្ណោះដែលអាចធ្វើតេស្តសាកល្បងបាន។"
 
 #: src/Controllers/Import/StatusController.php:75
 msgid "Could not load the progress of the import."
@@ -12380,16 +12338,15 @@ msgstr "តើ​អ្នក​ពិត​ជា​លុប​ក្រុម
 
 #: src/Controllers/JavaScriptMessagesController.php:72
 msgid "You have unsaved changes; are you sure you want to leave this page?"
-msgstr ""
-"អ្នកមានការផ្លាស់ប្តូរដែលមិនទាន់រក្សាទុក។ តើអ្នកពិតជាចង់ចាកចេញពីទំព័រនេះមែនទេ?"
+msgstr "អ្នកមានការផ្លាស់ប្តូរដែលមិនទាន់រក្សាទុក។ តើអ្នកពិតជាចង់ចាកចេញពីទំព័រនេះមែនទេ?"
 
 #: src/Controllers/JavaScriptMessagesController.php:74
 msgid ""
 "You are trying to reduce the number of rows, but have already entered data "
 "in those rows which will be lost. Do you wish to continue?"
 msgstr ""
-"អ្នកកំពុងព្យាយាមកាត់បន្ថយចំនួនជួរដេក ប៉ុន្តែអ្នកបានបញ្ចូលទិន្នន័យក្នុងជួរដេកទាំងនោះរួចហើយ ដែលនឹងត្រូវបា"
-"ត់បង់។ តើអ្នកចង់បន្តទេ?"
+"អ្នកកំពុងព្យាយាមកាត់បន្ថយចំនួនជួរដេក ប៉ុន្តែអ្នកបានបញ្ចូលទិន្នន័យក្នុងជួរដេកទាំងនោះរួចហើយ "
+"ដែលនឹងត្រូវបាត់បង់។ តើអ្នកចង់បន្តទេ?"
 
 #: src/Controllers/JavaScriptMessagesController.php:77
 msgid "Do you really want to revoke the selected user(s) ?"
@@ -12408,8 +12365,8 @@ msgid ""
 "Do you really want to DROP the selected partition(s)? This will also DELETE "
 "the data related to the selected partition(s)!"
 msgstr ""
-"តើអ្នកពិតជាចង់ DROP ភាគបែងចែកដែលបានជ្រើសមែនទេ? វានឹង DELETE ទិន្នន័យដែលទាក់ទងនឹងភាគបែង"
-"ចែកទាំងនោះផងដែរ!"
+"តើអ្នកពិតជាចង់ DROP ភាគបែងចែកដែលបានជ្រើសមែនទេ? វានឹង DELETE "
+"ទិន្នន័យដែលទាក់ទងនឹងភាគបែងចែកទាំងនោះផងដែរ!"
 
 #: src/Controllers/JavaScriptMessagesController.php:84
 msgid "Do you really want to TRUNCATE the selected partition(s)?"
@@ -12432,9 +12389,10 @@ msgid ""
 "collation; in this case we suggest you revert to the original collation and "
 "refer to the tips at "
 msgstr ""
-"ប្រតិបត្តិការនេះនឹងព្យាយាមបម្លែងទិន្នន័យរបស់អ្នកទៅការតម្រៀបអក្សរថ្មី។ ក្នុងករណីកម្រ ជាពិសេសនៅពេលតួអ"
-"ក្សរមិនមាននៅក្នុងការតម្រៀបអក្សរថ្មី ដំណើរការនេះអាចបណ្តាលឱ្យទិន្នន័យបង្ហាញមិនត្រឹមត្រូវក្រោមការតម្រៀ"
-"បអក្សរថ្មី។ ក្នុងករណីនេះ យើងសូមណែនាំឱ្យអ្នកត្រឡប់ទៅការតម្រៀបអក្សរដើមវិញ ហើយមើលគន្លឹះនៅ "
+"ប្រតិបត្តិការនេះនឹងព្យាយាមបម្លែងទិន្នន័យរបស់អ្នកទៅការតម្រៀបអក្សរថ្មី។ ក្នុងករណីកម្រ "
+"ជាពិសេសនៅពេលតួអក្សរមិនមាននៅក្នុងការតម្រៀបអក្សរថ្មី "
+"ដំណើរការនេះអាចបណ្តាលឱ្យទិន្នន័យបង្ហាញមិនត្រឹមត្រូវក្រោមការតម្រៀបអក្សរថ្មី។ ក្នុងករណីនេះ "
+"យើងសូមណែនាំឱ្យអ្នកត្រឡប់ទៅការតម្រៀបអក្សរដើមវិញ ហើយមើលគន្លឹះនៅ "
 
 #: src/Controllers/JavaScriptMessagesController.php:94
 msgid "Garbled Data"
@@ -12453,10 +12411,11 @@ msgid ""
 "column(s) editing feature (the \"Change\" Link) on the table structure page. "
 "</b>"
 msgstr ""
-"តាមរយៈប្រតិបត្តិការនេះ MySQL ព្យាយាមផ្គូផ្គងតម្លៃទិន្នន័យរវាងការតម្រៀបអក្សរ។ ប្រសិនបើសំណុំតួអក្សរមិ"
-"នត្រូវគ្នាទេ អាចនឹងមានការបាត់បង់ទិន្នន័យ ហើយទិន្នន័យដែលបាត់បង់នេះអាច<b>មិន</b>អាចស្តារឡើងវិញបា"
-"នដោយគ្រាន់តែប្តូរការតម្រៀបអក្សរជួរឈរត្រឡប់វិញនោះទេ។ <b>ដើម្បីបម្លែងទិន្នន័យដែលមានស្រាប់ សូមប្រើមុខ"
-"ងារកែសម្រួលជួរឈរ តំណ \"ប្តូរ\" នៅលើទំព័ររចនាសម្ព័ន្ធតារាង។ </b>"
+"តាមរយៈប្រតិបត្តិការនេះ MySQL ព្យាយាមផ្គូផ្គងតម្លៃទិន្នន័យរវាងការតម្រៀបអក្សរ។ "
+"ប្រសិនបើសំណុំតួអក្សរមិនត្រូវគ្នាទេ អាចនឹងមានការបាត់បង់ទិន្នន័យ ហើយទិន្នន័យដែលបាត់បង់នេះអាច<b>មិន</"
+"b>អាចស្តារឡើងវិញបានដោយគ្រាន់តែប្តូរការតម្រៀបអក្សរជួរឈរត្រឡប់វិញនោះទេ។ "
+"<b>ដើម្បីបម្លែងទិន្នន័យដែលមានស្រាប់ សូមប្រើមុខងារកែសម្រួលជួរឈរ តំណ \"ប្តូរ\" "
+"នៅលើទំព័ររចនាសម្ព័ន្ធតារាង។ </b>"
 
 #: src/Controllers/JavaScriptMessagesController.php:107
 msgid ""
@@ -12843,8 +12802,7 @@ msgstr "ឯកតា"
 
 #: src/Controllers/JavaScriptMessagesController.php:266
 msgid "The database name is not known for this query in the server's logs."
-msgstr ""
-"មិនស្គាល់ឈ្មោះមូលដ្ឋានទិន្នន័យសម្រាប់សំណួរ SQL នេះនៅក្នុងកំណត់ត្រារបស់ម៉ាស៊ីនបម្រើទេ។"
+msgstr "មិនស្គាល់ឈ្មោះមូលដ្ឋានទិន្នន័យសម្រាប់សំណួរ SQL នេះនៅក្នុងកំណត់ត្រារបស់ម៉ាស៊ីនបម្រើទេ។"
 
 #: src/Controllers/JavaScriptMessagesController.php:268
 msgid ""
@@ -12852,9 +12810,9 @@ msgid ""
 "However only the SQL query itself has been used as a grouping criteria, so "
 "the other attributes of queries, such as start time, may differ."
 msgstr ""
-"ជួរឈរនេះបង្ហាញចំនួនសំណួរ SQL ដូចគ្នាដែលត្រូវបានដាក់ជាក្រុម។ ទោះជាយ៉ាងណា មានតែសំណួរ SQL ខ្លួនវាប៉ុ"
-"ណ្ណោះដែលត្រូវបានប្រើជាលក្ខណៈវិនិច្ឆ័យដាក់ក្រុម ដូច្នេះគុណលក្ខណៈផ្សេងទៀតនៃសំណួរ SQL ដូចជាពេលវេលាចា"
-"ប់ផ្តើម អាចខុសគ្នា។"
+"ជួរឈរនេះបង្ហាញចំនួនសំណួរ SQL ដូចគ្នាដែលត្រូវបានដាក់ជាក្រុម។ ទោះជាយ៉ាងណា មានតែសំណួរ SQL "
+"ខ្លួនវាប៉ុណ្ណោះដែលត្រូវបានប្រើជាលក្ខណៈវិនិច្ឆ័យដាក់ក្រុម ដូច្នេះគុណលក្ខណៈផ្សេងទៀតនៃសំណួរ SQL "
+"ដូចជាពេលវេលាចាប់ផ្តើម អាចខុសគ្នា។"
 
 #: src/Controllers/JavaScriptMessagesController.php:273
 msgid ""
@@ -12862,8 +12820,8 @@ msgid ""
 "same table are also being grouped together, disregarding of the inserted "
 "data."
 msgstr ""
-"ដោយសារការដាក់ជាក្រុមនៃសំណួរ INSERT ត្រូវបានជ្រើស សំណួរ INSERT ចូលទៅក្នុងតារាងដូចគ្នាក៏ត្រូវបាន"
-"ដាក់ជាក្រុមជាមួយគ្នាដែរ ដោយមិនគិតពីទិន្នន័យដែលបានបញ្ចូលឡើយ។"
+"ដោយសារការដាក់ជាក្រុមនៃសំណួរ INSERT ត្រូវបានជ្រើស សំណួរ INSERT "
+"ចូលទៅក្នុងតារាងដូចគ្នាក៏ត្រូវបានដាក់ជាក្រុមជាមួយគ្នាដែរ ដោយមិនគិតពីទិន្នន័យដែលបានបញ្ចូលឡើយ។"
 
 #: src/Controllers/JavaScriptMessagesController.php:278
 msgid "Analyzing…"
@@ -12918,15 +12876,14 @@ msgstr "ជួរដេកដែលរងផលប៉ះពាល់៖"
 
 #: src/Controllers/JavaScriptMessagesController.php:302
 msgid "Failed parsing config file. It doesn't seem to be valid JSON code."
-msgstr ""
-"បានបរាជ័យក្នុងការវិភាគឯកសារកំណត់រចនាសម្ព័ន្ធ។ វាមិនដូចជាកូដ JSON ត្រឹមត្រូវទេ។"
+msgstr "បានបរាជ័យក្នុងការវិភាគឯកសារកំណត់រចនាសម្ព័ន្ធ។ វាមិនដូចជាកូដ JSON ត្រឹមត្រូវទេ។"
 
 #: src/Controllers/JavaScriptMessagesController.php:304
 msgid ""
 "Failed building chart grid with imported config. Resetting to default config…"
 msgstr ""
-"បានបរាជ័យក្នុងការបង្កើតក្រឡាចត្រង្គគំនូសតាងជាមួយការកំណត់រចនាសម្ព័ន្ធដែលបាននាំចូល។ កំពុងកំណត់ឡើងវិញ"
-"ទៅការកំណត់រចនាសម្ព័ន្ធលំនាំដើម…"
+"បានបរាជ័យក្នុងការបង្កើតក្រឡាចត្រង្គគំនូសតាងជាមួយការកំណត់រចនាសម្ព័ន្ធដែលបាននាំចូល។ "
+"កំពុងកំណត់ឡើងវិញទៅការកំណត់រចនាសម្ព័ន្ធលំនាំដើម…"
 
 #: src/Controllers/JavaScriptMessagesController.php:307
 #, fuzzy
@@ -12983,8 +12940,8 @@ msgid ""
 "It seems that the connection to server has been lost. Please check your "
 "network connectivity and server status."
 msgstr ""
-"ហាក់ដូចជាការតភ្ជាប់ទៅម៉ាស៊ីនបម្រើត្រូវបានកាត់ផ្តាច់។ សូមពិនិត្យមើលការតភ្ជាប់បណ្តាញ និងស្ថានភាពម៉ាស៊ីនប"
-"ម្រើរបស់អ្នក។"
+"ហាក់ដូចជាការតភ្ជាប់ទៅម៉ាស៊ីនបម្រើត្រូវបានកាត់ផ្តាច់។ សូមពិនិត្យមើលការតភ្ជាប់បណ្តាញ "
+"និងស្ថានភាពម៉ាស៊ីនបម្រើរបស់អ្នក។"
 
 #: src/Controllers/JavaScriptMessagesController.php:337
 msgid "No accounts selected."
@@ -13121,8 +13078,8 @@ msgid ""
 "No columns in the central list. Make sure the Central columns list for "
 "database %s has columns that are not present in the current table."
 msgstr ""
-"គ្មានជួរឈរនៅក្នុងបញ្ជីកណ្តាលទេ។ សូមប្រាកដថាបញ្ជីជួរឈរកណ្តាលសម្រាប់មូលដ្ឋានទិន្នន័យ %s មានជួរឈរដែលមិ"
-"នមាននៅក្នុងតារាងបច្ចុប្បន្ន។"
+"គ្មានជួរឈរនៅក្នុងបញ្ជីកណ្តាលទេ។ សូមប្រាកដថាបញ្ជីជួរឈរកណ្តាលសម្រាប់មូលដ្ឋានទិន្នន័យ %s "
+"មានជួរឈរដែលមិនមាននៅក្នុងតារាងបច្ចុប្បន្ន។"
 
 #: src/Controllers/JavaScriptMessagesController.php:399
 msgid "See more"
@@ -13195,8 +13152,7 @@ msgstr "លាក់បញ្ជីភាពអាស្រ័យមួយផ្
 msgid ""
 "Sit tight! It may take few seconds depending on data size and column count "
 "of the table."
-msgstr ""
-"សូមរង់ចាំបន្តិច! វាអាចចំណាយពេលពីរបីវិនាទី អាស្រ័យលើទំហំទិន្នន័យ និងចំនួនជួរឈរនៃតារាង។"
+msgstr "សូមរង់ចាំបន្តិច! វាអាចចំណាយពេលពីរបីវិនាទី អាស្រ័យលើទំហំទិន្នន័យ និងចំនួនជួរឈរនៃតារាង។"
 
 #: src/Controllers/JavaScriptMessagesController.php:422
 msgid "Step"
@@ -13381,16 +13337,16 @@ msgid ""
 "MySQL accepts additional values not selectable by the slider; key in those "
 "values directly if desired"
 msgstr ""
-"MySQL ទទួលយកតម្លៃបន្ថែមដែលមិនអាចជ្រើសរើសតាមរំកិលបានទេ។ សូមវាយបញ្ចូលតម្លៃទាំងនោះដោយផ្ទាល់ ប្រ"
-"សិនបើអ្នកចង់ប្រើ។"
+"MySQL ទទួលយកតម្លៃបន្ថែមដែលមិនអាចជ្រើសរើសតាមរំកិលបានទេ។ សូមវាយបញ្ចូលតម្លៃទាំងនោះដោយផ្ទាល់ "
+"ប្រសិនបើអ្នកចង់ប្រើ។"
 
 #: src/Controllers/JavaScriptMessagesController.php:502
 msgid ""
 "MySQL accepts additional values not selectable by the datepicker; key in "
 "those values directly if desired"
 msgstr ""
-"MySQL ទទួលយកតម្លៃបន្ថែមដែលមិនអាចជ្រើសរើសតាមឧបករណ៍ជ្រើសកាលបរិច្ឆេទបានទេ។ សូមវាយបញ្ចូលតម្លៃ"
-"ទាំងនោះដោយផ្ទាល់ ប្រសិនបើអ្នកចង់ប្រើ។"
+"MySQL ទទួលយកតម្លៃបន្ថែមដែលមិនអាចជ្រើសរើសតាមឧបករណ៍ជ្រើសកាលបរិច្ឆេទបានទេ។ "
+"សូមវាយបញ្ចូលតម្លៃទាំងនោះដោយផ្ទាល់ ប្រសិនបើអ្នកចង់ប្រើ។"
 
 #: src/Controllers/JavaScriptMessagesController.php:508
 msgid ""
@@ -13416,8 +13372,8 @@ msgid ""
 "You haven't saved the changes in the layout. They will be lost if you don't "
 "save them. Do you want to continue?"
 msgstr ""
-"អ្នកមិនទាន់បានរក្សាទុកការផ្លាស់ប្តូរនៅក្នុងប្លង់ទេ។ ពួកវានឹងបាត់បង់ ប្រសិនបើអ្នកមិនរក្សាទុក។ តើអ្នកចង់"
-"បន្តដែរឬទេ?"
+"អ្នកមិនទាន់បានរក្សាទុកការផ្លាស់ប្តូរនៅក្នុងប្លង់ទេ។ ពួកវានឹងបាត់បង់ ប្រសិនបើអ្នកមិនរក្សាទុក។ "
+"តើអ្នកចង់បន្តដែរឬទេ?"
 
 #: src/Controllers/JavaScriptMessagesController.php:521
 msgid "value/subQuery is empty"
@@ -13478,8 +13434,8 @@ msgid ""
 "You have edited some data and they have not been saved. Are you sure you "
 "want to leave this page before saving the data?"
 msgstr ""
-"អ្នកបានកែសម្រួលទិន្នន័យមួយចំនួន ហើយមិនទាន់បានរក្សាទុកទេ។ តើអ្នកប្រាកដថាចង់ចាកចេញពីទំព័រនេះមុនពេលរ"
-"ក្សាទុកទិន្នន័យដែរឬទេ?"
+"អ្នកបានកែសម្រួលទិន្នន័យមួយចំនួន ហើយមិនទាន់បានរក្សាទុកទេ។ "
+"តើអ្នកប្រាកដថាចង់ចាកចេញពីទំព័រនេះមុនពេលរក្សាទុកទិន្នន័យដែរឬទេ?"
 
 #: src/Controllers/JavaScriptMessagesController.php:549
 msgid "Drag to reorder."
@@ -13513,20 +13469,18 @@ msgid ""
 "This table does not contain a unique column. Features related to the grid "
 "edit, checkbox, Edit, Copy and Delete links may not work after saving."
 msgstr ""
-"តារាងនេះមិនមានជួរឈរតែមួយគត់ទេ។ លក្ខណៈពិសេសទាក់ទងនឹងការកែសម្រួលក្នុងក្រឡា ប្រអប់ធីក តំណកែសម្រួល ច"
-"ម្លង និងលុប អាចមិនដំណើរការបន្ទាប់ពីរក្សាទុក។"
+"តារាងនេះមិនមានជួរឈរតែមួយគត់ទេ។ លក្ខណៈពិសេសទាក់ទងនឹងការកែសម្រួលក្នុងក្រឡា ប្រអប់ធីក តំណកែសម្រួល "
+"ចម្លង និងលុប អាចមិនដំណើរការបន្ទាប់ពីរក្សាទុក។"
 
 #: src/Controllers/JavaScriptMessagesController.php:564
 msgid "Please enter a valid hexadecimal string. Valid characters are 0-9, A-F."
-msgstr ""
-"សូមបញ្ចូលខ្សែអក្សរគោលដប់ប្រាំមួយដែលត្រឹមត្រូវ។ តួអក្សរដែលអាចប្រើបានគឺ 0-9 និង A-F។"
+msgstr "សូមបញ្ចូលខ្សែអក្សរគោលដប់ប្រាំមួយដែលត្រឹមត្រូវ។ តួអក្សរដែលអាចប្រើបានគឺ 0-9 និង A-F។"
 
 #: src/Controllers/JavaScriptMessagesController.php:566
 msgid ""
 "Do you really want to see all of the rows? For a big table this could crash "
 "the browser."
-msgstr ""
-"តើអ្នកពិតជាចង់មើលជួរដេកទាំងអស់មែនទេ? សម្រាប់តារាងធំ វាអាចធ្វើឱ្យកម្មវិធីរុករកគាំងបាន។"
+msgstr "តើអ្នកពិតជាចង់មើលជួរដេកទាំងអស់មែនទេ? សម្រាប់តារាងធំ វាអាចធ្វើឱ្យកម្មវិធីរុករកគាំងបាន។"
 
 #: src/Controllers/JavaScriptMessagesController.php:568
 msgid "Original length"
@@ -13580,8 +13534,8 @@ msgid ""
 "A newer version of phpMyAdmin is available and you should consider "
 "upgrading. The newest version is %s, released on %s."
 msgstr ""
-"មានជំនាន់ថ្មីនៃ phpMyAdmin ហើយអ្នកគួរតែពិចារណាធ្វើបច្ចុប្បន្នភាព។ ជំនាន់ថ្មីបំផុតគឺ %s ដែលបានចេញ"
-"ផ្សាយនៅថ្ងៃ %s។"
+"មានជំនាន់ថ្មីនៃ phpMyAdmin ហើយអ្នកគួរតែពិចារណាធ្វើបច្ចុប្បន្នភាព។ ជំនាន់ថ្មីបំផុតគឺ %s "
+"ដែលបានចេញផ្សាយនៅថ្ងៃ %s។"
 
 #. l10n: Latest available phpMyAdmin version
 #: src/Controllers/JavaScriptMessagesController.php:600
@@ -13600,8 +13554,7 @@ msgstr ""
 msgid ""
 "A fatal JavaScript error has occurred. Would you like to send an error "
 "report?"
-msgstr ""
-"មានកំហុស JavaScript ធ្ងន់ធ្ងរបានកើតឡើង។ តើអ្នកចង់ផ្ញើរបាយការណ៍កំហុសដែរឬទេ?"
+msgstr "មានកំហុស JavaScript ធ្ងន់ធ្ងរបានកើតឡើង។ តើអ្នកចង់ផ្ញើរបាយការណ៍កំហុសដែរឬទេ?"
 
 #: src/Controllers/JavaScriptMessagesController.php:606
 msgid "Change report settings"
@@ -13615,8 +13568,7 @@ msgstr "បង្ហាញព័ត៌មានលម្អិតរបាយក
 msgid ""
 "Your export is incomplete, due to a low execution time limit at the PHP "
 "level!"
-msgstr ""
-"ការនាំចេញរបស់អ្នកមិនពេញលេញទេ ដោយសារដែនកំណត់ពេលវេលាដំណើរការរបស់ PHP ទាបពេក!"
+msgstr "ការនាំចេញរបស់អ្នកមិនពេញលេញទេ ដោយសារដែនកំណត់ពេលវេលាដំណើរការរបស់ PHP ទាបពេក!"
 
 #: src/Controllers/JavaScriptMessagesController.php:611
 #, php-format
@@ -13624,8 +13576,8 @@ msgid ""
 "Warning: a form on this page has more than %d fields. On submission, some of "
 "the fields might be ignored, due to PHP's max_input_vars configuration."
 msgstr ""
-"ការព្រមាន៖ បែបបទនៅលើទំព័រនេះមានប្រអប់បញ្ចូលលើសពី %d។ នៅពេលដាក់ស្នើ ប្រអប់មួយចំនួនអាចត្រូវបានរំល"
-"ង ដោយសារការកំណត់រចនាសម្ព័ន្ធ max_input_vars របស់ PHP។"
+"ការព្រមាន៖ បែបបទនៅលើទំព័រនេះមានប្រអប់បញ្ចូលលើសពី %d។ នៅពេលដាក់ស្នើ "
+"ប្រអប់មួយចំនួនអាចត្រូវបានរំលង ដោយសារការកំណត់រចនាសម្ព័ន្ធ max_input_vars របស់ PHP។"
 
 #: src/Controllers/JavaScriptMessagesController.php:617
 #: src/Controllers/JavaScriptMessagesController.php:630
@@ -13701,10 +13653,11 @@ msgid ""
 "cause such a problem, clearing your \"Offline Website Data\" might help. In "
 "Safari, such problem is commonly caused by \"Private Mode Browsing\"."
 msgstr ""
-"មានបញ្ហាក្នុងការចូលប្រើទំហំផ្ទុករបស់កម្មវិធីរុករករបស់អ្នក ដូច្នេះមុខងារមួយចំនួនអាចមិនដំណើរការត្រឹមត្រូវសម្"
-"រាប់អ្នកទេ។ វាទំនងជាកម្មវិធីរុករកមិនគាំទ្រទំហំផ្ទុក ឬបានដល់ដែនកំណត់ហើយ។ នៅក្នុង Firefox ទំហំផ្ទុកដែល"
-"ខូចក៏អាចបណ្តាលឱ្យមានបញ្ហាបែបនេះដែរ ការសម្អាត \"ទិន្នន័យគេហទំព័រក្រៅបណ្តាញ\" របស់អ្នកអាចជួយបាន"
-"។ នៅក្នុង Safari បញ្ហាបែបនេះច្រើនបណ្តាលមកពី \"របៀបរុករកឯកជន\"។"
+"មានបញ្ហាក្នុងការចូលប្រើទំហំផ្ទុករបស់កម្មវិធីរុករករបស់អ្នក "
+"ដូច្នេះមុខងារមួយចំនួនអាចមិនដំណើរការត្រឹមត្រូវសម្រាប់អ្នកទេ។ វាទំនងជាកម្មវិធីរុករកមិនគាំទ្រទំហំផ្ទុក "
+"ឬបានដល់ដែនកំណត់ហើយ។ នៅក្នុង Firefox ទំហំផ្ទុកដែលខូចក៏អាចបណ្តាលឱ្យមានបញ្ហាបែបនេះដែរ "
+"ការសម្អាត \"ទិន្នន័យគេហទំព័រក្រៅបណ្តាញ\" របស់អ្នកអាចជួយបាន។ នៅក្នុង Safari "
+"បញ្ហាបែបនេះច្រើនបណ្តាលមកពី \"របៀបរុករកឯកជន\"។"
 
 #: src/Controllers/JavaScriptMessagesController.php:658
 msgid "Copy tables to"
@@ -14189,8 +14142,7 @@ msgstr "កំពុងផ្ទុកឯកសារនាំចូលរបស
 msgid ""
 "Please be patient, the file is being uploaded. Details about the upload are "
 "not available."
-msgstr ""
-"សូមអត់ធ្មត់បន្តិច ឯកសារកំពុងត្រូវបានផ្ទុកឡើង។ ព័ត៌មានលម្អិតអំពីការផ្ទុកឡើងមិនទាន់មានទេ។"
+msgstr "សូមអត់ធ្មត់បន្តិច ឯកសារកំពុងត្រូវបានផ្ទុកឡើង។ ព័ត៌មានលម្អិតអំពីការផ្ទុកឡើងមិនទាន់មានទេ។"
 
 #: src/Controllers/NavigationController.php:39
 msgid "Fatal error: The navigation can only be accessed via AJAX"
@@ -14220,8 +14172,7 @@ msgstr "មិនបានផ្តល់ការតម្រៀបអក្ស
 
 #: src/Controllers/Operations/DatabaseController.php:85
 msgid "Cannot copy database to the same name. Change the name and try again."
-msgstr ""
-"មិនអាចចម្លងមូលដ្ឋានទិន្នន័យទៅឈ្មោះដដែលបានទេ។ សូមប្តូរឈ្មោះ ហើយព្យាយាមម្តងទៀត។"
+msgstr "មិនអាចចម្លងមូលដ្ឋានទិន្នន័យទៅឈ្មោះដដែលបានទេ។ សូមប្តូរឈ្មោះ ហើយព្យាយាមម្តងទៀត។"
 
 #: src/Controllers/Operations/DatabaseController.php:170
 #, php-format
@@ -14291,8 +14242,8 @@ msgid ""
 "Username and hostname didn't change. If you only want to change the "
 "password, 'Change password' tab should be used."
 msgstr ""
-"ឈ្មោះអ្នកប្រើ និងឈ្មោះម៉ាស៊ីនមេមិនបានផ្លាស់ប្តូរទេ។ ប្រសិនបើអ្នកគ្រាន់តែចង់ប្តូរពាក្យសម្ងាត់ សូមប្រើផ្ទាំ"
-"ង 'ប្តូរពាក្យសម្ងាត់'។"
+"ឈ្មោះអ្នកប្រើ និងឈ្មោះម៉ាស៊ីនមេមិនបានផ្លាស់ប្តូរទេ។ ប្រសិនបើអ្នកគ្រាន់តែចង់ប្តូរពាក្យសម្ងាត់ "
+"សូមប្រើផ្ទាំង 'ប្តូរពាក្យសម្ងាត់'។"
 
 #: src/Controllers/Server/Status/Processes/KillController.php:45
 #, php-format
@@ -14303,8 +14254,7 @@ msgstr "ខ្សែដំណើរការ %s ត្រូវបានបញ�
 #, php-format
 msgid ""
 "phpMyAdmin was unable to kill thread %s. It probably has already been closed."
-msgstr ""
-"phpMyAdmin មិនអាចបញ្ចប់ខ្សែដំណើរការ %s បានទេ។ វាប្រហែលជាត្រូវបានបិទរួចហើយ។"
+msgstr "phpMyAdmin មិនអាចបញ្ចប់ខ្សែដំណើរការ %s បានទេ។ វាប្រហែលជាត្រូវបានបិទរួចហើយ។"
 
 #: src/Controllers/Server/Status/QueriesController.php:91
 #, fuzzy
@@ -14331,8 +14281,7 @@ msgstr "ការព្យាយាមបរាជ័យ"
 msgid ""
 "The number of connections that were aborted because the client died without "
 "closing the connection properly."
-msgstr ""
-"ចំនួនការតភ្ជាប់ដែលត្រូវបានបោះបង់ដោយសារកម្មវិធីភ្ជាប់បានផ្តាច់ដោយមិនបានបិទការតភ្ជាប់ឱ្យបានត្រឹមត្រូវ។"
+msgstr "ចំនួនការតភ្ជាប់ដែលត្រូវបានបោះបង់ដោយសារកម្មវិធីភ្ជាប់បានផ្តាច់ដោយមិនបានបិទការតភ្ជាប់ឱ្យបានត្រឹមត្រូវ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:223
 msgid "The number of failed attempts to connect to the MySQL server."
@@ -14345,13 +14294,12 @@ msgid ""
 "statements from the transaction."
 msgstr ""
 "ចំនួនប្រតិបត្តិការទិន្នន័យដែលបានប្រើឃ្លាំងសម្ងាត់កំណត់ត្រាប្រព័ន្ធគោលពីរបណ្តោះអាសន្ន ប៉ុន្តែលើសពីតម្លៃ "
-"binlog_cache_size ហើយបានប្រើឯកសារបណ្តោះអាសន្នដើម្បីរក្សាទុកសេចក្តីថ្លែងការណ៍ពីប្រតិបត្តិការទិន្"
-"នន័យនោះ។"
+"binlog_cache_size "
+"ហើយបានប្រើឯកសារបណ្តោះអាសន្នដើម្បីរក្សាទុកសេចក្តីថ្លែងការណ៍ពីប្រតិបត្តិការទិន្នន័យនោះ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:229
 msgid "The number of transactions that used the temporary binary log cache."
-msgstr ""
-"ចំនួនប្រតិបត្តិការទិន្នន័យដែលបានប្រើឃ្លាំងសម្ងាត់កំណត់ត្រាប្រព័ន្ធគោលពីរបណ្តោះអាសន្ន។"
+msgstr "ចំនួនប្រតិបត្តិការទិន្នន័យដែលបានប្រើឃ្លាំងសម្ងាត់កំណត់ត្រាប្រព័ន្ធគោលពីរបណ្តោះអាសន្ន។"
 
 #: src/Controllers/Server/Status/VariablesController.php:230
 msgid ""
@@ -14365,9 +14313,9 @@ msgid ""
 "to increase the tmp_table_size  value to cause temporary tables to be memory-"
 "based instead of disk-based."
 msgstr ""
-"ចំនួនតារាងបណ្តោះអាសន្នលើថាសដែលម៉ាស៊ីនបម្រើបង្កើតដោយស្វ័យប្រវត្តិពេលអនុវត្តសេចក្តីថ្លែងការណ៍។ ប្រសិន"
-"បើ Created_tmp_disk_tables មានតម្លៃធំ អ្នកប្រហែលជាចង់បង្កើនតម្លៃ tmp_table_size ដើម្បី"
-"ឱ្យតារាងបណ្តោះអាសន្នប្រើអង្គចងចាំជំនួសឱ្យថាស។"
+"ចំនួនតារាងបណ្តោះអាសន្នលើថាសដែលម៉ាស៊ីនបម្រើបង្កើតដោយស្វ័យប្រវត្តិពេលអនុវត្តសេចក្តីថ្លែងការណ៍។ "
+"ប្រសិនបើ Created_tmp_disk_tables មានតម្លៃធំ អ្នកប្រហែលជាចង់បង្កើនតម្លៃ tmp_table_size "
+"ដើម្បីឱ្យតារាងបណ្តោះអាសន្នប្រើអង្គចងចាំជំនួសឱ្យថាស។"
 
 #: src/Controllers/Server/Status/VariablesController.php:238
 msgid "How many temporary files mysqld has created."
@@ -14377,8 +14325,7 @@ msgstr "ចំនួនឯកសារបណ្តោះអាសន្នដែ
 msgid ""
 "The number of in-memory temporary tables created automatically by the server "
 "while executing statements."
-msgstr ""
-"ចំនួនតារាងបណ្តោះអាសន្នក្នុងអង្គចងចាំដែលម៉ាស៊ីនបម្រើបង្កើតដោយស្វ័យប្រវត្តិពេលអនុវត្តសេចក្តីថ្លែងការណ៍។"
+msgstr "ចំនួនតារាងបណ្តោះអាសន្នក្នុងអង្គចងចាំដែលម៉ាស៊ីនបម្រើបង្កើតដោយស្វ័យប្រវត្តិពេលអនុវត្តសេចក្តីថ្លែងការណ៍។"
 
 #: src/Controllers/Server/Status/VariablesController.php:244
 msgid ""
@@ -14417,8 +14364,9 @@ msgid ""
 "table with a given name. This is called discovery. Handler_discover "
 "indicates the number of time tables have been discovered."
 msgstr ""
-"ម៉ាស៊ីនបម្រើ MySQL អាចសួរម៉ាស៊ីនផ្ទុកទិន្នន័យ NDB Cluster ថាតើវាស្គាល់តារាងដែលមានឈ្មោះកំណត់ណាមួយ"
-"ឬទេ។ ដំណើរការនេះហៅថាការរកឃើញ។ Handler_discover បង្ហាញចំនួនដងដែលតារាងត្រូវបានរកឃើញ។"
+"ម៉ាស៊ីនបម្រើ MySQL អាចសួរម៉ាស៊ីនផ្ទុកទិន្នន័យ NDB Cluster "
+"ថាតើវាស្គាល់តារាងដែលមានឈ្មោះកំណត់ណាមួយឬទេ។ ដំណើរការនេះហៅថាការរកឃើញ។ "
+"Handler_discover បង្ហាញចំនួនដងដែលតារាងត្រូវបានរកឃើញ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:263
 msgid ""
@@ -14426,16 +14374,17 @@ msgid ""
 "it suggests that the server is doing a lot of full index scans; for example, "
 "SELECT col1 FROM foo, assuming that col1 is indexed."
 msgstr ""
-"ចំនួនដងដែលធាតុដំបូងត្រូវបានអានចេញពីសន្ទស្សន៍។ ប្រសិនបើតម្លៃនេះខ្ពស់ វាបង្ហាញថាម៉ាស៊ីនបម្រើកំពុងស្កេនស"
-"ន្ទស្សន៍ទាំងមូលច្រើនដង ឧទាហរណ៍ SELECT col1 FROM foo ដោយសន្មតថា col1 មានសន្ទស្សន៍។"
+"ចំនួនដងដែលធាតុដំបូងត្រូវបានអានចេញពីសន្ទស្សន៍។ ប្រសិនបើតម្លៃនេះខ្ពស់ "
+"វាបង្ហាញថាម៉ាស៊ីនបម្រើកំពុងស្កេនសន្ទស្សន៍ទាំងមូលច្រើនដង ឧទាហរណ៍ SELECT col1 FROM foo "
+"ដោយសន្មតថា col1 មានសន្ទស្សន៍។"
 
 #: src/Controllers/Server/Status/VariablesController.php:269
 msgid ""
 "The number of requests to read a row based on a key. If this is high, it is "
 "a good indication that your queries and tables are properly indexed."
 msgstr ""
-"ចំនួនសំណើអានជួរដេកដោយផ្អែកលើសោ។ ប្រសិនបើតម្លៃនេះខ្ពស់ វាជាសញ្ញាល្អដែលបញ្ជាក់ថាសំណួរ SQL និងតា"
-"រាងរបស់អ្នកត្រូវបានដាក់សន្ទស្សន៍យ៉ាងត្រឹមត្រូវ។"
+"ចំនួនសំណើអានជួរដេកដោយផ្អែកលើសោ។ ប្រសិនបើតម្លៃនេះខ្ពស់ វាជាសញ្ញាល្អដែលបញ្ជាក់ថាសំណួរ SQL "
+"និងតារាងរបស់អ្នកត្រូវបានដាក់សន្ទស្សន៍យ៉ាងត្រឹមត្រូវ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:274
 msgid ""
@@ -14443,8 +14392,8 @@ msgid ""
 "incremented if you are querying an index column with a range constraint or "
 "if you are doing an index scan."
 msgstr ""
-"ចំនួនសំណើអានជួរដេកបន្ទាប់តាមលំដាប់សោ។ តម្លៃនេះកើនឡើងប្រសិនបើអ្នកកំពុងសួរជួរឈរសន្ទស្សន៍ដែលមានកម្រិត"
-"កំណត់ចន្លោះ ឬកំពុងធ្វើការស្កេនសន្ទស្សន៍។"
+"ចំនួនសំណើអានជួរដេកបន្ទាប់តាមលំដាប់សោ។ "
+"តម្លៃនេះកើនឡើងប្រសិនបើអ្នកកំពុងសួរជួរឈរសន្ទស្សន៍ដែលមានកម្រិតកំណត់ចន្លោះ ឬកំពុងធ្វើការស្កេនសន្ទស្សន៍។"
 
 #: src/Controllers/Server/Status/VariablesController.php:279
 msgid ""
@@ -14461,9 +14410,9 @@ msgid ""
 "probably have a lot of queries that require MySQL to scan whole tables or "
 "you have joins that don't use keys properly."
 msgstr ""
-"ចំនួនសំណើអានជួរដេកដោយផ្អែកលើទីតាំងថេរ។ តម្លៃនេះខ្ពស់ប្រសិនបើអ្នកកំពុងអនុវត្តសំណួរ SQL ច្រើនដែលត្រូវ"
-"តម្រៀបលទ្ធផល។ អ្នកប្រហែលជាមានសំណួរ SQL ច្រើនដែលតម្រូវឱ្យ MySQL ស្កេនតារាងទាំងមូល ឬមានការភ្"
-"ជាប់តារាងដែលមិនប្រើសោឱ្យបានត្រឹមត្រូវ។"
+"ចំនួនសំណើអានជួរដេកដោយផ្អែកលើទីតាំងថេរ។ តម្លៃនេះខ្ពស់ប្រសិនបើអ្នកកំពុងអនុវត្តសំណួរ SQL "
+"ច្រើនដែលត្រូវតម្រៀបលទ្ធផល។ អ្នកប្រហែលជាមានសំណួរ SQL ច្រើនដែលតម្រូវឱ្យ MySQL "
+"ស្កេនតារាងទាំងមូល ឬមានការភ្ជាប់តារាងដែលមិនប្រើសោឱ្យបានត្រឹមត្រូវ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:290
 msgid ""
@@ -14472,9 +14421,9 @@ msgid ""
 "tables are not properly indexed or that your queries are not written to take "
 "advantage of the indexes you have."
 msgstr ""
-"ចំនួនសំណើអានជួរដេកបន្ទាប់ក្នុងឯកសារទិន្នន័យ។ តម្លៃនេះខ្ពស់ប្រសិនបើអ្នកកំពុងស្កេនតារាងច្រើន។ ជាទូទៅ"
-"នេះបង្ហាញថាតារាងរបស់អ្នកមិនត្រូវបានដាក់សន្ទស្សន៍ឱ្យបានត្រឹមត្រូវ ឬសំណួរ SQL របស់អ្នកមិនបានទាញយកអត្"
-"ថប្រយោជន៍ពីសន្ទស្សន៍ដែលមាន។"
+"ចំនួនសំណើអានជួរដេកបន្ទាប់ក្នុងឯកសារទិន្នន័យ។ តម្លៃនេះខ្ពស់ប្រសិនបើអ្នកកំពុងស្កេនតារាងច្រើន។ "
+"ជាទូទៅនេះបង្ហាញថាតារាងរបស់អ្នកមិនត្រូវបានដាក់សន្ទស្សន៍ឱ្យបានត្រឹមត្រូវ ឬសំណួរ SQL "
+"របស់អ្នកមិនបានទាញយកអត្ថប្រយោជន៍ពីសន្ទស្សន៍ដែលមាន។"
 
 #: src/Controllers/Server/Status/VariablesController.php:296
 msgid "The number of internal ROLLBACK statements."
@@ -14510,8 +14459,8 @@ msgid ""
 "being read or written or that can't be flushed or removed for some other "
 "reason."
 msgstr ""
-"ចំនួនទំព័រដែលត្រូវបានចាក់សោបណ្តោះអាសន្នក្នុងអាងផ្ទុកបណ្តោះអាសន្ន InnoDB។ ទាំងនេះជាទំព័រដែលកំពុងត្រូ"
-"វបានអាន ឬសរសេរ ឬមិនអាចសម្អាត ឬដកចេញបានដោយមូលហេតុផ្សេងទៀត។"
+"ចំនួនទំព័រដែលត្រូវបានចាក់សោបណ្តោះអាសន្នក្នុងអាងផ្ទុកបណ្តោះអាសន្ន InnoDB។ "
+"ទាំងនេះជាទំព័រដែលកំពុងត្រូវបានអាន ឬសរសេរ ឬមិនអាចសម្អាត ឬដកចេញបានដោយមូលហេតុផ្សេងទៀត។"
 
 #: src/Controllers/Server/Status/VariablesController.php:311
 msgid ""
@@ -14520,8 +14469,8 @@ msgid ""
 "be calculated as Innodb_buffer_pool_pages_total - "
 "Innodb_buffer_pool_pages_free - Innodb_buffer_pool_pages_data."
 msgstr ""
-"ចំនួនទំព័រដែលកំពុងរវល់ដោយសារត្រូវបានបែងចែកសម្រាប់ទំហំលើសរដ្ឋបាល ដូចជាការចាក់សោជួរដេក ឬសន្ទស្សន៍ហា"
-"សសម្របខ្លួន។ តម្លៃនេះក៏អាចគណនាបានតាមរយៈ Innodb_buffer_pool_pages_total - "
+"ចំនួនទំព័រដែលកំពុងរវល់ដោយសារត្រូវបានបែងចែកសម្រាប់ទំហំលើសរដ្ឋបាល ដូចជាការចាក់សោជួរដេក "
+"ឬសន្ទស្សន៍ហាសសម្របខ្លួន។ តម្លៃនេះក៏អាចគណនាបានតាមរយៈ Innodb_buffer_pool_pages_total - "
 "Innodb_buffer_pool_pages_free - Innodb_buffer_pool_pages_data។"
 
 #: src/Controllers/Server/Status/VariablesController.php:317
@@ -14533,16 +14482,16 @@ msgid ""
 "The number of \"random\" read-aheads InnoDB initiated. This happens when a "
 "query is to scan a large portion of a table but in random order."
 msgstr ""
-"ចំនួនការអានជាមុនបែប \"ចៃដន្យ\" ដែល InnoDB បានចាប់ផ្តើម។ ករណីនេះកើតឡើងនៅពេលសំណួរ SQL ត្រូ"
-"វស្កេនផ្នែកធំនៃតារាងក្នុងលំដាប់ចៃដន្យ។"
+"ចំនួនការអានជាមុនបែប \"ចៃដន្យ\" ដែល InnoDB បានចាប់ផ្តើម។ ករណីនេះកើតឡើងនៅពេលសំណួរ SQL "
+"ត្រូវស្កេនផ្នែកធំនៃតារាងក្នុងលំដាប់ចៃដន្យ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:324
 msgid ""
 "The number of sequential read-aheads InnoDB initiated. This happens when "
 "InnoDB does a sequential full table scan."
 msgstr ""
-"ចំនួនការអានជាមុនតាមលំដាប់ដែល InnoDB បានចាប់ផ្តើម។ វាកើតឡើងនៅពេល InnoDB ធ្វើការស្កេនតា"
-"រាងទាំងមូលតាមលំដាប់។"
+"ចំនួនការអានជាមុនតាមលំដាប់ដែល InnoDB បានចាប់ផ្តើម។ វាកើតឡើងនៅពេល InnoDB "
+"ធ្វើការស្កេនតារាងទាំងមូលតាមលំដាប់។"
 
 #: src/Controllers/Server/Status/VariablesController.php:327
 msgid "The number of logical read requests InnoDB has done."
@@ -14563,10 +14512,10 @@ msgid ""
 "counter counts instances of these waits. If the buffer pool size was set "
 "properly, this value should be small."
 msgstr ""
-"ជាធម្មតា ការសរសេរទៅកាន់អាងផ្ទុកបណ្តោះអាសន្ន InnoDB កើតឡើងនៅផ្ទៃខាងក្រោយ។ ទោះជាយ៉ាងណា ប្"
-"រសិនបើចាំបាច់ត្រូវអាន ឬបង្កើតទំព័រ ហើយគ្មានទំព័រស្អាតទំនេរទេ នោះត្រូវរង់ចាំឱ្យទំព័រត្រូវបានសម្អាតជាមុ"
-"នសិន។ ឧបករណ៍រាប់នេះរាប់ចំនួនដងនៃការរង់ចាំទាំងនោះ។ ប្រសិនបើទំហំអាងផ្ទុកបណ្តោះអាសន្នត្រូវបានកំណត់ត្រឹម"
-"ត្រូវ តម្លៃនេះគួរតែតូច។"
+"ជាធម្មតា ការសរសេរទៅកាន់អាងផ្ទុកបណ្តោះអាសន្ន InnoDB កើតឡើងនៅផ្ទៃខាងក្រោយ។ ទោះជាយ៉ាងណា "
+"ប្រសិនបើចាំបាច់ត្រូវអាន ឬបង្កើតទំព័រ ហើយគ្មានទំព័រស្អាតទំនេរទេ "
+"នោះត្រូវរង់ចាំឱ្យទំព័រត្រូវបានសម្អាតជាមុនសិន។ ឧបករណ៍រាប់នេះរាប់ចំនួនដងនៃការរង់ចាំទាំងនោះ។ "
+"ប្រសិនបើទំហំអាងផ្ទុកបណ្តោះអាសន្នត្រូវបានកំណត់ត្រឹមត្រូវ តម្លៃនេះគួរតែតូច។"
 
 #: src/Controllers/Server/Status/VariablesController.php:340
 msgid "The number writes done to the InnoDB buffer pool."
@@ -14617,8 +14566,8 @@ msgid ""
 "The number of waits we had because log buffer was too small and we had to "
 "wait for it to be flushed before continuing."
 msgstr ""
-"ចំនួនដងដែលត្រូវរង់ចាំដោយសារអង្គផ្ទុកបណ្តោះអាសន្នកំណត់ត្រាតូចពេក ហើយត្រូវរង់ចាំឱ្យវាត្រូវបានសម្អាតមុន"
-"ពេលបន្ត។"
+"ចំនួនដងដែលត្រូវរង់ចាំដោយសារអង្គផ្ទុកបណ្តោះអាសន្នកំណត់ត្រាតូចពេក "
+"ហើយត្រូវរង់ចាំឱ្យវាត្រូវបានសម្អាតមុនពេលបន្ត។"
 
 #: src/Controllers/Server/Status/VariablesController.php:357
 msgid "The number of log write requests."
@@ -14653,8 +14602,8 @@ msgid ""
 "The compiled-in InnoDB page size (default 16KB). Many values are counted in "
 "pages; the page size allows them to be easily converted to bytes."
 msgstr ""
-"ទំហំទំព័រ InnoDB ដែលបានចងក្រងស្រាប់ លំនាំដើមគឺ 16KB។ តម្លៃជាច្រើនត្រូវបានរាប់ជាទំព័រ ហើយទំហំទំព័រអ"
-"នុញ្ញាតឱ្យបម្លែងពួកវាទៅជាបៃបានយ៉ាងងាយស្រួល។"
+"ទំហំទំព័រ InnoDB ដែលបានចងក្រងស្រាប់ លំនាំដើមគឺ 16KB។ តម្លៃជាច្រើនត្រូវបានរាប់ជាទំព័រ "
+"ហើយទំហំទំព័រអនុញ្ញាតឱ្យបម្លែងពួកវាទៅជាបៃបានយ៉ាងងាយស្រួល។"
 
 #: src/Controllers/Server/Status/VariablesController.php:369
 msgid "The number of pages read."
@@ -14705,16 +14654,16 @@ msgid ""
 "The number of key blocks in the key cache that have changed but haven't yet "
 "been flushed to disk. It used to be known as Not_flushed_key_blocks."
 msgstr ""
-"ចំនួនប្លុកសោក្នុងឃ្លាំងសម្ងាត់សោដែលបានផ្លាស់ប្តូរ ប៉ុន្តែមិនទាន់ត្រូវបានសរសេរទៅថាស។ វាធ្លាប់ត្រូវបានគេ"
-"ស្គាល់ថាជា Not_flushed_key_blocks។"
+"ចំនួនប្លុកសោក្នុងឃ្លាំងសម្ងាត់សោដែលបានផ្លាស់ប្តូរ ប៉ុន្តែមិនទាន់ត្រូវបានសរសេរទៅថាស។ "
+"វាធ្លាប់ត្រូវបានគេស្គាល់ថាជា Not_flushed_key_blocks។"
 
 #: src/Controllers/Server/Status/VariablesController.php:386
 msgid ""
 "The number of unused blocks in the key cache. You can use this value to "
 "determine how much of the key cache is in use."
 msgstr ""
-"ចំនួនប្លុកដែលមិនទាន់បានប្រើក្នុងឃ្លាំងសម្ងាត់សោ។ អ្នកអាចប្រើតម្លៃនេះដើម្បីកំណត់ថាតើឃ្លាំងសម្ងាត់សោត្រូវ"
-"បានប្រើប៉ុន្មាន។"
+"ចំនួនប្លុកដែលមិនទាន់បានប្រើក្នុងឃ្លាំងសម្ងាត់សោ។ "
+"អ្នកអាចប្រើតម្លៃនេះដើម្បីកំណត់ថាតើឃ្លាំងសម្ងាត់សោត្រូវបានប្រើប៉ុន្មាន។"
 
 #: src/Controllers/Server/Status/VariablesController.php:390
 msgid ""
@@ -14722,8 +14671,8 @@ msgid ""
 "that indicates the maximum number of blocks that have ever been in use at "
 "one time."
 msgstr ""
-"ចំនួនប្លុកដែលបានប្រើក្នុងឃ្លាំងសម្ងាត់សោ។ តម្លៃនេះជាសញ្ញាសម្គាល់កម្រិតខ្ពស់ដែលបង្ហាញពីចំនួនប្លុកអតិបរមា"
-"ដែលធ្លាប់ត្រូវបានប្រើក្នុងពេលតែមួយ។"
+"ចំនួនប្លុកដែលបានប្រើក្នុងឃ្លាំងសម្ងាត់សោ។ "
+"តម្លៃនេះជាសញ្ញាសម្គាល់កម្រិតខ្ពស់ដែលបង្ហាញពីចំនួនប្លុកអតិបរមាដែលធ្លាប់ត្រូវបានប្រើក្នុងពេលតែមួយ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:394
 msgid "Percentage of used key cache (calculated value)"
@@ -14747,8 +14696,7 @@ msgstr ""
 msgid ""
 "Key cache miss calculated as rate of physical reads compared to read "
 "requests (calculated value)"
-msgstr ""
-"អត្រាខកខានឃ្លាំងសម្ងាត់សោដែលគណនាជាអត្រានៃការអានជាក់ស្តែងធៀបនឹងសំណើអាន ជាតម្លៃគណនា"
+msgstr "អត្រាខកខានឃ្លាំងសម្ងាត់សោដែលគណនាជាអត្រានៃការអានជាក់ស្តែងធៀបនឹងសំណើអាន ជាតម្លៃគណនា"
 
 #: src/Controllers/Server/Status/VariablesController.php:405
 msgid "The number of requests to write a key block to the cache."
@@ -14769,16 +14717,15 @@ msgid ""
 "optimizer. Useful for comparing the cost of different query plans for the "
 "same query. The default value of 0 means that no query has been compiled yet."
 msgstr ""
-"ថ្លៃចំណាយសរុបនៃសំណួរ SQL ដែលបានចងក្រងចុងក្រោយតាមការគណនារបស់កម្មវិធីបង្កើនប្រសិទ្ធភាពសំណួរ។ មានប្"
-"រយោជន៍សម្រាប់ប្រៀបធៀបថ្លៃចំណាយនៃផែនការសំណួរផ្សេងៗសម្រាប់សំណួរដូចគ្នា។ តម្លៃលំនាំដើម 0 មានន័យថាមិន"
-"ទាន់មានសំណួរណាត្រូវបានចងក្រងឡើយ។"
+"ថ្លៃចំណាយសរុបនៃសំណួរ SQL ដែលបានចងក្រងចុងក្រោយតាមការគណនារបស់កម្មវិធីបង្កើនប្រសិទ្ធភាពសំណួរ។ "
+"មានប្រយោជន៍សម្រាប់ប្រៀបធៀបថ្លៃចំណាយនៃផែនការសំណួរផ្សេងៗសម្រាប់សំណួរដូចគ្នា។ តម្លៃលំនាំដើម 0 "
+"មានន័យថាមិនទាន់មានសំណួរណាត្រូវបានចងក្រងឡើយ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:415
 msgid ""
 "The maximum number of connections that have been in use simultaneously since "
 "the server started."
-msgstr ""
-"ចំនួនការតភ្ជាប់អតិបរមាដែលត្រូវបានប្រើក្នុងពេលតែមួយចាប់តាំងពីម៉ាស៊ីនបម្រើបានចាប់ផ្តើមដំណើរការ។"
+msgstr "ចំនួនការតភ្ជាប់អតិបរមាដែលត្រូវបានប្រើក្នុងពេលតែមួយចាប់តាំងពីម៉ាស៊ីនបម្រើបានចាប់ផ្តើមដំណើរការ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:417
 msgid "The number of rows waiting to be written in INSERT DELAYED queues."
@@ -14808,8 +14755,8 @@ msgid ""
 "fragmentation issues, which may be solved by issuing a FLUSH QUERY CACHE "
 "statement."
 msgstr ""
-"ចំនួនប្លុកអង្គចងចាំទំនេរក្នុងឃ្លាំងសម្ងាត់សំណួរ។ ចំនួនខ្ពស់អាចបង្ហាញពីបញ្ហាបែកខ្ញែក ដែលអាចដោះស្រាយបាន"
-"ដោយប្រើសេចក្តីថ្លែងការណ៍ FLUSH QUERY CACHE។"
+"ចំនួនប្លុកអង្គចងចាំទំនេរក្នុងឃ្លាំងសម្ងាត់សំណួរ។ ចំនួនខ្ពស់អាចបង្ហាញពីបញ្ហាបែកខ្ញែក "
+"ដែលអាចដោះស្រាយបានដោយប្រើសេចក្តីថ្លែងការណ៍ FLUSH QUERY CACHE។"
 
 #: src/Controllers/Server/Status/VariablesController.php:430
 msgid "The amount of free memory for query cache."
@@ -14830,9 +14777,9 @@ msgid ""
 "cache size. The query cache uses a least recently used (LRU) strategy to "
 "decide which queries to remove from the cache."
 msgstr ""
-"ចំនួនសំណួរ SQL ដែលត្រូវបានយកចេញពីឃ្លាំងសម្ងាត់ដើម្បីទុកអង្គចងចាំទំនេរសម្រាប់រក្សាទុកសំណួរថ្មីៗ។ ព័ត៌មាន"
-"នេះអាចជួយអ្នកកែសម្រួលទំហំឃ្លាំងសម្ងាត់សំណួរ។ ឃ្លាំងសម្ងាត់សំណួរប្រើយុទ្ធសាស្ត្រដែលប្រើតិចបំផុតថ្មីៗ LRU ដើ"
-"ម្បីសម្រេចចិត្តថាតើត្រូវយកសំណួរណាចេញ។"
+"ចំនួនសំណួរ SQL ដែលត្រូវបានយកចេញពីឃ្លាំងសម្ងាត់ដើម្បីទុកអង្គចងចាំទំនេរសម្រាប់រក្សាទុកសំណួរថ្មីៗ។ "
+"ព័ត៌មាននេះអាចជួយអ្នកកែសម្រួលទំហំឃ្លាំងសម្ងាត់សំណួរ។ ឃ្លាំងសម្ងាត់សំណួរប្រើយុទ្ធសាស្ត្រដែលប្រើតិចបំផុតថ្មីៗ "
+"LRU ដើម្បីសម្រេចចិត្តថាតើត្រូវយកសំណួរណាចេញ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:441
 msgid ""
@@ -14852,16 +14799,15 @@ msgstr "ចំនួនប្លុកសរុបក្នុងឃ្លាំ
 
 #: src/Controllers/Server/Status/VariablesController.php:445
 msgid "The status of failsafe replication (not yet implemented)."
-msgstr ""
-"ស្ថានភាពនៃការចម្លងទិន្នន័យស្របគ្នាប្រកបដោយសុវត្ថិភាព ដែលមិនទាន់បានអនុវត្តនៅឡើយ។"
+msgstr "ស្ថានភាពនៃការចម្លងទិន្នន័យស្របគ្នាប្រកបដោយសុវត្ថិភាព ដែលមិនទាន់បានអនុវត្តនៅឡើយ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:447
 msgid ""
 "The number of joins that do not use indexes. If this value is not 0, you "
 "should carefully check the indexes of your tables."
 msgstr ""
-"ចំនួនការភ្ជាប់តារាងដែលមិនប្រើសន្ទស្សន៍។ ប្រសិនបើតម្លៃនេះមិនមែនជា 0 ទេ អ្នកគួរពិនិត្យមើលសន្ទស្សន៍នៃ"
-"តារាងរបស់អ្នកដោយប្រុងប្រយ័ត្ន។"
+"ចំនួនការភ្ជាប់តារាងដែលមិនប្រើសន្ទស្សន៍។ ប្រសិនបើតម្លៃនេះមិនមែនជា 0 ទេ "
+"អ្នកគួរពិនិត្យមើលសន្ទស្សន៍នៃតារាងរបស់អ្នកដោយប្រុងប្រយ័ត្ន។"
 
 #: src/Controllers/Server/Status/VariablesController.php:450
 msgid "The number of joins that used a range search on a reference table."
@@ -14872,16 +14818,16 @@ msgid ""
 "The number of joins without keys that check for key usage after each row. "
 "(If this is not 0, you should carefully check the indexes of your tables.)"
 msgstr ""
-"ចំនួនការភ្ជាប់តារាងដោយគ្មានសោដែលពិនិត្យការប្រើប្រាស់សោបន្ទាប់ពីជួរដេកនីមួយៗ។ ប្រសិនបើតម្លៃនេះមិនមែ"
-"នជា 0 ទេ អ្នកគួរពិនិត្យមើលសន្ទស្សន៍នៃតារាងរបស់អ្នកដោយប្រុងប្រយ័ត្ន។"
+"ចំនួនការភ្ជាប់តារាងដោយគ្មានសោដែលពិនិត្យការប្រើប្រាស់សោបន្ទាប់ពីជួរដេកនីមួយៗ។ "
+"ប្រសិនបើតម្លៃនេះមិនមែនជា 0 ទេ អ្នកគួរពិនិត្យមើលសន្ទស្សន៍នៃតារាងរបស់អ្នកដោយប្រុងប្រយ័ត្ន។"
 
 #: src/Controllers/Server/Status/VariablesController.php:457
 msgid ""
 "The number of joins that used ranges on the first table. (It's normally not "
 "critical even if this is big.)"
 msgstr ""
-"ចំនួនការភ្ជាប់តារាងដែលបានប្រើចន្លោះលើតារាងដំបូង។ ជាធម្មតាវាមិនធ្ងន់ធ្ងរទេ ទោះបីជាតម្លៃនេះធំក៏"
-"ដោយ។"
+"ចំនួនការភ្ជាប់តារាងដែលបានប្រើចន្លោះលើតារាងដំបូង។ ជាធម្មតាវាមិនធ្ងន់ធ្ងរទេ "
+"ទោះបីជាតម្លៃនេះធំក៏ដោយ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:460
 msgid "The number of joins that did a full scan of the first table."
@@ -14919,8 +14865,8 @@ msgid ""
 "is large, you should consider increasing the value of the sort_buffer_size "
 "system variable."
 msgstr ""
-"ចំនួនដងដែលក្បួនដោះស្រាយតម្រៀបត្រូវឆ្លងកាត់ការបញ្ចូលគ្នា។ ប្រសិនបើតម្លៃនេះធំ អ្នកគួរពិចារណាបង្កើនតម្"
-"លៃអថេរប្រព័ន្ធ sort_buffer_size។"
+"ចំនួនដងដែលក្បួនដោះស្រាយតម្រៀបត្រូវឆ្លងកាត់ការបញ្ចូលគ្នា។ ប្រសិនបើតម្លៃនេះធំ "
+"អ្នកគួរពិចារណាបង្កើនតម្លៃអថេរប្រព័ន្ធ sort_buffer_size។"
 
 #: src/Controllers/Server/Status/VariablesController.php:475
 msgid "The number of sorts that were done with ranges."
@@ -14945,9 +14891,9 @@ msgid ""
 "should first optimize your queries, and then either split your table or "
 "tables or use replication."
 msgstr ""
-"ចំនួនដងដែលមិនអាចទទួលបានការចាក់សោតារាងភ្លាមៗ ហើយត្រូវរង់ចាំ។ ប្រសិនបើតម្លៃនេះខ្ពស់ ហើយអ្នកមានប"
-"ញ្ហាដំណើរការ អ្នកគួរបង្កើនប្រសិទ្ធភាពសំណួរ SQL ជាមុនសិន បន្ទាប់មកបំបែកតារាងរបស់អ្នក ឬប្រើការចម្ល"
-"ងទិន្នន័យស្របគ្នា។"
+"ចំនួនដងដែលមិនអាចទទួលបានការចាក់សោតារាងភ្លាមៗ ហើយត្រូវរង់ចាំ។ ប្រសិនបើតម្លៃនេះខ្ពស់ "
+"ហើយអ្នកមានបញ្ហាដំណើរការ អ្នកគួរបង្កើនប្រសិទ្ធភាពសំណួរ SQL ជាមុនសិន បន្ទាប់មកបំបែកតារាងរបស់អ្នក "
+"ឬប្រើការចម្លងទិន្នន័យស្របគ្នា។"
 
 #: src/Controllers/Server/Status/VariablesController.php:486
 msgid ""
@@ -14971,8 +14917,8 @@ msgid ""
 "implementation.)"
 msgstr ""
 "ចំនួនខ្សែដំណើរការដែលបានបង្កើតដើម្បីដោះស្រាយការតភ្ជាប់។ ប្រសិនបើ Threads_created មានតម្លៃធំ "
-"អ្នកប្រហែលជាចង់បង្កើនតម្លៃ thread_cache_size។ ជាធម្មតា វាមិនផ្តល់ការកែលម្អដំណើរការគួរឱ្យកត់"
-"សម្គាល់ទេ ប្រសិនបើអ្នកមានការអនុវត្តខ្សែដំណើរការល្អ។"
+"អ្នកប្រហែលជាចង់បង្កើនតម្លៃ thread_cache_size។ ជាធម្មតា "
+"វាមិនផ្តល់ការកែលម្អដំណើរការគួរឱ្យកត់សម្គាល់ទេ ប្រសិនបើអ្នកមានការអនុវត្តខ្សែដំណើរការល្អ។"
 
 #: src/Controllers/Server/Status/VariablesController.php:498
 msgid "Thread cache hit rate (calculated value)"
@@ -15009,16 +14955,16 @@ msgid ""
 "You are not using a secure connection; all data (including potentially "
 "sensitive information, like passwords) is transferred unencrypted!"
 msgstr ""
-"អ្នកមិនកំពុងប្រើការតភ្ជាប់សុវត្ថិភាពទេ។ ទិន្នន័យទាំងអស់ រួមទាំងព័ត៌មានរសើបដូចជាពាក្យសម្ងាត់ ត្រូវបានបញ្"
-"ជូនដោយគ្មានការអ៊ិនគ្រីប!"
+"អ្នកមិនកំពុងប្រើការតភ្ជាប់សុវត្ថិភាពទេ។ ទិន្នន័យទាំងអស់ រួមទាំងព័ត៌មានរសើបដូចជាពាក្យសម្ងាត់ "
+"ត្រូវបានបញ្ជូនដោយគ្មានការអ៊ិនគ្រីប!"
 
 #: src/Controllers/Setup/HomeController.php:80
 msgid ""
 "If your server is also configured to accept HTTPS requests follow this link "
 "to use a secure connection."
 msgstr ""
-"ប្រសិនបើម៉ាស៊ីនបម្រើរបស់អ្នកក៏ត្រូវបានកំណត់រចនាសម្ព័ន្ធឱ្យទទួលសំណើ HTTPS ដែរ សូមចុចតំណនេះដើម្បីប្រើការ"
-"តភ្ជាប់សុវត្ថិភាព។"
+"ប្រសិនបើម៉ាស៊ីនបម្រើរបស់អ្នកក៏ត្រូវបានកំណត់រចនាសម្ព័ន្ធឱ្យទទួលសំណើ HTTPS ដែរ "
+"សូមចុចតំណនេះដើម្បីប្រើការតភ្ជាប់សុវត្ថិភាព។"
 
 #: src/Controllers/Setup/HomeController.php:84
 msgid "Insecure connection"
@@ -15263,8 +15209,7 @@ msgstr "មិនអាចយកជួរឈរចេញបានទេ!"
 msgid ""
 "The configuration storage is not ready for the central list of columns "
 "feature."
-msgstr ""
-"ឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធមិនទាន់រួចរាល់សម្រាប់មុខងារបញ្ជីជួរឈរកណ្តាលទេ។"
+msgstr "ឃ្លាំងផ្ទុកការកំណត់រចនាសម្ព័ន្ធមិនទាន់រួចរាល់សម្រាប់មុខងារបញ្ជីជួរឈរកណ្តាលទេ។"
 
 #: src/Database/Designer/Common.php:449
 msgctxt ""
@@ -15272,8 +15217,7 @@ msgctxt ""
 "on designer when user tries to set a display field."
 msgid ""
 "phpMyAdmin configuration storage is not configured for \"Display Features\"."
-msgstr ""
-"ការ​កំណត់​រចនា​សម្ព័ន្ធ​ឃ្លាំង​ផ្ទុក phpMyAdmin ត្រូវ​បាន​បិទ​ដំណើរ​ការ។ %s ស្វែងរក​មូលហេតុ%s។"
+msgstr "ការ​កំណត់​រចនា​សម្ព័ន្ធ​ឃ្លាំង​ផ្ទុក phpMyAdmin ត្រូវ​បាន​បិទ​ដំណើរ​ការ។ %s ស្វែងរក​មូលហេតុ%s។"
 
 #: src/Database/Designer/Common.php:491
 msgid "Error: relationship already exists."
@@ -15362,8 +15306,7 @@ msgstr "ទម្លាប់ដំណើរការ %1$s ត្រូវបា
 
 #: src/Database/Routines.php:613
 msgid "You must provide a name and a type for each routine parameter."
-msgstr ""
-"អ្នកត្រូវតែផ្តល់ឈ្មោះ និងប្រភេទសម្រាប់ប៉ារ៉ាម៉ែត្រទម្លាប់ដំណើរការនីមួយៗ។"
+msgstr "អ្នកត្រូវតែផ្តល់ឈ្មោះ និងប្រភេទសម្រាប់ប៉ារ៉ាម៉ែត្រទម្លាប់ដំណើរការនីមួយៗ។"
 
 #: src/Database/Routines.php:631
 #, php-format
@@ -15424,9 +15367,9 @@ msgid ""
 "configuration setting for [em]$cfg['Servers'][%3$d]['SessionTimeZone'][/em]. "
 "phpMyAdmin is currently using the default time zone of the database server."
 msgstr ""
-"មិនអាចប្រើតំបន់ពេលវេលា \"%1$s\" សម្រាប់ម៉ាស៊ីនបម្រើ %2$d បានទេ។ សូមពិនិត្យការកំណត់រចនាសម្ព័ន្ធរប"
-"ស់អ្នកសម្រាប់ [em]$cfg['Servers'][%3$d]['SessionTimeZone'][/em]។ បច្ចុប្បន្ន "
-"phpMyAdmin កំពុងប្រើតំបន់ពេលវេលាលំនាំដើមរបស់ម៉ាស៊ីនបម្រើមូលដ្ឋានទិន្នន័យ។"
+"មិនអាចប្រើតំបន់ពេលវេលា \"%1$s\" សម្រាប់ម៉ាស៊ីនបម្រើ %2$d បានទេ។ "
+"សូមពិនិត្យការកំណត់រចនាសម្ព័ន្ធរបស់អ្នកសម្រាប់ [em]$cfg['Servers'][%3$d]['SessionTimeZone']"
+"[/em]។ បច្ចុប្បន្ន phpMyAdmin កំពុងប្រើតំបន់ពេលវេលាលំនាំដើមរបស់ម៉ាស៊ីនបម្រើមូលដ្ឋានទិន្នន័យ។"
 
 #: src/Dbal/DbiMysqli.php:118
 #, php-format
@@ -15488,8 +15431,7 @@ msgstr "កម្រិតបង្កើនការពង្រីកស្វ
 msgid ""
 "The increment size for extending the size of an autoextending tablespace "
 "when it becomes full."
-msgstr ""
-"ទំហំបង្កើនសម្រាប់ពង្រីកទំហំ tablespace ដែលពង្រីកដោយស្វ័យប្រវត្តិនៅពេលវាពេញ។"
+msgstr "ទំហំបង្កើនសម្រាប់ពង្រីកទំហំ tablespace ដែលពង្រីកដោយស្វ័យប្រវត្តិនៅពេលវាពេញ។"
 
 #: src/Engines/Innodb.php:42
 msgid "Buffer pool size"
@@ -15500,8 +15442,8 @@ msgid ""
 "The size of the memory buffer InnoDB uses to cache data and indexes of its "
 "tables."
 msgstr ""
-"ទំហំអង្គចងចាំបណ្តោះអាសន្នដែល InnoDB ប្រើដើម្បីរក្សាទុកទិន្នន័យ និងសន្ទស្សន៍នៃតារាងរបស់វាជាបណ្តោះ"
-"អាសន្ន។"
+"ទំហំអង្គចងចាំបណ្តោះអាសន្នដែល InnoDB ប្រើដើម្បីរក្សាទុកទិន្នន័យ "
+"និងសន្ទស្សន៍នៃតារាងរបស់វាជាបណ្តោះអាសន្ន។"
 
 #: src/Engines/Innodb.php:103
 msgid "Buffer Pool"
@@ -15520,8 +15462,8 @@ msgid ""
 "The default pointer size in bytes, to be used by CREATE TABLE for MyISAM "
 "tables when no MAX_ROWS option is specified."
 msgstr ""
-"ទំហំទ្រនិចលំនាំដើមគិតជាបៃ ដែលត្រូវប្រើដោយ CREATE TABLE សម្រាប់តារាង MyISAM នៅពេលមិនបានបញ្ជា"
-"ក់ជម្រើស MAX_ROWS។"
+"ទំហំទ្រនិចលំនាំដើមគិតជាបៃ ដែលត្រូវប្រើដោយ CREATE TABLE សម្រាប់តារាង MyISAM "
+"នៅពេលមិនបានបញ្ជាក់ជម្រើស MAX_ROWS។"
 
 #: src/Engines/Myisam.php:36
 msgid "Automatic recovery mode"
@@ -15545,8 +15487,8 @@ msgid ""
 "creating a MyISAM index (during REPAIR TABLE, ALTER TABLE, or LOAD DATA "
 "INFILE)."
 msgstr ""
-"ទំហំអតិបរមានៃឯកសារបណ្តោះអាសន្នដែល MySQL អនុញ្ញាតឱ្យប្រើនៅពេលបង្កើតសន្ទស្សន៍ MyISAM ឡើងវិញ កំ"
-"ឡុងពេល REPAIR TABLE, ALTER TABLE ឬ LOAD DATA INFILE។"
+"ទំហំអតិបរមានៃឯកសារបណ្តោះអាសន្នដែល MySQL អនុញ្ញាតឱ្យប្រើនៅពេលបង្កើតសន្ទស្សន៍ MyISAM ឡើងវិញ "
+"កំឡុងពេល REPAIR TABLE, ALTER TABLE ឬ LOAD DATA INFILE។"
 
 #: src/Engines/Myisam.php:52
 msgid "Maximum size for temporary files on index creation"
@@ -15558,8 +15500,9 @@ msgid ""
 "than using the key cache by the amount specified here, prefer the key cache "
 "method."
 msgstr ""
-"ប្រសិនបើឯកសារបណ្តោះអាសន្នដែលប្រើសម្រាប់បង្កើតសន្ទស្សន៍ MyISAM រហ័សមានទំហំធំជាងការប្រើឃ្លាំងសម្ងា"
-"ត់សោតាមចំនួនដែលបានបញ្ជាក់នៅទីនេះ សូមជ្រើសវិធីសាស្ត្រឃ្លាំងសម្ងាត់សោ។"
+"ប្រសិនបើឯកសារបណ្តោះអាសន្នដែលប្រើសម្រាប់បង្កើតសន្ទស្សន៍ MyISAM "
+"រហ័សមានទំហំធំជាងការប្រើឃ្លាំងសម្ងាត់សោតាមចំនួនដែលបានបញ្ជាក់នៅទីនេះ "
+"សូមជ្រើសវិធីសាស្ត្រឃ្លាំងសម្ងាត់សោ។"
 
 #: src/Engines/Myisam.php:61
 msgid "Repair threads"
@@ -15570,8 +15513,8 @@ msgid ""
 "If this value is greater than 1, MyISAM table indexes are created in "
 "parallel (each index in its own thread) during the repair by sorting process."
 msgstr ""
-"ប្រសិនបើតម្លៃនេះធំជាង 1 សន្ទស្សន៍តារាង MyISAM ត្រូវបានបង្កើតស្របគ្នា ដោយសន្ទស្សន៍នីមួយៗមានខ្សែដំ"
-"ណើរការផ្ទាល់ខ្លួន កំឡុងពេលជួសជុលដោយដំណើរការតម្រៀប។"
+"ប្រសិនបើតម្លៃនេះធំជាង 1 សន្ទស្សន៍តារាង MyISAM ត្រូវបានបង្កើតស្របគ្នា "
+"ដោយសន្ទស្សន៍នីមួយៗមានខ្សែដំណើរការផ្ទាល់ខ្លួន កំឡុងពេលជួសជុលដោយដំណើរការតម្រៀប។"
 
 #: src/Engines/Myisam.php:70
 msgid "Sort buffer size"
@@ -15582,8 +15525,8 @@ msgid ""
 "The buffer that is allocated when sorting MyISAM indexes during a REPAIR "
 "TABLE or when creating indexes with CREATE INDEX or ALTER TABLE."
 msgstr ""
-"សតិបណ្តោះអាសន្នដែលត្រូវបានបែងចែកនៅពេលតម្រៀបសន្ទស្សន៍ MyISAM កំឡុងពេល REPAIR TABLE ឬពេលបង្"
-"កើតសន្ទស្សន៍ដោយ CREATE INDEX ឬ ALTER TABLE។"
+"សតិបណ្តោះអាសន្នដែលត្រូវបានបែងចែកនៅពេលតម្រៀបសន្ទស្សន៍ MyISAM កំឡុងពេល REPAIR TABLE "
+"ឬពេលបង្កើតសន្ទស្សន៍ដោយ CREATE INDEX ឬ ALTER TABLE។"
 
 #: src/Engines/Pbxt.php:33
 msgid "Index cache size"
@@ -15594,8 +15537,8 @@ msgid ""
 "This is the amount of memory allocated to the index cache. Default value is "
 "32MB. The memory allocated here is used only for caching index pages."
 msgstr ""
-"នេះគឺជាទំហំអង្គចងចាំដែលបែងចែកសម្រាប់ឃ្លាំងសម្ងាត់សន្ទស្សន៍។ តម្លៃលំនាំដើមគឺ 32MB។ អង្គចងចាំដែលបែង"
-"ចែកនៅទីនេះត្រូវបានប្រើសម្រាប់តែរក្សាទុកទំព័រសន្ទស្សន៍បណ្តោះអាសន្នប៉ុណ្ណោះ។"
+"នេះគឺជាទំហំអង្គចងចាំដែលបែងចែកសម្រាប់ឃ្លាំងសម្ងាត់សន្ទស្សន៍។ តម្លៃលំនាំដើមគឺ 32MB។ "
+"អង្គចងចាំដែលបែងចែកនៅទីនេះត្រូវបានប្រើសម្រាប់តែរក្សាទុកទំព័រសន្ទស្សន៍បណ្តោះអាសន្នប៉ុណ្ណោះ។"
 
 #: src/Engines/Pbxt.php:42
 msgid "Record cache size"
@@ -15607,9 +15550,9 @@ msgid ""
 "table data. The default value is 32MB. This memory is used to cache changes "
 "to the handle data (.xtd) and row pointer (.xtr) files."
 msgstr ""
-"នេះគឺជាទំហំអង្គចងចាំដែលបែងចែកសម្រាប់ឃ្លាំងសម្ងាត់កំណត់ត្រាដែលប្រើដើម្បីរក្សាទុកទិន្នន័យតារាងបណ្តោះអា"
-"សន្ន។ តម្លៃលំនាំដើមគឺ 32MB។ អង្គចងចាំនេះត្រូវបានប្រើដើម្បីរក្សាទុកការផ្លាស់ប្តូរចំពោះឯកសារទិន្នន័យ "
-".xtd និងទ្រនិចជួរដេក .xtr។"
+"នេះគឺជាទំហំអង្គចងចាំដែលបែងចែកសម្រាប់ឃ្លាំងសម្ងាត់កំណត់ត្រាដែលប្រើដើម្បីរក្សាទុកទិន្នន័យតារាងបណ្តោះអាសន្ន។ "
+"តម្លៃលំនាំដើមគឺ 32MB។ អង្គចងចាំនេះត្រូវបានប្រើដើម្បីរក្សាទុកការផ្លាស់ប្តូរចំពោះឯកសារទិន្នន័យ .xtd "
+"និងទ្រនិចជួរដេក .xtr។"
 
 #: src/Engines/Pbxt.php:52
 msgid "Log cache size"
@@ -15620,8 +15563,8 @@ msgid ""
 "The amount of memory allocated to the transaction log cache used to cache on "
 "transaction log data. The default is 16MB."
 msgstr ""
-"ទំហំអង្គចងចាំដែលបែងចែកសម្រាប់ឃ្លាំងសម្ងាត់កំណត់ត្រាប្រតិបត្តិការទិន្នន័យដែលប្រើដើម្បីរក្សាទុកទិន្នន័យកំណត់ត្"
-"រាប្រតិបត្តិការបណ្តោះអាសន្ន។ តម្លៃលំនាំដើមគឺ 16MB។"
+"ទំហំអង្គចងចាំដែលបែងចែកសម្រាប់ឃ្លាំងសម្ងាត់កំណត់ត្រាប្រតិបត្តិការទិន្នន័យដែលប្រើដើម្បីរក្សាទុកទិន្នន័យកំណត់ត្រាប្រតិបត្តិការបណ្តោះអាសន្ន។ "
+"តម្លៃលំនាំដើមគឺ 16MB។"
 
 #: src/Engines/Pbxt.php:61
 msgid "Log file threshold"
@@ -15631,8 +15574,7 @@ msgstr "កម្រិតកំណត់ទំហំឯកសារកំណត
 msgid ""
 "The size of a transaction log before rollover, and a new log is created. The "
 "default value is 16MB."
-msgstr ""
-"ទំហំកំណត់ត្រាប្រតិបត្តិការទិន្នន័យមុនពេលប្តូរទៅឯកសារថ្មី។ តម្លៃលំនាំដើមគឺ 16MB។"
+msgstr "ទំហំកំណត់ត្រាប្រតិបត្តិការទិន្នន័យមុនពេលប្តូរទៅឯកសារថ្មី។ តម្លៃលំនាំដើមគឺ 16MB។"
 
 #: src/Engines/Pbxt.php:69
 msgid "Transaction buffer size"
@@ -15643,8 +15585,8 @@ msgid ""
 "The size of the global transaction log buffer (the engine allocates 2 "
 "buffers of this size). The default is 1MB."
 msgstr ""
-"ទំហំសតិបណ្តោះអាសន្នប្រតិបត្តិការទិន្នន័យសកល ដោយម៉ាស៊ីនផ្ទុកទិន្នន័យបែងចែកសតិបណ្តោះអាសន្នចំនួន 2 ដែលមាន"
-"ទំហំនេះ។ តម្លៃលំនាំដើមគឺ 1MB។"
+"ទំហំសតិបណ្តោះអាសន្នប្រតិបត្តិការទិន្នន័យសកល ដោយម៉ាស៊ីនផ្ទុកទិន្នន័យបែងចែកសតិបណ្តោះអាសន្នចំនួន 2 "
+"ដែលមានទំហំនេះ។ តម្លៃលំនាំដើមគឺ 1MB។"
 
 #: src/Engines/Pbxt.php:78
 msgid "Checkpoint frequency"
@@ -15668,9 +15610,10 @@ msgid ""
 "value of this variable can be increased to increase the total amount of data "
 "that can be stored in the database."
 msgstr ""
-"ទំហំអតិបរមានៃឯកសារកំណត់ត្រាទិន្នន័យ។ តម្លៃលំនាំដើមគឺ 64MB។ PBXT អាចបង្កើតកំណត់ត្រាទិន្នន័យបានអតិបរ"
-"មា 32000 ដែលត្រូវបានប្រើដោយតារាងទាំងអស់។ ដូច្នេះតម្លៃនៃអថេរនេះអាចត្រូវបានបង្កើន ដើម្បីបង្កើ"
-"នទំហំទិន្នន័យសរុបដែលអាចរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ។"
+"ទំហំអតិបរមានៃឯកសារកំណត់ត្រាទិន្នន័យ។ តម្លៃលំនាំដើមគឺ 64MB។ PBXT "
+"អាចបង្កើតកំណត់ត្រាទិន្នន័យបានអតិបរមា 32000 ដែលត្រូវបានប្រើដោយតារាងទាំងអស់។ "
+"ដូច្នេះតម្លៃនៃអថេរនេះអាចត្រូវបានបង្កើន "
+"ដើម្បីបង្កើនទំហំទិន្នន័យសរុបដែលអាចរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ។"
 
 #: src/Engines/Pbxt.php:98
 msgid "Garbage threshold"
@@ -15681,8 +15624,8 @@ msgid ""
 "The percentage of garbage in a data log file before it is compacted. This is "
 "a value between 1 and 99. The default is 50."
 msgstr ""
-"ភាគរយនៃទិន្នន័យសំរាមនៅក្នុងឯកសារកំណត់ត្រាទិន្នន័យមុនពេលវាត្រូវបានបង្រួម។ នេះគឺជាតម្លៃចន្លោះពី 1 ដ"
-"ល់ 99។ តម្លៃលំនាំដើមគឺ 50។"
+"ភាគរយនៃទិន្នន័យសំរាមនៅក្នុងឯកសារកំណត់ត្រាទិន្នន័យមុនពេលវាត្រូវបានបង្រួម។ នេះគឺជាតម្លៃចន្លោះពី 1 "
+"ដល់ 99។ តម្លៃលំនាំដើមគឺ 50។"
 
 #: src/Engines/Pbxt.php:107
 msgid "Log buffer size"
@@ -15694,9 +15637,9 @@ msgid ""
 "The engine allocates one buffer per thread, but only if the thread is "
 "required to write a data log."
 msgstr ""
-"ទំហំសតិបណ្តោះអាសន្នដែលប្រើនៅពេលសរសេរកំណត់ត្រាទិន្នន័យ។ តម្លៃលំនាំដើមគឺ 256MB។ ម៉ាស៊ីនផ្ទុកទិន្នន័យបែង"
-"ចែកសតិបណ្តោះអាសន្នមួយក្នុងមួយខ្សែដំណើរការ ប៉ុន្តែតែក្នុងករណីខ្សែដំណើរការនោះត្រូវការសរសេរកំណត់ត្រាទិន្"
-"នន័យប៉ុណ្ណោះ។"
+"ទំហំសតិបណ្តោះអាសន្នដែលប្រើនៅពេលសរសេរកំណត់ត្រាទិន្នន័យ។ តម្លៃលំនាំដើមគឺ 256MB។ "
+"ម៉ាស៊ីនផ្ទុកទិន្នន័យបែងចែកសតិបណ្តោះអាសន្នមួយក្នុងមួយខ្សែដំណើរការ "
+"ប៉ុន្តែតែក្នុងករណីខ្សែដំណើរការនោះត្រូវការសរសេរកំណត់ត្រាទិន្នន័យប៉ុណ្ណោះ។"
 
 #: src/Engines/Pbxt.php:117
 msgid "Data file grow size"
@@ -15725,17 +15668,16 @@ msgid ""
 "will be deleted, otherwise they are renamed and given the next highest "
 "number."
 msgstr ""
-"នេះគឺជាចំនួនឯកសារកំណត់ត្រាប្រតិបត្តិការទិន្នន័យ (pbxt/system/xlog*.xt) ដែលប្រព័ន្ធនឹងរក្សាទុក។ ប្"
-"រសិនបើចំនួនកំណត់ត្រាលើសពីតម្លៃនេះ កំណត់ត្រាចាស់ៗនឹងត្រូវបានលុប បើមិនដូច្នេះទេ ពួកវានឹងត្រូវបានប្តូរឈ្"
-"មោះ ហើយផ្តល់លេខបន្ទាប់ដែលខ្ពស់ជាង។"
+"នេះគឺជាចំនួនឯកសារកំណត់ត្រាប្រតិបត្តិការទិន្នន័យ (pbxt/system/xlog*.xt) ដែលប្រព័ន្ធនឹងរក្សាទុក។ "
+"ប្រសិនបើចំនួនកំណត់ត្រាលើសពីតម្លៃនេះ កំណត់ត្រាចាស់ៗនឹងត្រូវបានលុប បើមិនដូច្នេះទេ "
+"ពួកវានឹងត្រូវបានប្តូរឈ្មោះ ហើយផ្តល់លេខបន្ទាប់ដែលខ្ពស់ជាង។"
 
 #: src/Engines/Pbxt.php:179
 #, php-format
 msgid ""
 "Documentation and further information about PBXT can be found on the "
 "%sPrimeBase XT Home Page%s."
-msgstr ""
-"ឯកសារជំនួយ និងព័ត៌មានបន្ថែមអំពី PBXT អាចរកបាននៅលើ %sគេហទំព័រដើម PrimeBase XT%s។"
+msgstr "ឯកសារជំនួយ និងព័ត៌មានបន្ថែមអំពី PBXT អាចរកបាននៅលើ %sគេហទំព័រដើម PrimeBase XT%s។"
 
 #: src/Error/ErrorHandler.php:105
 msgid "Too many error messages, some are not displayed."
@@ -15816,8 +15758,7 @@ msgstr "មិនមានទំហំផ្ទុកគ្រប់គ្រា
 #, php-format
 msgid ""
 "File %s already exists on server, change filename or check overwrite option."
-msgstr ""
-"ឯកសារ %s មានរួចហើយនៅលើម៉ាស៊ីនបម្រើ សូមប្តូរឈ្មោះឯកសារ ឬធីកជម្រើសសរសេរជាន់ពីលើ។"
+msgstr "ឯកសារ %s មានរួចហើយនៅលើម៉ាស៊ីនបម្រើ សូមប្តូរឈ្មោះឯកសារ ឬធីកជម្រើសសរសេរជាន់ពីលើ។"
 
 #: src/Export/OutputHandler.php:204 src/Export/OutputHandler.php:212
 #, php-format
@@ -15849,8 +15790,7 @@ msgstr "ឯកសារដែលបានផ្ទុកឡើងលើសពី
 msgid ""
 "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in "
 "the HTML form."
-msgstr ""
-"ឯកសារដែលបានផ្ទុកឡើងលើសពីការកំណត់ MAX_FILE_SIZE ដែលបានបញ្ជាក់នៅក្នុងទម្រង់ HTML។"
+msgstr "ឯកសារដែលបានផ្ទុកឡើងលើសពីការកំណត់ MAX_FILE_SIZE ដែលបានបញ្ជាក់នៅក្នុងទម្រង់ HTML។"
 
 #: src/File.php:226
 msgid "The uploaded file was only partially uploaded."
@@ -15882,8 +15822,7 @@ msgstr "មិន​អាច​អាន​ឯកសារ​បាន!"
 
 #: src/File.php:361
 msgid "Error moving the uploaded file, see [doc@faq1-11]FAQ 1.11[/doc]."
-msgstr ""
-"មានកំហុសក្នុងការផ្លាស់ទីឯកសារដែលបានផ្ទុកឡើង សូមមើល [doc@faq1-11]FAQ 1.11[/doc]។"
+msgstr "មានកំហុសក្នុងការផ្លាស់ទីឯកសារដែលបានផ្ទុកឡើង សូមមើល [doc@faq1-11]FAQ 1.11[/doc]។"
 
 #: src/File.php:372
 msgid "Cannot create temporary file."
@@ -15903,8 +15842,8 @@ msgid ""
 "You attempted to load file with unsupported compression (%s). Either support "
 "for it is not implemented or disabled by your configuration."
 msgstr ""
-"អ្នកបានព្យាយាមផ្ទុកឯកសារដែលមានការបង្រួមមិនគាំទ្រ (%s)។ ការគាំទ្រសម្រាប់វាមិនទាន់មាន ឬត្រូវបានបិ"
-"ទដំណើរការដោយការកំណត់រចនាសម្ព័ន្ធរបស់អ្នក។"
+"អ្នកបានព្យាយាមផ្ទុកឯកសារដែលមានការបង្រួមមិនគាំទ្រ (%s)។ ការគាំទ្រសម្រាប់វាមិនទាន់មាន "
+"ឬត្រូវបានបិទដំណើរការដោយការកំណត់រចនាសម្ព័ន្ធរបស់អ្នក។"
 
 #: src/FlashMessenger.php:31
 msgid "Session not found."
@@ -16106,8 +16045,7 @@ msgstr "ទៅកាន់មូលដ្ឋានទិន្នន័យ៖ %s
 msgid ""
 "The indexes %1$s and %2$s seem to be equal and one of them could possibly be "
 "removed."
-msgstr ""
-"សន្ទស្សន៍ %1$s និង %2$s ហាក់ដូចជាដូចគ្នា ហើយមួយក្នុងចំណោមនោះប្រហែលជាអាចយកចេញបាន។"
+msgstr "សន្ទស្សន៍ %1$s និង %2$s ហាក់ដូចជាដូចគ្នា ហើយមួយក្នុងចំណោមនោះប្រហែលជាអាចយកចេញបាន។"
 
 #: src/InsertEdit.php:424
 msgid "web server upload directory:"
@@ -16125,8 +16063,7 @@ msgstr "លេខសម្គាល់ជួរដេកដែលបានបញ
 #: src/Linter.php:112
 msgid ""
 "Linting is disabled for this query because it exceeds the maximum length."
-msgstr ""
-"ការពិនិត្យកំហុសកូដត្រូវបានបិទដំណើរការសម្រាប់សំណួរ SQL នេះ ព្រោះវាលើសពីប្រវែងអតិបរមា។"
+msgstr "ការពិនិត្យកំហុសកូដត្រូវបានបិទដំណើរការសម្រាប់សំណួរ SQL នេះ ព្រោះវាលើសពីប្រវែងអតិបរមា។"
 
 #: src/Linter.php:164
 #, php-format
@@ -16200,8 +16137,8 @@ msgid ""
 "There are large item groups in navigation panel which may affect the "
 "performance. Consider disabling item grouping in the navigation panel."
 msgstr ""
-"មានក្រុមធាតុធំៗនៅក្នុងផ្ទាំងរុករក ដែលអាចប៉ះពាល់ដល់ដំណើរការ។ សូមពិចារណាបិទដំណើរការការដាក់ធាតុជាក្រុ"
-"មនៅក្នុងផ្ទាំងរុករក។"
+"មានក្រុមធាតុធំៗនៅក្នុងផ្ទាំងរុករក ដែលអាចប៉ះពាល់ដល់ដំណើរការ។ "
+"សូមពិចារណាបិទដំណើរការការដាក់ធាតុជាក្រុមនៅក្នុងផ្ទាំងរុករក។"
 
 #: src/Navigation/NavigationTree.php:793
 msgid "Groups"
@@ -16300,8 +16237,8 @@ msgid ""
 "Do you have any column which can be split into more than one column? For "
 "example: address can be split into street, city, country and zip."
 msgstr ""
-"តើអ្នកមានជួរឈរណាដែលអាចបំបែកទៅជាជួរឈរច្រើនជាងមួយដែរឬទេ? ឧទាហរណ៍៖ អាសយដ្ឋានអាចបំបែកជាផ្លូ"
-"វ ទីក្រុង ប្រទេស និងលេខកូដប្រៃសណីយ៍។"
+"តើអ្នកមានជួរឈរណាដែលអាចបំបែកទៅជាជួរឈរច្រើនជាងមួយដែរឬទេ? ឧទាហរណ៍៖ "
+"អាសយដ្ឋានអាចបំបែកជាផ្លូវ ទីក្រុង ប្រទេស និងលេខកូដប្រៃសណីយ៍។"
 
 #: src/Normalization.php:216
 msgid "Show me the central list of columns that are not already in this table"
@@ -16312,8 +16249,8 @@ msgid ""
 "Select a column which can be split into more than one (on select of 'no such "
 "column', it'll move to next step)."
 msgstr ""
-"ជ្រើសរើសជួរឈរដែលអាចបំបែកជាច្រើនជាងមួយ (ប្រសិនបើជ្រើសរើស 'គ្មានជួរឈរបែបនេះទេ' វានឹងទៅជំហាន"
-"បន្ទាប់)។"
+"ជ្រើសរើសជួរឈរដែលអាចបំបែកជាច្រើនជាងមួយ (ប្រសិនបើជ្រើសរើស 'គ្មានជួរឈរបែបនេះទេ' "
+"វានឹងទៅជំហានបន្ទាប់)។"
 
 #: src/Normalization.php:233
 msgid "split into "
@@ -16356,16 +16293,15 @@ msgid ""
 "For example, if you have first_name, last_name and full_name then combining "
 "first_name and last_name gives full_name which is redundant."
 msgstr ""
-"តើអ្នកមានក្រុមជួរឈរដែលពេលបញ្ចូលគ្នាទៅបានជាជួរឈរដែលមានស្រាប់ដែរឬទេ? ឧទាហរណ៍៖ ប្រសិនបើអ្នកមា"
-"ន first_name, last_name និង full_name នោះការបញ្ចូល first_name និង last_name នឹងបាន"
-"ជា full_name ដែលជារបស់ស្ទួន។"
+"តើអ្នកមានក្រុមជួរឈរដែលពេលបញ្ចូលគ្នាទៅបានជាជួរឈរដែលមានស្រាប់ដែរឬទេ? ឧទាហរណ៍៖ "
+"ប្រសិនបើអ្នកមាន first_name, last_name និង full_name នោះការបញ្ចូល first_name និង "
+"last_name នឹងបានជា full_name ដែលជារបស់ស្ទួន។"
 
 #: src/Normalization.php:313
 msgid ""
 "Check the columns which are redundant and click on remove. If no redundant "
 "column, click on 'No redundant column'"
-msgstr ""
-"ធីកជួរឈរដែលស្ទួន ហើយចុចយកចេញ។ ប្រសិនបើគ្មានជួរឈរស្ទួនទេ សូមចុច 'គ្មានជួរឈរស្ទួនទេ'"
+msgstr "ធីកជួរឈរដែលស្ទួន ហើយចុចយកចេញ។ ប្រសិនបើគ្មានជួរឈរស្ទួនទេ សូមចុច 'គ្មានជួរឈរស្ទួនទេ'"
 
 #: src/Normalization.php:318
 msgid "Remove selected"
@@ -16387,18 +16323,18 @@ msgid ""
 "on which form a repeating group. In this case a new table (book_id, author) "
 "should be created."
 msgstr ""
-"តើអ្នកមានក្រុមជួរឈរពីរ ឬច្រើនដែលទាក់ទងគ្នាជិតស្និទ្ធ ហើយសុទ្ធតែកើតឡើងដដែលៗសម្រាប់គុណលក្ខណៈតែមួយ"
-"ដែរឬទេ? ឧទាហរណ៍៖ តារាងដែលផ្ទុកទិន្នន័យសៀវភៅអាចមានជួរឈរដូចជា book_id, author1, "
-"author2, author3 ជាដើម ដែលបង្កើតជាក្រុមកើតឡើងដដែលៗ។ ក្នុងករណីនេះ គួរតែបង្កើតតារាងថ្មី "
-"(book_id, author)។"
+"តើអ្នកមានក្រុមជួរឈរពីរ ឬច្រើនដែលទាក់ទងគ្នាជិតស្និទ្ធ "
+"ហើយសុទ្ធតែកើតឡើងដដែលៗសម្រាប់គុណលក្ខណៈតែមួយដែរឬទេ? ឧទាហរណ៍៖ "
+"តារាងដែលផ្ទុកទិន្នន័យសៀវភៅអាចមានជួរឈរដូចជា book_id, author1, author2, author3 ជាដើម "
+"ដែលបង្កើតជាក្រុមកើតឡើងដដែលៗ។ ក្នុងករណីនេះ គួរតែបង្កើតតារាងថ្មី (book_id, author)។"
 
 #: src/Normalization.php:347
 msgid ""
 "Check the columns which form a repeating group. If no such group, click on "
 "'No repeating group'"
 msgstr ""
-"ធីកជួរឈរដែលបង្កើតជាក្រុមកើតឡើងដដែលៗ។ ប្រសិនបើគ្មានក្រុមបែបនេះទេ សូមចុច 'គ្មានក្រុមកើតឡើងដដែល"
-"ៗទេ'"
+"ធីកជួរឈរដែលបង្កើតជាក្រុមកើតឡើងដដែលៗ។ ប្រសិនបើគ្មានក្រុមបែបនេះទេ សូមចុច "
+"'គ្មានក្រុមកើតឡើងដដែលៗទេ'"
 
 #: src/Normalization.php:352
 msgid "No repeating group"
@@ -16418,8 +16354,8 @@ msgid ""
 "No partial dependencies possible as no non-primary column exists since "
 "primary key ( %1$s ) is composed of all the columns in the table."
 msgstr ""
-"មិនអាចមានភាពអាស្រ័យដោយផ្នែកបានទេ ព្រោះមិនមានជួរឈរដែលមិនមែនជាសោបឋម ដោយសារសោបឋម ( "
-"%1$s ) រួមបញ្ចូលជួរឈរទាំងអស់នៅក្នុងតារាង។"
+"មិនអាចមានភាពអាស្រ័យដោយផ្នែកបានទេ ព្រោះមិនមានជួរឈរដែលមិនមែនជាសោបឋម ដោយសារសោបឋម "
+"( %1$s ) រួមបញ្ចូលជួរឈរទាំងអស់នៅក្នុងតារាង។"
 
 #: src/Normalization.php:407 src/Normalization.php:449
 msgid "Table is already in second normal form."
@@ -16430,15 +16366,13 @@ msgstr "តារាងស្ថិតក្នុងទម្រង់ស្ត
 msgid ""
 "The primary key ( %1$s ) consists of more than one column so we need to find "
 "the partial dependencies."
-msgstr ""
-"សោបឋម ( %1$s ) មានជួរឈរច្រើនជាងមួយ ដូច្នេះយើងត្រូវស្វែងរកភាពអាស្រ័យដោយផ្នែក។"
+msgstr "សោបឋម ( %1$s ) មានជួរឈរច្រើនជាងមួយ ដូច្នេះយើងត្រូវស្វែងរកភាពអាស្រ័យដោយផ្នែក។"
 
 #: src/Normalization.php:416 src/Normalization.php:827
 msgid ""
 "Please answer the following question(s) carefully to obtain a correct "
 "normalization."
-msgstr ""
-"សូមឆ្លើយសំណួរខាងក្រោមដោយប្រុងប្រយ័ត្ន ដើម្បីទទួលបានការធ្វើឱ្យមានស្តង់ដារត្រឹមត្រូវ។"
+msgstr "សូមឆ្លើយសំណួរខាងក្រោមដោយប្រុងប្រយ័ត្ន ដើម្បីទទួលបានការធ្វើឱ្យមានស្តង់ដារត្រឹមត្រូវ។"
 
 #: src/Normalization.php:418
 msgid "+ Show me the possible partial dependencies based on data in the table"
@@ -16450,8 +16384,8 @@ msgid ""
 "given set whose values combined together are sufficient to determine the "
 "value of the column."
 msgstr ""
-"សម្រាប់ជួរឈរនីមួយៗខាងក្រោម សូមជ្រើសរើស <b>សំណុំអប្បបរមា</b> នៃជួរឈរក្នុងចំណោមសំណុំដែលបានផ្តល់ឱ្យ ដែ"
-"លតម្លៃរបស់វារួមបញ្ចូលគ្នាគ្រប់គ្រាន់ដើម្បីកំណត់តម្លៃនៃជួរឈរនោះ។"
+"សម្រាប់ជួរឈរនីមួយៗខាងក្រោម សូមជ្រើសរើស <b>សំណុំអប្បបរមា</b> នៃជួរឈរក្នុងចំណោមសំណុំដែលបានផ្តល់ឱ្យ "
+"ដែលតម្លៃរបស់វារួមបញ្ចូលគ្នាគ្រប់គ្រាន់ដើម្បីកំណត់តម្លៃនៃជួរឈរនោះ។"
 
 #: src/Normalization.php:434 src/Normalization.php:869
 #, php-format
@@ -16463,16 +16397,14 @@ msgstr "'%1$s' អាស្រ័យលើ៖"
 msgid ""
 "No partial dependencies possible as the primary key ( %1$s ) has just one "
 "column."
-msgstr ""
-"មិនអាចមានភាពអាស្រ័យដោយផ្នែកបានទេ ព្រោះសោបឋម ( %1$s ) មានជួរឈរតែមួយប៉ុណ្ណោះ។"
+msgstr "មិនអាចមានភាពអាស្រ័យដោយផ្នែកបានទេ ព្រោះសោបឋម ( %1$s ) មានជួរឈរតែមួយប៉ុណ្ណោះ។"
 
 #: src/Normalization.php:473
 #, php-format
 msgid ""
 "In order to put the original table '%1$s' into Second normal form we need to "
 "create the following tables:"
-msgstr ""
-"ដើម្បីដាក់តារាងដើម '%1$s' ទៅក្នុងទម្រង់ស្តង់ដារទីពីរ យើងត្រូវបង្កើតតារាងខាងក្រោម៖"
+msgstr "ដើម្បីដាក់តារាងដើម '%1$s' ទៅក្នុងទម្រង់ស្តង់ដារទីពីរ យើងត្រូវបង្កើតតារាងខាងក្រោម៖"
 
 #: src/Normalization.php:515
 #, php-format
@@ -16489,8 +16421,7 @@ msgstr "មាន​កំហុស​ក្នុង​ពេល​ដំណើ
 msgid ""
 "In order to put the original table '%1$s' into Third normal form we need to "
 "create the following tables:"
-msgstr ""
-"ដើម្បីដាក់តារាងដើម '%1$s' ទៅក្នុងទម្រង់ស្តង់ដារទីបី យើងត្រូវបង្កើតតារាងខាងក្រោម៖"
+msgstr "ដើម្បីដាក់តារាងដើម '%1$s' ទៅក្នុងទម្រង់ស្តង់ដារទីបី យើងត្រូវបង្កើតតារាងខាងក្រោម៖"
 
 #: src/Normalization.php:663
 msgid "The third step of normalization is complete."
@@ -16521,8 +16452,7 @@ msgstr ""
 msgid ""
 "No Transitive dependencies possible as the table doesn't have any non "
 "primary key columns"
-msgstr ""
-"មិនអាចមានភាពអាស្រ័យឆ្លងបានទេ ព្រោះតារាងមិនមានជួរឈរណាមួយដែលមិនមែនជាសោបឋមឡើយ"
+msgstr "មិនអាចមានភាពអាស្រ័យឆ្លងបានទេ ព្រោះតារាងមិនមានជួរឈរណាមួយដែលមិនមែនជាសោបឋមឡើយ"
 
 #: src/Normalization.php:886
 msgid "Table is already in Third normal form!"
@@ -16532,8 +16462,7 @@ msgstr "តារាងស្ថិតក្នុងទម្រង់ស្ត
 msgid ""
 "This list is based on a subset of the table's data and is not necessarily "
 "accurate. "
-msgstr ""
-"បញ្ជីនេះផ្អែកលើផ្នែកមួយនៃទិន្នន័យតារាង ហើយមិនចាំបាច់ត្រឹមត្រូវទាំងស្រុងនោះទេ។ "
+msgstr "បញ្ជីនេះផ្អែកលើផ្នែកមួយនៃទិន្នន័យតារាង ហើយមិនចាំបាច់ត្រឹមត្រូវទាំងស្រុងនោះទេ។ "
 
 #: src/Normalization.php:967
 msgid "No partial dependencies found!"
@@ -16589,8 +16518,8 @@ msgid ""
 "You probably did not create a configuration file. You might want to use the "
 "%1$ssetup script%2$s to create one."
 msgstr ""
-"អ្នកប្រហែលជាមិនទាន់បានបង្កើតឯកសារកំណត់រចនាសម្ព័ន្ធទេ។ អ្នកអាចប្រើ %1$sស្គ្រីបដំឡើង%2$s ដើម្បីបង្"
-"កើតវា។"
+"អ្នកប្រហែលជាមិនទាន់បានបង្កើតឯកសារកំណត់រចនាសម្ព័ន្ធទេ។ អ្នកអាចប្រើ %1$sស្គ្រីបដំឡើង%2$s "
+"ដើម្បីបង្កើតវា។"
 
 #: src/Plugins/Auth/AuthenticationConfig.php:112
 msgid ""
@@ -16599,9 +16528,9 @@ msgid ""
 "configuration and make sure that they correspond to the information given by "
 "the administrator of the MySQL server."
 msgstr ""
-"phpMyAdmin បានព្យាយាមតភ្ជាប់ទៅម៉ាស៊ីនបម្រើ MySQL ប៉ុន្តែម៉ាស៊ីនបម្រើបានបដិសេធការតភ្ជាប់។ អ្នកគួរ"
-"ពិនិត្យមើលម៉ាស៊ីនមេ ឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ក្នុងការកំណត់រចនាសម្ព័ន្ធរបស់អ្នក ហើយត្រូវប្រាកដថាពួក"
-"វាត្រូវគ្នានឹងព័ត៌មានដែលផ្តល់ដោយអ្នកគ្រប់គ្រងម៉ាស៊ីនបម្រើ MySQL ។"
+"phpMyAdmin បានព្យាយាមតភ្ជាប់ទៅម៉ាស៊ីនបម្រើ MySQL ប៉ុន្តែម៉ាស៊ីនបម្រើបានបដិសេធការតភ្ជាប់។ "
+"អ្នកគួរពិនិត្យមើលម៉ាស៊ីនមេ ឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ក្នុងការកំណត់រចនាសម្ព័ន្ធរបស់អ្នក "
+"ហើយត្រូវប្រាកដថាពួកវាត្រូវគ្នានឹងព័ត៌មានដែលផ្តល់ដោយអ្នកគ្រប់គ្រងម៉ាស៊ីនបម្រើ MySQL ។"
 
 #: src/Plugins/Auth/AuthenticationConfig.php:130
 msgid "Retry to connect"
@@ -16644,8 +16573,7 @@ msgstr ""
 
 #: src/Plugins/AuthenticationPluginFactory.php:39
 msgid "Invalid authentication method set in configuration:"
-msgstr ""
-"វិធីសាស្ត្រផ្ទៀងផ្ទាត់អត្តសញ្ញាណមិនត្រឹមត្រូវនៅក្នុងការកំណត់រចនាសម្ព័ន្ធ៖"
+msgstr "វិធីសាស្ត្រផ្ទៀងផ្ទាត់អត្តសញ្ញាណមិនត្រឹមត្រូវនៅក្នុងការកំណត់រចនាសម្ព័ន្ធ៖"
 
 #: src/Plugins/AuthenticationPlugin.php:327
 msgid "You have enabled two factor authentication, please confirm your login."
@@ -16831,8 +16759,7 @@ msgstr "ជំនួស"
 msgid ""
 "Display comments <i>(includes info such as export timestamp, PHP version, "
 "and server version)</i>"
-msgstr ""
-"បង្ហាញមតិ <i>(រួមបញ្ចូលព័ត៌មានដូចជា ពេលវេលានាំចេញ ជំនាន់ PHP និងជំនាន់ម៉ាស៊ីនបម្រើ)</i>"
+msgstr "បង្ហាញមតិ <i>(រួមបញ្ចូលព័ត៌មានដូចជា ពេលវេលានាំចេញ ជំនាន់ PHP និងជំនាន់ម៉ាស៊ីនបម្រើ)</i>"
 
 #: src/Plugins/Export/ExportSql.php:181
 msgid "Additional custom header comment (\\n splits lines):"
@@ -16880,8 +16807,8 @@ msgid ""
 "Enclose table and column names with backquotes <i>(Protects column and table "
 "names formed with special characters or keywords)</i>"
 msgstr ""
-"ហ៊ុំព័ទ្ធឈ្មោះតារាង និងជួរឈរដោយសញ្ញា backquote <i>(ការពារឈ្មោះជួរឈរ និងតារាងដែលមានតួអក្សរពិ"
-"សេស ឬពាក្យគន្លឹះ)</i>"
+"ហ៊ុំព័ទ្ធឈ្មោះតារាង និងជួរឈរដោយសញ្ញា backquote <i>(ការពារឈ្មោះជួរឈរ "
+"និងតារាងដែលមានតួអក្សរពិសេស ឬពាក្យគន្លឹះ)</i>"
 
 #: src/Plugins/Export/ExportSql.php:402
 msgid "Data creation options"
@@ -16950,8 +16877,8 @@ msgid ""
 "Dump TIMESTAMP columns in UTC <i>(enables TIMESTAMP columns to be dumped and "
 "reloaded between servers in different time zones)</i>"
 msgstr ""
-"ចម្លងជួរឈរ TIMESTAMP ជាម៉ោង UTC <i>(អាចឱ្យជួរឈរ TIMESTAMP ត្រូវបានចម្លង និងផ្ទុកឡើងវិញរវា"
-"ងម៉ាស៊ីនបម្រើក្នុងតំបន់ពេលវេលាខុសៗគ្នា)</i>"
+"ចម្លងជួរឈរ TIMESTAMP ជាម៉ោង UTC <i>(អាចឱ្យជួរឈរ TIMESTAMP ត្រូវបានចម្លង "
+"និងផ្ទុកឡើងវិញរវាងម៉ាស៊ីនបម្រើក្នុងតំបន់ពេលវេលាខុសៗគ្នា)</i>"
 
 #: src/Plugins/Export/ExportSql.php:580
 msgid "It appears your database uses routines;"
@@ -17053,8 +16980,7 @@ msgstr "ពិនិត្យចុងក្រោយ៖"
 #: src/Plugins/Export/ExportSql.php:2558
 msgid ""
 "Database system or older MySQL server to maximize output compatibility with:"
-msgstr ""
-"ប្រព័ន្ធមូលដ្ឋានទិន្នន័យ ឬម៉ាស៊ីនបម្រើ MySQL ចាស់ ដើម្បីបង្កើនភាពឆបគ្នានៃលទ្ធផលជាមួយ៖"
+msgstr "ប្រព័ន្ធមូលដ្ឋានទិន្នន័យ ឬម៉ាស៊ីនបម្រើ MySQL ចាស់ ដើម្បីបង្កើនភាពឆបគ្នានៃលទ្ធផលជាមួយ៖"
 
 #: src/Plugins/Export/ExportToon.php:66
 #, fuzzy
@@ -17096,8 +17022,8 @@ msgid ""
 "The first line of the file contains the table column names <i>(if this is "
 "unchecked, the first line will become part of the data)</i>"
 msgstr ""
-"បន្ទាត់ដំបូងនៃឯកសារមានឈ្មោះជួរឈរតារាង <i>(ប្រសិនបើមិនធីកវាទេ បន្ទាត់ដំបូងនឹងក្លាយជាផ្នែកនៃទិន្នន័"
-"យ)</i>"
+"បន្ទាត់ដំបូងនៃឯកសារមានឈ្មោះជួរឈរតារាង <i>(ប្រសិនបើមិនធីកវាទេ "
+"បន្ទាត់ដំបូងនឹងក្លាយជាផ្នែកនៃទិន្នន័យ)</i>"
 
 #: src/Plugins/Import/ImportCsv.php:136
 msgid ""
@@ -17105,8 +17031,9 @@ msgid ""
 "database, list the corresponding column names here. Column names must be "
 "separated by commas and not enclosed in quotations."
 msgstr ""
-"ប្រសិនបើទិន្នន័យនៅក្នុងជួរដេកនីមួយៗនៃឯកសារមិនស្ថិតក្នុងលំដាប់ដូចគ្នានឹងក្នុងមូលដ្ឋានទិន្នន័យទេ សូមរាយឈ្មោះ"
-"ជួរឈរដែលត្រូវគ្នានៅទីនេះ។ ឈ្មោះជួរឈរត្រូវតែបំបែកដោយសញ្ញាក្បៀស ហើយមិនត្រូវដាក់ក្នុងសញ្ញាសម្រង់ទេ។"
+"ប្រសិនបើទិន្នន័យនៅក្នុងជួរដេកនីមួយៗនៃឯកសារមិនស្ថិតក្នុងលំដាប់ដូចគ្នានឹងក្នុងមូលដ្ឋានទិន្នន័យទេ "
+"សូមរាយឈ្មោះជួរឈរដែលត្រូវគ្នានៅទីនេះ។ ឈ្មោះជួរឈរត្រូវតែបំបែកដោយសញ្ញាក្បៀស "
+"ហើយមិនត្រូវដាក់ក្នុងសញ្ញាសម្រង់ទេ។"
 
 #: src/Plugins/Import/ImportCsv.php:144
 #, fuzzy
@@ -17135,8 +17062,8 @@ msgid ""
 "Invalid column (%s) specified! Ensure that columns names are spelled "
 "correctly, separated by commas, and not enclosed in quotes."
 msgstr ""
-"បានបញ្ជាក់ជួរឈរ (%s) មិនត្រឹមត្រូវ! សូមប្រាកដថាឈ្មោះជួរឈរត្រូវបានសរសេរត្រឹមត្រូវ បំបែកដោយសញ្ញាក្បៀ"
-"ស និងមិនដាក់ក្នុងសញ្ញាសម្រង់។"
+"បានបញ្ជាក់ជួរឈរ (%s) មិនត្រឹមត្រូវ! សូមប្រាកដថាឈ្មោះជួរឈរត្រូវបានសរសេរត្រឹមត្រូវ "
+"បំបែកដោយសញ្ញាក្បៀស និងមិនដាក់ក្នុងសញ្ញាសម្រង់។"
 
 #: src/Plugins/Import/ImportLdi.php:69
 msgid "Column names: "
@@ -17289,8 +17216,8 @@ msgid ""
 "Converts Boolean values to text (default 'T' and 'F'). First option is for "
 "TRUE, second for FALSE. Nonzero=true."
 msgstr ""
-"បម្លែងតម្លៃ Boolean ទៅជាអត្ថបទ (លំនាំដើម 'T' និង 'F')។ ជម្រើសដំបូងសម្រាប់ TRUE ជម្រើសទីពីរស"
-"ម្រាប់ FALSE ។ តម្លៃមិនមែនសូន្យ=true ។"
+"បម្លែងតម្លៃ Boolean ទៅជាអត្ថបទ (លំនាំដើម 'T' និង 'F')។ ជម្រើសដំបូងសម្រាប់ TRUE "
+"ជម្រើសទីពីរសម្រាប់ FALSE ។ តម្លៃមិនមែនសូន្យ=true ។"
 
 #: src/Plugins/Transformations/Abs/DateFormatTransformationsPlugin.php:42
 msgid ""
@@ -17303,12 +17230,13 @@ msgid ""
 "documentation for PHP's strftime() function and for \"utc\" it is done using "
 "gmdate() function."
 msgstr ""
-"បង្ហាញជួរឈរប្រភេទ TIME, TIMESTAMP, DATETIME ឬលេខត្រាពេលវេលា unix ជាកាលបរិច្ឆេទដែលបា"
-"នកំណត់ទម្រង់។ ជម្រើសទីមួយគឺតម្លៃរំកិលគិតជាម៉ោងដែលនឹងត្រូវបន្ថែមទៅលើត្រាពេលវេលា (លំនាំដើម៖ 0)។ ប្រើ"
-"ជម្រើសទីពីរដើម្បីបញ្ជាក់ខ្សែអក្សរទម្រង់កាលបរិច្ឆេទ/ពេលវេលាផ្សេង។ ជម្រើសទីបីកំណត់ថាតើអ្នកចង់ឃើញកាលប"
-"រិច្ឆេទក្នុងស្រុក ឬ UTC (ប្រើខ្សែអក្សរ \"local\" ឬ \"utc\")។ តាមនោះ ទម្រង់កាលបរិច្ឆេទមានតម្"
-"លៃខុសគ្នា - សម្រាប់ \"local\" សូមមើលឯកសារជំនួយសម្រាប់អនុគមន៍ strftime() របស់ PHP ហើយសម្រា"
-"ប់ \"utc\" វាប្រើអនុគមន៍ gmdate()។"
+"បង្ហាញជួរឈរប្រភេទ TIME, TIMESTAMP, DATETIME ឬលេខត្រាពេលវេលា unix "
+"ជាកាលបរិច្ឆេទដែលបានកំណត់ទម្រង់។ ជម្រើសទីមួយគឺតម្លៃរំកិលគិតជាម៉ោងដែលនឹងត្រូវបន្ថែមទៅលើត្រាពេលវេលា "
+"(លំនាំដើម៖ 0)។ ប្រើជម្រើសទីពីរដើម្បីបញ្ជាក់ខ្សែអក្សរទម្រង់កាលបរិច្ឆេទ/ពេលវេលាផ្សេង។ "
+"ជម្រើសទីបីកំណត់ថាតើអ្នកចង់ឃើញកាលបរិច្ឆេទក្នុងស្រុក ឬ UTC (ប្រើខ្សែអក្សរ \"local\" ឬ "
+"\"utc\")។ តាមនោះ ទម្រង់កាលបរិច្ឆេទមានតម្លៃខុសគ្នា - សម្រាប់ \"local\" "
+"សូមមើលឯកសារជំនួយសម្រាប់អនុគមន៍ strftime() របស់ PHP ហើយសម្រាប់ \"utc\" វាប្រើអនុគមន៍ "
+"gmdate()។"
 
 #. l10n: See https://www.php.net/manual/en/function.strftime.php
 #: src/Plugins/Transformations/Abs/DateFormatTransformationsPlugin.php:129
@@ -17343,16 +17271,17 @@ msgid ""
 "has been deprecated for security reasons. Add all command line options "
 "directly to the definition in %s."
 msgstr ""
-"អ្នកកំពុងប្រើប្រអប់ជម្រើសបន្ទាត់ពាក្យបញ្ជាសម្រាប់ការបម្លែងខាងក្រៅ ដែលត្រូវបានឈប់គាំទ្រដោយសារមូលហេតុ"
-"សុវត្ថិភាព។ សូមបន្ថែមជម្រើសបន្ទាត់ពាក្យបញ្ជាទាំងអស់ដោយផ្ទាល់ទៅក្នុងនិយមន័យនៅក្នុង %s។"
+"អ្នកកំពុងប្រើប្រអប់ជម្រើសបន្ទាត់ពាក្យបញ្ជាសម្រាប់ការបម្លែងខាងក្រៅ "
+"ដែលត្រូវបានឈប់គាំទ្រដោយសារមូលហេតុសុវត្ថិភាព។ "
+"សូមបន្ថែមជម្រើសបន្ទាត់ពាក្យបញ្ជាទាំងអស់ដោយផ្ទាល់ទៅក្នុងនិយមន័យនៅក្នុង %s។"
 
 #: src/Plugins/Transformations/Abs/FormattedTransformationsPlugin.php:27
 msgid ""
 "Displays the contents of the column as-is, without running it through "
 "htmlspecialchars(). That is, the column is assumed to contain valid HTML."
 msgstr ""
-"បង្ហាញមាតិការបស់ជួរឈរតាមសភាពដើម ដោយមិនឆ្លងកាត់ htmlspecialchars() ឡើយ។ មានន័យថា ជួរឈរ"
-"នេះត្រូវបានសន្មតថាមានកូដ HTML ត្រឹមត្រូវ។"
+"បង្ហាញមាតិការបស់ជួរឈរតាមសភាពដើម ដោយមិនឆ្លងកាត់ htmlspecialchars() ឡើយ។ មានន័យថា "
+"ជួរឈរនេះត្រូវបានសន្មតថាមានកូដ HTML ត្រឹមត្រូវ។"
 
 #: src/Plugins/Transformations/Abs/HexTransformationsPlugin.php:29
 msgid ""
@@ -17371,8 +17300,8 @@ msgid ""
 "Image upload functionality which also displays a thumbnail. The options are "
 "the width and height of the thumbnail in pixels. Defaults to 100 X 100."
 msgstr ""
-"មុខងារផ្ទុករូបភាពឡើងដែលបង្ហាញរូបភាពតូចផងដែរ។ ជម្រើសទាំងនោះគឺទទឹង និងកម្ពស់របស់រូបភាពតូចជាភីកសែល"
-"។ លំនាំដើមគឺ 100 X 100។"
+"មុខងារផ្ទុករូបភាពឡើងដែលបង្ហាញរូបភាពតូចផងដែរ។ ជម្រើសទាំងនោះគឺទទឹង "
+"និងកម្ពស់របស់រូបភាពតូចជាភីកសែល។ លំនាំដើមគឺ 100 X 100។"
 
 #: src/Plugins/Transformations/Abs/ImageUploadTransformationsPlugin.php:76
 msgid "Image preview here"
@@ -17383,16 +17312,16 @@ msgid ""
 "Displays a clickable thumbnail. The options are the maximum width and height "
 "in pixels. The original aspect ratio is preserved."
 msgstr ""
-"បង្ហាញរូបភាពតូចដែលអាចចុចបាន។ ជម្រើសទាំងនោះគឺទទឹង និងកម្ពស់អតិបរមាជាភីកសែល។ សមាមាត្រដើមត្រូវបា"
-"នរក្សាទុក។"
+"បង្ហាញរូបភាពតូចដែលអាចចុចបាន។ ជម្រើសទាំងនោះគឺទទឹង និងកម្ពស់អតិបរមាជាភីកសែល។ "
+"សមាមាត្រដើមត្រូវបានរក្សាទុក។"
 
 #: src/Plugins/Transformations/Abs/LongToIPv4TransformationsPlugin.php:28
 msgid ""
 "Converts an (IPv4) Internet network address stored as a BIGINT into a string "
 "in Internet standard dotted format."
 msgstr ""
-"បម្លែងអាសយដ្ឋានបណ្តាញអ៊ីនធឺណិត IPv4 ដែលរក្សាទុកជា BIGINT ទៅជាអត្ថបទក្នុងទម្រង់ស្តង់ដារអ៊ីនធឺណិតដែ"
-"លខណ្ឌដោយចុច។"
+"បម្លែងអាសយដ្ឋានបណ្តាញអ៊ីនធឺណិត IPv4 ដែលរក្សាទុកជា BIGINT "
+"ទៅជាអត្ថបទក្នុងទម្រង់ស្តង់ដារអ៊ីនធឺណិតដែលខណ្ឌដោយចុច។"
 
 #: src/Plugins/Transformations/Abs/PreApPendTransformationsPlugin.php:28
 msgid ""
@@ -17400,16 +17329,16 @@ msgid ""
 "prepended, second is appended (enclosed in single quotes, default empty "
 "string)."
 msgstr ""
-"បន្ថែមអត្ថបទនៅខាងមុខ និង/ឬ ខាងក្រោយអត្ថបទដើម។ ជម្រើសទីមួយគឺអត្ថបទដែលត្រូវបន្ថែមខាងមុខ ជម្រើសទី"
-"ពីរគឺអត្ថបទដែលត្រូវបន្ថែមខាងក្រោយ (ដាក់ក្នុងសញ្ញាសម្រង់ទោល លំនាំដើមគឺអត្ថបទទទេ)។"
+"បន្ថែមអត្ថបទនៅខាងមុខ និង/ឬ ខាងក្រោយអត្ថបទដើម។ ជម្រើសទីមួយគឺអត្ថបទដែលត្រូវបន្ថែមខាងមុខ "
+"ជម្រើសទីពីរគឺអត្ថបទដែលត្រូវបន្ថែមខាងក្រោយ (ដាក់ក្នុងសញ្ញាសម្រង់ទោល លំនាំដើមគឺអត្ថបទទទេ)។"
 
 #: src/Plugins/Transformations/Abs/RegexValidationTransformationsPlugin.php:30
 msgid ""
 "Validates the string using regular expression and performs insert only if "
 "string matches it. The first option is the Regular Expression."
 msgstr ""
-"ផ្ទៀងផ្ទាត់អត្ថបទដោយប្រើកន្សោមទៀងទាត់ ហើយអនុវត្តការបញ្ចូលតែនៅពេលដែលអត្ថបទត្រូវគ្នាប៉ុណ្ណោះ។ ជម្"
-"រើសទីមួយគឺកន្សោមទៀងទាត់។"
+"ផ្ទៀងផ្ទាត់អត្ថបទដោយប្រើកន្សោមទៀងទាត់ ហើយអនុវត្តការបញ្ចូលតែនៅពេលដែលអត្ថបទត្រូវគ្នាប៉ុណ្ណោះ។ "
+"ជម្រើសទីមួយគឺកន្សោមទៀងទាត់។"
 
 #: src/Plugins/Transformations/Abs/RegexValidationTransformationsPlugin.php:50
 #, php-format
@@ -17428,16 +17357,15 @@ msgid ""
 "option is the string to append and/or prepend when truncation occurs "
 "(Default: \"…\")."
 msgstr ""
-"បង្ហាញផ្នែកមួយនៃខ្សែអក្សរ។ ជម្រើសទីមួយគឺចំនួនតួអក្សរដែលត្រូវរំលងពីដើមខ្សែអក្សរ (លំនាំដើម 0)។ ជម្រើស"
-"ទីពីរគឺចំនួនតួអក្សរដែលត្រូវត្រឡប់ (លំនាំដើម៖ រហូតដល់ចុងខ្សែអក្សរ)។ ជម្រើសទីបីគឺខ្សែអក្សរដែលត្រូវបន្ថែមពីក្"
-"រោយ និង/ឬ ពីមុខនៅពេលមានការកាត់ខ្លី (លំនាំដើម៖ \"…\")។"
+"បង្ហាញផ្នែកមួយនៃខ្សែអក្សរ។ ជម្រើសទីមួយគឺចំនួនតួអក្សរដែលត្រូវរំលងពីដើមខ្សែអក្សរ (លំនាំដើម 0)។ "
+"ជម្រើសទីពីរគឺចំនួនតួអក្សរដែលត្រូវត្រឡប់ (លំនាំដើម៖ រហូតដល់ចុងខ្សែអក្សរ)។ "
+"ជម្រើសទីបីគឺខ្សែអក្សរដែលត្រូវបន្ថែមពីក្រោយ និង/ឬ ពីមុខនៅពេលមានការកាត់ខ្លី (លំនាំដើម៖ \"…\")។"
 
 #: src/Plugins/Transformations/Abs/TextFileUploadTransformationsPlugin.php:27
 msgid ""
 "File upload functionality for TEXT columns. It does not have a textarea for "
 "input."
-msgstr ""
-"មុខងារផ្ទុកឯកសារឡើងសម្រាប់ជួរឈរ TEXT។ វាមិនមានប្រអប់អត្ថបទច្រើនបន្ទាត់សម្រាប់បញ្ចូលឡើយ។"
+msgstr "មុខងារផ្ទុកឯកសារឡើងសម្រាប់ជួរឈរ TEXT។ វាមិនមានប្រអប់អត្ថបទច្រើនបន្ទាត់សម្រាប់បញ្ចូលឡើយ។"
 
 #: src/Plugins/Transformations/Abs/TextImageLinkTransformationsPlugin.php:30
 msgid ""
@@ -17459,8 +17387,7 @@ msgstr ""
 
 #: src/Plugins/Transformations/Input/Text_Plain_Iptobinary.php:31
 msgid "Converts an Internet network address in (IPv4/IPv6) format to binary"
-msgstr ""
-"បម្លែងអាសយដ្ឋានបណ្តាញអ៊ីនធឺណិតក្នុងទម្រង់ IPv4/IPv6 ទៅជាទិន្នន័យប្រព័ន្ធគោលពីរ"
+msgstr "បម្លែងអាសយដ្ឋានបណ្តាញអ៊ីនធឺណិតក្នុងទម្រង់ IPv4/IPv6 ទៅជាទិន្នន័យប្រព័ន្ធគោលពីរ"
 
 #: src/Plugins/Transformations/Input/Text_Plain_Iptolong.php:28
 msgid ""
@@ -17478,16 +17405,15 @@ msgstr "កម្មវិធីកែសម្រួល CodeMirror ដែលម
 
 #: src/Plugins/Transformations/Input/Text_Plain_XmlEditor.php:26
 msgid "Syntax highlighted CodeMirror editor for XML (and HTML)."
-msgstr ""
-"កម្មវិធីកែសម្រួល CodeMirror ដែលមានការរំលេចពណ៌វាក្យសម្ព័ន្ធសម្រាប់ XML និង HTML។"
+msgstr "កម្មវិធីកែសម្រួល CodeMirror ដែលមានការរំលេចពណ៌វាក្យសម្ព័ន្ធសម្រាប់ XML និង HTML។"
 
 #: src/Plugins/Transformations/Output/Text_Plain_Binarytoip.php:27
 msgid ""
 "Converts an Internet network address stored as a binary string into a string "
 "in Internet standard (IPv4/IPv6) format."
 msgstr ""
-"បម្លែងអាសយដ្ឋានបណ្តាញអ៊ីនធឺណិតដែលរក្សាទុកជាអត្ថបទប្រព័ន្ធគោលពីរ ទៅជាអត្ថបទក្នុងទម្រង់ស្តង់ដារអ៊ីនធឺណិ"
-"ត IPv4/IPv6។"
+"បម្លែងអាសយដ្ឋានបណ្តាញអ៊ីនធឺណិតដែលរក្សាទុកជាអត្ថបទប្រព័ន្ធគោលពីរ "
+"ទៅជាអត្ថបទក្នុងទម្រង់ស្តង់ដារអ៊ីនធឺណិត IPv4/IPv6។"
 
 #: src/Plugins/Transformations/Output/Text_Plain_Json.php:45
 msgid "Formats text as JSON with syntax highlighting."
@@ -17583,8 +17509,8 @@ msgid ""
 "Connection to server is disabled, please enable $cfg['AllowArbitraryServer'] "
 "in phpMyAdmin configuration."
 msgstr ""
-"ការតភ្ជាប់ទៅម៉ាស៊ីនបម្រើត្រូវបានបិទដំណើរការ សូមបើកដំណើរការ $cfg['AllowArbitraryServer'] ក្"
-"នុងការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin។"
+"ការតភ្ជាប់ទៅម៉ាស៊ីនបម្រើត្រូវបានបិទដំណើរការ សូមបើកដំណើរការ $cfg['AllowArbitraryServer'] "
+"ក្នុងការកំណត់រចនាសម្ព័ន្ធ phpMyAdmin។"
 
 #: src/Replication/ReplicationGui.php:445
 msgid "Replication started successfully."
@@ -17748,9 +17674,9 @@ msgid ""
 "server uses, if they have been changed manually. In this case, you should "
 "%sreload the privileges%s before you continue."
 msgstr ""
-"ចំណាំ៖ phpMyAdmin ទាញយកសិទ្ធិអ្នកប្រើដោយផ្ទាល់ពីតារាងសិទ្ធិរបស់ MySQL។ ខ្លឹមសារនៃតារាងទាំងនេះ"
-"អាចខុសពីសិទ្ធិដែលម៉ាស៊ីនបម្រើកំពុងប្រើ ប្រសិនបើវាត្រូវបានផ្លាស់ប្តូរដោយដៃ។ ក្នុងករណីនេះ អ្នកគួរតែ %sផ្ទុ"
-"កសិទ្ធិឡើងវិញ%s មុនពេលបន្ត។"
+"ចំណាំ៖ phpMyAdmin ទាញយកសិទ្ធិអ្នកប្រើដោយផ្ទាល់ពីតារាងសិទ្ធិរបស់ MySQL។ "
+"ខ្លឹមសារនៃតារាងទាំងនេះអាចខុសពីសិទ្ធិដែលម៉ាស៊ីនបម្រើកំពុងប្រើ ប្រសិនបើវាត្រូវបានផ្លាស់ប្តូរដោយដៃ។ "
+"ក្នុងករណីនេះ អ្នកគួរតែ %sផ្ទុកសិទ្ធិឡើងវិញ%s មុនពេលបន្ត។"
 
 #: src/Server/Privileges.php:2483
 msgid ""
@@ -17760,9 +17686,9 @@ msgid ""
 "privileges have to be reloaded but currently, you don't have the RELOAD "
 "privilege."
 msgstr ""
-"ចំណាំ៖ phpMyAdmin ទាញយកសិទ្ធិអ្នកប្រើដោយផ្ទាល់ពីតារាងសិទ្ធិរបស់ MySQL។ ខ្លឹមសារនៃតារាងទាំងនេះ"
-"អាចខុសពីសិទ្ធិដែលម៉ាស៊ីនបម្រើកំពុងប្រើ ប្រសិនបើវាត្រូវបានផ្លាស់ប្តូរដោយដៃ។ ក្នុងករណីនេះ សិទ្ធិត្រូវតែផ្ទុក"
-"ឡើងវិញ ប៉ុន្តែបច្ចុប្បន្នអ្នកមិនមានសិទ្ធិ RELOAD ទេ។"
+"ចំណាំ៖ phpMyAdmin ទាញយកសិទ្ធិអ្នកប្រើដោយផ្ទាល់ពីតារាងសិទ្ធិរបស់ MySQL។ "
+"ខ្លឹមសារនៃតារាងទាំងនេះអាចខុសពីសិទ្ធិដែលម៉ាស៊ីនបម្រើកំពុងប្រើ ប្រសិនបើវាត្រូវបានផ្លាស់ប្តូរដោយដៃ។ "
+"ក្នុងករណីនេះ សិទ្ធិត្រូវតែផ្ទុកឡើងវិញ ប៉ុន្តែបច្ចុប្បន្នអ្នកមិនមានសិទ្ធិ RELOAD ទេ។"
 
 #: src/Server/Privileges.php:2771
 msgid "You have added a new user."
@@ -17774,8 +17700,9 @@ msgid ""
 "will prevent other users from connecting if the host part of their account "
 "allows a connection from any (%) host."
 msgstr ""
-"មានគណនីអ្នកប្រើដែលអនុញ្ញាតឱ្យអ្នកប្រើណាមួយពី localhost តភ្ជាប់បាន។ បញ្ហានេះនឹងរារាំងអ្នកប្រើផ្"
-"សេងទៀតមិនឱ្យតភ្ជាប់ ប្រសិនបើផ្នែកម៉ាស៊ីនមេនៃគណនីរបស់ពួកគេអនុញ្ញាតឱ្យតភ្ជាប់ពីម៉ាស៊ីនមេណាមួយ (%)។"
+"មានគណនីអ្នកប្រើដែលអនុញ្ញាតឱ្យអ្នកប្រើណាមួយពី localhost តភ្ជាប់បាន។ "
+"បញ្ហានេះនឹងរារាំងអ្នកប្រើផ្សេងទៀតមិនឱ្យតភ្ជាប់ "
+"ប្រសិនបើផ្នែកម៉ាស៊ីនមេនៃគណនីរបស់ពួកគេអនុញ្ញាតឱ្យតភ្ជាប់ពីម៉ាស៊ីនមេណាមួយ (%)។"
 
 #: src/Server/Status/Data.php:116
 msgid "Handler"
@@ -17880,8 +17807,8 @@ msgid ""
 "Current selection does not contain a unique column. Grid edit, checkbox, "
 "Edit, Copy and Delete features are not available. %s"
 msgstr ""
-"ជម្រើសបច្ចុប្បន្នមិនមានជួរឈរតែមួយគត់ទេ។ មុខងារកែសម្រួលក្រឡាចត្រង្គ ប្រអប់ធីក កែសម្រួល ចម្លង និងលុប មិ"
-"នអាចប្រើបានឡើយ។ %s"
+"ជម្រើសបច្ចុប្បន្នមិនមានជួរឈរតែមួយគត់ទេ។ មុខងារកែសម្រួលក្រឡាចត្រង្គ ប្រអប់ធីក កែសម្រួល ចម្លង និងលុប "
+"មិនអាចប្រើបានឡើយ។ %s"
 
 #: src/Sql.php:1259
 #, php-format
@@ -17889,8 +17816,8 @@ msgid ""
 "Current selection does not contain a unique column. Grid edit, Edit, Copy "
 "and Delete features may result in undesired behavior. %s"
 msgstr ""
-"ជម្រើសបច្ចុប្បន្នមិនមានជួរឈរតែមួយគត់ទេ។ មុខងារកែសម្រួលក្រឡាចត្រង្គ កែសម្រួល ចម្លង និងលុប អាចបណ្តាល"
-"ឱ្យមានឥរិយាបថមិនចង់បាន។ %s"
+"ជម្រើសបច្ចុប្បន្នមិនមានជួរឈរតែមួយគត់ទេ។ មុខងារកែសម្រួលក្រឡាចត្រង្គ កែសម្រួល ចម្លង និងលុប "
+"អាចបណ្តាលឱ្យមានឥរិយាបថមិនចង់បាន។ %s"
 
 #: src/SqlQueryForm.php:144
 #, php-format
@@ -17977,8 +17904,8 @@ msgid ""
 "Failed to cleanup table UI preferences (see $cfg['Servers'][$i]"
 "['MaxTableUiprefs'] %s)"
 msgstr ""
-"បរាជ័យក្នុងការសម្អាតចំណូលចិត្តចំណុចប្រទាក់តារាង (មើល "
-"$cfg['Servers'][$i]['MaxTableUiprefs'] %s)"
+"បរាជ័យក្នុងការសម្អាតចំណូលចិត្តចំណុចប្រទាក់តារាង (មើល $cfg['Servers'][$i]"
+"['MaxTableUiprefs'] %s)"
 
 #: src/Table/Table.php:1348
 #, php-format
@@ -17987,9 +17914,9 @@ msgid ""
 "after you refresh this page. Please check if the table structure has been "
 "changed."
 msgstr ""
-"មិនអាចរក្សាទុកលក្ខណសម្បត្តិផ្ទាំងប្រើប្រាស់ \"%s\" បានទេ។ ការផ្លាស់ប្តូរដែលបានធ្វើនឹងមិនត្រូវបានរក្"
-"សាទុកអចិន្ត្រៃយ៍បន្ទាប់ពីអ្នកផ្ទុកទំព័រនេះឡើងវិញទេ។ សូមពិនិត្យមើលថាតើរចនាសម្ព័ន្ធតារាងត្រូវបានផ្លាស់ប្តូ"
-"រដែរឬទេ។"
+"មិនអាចរក្សាទុកលក្ខណសម្បត្តិផ្ទាំងប្រើប្រាស់ \"%s\" បានទេ។ "
+"ការផ្លាស់ប្តូរដែលបានធ្វើនឹងមិនត្រូវបានរក្សាទុកអចិន្ត្រៃយ៍បន្ទាប់ពីអ្នកផ្ទុកទំព័រនេះឡើងវិញទេ។ "
+"សូមពិនិត្យមើលថាតើរចនាសម្ព័ន្ធតារាងត្រូវបានផ្លាស់ប្តូរដែរឬទេ។"
 
 #: src/Table/Table.php:1652
 #, php-format
@@ -18075,8 +18002,8 @@ msgid ""
 "You can execute the dump by creating and using a temporary database. Please "
 "ensure that you have the privileges to do so."
 msgstr ""
-"អ្នកអាចអនុវត្តឯកសារចម្លងទិន្នន័យដោយបង្កើត និងប្រើមូលដ្ឋានទិន្នន័យបណ្តោះអាសន្ន។ សូមប្រាកដថាអ្នកមាន"
-"សិទ្ធិធ្វើបែបនេះ។"
+"អ្នកអាចអនុវត្តឯកសារចម្លងទិន្នន័យដោយបង្កើត និងប្រើមូលដ្ឋានទិន្នន័យបណ្តោះអាសន្ន។ "
+"សូមប្រាកដថាអ្នកមានសិទ្ធិធ្វើបែបនេះ។"
 
 #: src/Tracking/Tracking.php:796
 msgid "Comment out these two lines if you do not need them."
@@ -18084,8 +18011,7 @@ msgstr "បញ្ចេញមតិបិទបន្ទាត់ទាំងព
 
 #: src/Tracking/Tracking.php:807
 msgid "SQL statements exported. Please copy the dump or execute it."
-msgstr ""
-"បាននាំចេញសេចក្តីថ្លែងការណ៍ SQL ហើយ។ សូមចម្លងឯកសារចម្លងទិន្នន័យ ឬអនុវត្តវា។"
+msgstr "បាននាំចេញសេចក្តីថ្លែងការណ៍ SQL ហើយ។ សូមចម្លងឯកសារចម្លងទិន្នន័យ ឬអនុវត្តវា។"
 
 #: src/Tracking/Tracking.php:840
 #, php-format
@@ -18167,8 +18093,7 @@ msgstr "ចំនួនគត់ 1 បៃ ជួរមានសញ្ញាព�
 msgid ""
 "A 2-byte integer, signed range is -32,768 to 32,767, unsigned range is 0 to "
 "65,535"
-msgstr ""
-"ចំនួនគត់ 2 បៃ ជួរមានសញ្ញាពី -32,768 ដល់ 32,767 ជួរគ្មានសញ្ញាពី 0 ដល់ 65,535"
+msgstr "ចំនួនគត់ 2 បៃ ជួរមានសញ្ញាពី -32,768 ដល់ 32,767 ជួរគ្មានសញ្ញាពី 0 ដល់ 65,535"
 
 #: src/Types.php:165
 msgid ""
@@ -18215,8 +18140,8 @@ msgid ""
 "-1.7976931348623157E+308 to -2.2250738585072014E-308, 0, and "
 "2.2250738585072014E-308 to 1.7976931348623157E+308"
 msgstr ""
-"លេខទសភាគភាពជាក់លាក់ទ្វេ តម្លៃដែលអាចទទួលយកបានគឺ -1.7976931348623157E+308 ដល់ -"
-"2.2250738585072014E-308, 0 និង 2.2250738585072014E-308 ដល់ "
+"លេខទសភាគភាពជាក់លាក់ទ្វេ តម្លៃដែលអាចទទួលយកបានគឺ -1.7976931348623157E+308 ដល់ "
+"-2.2250738585072014E-308, 0 និង 2.2250738585072014E-308 ដល់ "
 "1.7976931348623157E+308"
 
 #: src/Types.php:192
@@ -18224,23 +18149,22 @@ msgid ""
 "Synonym for DOUBLE (exception: in REAL_AS_FLOAT SQL mode it is a synonym for "
 "FLOAT)"
 msgstr ""
-"ពាក្យមានន័យដូចគ្នានឹង DOUBLE (លើកលែងតែ៖ នៅក្នុងរបៀប SQL REAL_AS_FLOAT វាមានន័យដូចគ្នានឹ"
-"ង FLOAT)"
+"ពាក្យមានន័យដូចគ្នានឹង DOUBLE (លើកលែងតែ៖ នៅក្នុងរបៀប SQL REAL_AS_FLOAT "
+"វាមានន័យដូចគ្នានឹង FLOAT)"
 
 #: src/Types.php:193
 msgid ""
 "A bit-field type (M), storing M of bits per value (default is 1, maximum is "
 "64)"
-msgstr ""
-"ប្រភេទវាលប៊ីត (M) ផ្ទុកចំនួន M ប៊ីតក្នុងមួយតម្លៃ (លំនាំដើម 1 អតិបរមា 64)"
+msgstr "ប្រភេទវាលប៊ីត (M) ផ្ទុកចំនួន M ប៊ីតក្នុងមួយតម្លៃ (លំនាំដើម 1 អតិបរមា 64)"
 
 #: src/Types.php:195
 msgid ""
 "A synonym for TINYINT(1), a value of zero is considered false, nonzero "
 "values are considered true"
 msgstr ""
-"ពាក្យមានន័យដូចគ្នានឹង TINYINT(1) តម្លៃសូន្យត្រូវបានចាត់ទុកថាមិនពិត តម្លៃមិនមែនសូន្យត្រូវបានចាត់ទុក"
-"ថាពិត"
+"ពាក្យមានន័យដូចគ្នានឹង TINYINT(1) តម្លៃសូន្យត្រូវបានចាត់ទុកថាមិនពិត "
+"តម្លៃមិនមែនសូន្យត្រូវបានចាត់ទុកថាពិត"
 
 #: src/Types.php:197
 msgid "An alias for BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE"
@@ -18282,40 +18206,39 @@ msgid ""
 "A fixed-length (0-255, default 1) string that is always right-padded with "
 "spaces to the specified length when stored"
 msgstr ""
-"ខ្សែអក្សរប្រវែងថេរ (0-255 លំនាំដើម 1) ដែលតែងតែបំពេញដកឃ្លាខាងស្តាំឱ្យគ្រប់ប្រវែងដែលបានកំណត់នៅ"
-"ពេលផ្ទុក"
+"ខ្សែអក្សរប្រវែងថេរ (0-255 លំនាំដើម 1) "
+"ដែលតែងតែបំពេញដកឃ្លាខាងស្តាំឱ្យគ្រប់ប្រវែងដែលបានកំណត់នៅពេលផ្ទុក"
 
 #: src/Types.php:230
 #, php-format
 msgid ""
 "A variable-length (%s) string, the effective maximum length is subject to "
 "the maximum row size"
-msgstr ""
-"ខ្សែអក្សរប្រវែងប្រែប្រួល (%s) ប្រវែងអតិបរមាជាក់ស្តែងអាស្រ័យលើទំហំជួរដេកអតិបរមា"
+msgstr "ខ្សែអក្សរប្រវែងប្រែប្រួល (%s) ប្រវែងអតិបរមាជាក់ស្តែងអាស្រ័យលើទំហំជួរដេកអតិបរមា"
 
 #: src/Types.php:235
 msgid ""
 "A TEXT column with a maximum length of 255 (2^8 - 1) characters, stored with "
 "a one-byte prefix indicating the length of the value in bytes"
 msgstr ""
-"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 255 (2^8 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វបទ 1 បៃដើម្បីបង្ហាញប្រ"
-"វែងតម្លៃជាបៃ"
+"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 255 (2^8 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វបទ 1 "
+"បៃដើម្បីបង្ហាញប្រវែងតម្លៃជាបៃ"
 
 #: src/Types.php:240
 msgid ""
 "A TEXT column with a maximum length of 65,535 (2^16 - 1) characters, stored "
 "with a two-byte prefix indicating the length of the value in bytes"
 msgstr ""
-"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 65,535 (2^16 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វបទ 2 បៃដើម្បីបង្ហា"
-"ញប្រវែងតម្លៃជាបៃ"
+"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 65,535 (2^16 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វបទ 2 "
+"បៃដើម្បីបង្ហាញប្រវែងតម្លៃជាបៃ"
 
 #: src/Types.php:245
 msgid ""
 "A TEXT column with a maximum length of 16,777,215 (2^24 - 1) characters, "
 "stored with a three-byte prefix indicating the length of the value in bytes"
 msgstr ""
-"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 16,777,215 (2^24 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វបទ 3 បៃដើម្បី"
-"បង្ហាញប្រវែងតម្លៃជាបៃ"
+"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 16,777,215 (2^24 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វបទ 3 "
+"បៃដើម្បីបង្ហាញប្រវែងតម្លៃជាបៃ"
 
 #: src/Types.php:250
 msgid ""
@@ -18323,46 +18246,44 @@ msgid ""
 "characters, stored with a four-byte prefix indicating the length of the "
 "value in bytes"
 msgstr ""
-"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 4,294,967,295 ឬ 4GiB (2^32 - 1) តួអក្សរ ផ្ទុកជាមួយបុព្វប"
-"ទ 4 បៃដើម្បីបង្ហាញប្រវែងតម្លៃជាបៃ"
+"ជួរឈរ TEXT ដែលមានប្រវែងអតិបរមា 4,294,967,295 ឬ 4GiB (2^32 - 1) តួអក្សរ "
+"ផ្ទុកជាមួយបុព្វបទ 4 បៃដើម្បីបង្ហាញប្រវែងតម្លៃជាបៃ"
 
 #: src/Types.php:255
 msgid ""
 "Similar to the CHAR type, but stores binary byte strings rather than non-"
 "binary character strings"
-msgstr ""
-"ស្រដៀងនឹងប្រភេទ CHAR ប៉ុន្តែផ្ទុកខ្សែអក្សរបៃប្រព័ន្ធគោលពីរ ជំនួសឱ្យខ្សែអក្សរតួអក្សរធម្មតា"
+msgstr "ស្រដៀងនឹងប្រភេទ CHAR ប៉ុន្តែផ្ទុកខ្សែអក្សរបៃប្រព័ន្ធគោលពីរ ជំនួសឱ្យខ្សែអក្សរតួអក្សរធម្មតា"
 
 #: src/Types.php:258
 msgid ""
 "Similar to the VARCHAR type, but stores binary byte strings rather than non-"
 "binary character strings"
-msgstr ""
-"ស្រដៀងនឹងប្រភេទ VARCHAR ប៉ុន្តែផ្ទុកខ្សែអក្សរបៃប្រព័ន្ធគោលពីរ ជំនួសឱ្យខ្សែអក្សរតួអក្សរធម្មតា"
+msgstr "ស្រដៀងនឹងប្រភេទ VARCHAR ប៉ុន្តែផ្ទុកខ្សែអក្សរបៃប្រព័ន្ធគោលពីរ ជំនួសឱ្យខ្សែអក្សរតួអក្សរធម្មតា"
 
 #: src/Types.php:262
 msgid ""
 "A BLOB column with a maximum length of 255 (2^8 - 1) bytes, stored with a "
 "one-byte prefix indicating the length of the value"
 msgstr ""
-"ជួរឈរ BLOB ដែលមានប្រវែងអតិបរមា 255 (2^8 - 1) បៃ ផ្ទុកជាមួយបុព្វបទ 1 បៃដើម្បីបង្ហាញប្រវែងត"
-"ម្លៃ"
+"ជួរឈរ BLOB ដែលមានប្រវែងអតិបរមា 255 (2^8 - 1) បៃ ផ្ទុកជាមួយបុព្វបទ 1 "
+"បៃដើម្បីបង្ហាញប្រវែងតម្លៃ"
 
 #: src/Types.php:266
 msgid ""
 "A BLOB column with a maximum length of 16,777,215 (2^24 - 1) bytes, stored "
 "with a three-byte prefix indicating the length of the value"
 msgstr ""
-"ជួរឈរ BLOB ដែលមានប្រវែងអតិបរមា 16,777,215 (2^24 - 1) បៃ ផ្ទុកជាមួយបុព្វបទ 3 បៃដើម្បីបង្"
-"ហាញប្រវែងតម្លៃ"
+"ជួរឈរ BLOB ដែលមានប្រវែងអតិបរមា 16,777,215 (2^24 - 1) បៃ ផ្ទុកជាមួយបុព្វបទ 3 "
+"បៃដើម្បីបង្ហាញប្រវែងតម្លៃ"
 
 #: src/Types.php:271
 msgid ""
 "A BLOB column with a maximum length of 65,535 (2^16 - 1) bytes, stored with "
 "a two-byte prefix indicating the length of the value"
 msgstr ""
-"ជួរឈរ BLOB ដែលមានប្រវែងអតិបរមា 65,535 (2^16 - 1) បៃ ផ្ទុកជាមួយបុព្វបទ 2 បៃដើម្បីបង្ហាញប្រ"
-"វែងតម្លៃ"
+"ជួរឈរ BLOB ដែលមានប្រវែងអតិបរមា 65,535 (2^16 - 1) បៃ ផ្ទុកជាមួយបុព្វបទ 2 "
+"បៃដើម្បីបង្ហាញប្រវែងតម្លៃ"
 
 #: src/Types.php:275
 msgid ""
@@ -18376,8 +18297,7 @@ msgstr ""
 msgid ""
 "An enumeration, chosen from the list of up to 65,535 values or the special "
 "'' error value"
-msgstr ""
-"បញ្ជីតម្លៃរាប់រៀប ជ្រើសរើសពីបញ្ជីរហូតដល់ 65,535 តម្លៃ ឬតម្លៃកំហុសពិសេស ''"
+msgstr "បញ្ជីតម្លៃរាប់រៀប ជ្រើសរើសពីបញ្ជីរហូតដល់ 65,535 តម្លៃ ឬតម្លៃកំហុសពិសេស ''"
 
 #: src/Types.php:280
 msgid "A single value chosen from a set of up to 64 members"
