@@ -3077,7 +3077,6 @@ msgstr "កំហុស"
 
 #: resources/templates/error/get_display.twig:9
 #, fuzzy
-#| msgid "Back"
 msgid "Backtrace"
 msgstr "បកក្រោយ"
 
@@ -11841,7 +11840,6 @@ msgstr ""
 #: src/Controllers/Triggers/IndexController.php:54
 #: src/Controllers/View/CreateController.php:66
 #, fuzzy
-#| msgid "No databases selected."
 msgid "No database selected."
 msgstr "មិន​បាន​ជ្រើស​មូលដ្ឋាន​ទិន្នន័យ។"
 

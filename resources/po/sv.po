@@ -744,7 +744,7 @@ msgstr "Attribut"
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:579
 #: src/Plugins/Schema/Pdf/PdfRelationSchema.php:601
 msgid "Null"
-msgstr "nolläge"
+msgstr "NULL"
 
 #: resources/templates/columns_definitions/table_fields_definitions.twig:48
 #: resources/templates/database/operations/index.twig:69
@@ -7000,7 +7000,7 @@ msgstr "tabellspecifik"
 
 #: resources/templates/table/relation/common_form.twig:10
 msgid "Foreign key constraints"
-msgstr "Begränsningar av främmande nyckel"
+msgstr "Villkor för främmande nycklar"
 
 #: resources/templates/table/relation/common_form.twig:16
 msgid "Actions"
@@ -7027,7 +7027,7 @@ msgstr "Endast kolumner med index visas. Du kan definiera ett index nedan."
 
 #: resources/templates/table/relation/common_form.twig:30
 msgid "Foreign key constraint"
-msgstr "Begränsning av främmande nyckel"
+msgstr "Villkor för främmande nyckel"
 
 #: resources/templates/table/relation/common_form.twig:47
 msgid "+ Add constraint"
@@ -16273,7 +16273,7 @@ msgstr "Ignorera kod från icke-supportrade språk."
 
 #: src/Identifiers/InvalidDatabaseName.php:14
 msgid "The database name must be a non-empty string."
-msgstr "Databasnamnet måste vara en icke-tom sträng."
+msgstr "Databasnamnet får inte vara tomt."
 
 #: src/Identifiers/InvalidDatabaseName.php:20
 #, php-format
@@ -16286,7 +16286,7 @@ msgstr "Databasnamnet får inte sluta med ett blanksteg."
 
 #: src/Identifiers/InvalidTableName.php:14
 msgid "The table name must be a non-empty string."
-msgstr "Tabellnamnet måste vara en icke-tom sträng."
+msgstr "Tabellnamnet får inte vara tomt."
 
 #: src/Identifiers/InvalidTableName.php:20
 #, php-format
@@ -18907,9 +18907,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Kunde inte läsa konfigurationsfilen!"
 
 #, fuzzy
-#~| msgid ""
-#~| "This usually means there is a syntax error in it, please check any "
-#~| "errors shown below."
 #~ msgid "This usually means there is a syntax error in it."
 #~ msgstr ""
 #~ "Detta betyder oftast att det finns ett syntaxfel i den, kontrollera "
@@ -18957,13 +18954,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "till servern."
 
 #, fuzzy, php-format
-#~| msgid "%d second"
-#~| msgid_plural "%d seconds"
 #~ msgid "%d seconds"
 #~ msgstr "%d sekund"
 
 #, fuzzy, php-format
-#~| msgid "per minute"
 #~ msgid "%d minutes"
 #~ msgstr "per minut"
 
@@ -18971,13 +18965,11 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "per timme:"
 
 #, fuzzy
-#~| msgid "Text"
 #~ msgctxt "Text context"
 #~ msgid "Text"
 #~ msgstr "Text"
 
 #, fuzzy
-#~| msgid "Use Tables"
 #~ msgid "One table"
 #~ msgid_plural "%count% tables"
 #~ msgstr[0] "Använd tabeller"
@@ -18990,7 +18982,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Sätt som standard"
 
 #, fuzzy, php-format
-#~| msgid "Error while loading the search."
 #~ msgid "Error while working with template cache: %s"
 #~ msgstr "Fel då sökningen lästes in."
 
@@ -19015,7 +19006,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Punkt:"
 
 #, fuzzy, php-format
-#~| msgid "Point %d"
 #~ msgid "Point %d:"
 #~ msgstr "Punkt %d"
 
@@ -19042,7 +19032,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "fältet \"Värde\"."
 
 #, fuzzy, php-format
-#~| msgid "Failed to get real row count."
 #~ msgid "Failed to get description of column %s!"
 #~ msgstr "Det gick inte att få riktiga radantal."
 
@@ -19073,7 +19062,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "skadas!"
 
 #, fuzzy
-#~| msgid "Slave configuration"
 #~ msgid "Replica configuration"
 #~ msgstr "Slavkonfiguration"
 
@@ -19143,12 +19131,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Ej analyserbar versionssträng"
 
 #, fuzzy
-#~| msgid "Simulate query"
 #~ msgid "Multi-table query"
 #~ msgstr "Simulera körning"
 
 #, fuzzy
-#~| msgid "Query failed"
 #~ msgid "Query by example"
 #~ msgstr "Query misslyckades"
 
@@ -19163,7 +19149,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Infoga:"
 
 #, fuzzy
-#~| msgid "And:"
 #~ msgid "And"
 #~ msgstr "Och:"
 
@@ -19189,12 +19174,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Ändra:"
 
 #, fuzzy
-#~| msgid "Add/Delete criteria rows"
 #~ msgid "Add/Delete criteria rows:"
 #~ msgstr "Lägg till/Ta bort villkorsrader"
 
 #, fuzzy
-#~| msgid "Add/Delete columns"
 #~ msgid "Add/Delete columns:"
 #~ msgstr "Lägg till/Ta bort kolumner"
 
@@ -19203,7 +19186,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "SQL-fråga i databas <b>%s</b>:"
 
 #, fuzzy
-#~| msgid "Missing parameter:"
 #~ msgid "Missing connection parameters!"
 #~ msgstr "Saknade parametrar:"
 
@@ -19247,7 +19229,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Ogiltigt klassnamn \"%1$s\", använder standard \"Node\""
 
 #, fuzzy, php-format
-#~| msgid "Could not add columns!"
 #~ msgid "Could not load class \"%1$s\""
 #~ msgstr "Kunde inte lägga till kolumner!"
 
@@ -19271,8 +19252,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "Konfigurationsfilen behöver nu ett hemligt lösenord (blowfish_secret)."
 
 #, fuzzy
-#~| msgid ""
-#~| "The secret passphrase in configuration (blowfish_secret) is too short."
 #~ msgid ""
 #~ "The secret passphrase in configuration (blowfish_secret) is not the "
 #~ "correct length. It should be %d bytes long."
@@ -19298,7 +19277,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "för att använda den."
 
 #, fuzzy
-#~| msgid "Configuration saved."
 #~ msgid "Configuration not saved!"
 #~ msgstr "Konfigurationen sparad."
 
@@ -19343,7 +19321,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "ignorera alternativ för andra format."
 
 #, fuzzy
-#~| msgid "Browse your computer:"
 #~ msgid "Browse your computer"
 #~ msgstr "Gå igenom din dator:"
 
@@ -19379,8 +19356,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Temats sökväg för tema %s hittades inte!"
 
 #, fuzzy
-#~| msgctxt "Create new column"
-#~| msgid "New"
 #~ msgctxt "Create new routine"
 #~ msgid "New"
 #~ msgstr "Ny"
@@ -19432,7 +19407,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Ingen aktivitet inom %s sekunder; vänligen logga in igen."
 
 #, fuzzy
-#~| msgid "You do not have the necessary privileges to create a routine"
 #~ msgid "You do not have the necessary privileges to create a routine."
 #~ msgstr "Du har inte den nödvändiga behörigheten för att skapa en rutin"
 
@@ -19440,7 +19414,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "trigger"
 
 #, fuzzy
-#~| msgid "You do not have the necessary privileges to create a trigger"
 #~ msgid "You do not have the necessary privileges to create a trigger."
 #~ msgstr "Du har inte den nödvändiga behörigheten att skapa en trigger"
 
@@ -19448,7 +19421,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "händelse"
 
 #, fuzzy
-#~| msgid "You do not have the necessary privileges to create an event"
 #~ msgid "You do not have the necessary privileges to create an event."
 #~ msgstr "Du har inte tillräcklig behörighet för att skapa en händelse"
 
@@ -19475,7 +19447,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Använd värdtabell"
 
 #, fuzzy
-#~| msgid "Description"
 #~ msgctxt "for media (MIME) type transformation"
 #~ msgid "Description"
 #~ msgstr "Beskrivning"
@@ -19500,16 +19471,12 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Felaktigt filattributvärde för GET"
 
 #, fuzzy
-#~| msgid "%d second"
-#~| msgid_plural "%d seconds"
 #~ msgid "%count% second"
 #~ msgid_plural "%count% seconds"
 #~ msgstr[0] "%d sekund"
 #~ msgstr[1] "%d sekunder"
 
 #, fuzzy
-#~| msgid "%d minute"
-#~| msgid_plural "%d minutes"
 #~ msgid "%count% minute"
 #~ msgid_plural "%count% minutes"
 #~ msgstr[0] "%d minut"
@@ -19522,17 +19489,12 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Visa fullständiga frågor"
 
 #, fuzzy
-#~| msgid "No databases"
 #~ msgid "%count% database"
 #~ msgid_plural "%count% databases"
 #~ msgstr[0] "Inga databaser"
 #~ msgstr[1] "Inga databaser"
 
 #, fuzzy
-#~| msgid ""
-#~| "You have enabled mbstring.func_overload in your PHP configuration. This "
-#~| "option is incompatible with phpMyAdmin and might cause some data to be "
-#~| "corrupted!"
 #~ msgid ""
 #~ "You have disabled ini_get and/or ini_set in php.ini. This option is "
 #~ "incompatible with phpMyAdmin!"
@@ -19582,7 +19544,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Globalt värde"
 
 #, fuzzy
-#~| msgid "Height"
 #~ msgctxt "Collation variant"
 #~ msgid "weight=2"
 #~ msgstr "Höjd"
@@ -19609,17 +19570,14 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Traditionell Spanska"
 
 #, fuzzy
-#~| msgid "Collation"
 #~ msgid "binary collation"
 #~ msgstr "Kollationering"
 
 #, fuzzy
-#~| msgid "case-insensitive"
 #~ msgid "case-insensitive collation"
 #~ msgstr "skiftlägesokänslig"
 
 #, fuzzy
-#~| msgid "case-sensitive"
 #~ msgid "case-sensitive collation"
 #~ msgstr "skiftlägeskänslig"
 
@@ -19663,7 +19621,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Läs in"
 
 #, fuzzy
-#~| msgid "Column names"
 #~ msgid "Column parser"
 #~ msgstr "Kolumnnamn"
 
@@ -19690,12 +19647,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "En inledande hakparentes förväntades."
 
 #, fuzzy
-#~| msgid "Unexpected token."
 #~ msgid "Unexpected keyword."
 #~ msgstr "Oväntad token."
 
 #, fuzzy
-#~| msgid "Variable name was expected."
 #~ msgid "A symbol name was expected!"
 #~ msgstr "Variabel namn förväntades."
 
@@ -19727,7 +19682,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Det här alternativet är i konflikt med \"%1$s\"."
 
 #, fuzzy
-#~| msgid "Ending quote %1$s was expected."
 #~ msgid "Value/Expression for the option %1$s was expected"
 #~ msgstr "Slut citat %1$s förväntades."
 
@@ -19768,7 +19722,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Okänt nyckelord."
 
 #, fuzzy
-#~| msgid "Unexpected beginning of statement."
 #~ msgid "Unexpected ordering of clauses."
 #~ msgstr "Oväntad början av satsen."
 
@@ -19776,7 +19729,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Namnet på entiteten förväntades."
 
 #, fuzzy
-#~| msgid "Variable name was expected."
 #~ msgid "A table name was expected."
 #~ msgstr "Variabel namn förväntades."
 
@@ -19787,12 +19739,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Ett nyckelord förväntades."
 
 #, fuzzy
-#~| msgid "errors."
 #~ msgid "error #1"
 #~ msgstr "fel."
 
 #, fuzzy
-#~| msgid "Gather errors"
 #~ msgid "strict error"
 #~ msgstr "Samla fel"
 
@@ -19974,23 +19924,18 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr ""
 #~ "Om du vill filtrera alla %s i databasen, trycker på RETUR efter en sökterm"
 
-#~| msgid "Tables"
 #~ msgid "tables"
 #~ msgstr "tabeller"
 
-#~| msgid "Views"
 #~ msgid "views"
 #~ msgstr "vy"
 
-#~| msgid "Procedures"
 #~ msgid "procedures"
 #~ msgstr "Procedurer"
 
-#~| msgid "event"
 #~ msgid "events"
 #~ msgstr "händelser"
 
-#~| msgid "Functions"
 #~ msgid "functions"
 #~ msgstr "Funktioner"
 
@@ -20010,17 +19955,14 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Tar dig till %s."
 
 #, fuzzy
-#~| msgid "Authentication"
 #~ msgid "MySQL Native Authentication"
 #~ msgstr "Verifiering"
 
 #, fuzzy
-#~| msgid "Generate password"
 #~ msgid "MySQL native password"
 #~ msgstr "Skapa lösenord"
 
 #, fuzzy
-#~| msgid "Change password"
 #~ msgid "SHA256 password"
 #~ msgstr "Byt lösenord"
 
@@ -20214,17 +20156,14 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "(Inaktiverad)"
 
 #, fuzzy
-#~| msgid "Disable foreign key checks"
 #~ msgid "Temporarily disable foreign key checks while importing"
 #~ msgstr "Inaktivera kontroller av främmande nycklar"
 
 #, fuzzy
-#~| msgid "Disable foreign key checks"
 #~ msgid "Disable foreign key check"
 #~ msgstr "Inaktivera kontroller av främmande nycklar"
 
 #, fuzzy
-#~| msgid "Reloading Privileges"
 #~ msgid "Realign Privileges"
 #~ msgstr "Ladda om privilegier"
 
@@ -20245,12 +20184,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "(Skapar en rapport som innehåller data från en enstaka tabell)"
 
 #, fuzzy
-#~| msgid "Please select a database"
 #~ msgid "Please select a database."
 #~ msgstr "Välj en databas"
 
 #, fuzzy
-#~| msgid "Autoextend increment"
 #~ msgid "auto_increment"
 #~ msgstr "Automatisk utökningsstorlek"
 
@@ -20258,7 +20195,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Spara position"
 
 #, fuzzy
-#~| msgid "Save position"
 #~ msgid "Save positions as"
 #~ msgstr "Spara position"
 
@@ -20272,7 +20208,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Ta bort spårning för denna tabell"
 
 #, fuzzy
-#~| msgid "Table structure"
 #~ msgid "Table Structure"
 #~ msgstr "Tabellstruktur"
 
@@ -20287,7 +20222,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Infogad"
 
 #, fuzzy
-#~| msgid "after %s"
 #~ msgid "after"
 #~ msgstr "efter %s"
 
@@ -20332,17 +20266,14 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Rita om"
 
 #, fuzzy
-#~| msgid "Invalid export type"
 #~ msgid "Dia export page"
 #~ msgstr "Ogiltig export-typ"
 
 #, fuzzy
-#~| msgid "Invalid export type"
 #~ msgid "EPS export page"
 #~ msgstr "Ogiltig export-typ"
 
 #, fuzzy
-#~| msgid "Invalid export type"
 #~ msgid "SVG export page"
 #~ msgstr "Ogiltig export-typ"
 
@@ -20392,7 +20323,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Insticksprogrammet är inaktiverat"
 
 #, fuzzy
-#~| msgid "Customize main panel"
 #~ msgid "Unlink with main panel"
 #~ msgstr "Anpassa huvudpanelen"
 
@@ -20400,12 +20330,10 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Inget index definierat! Skapa ett nedan"
 
 #, fuzzy
-#~| msgid "Export type"
 #~ msgid "eps export page"
 #~ msgstr "Export-typ"
 
 #, fuzzy
-#~| msgid "Invalid export type"
 #~ msgid "pdf export page"
 #~ msgstr "Ogiltig export-typ"
 
@@ -20421,37 +20349,30 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "serverns diagramfunktioner."
 
 #, fuzzy
-#~| msgid "Click to sort."
 #~ msgid "Click to sort"
 #~ msgstr "Klicka för att sortera."
 
 #, fuzzy
-#~| msgid "Total"
 #~ msgid "Total "
 #~ msgstr "Totalt"
 
 #, fuzzy
-#~| msgid "New bookmark"
 #~ msgid " bookmarks, "
 #~ msgstr "Nytt bokmärke"
 
 #, fuzzy
-#~| msgid "Select a column."
 #~ msgid "Select one ..."
 #~ msgstr "Välj en kolumn."
 
 #, fuzzy
-#~| msgid "Add unique index"
 #~ msgid "Add unique/primary index"
 #~ msgstr "Lägg till unikt index"
 
 #, fuzzy
-#~| msgid "Move columns"
 #~ msgid "Have unique columns"
 #~ msgstr "Flytta kolumner"
 
 #, fuzzy
-#~| msgid "The user %s already exists!"
 #~ msgid "Unique column(s) already exist"
 #~ msgstr "Användaren %s finns redan!"
 
@@ -20606,7 +20527,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "nödvändiga PHP-tilläggen enligt %sdokumentationen%s."
 
 #, fuzzy
-#~| msgid "Error: Relation not added."
 #~ msgid "Error: Relation could not be added."
 #~ msgstr "Fel: Relation inte tillagd."
 
@@ -20617,9 +20537,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "b>"
 
 #, fuzzy
-#~| msgid ""
-#~| "Leave blank for no user preferences storage in database, suggested: "
-#~| "[kbd]pma__userconfig[/kbd]"
 #~ msgid ""
 #~ "Leave blank to disable configurable menus feature, suggested: "
 #~ "[kbd]pma__users[/kbd]."
@@ -20628,9 +20545,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "förslag: [kbd]pma__userconfig[/kbd]"
 
 #, fuzzy
-#~| msgid ""
-#~| "Leave blank for no user preferences storage in database, suggested: "
-#~| "[kbd]pma__userconfig[/kbd]"
 #~ msgid ""
 #~ "Leave blank to disable configurable menus feature, suggested: "
 #~ "[kbd]pma__usergroups[/kbd]."
@@ -20759,7 +20673,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Rubriker var %s rad"
 
 #, fuzzy
-#~| msgid "Table Search"
 #~ msgid "Enable reCaptcha"
 #~ msgstr "Tabellsök"
 
@@ -20947,7 +20860,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ "vara oförändrad."
 
 #, fuzzy
-#~| msgid "New"
 #~ msgctxt "Crate new trigger"
 #~ msgid "New"
 #~ msgstr "Ny"
@@ -21055,7 +20967,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Strängar omvandlas till heltal för plottning"
 
 #, fuzzy
-#~| msgid "Linestring"
 #~ msgid "String"
 #~ msgstr "Linestring"
 
@@ -21084,7 +20995,6 @@ msgstr "Inga filer hittades i ZIP-arkivet!"
 #~ msgstr "Utförliga fleruttrycksfrågor"
 
 #, fuzzy
-#~| msgid "Data only"
 #~ msgid "Dates only."
 #~ msgstr "Enbart data"
 
