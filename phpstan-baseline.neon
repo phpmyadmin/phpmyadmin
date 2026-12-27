@@ -7920,7 +7920,7 @@ parameters:
 		-
 			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
 			identifier: empty.notAllowed
-			count: 6
+			count: 5
 			path: src/Plugins/Auth/AuthenticationCookie.php
 
 		-
@@ -7954,19 +7954,7 @@ parameters:
 			path: src/Plugins/Auth/AuthenticationCookie.php
 
 		-
-			message: '#^Parameter \#1 \$response of method ReCaptcha\\ReCaptcha\:\:verify\(\) expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Plugins/Auth/AuthenticationCookie.php
-
-		-
 			message: '#^Parameter \#1 \$string of function strlen expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Plugins/Auth/AuthenticationCookie.php
-
-		-
-			message: '#^Parameter \#2 \$remoteIp of method ReCaptcha\\ReCaptcha\:\:verify\(\) expects string\|null, bool\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Plugins/Auth/AuthenticationCookie.php

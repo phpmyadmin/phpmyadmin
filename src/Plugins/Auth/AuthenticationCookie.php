@@ -229,7 +229,8 @@ class AuthenticationCookie extends AuthenticationPlugin
                 && $config->config->CaptchaLoginPrivateKey !== ''
                 && $config->config->CaptchaLoginPublicKey !== ''
             ) {
-                if (empty($_POST[$config->config->CaptchaResponseParam])) {
+                $captchaResponse = $_POST[$config->config->CaptchaResponseParam] ?? '';
+                if (! is_string($captchaResponse) || $captchaResponse === '') {
                     self::$connectionError = __('Missing Captcha verification, maybe it has been blocked by adblock?');
 
                     return false;
@@ -255,9 +256,10 @@ class AuthenticationCookie extends AuthenticationPlugin
                 }
 
                 // verify captcha status.
+                $remoteIp = Core::getIp();
                 $resp = $reCaptcha->verify(
-                    $_POST[$config->config->CaptchaResponseParam],
-                    Core::getIp(),
+                    $captchaResponse,
+                    is_string($remoteIp) ? $remoteIp : null,
                 );
 
                 // Check if the captcha entered is valid, if not stop the login.
