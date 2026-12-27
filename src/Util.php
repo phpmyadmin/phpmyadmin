@@ -1069,9 +1069,9 @@ class Util
      * Formats user string, expanding @VARIABLES@, accepting strftime format
      * string.
      *
-     * @param string                     $string  Text where to do expansion.
-     * @param callable|null              $escape  Function to call for escaping variable values.
-     * @param array<string, string|null> $updates Array with overrides for default parameters (obtained from GLOBALS).
+     * @param string                $string  Text where to do expansion.
+     * @param callable|null         $escape  Function to call for escaping variable values.
+     * @param array<string, string> $updates Array with overrides for default parameters (obtained from GLOBALS).
      * @psalm-param callable(string):string|null $escape
      */
     public static function expandUserString(
