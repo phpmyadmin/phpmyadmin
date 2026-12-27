@@ -13,6 +13,7 @@
     "mutators": {
         "@default": true
     },
+    "staticAnalysisTool": "phpstan",
     "minMsi": 41,
     "minCoveredMsi": 65
 }
