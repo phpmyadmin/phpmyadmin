@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 4.9.7-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2020-10-10 13:32-0300\n"
-"PO-Revision-Date: 2026-12-27 00:39+0000\n"
-"Last-Translator: liviuconcioiu "
-"<liviuconcioiu@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 09:54+0000\n"
+"Last-Translator: William Desportes "
+"<williamdes@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Khmer (Central) <https://hosted.weblate.org/projects/"
 "phpmyadmin/4-9/km/>\n"
 "Language: km\n"
@@ -13013,7 +13013,7 @@ msgstr "បានធ្វើបច្ចុប្បន្នភាព"
 
 #: libraries/classes/Tracking.php:170 libraries/classes/Tracking.php:234
 msgid "Delete version"
-msgstr "កំណែចុងក្រោយ"
+msgstr ""
 
 #: libraries/classes/Tracking.php:171 libraries/classes/Tracking.php:334
 #: templates/database/tracking/tracked_tables.twig:76
@@ -14841,7 +14841,7 @@ msgstr "បង្កើតជំនាន់ %1$s នៃ %2$s"
 #: templates/table/tracking/create_version.twig:16
 #, fuzzy, php-format
 msgid "Create version %1$s"
-msgstr "កំណែចុងក្រោយ %1$s"
+msgstr "បង្កើតកំណែ %1$s"
 
 #: templates/table/tracking/create_version.twig:20
 msgid "Track these data definition statements:"
@@ -15511,7 +15511,7 @@ msgstr "ផ្ទុក​ទំព័រ​ឡើង​វិញ"
 #: templates/database/designer/side_menu.twig:88
 #: templates/database/designer/new_relation_panel.twig:22
 msgid "Create relationship"
-msgstr "កំណែចុងក្រោយ"
+msgstr ""
 
 #: templates/database/designer/side_menu.twig:99
 #: templates/database/designer/side_menu.twig:102
