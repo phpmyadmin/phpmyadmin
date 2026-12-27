@@ -4,6 +4,11 @@ import { addDateTimePicker } from '../modules/functions.ts';
 import { CommonParams } from '../modules/common.ts';
 import highlightSql from '../modules/sql-highlight.ts';
 import { ajaxShowMessage } from '../modules/ajax-message.ts';
+import {
+    formatDateTimePickerAxisValue,
+    getDateTimePickerLanguage,
+    parseDateTimePickerValue,
+} from '../modules/functions/dateTimePicker.ts';
 
 // TODO: change the axis
 /**
@@ -76,13 +81,11 @@ function getTimeStamp (val, type) {
     if (type.toString().search(/datetime/i) !== -1 ||
         type.toString().search(/timestamp/i) !== -1
     ) {
-        // @ts-ignore
-        return $.datepicker.parseDateTime('yy-mm-dd', 'HH:mm:ss', val);
+        return parseDateTimePickerValue(val, 'datetime');
     } else if (type.toString().search(/time/i) !== -1) {
-        // @ts-ignore
-        return $.datepicker.parseDateTime('yy-mm-dd', 'HH:mm:ss', '1970-01-01 ' + val);
+        return parseDateTimePickerValue(val, 'time');
     } else if (type.toString().search(/date/i) !== -1) {
-        return $.datepicker.parseDate('yy-mm-dd', val);
+        return parseDateTimePickerValue(val, 'date');
     }
 }
 
@@ -599,7 +602,7 @@ AJAX.registerOnload('table/zoom_search.js', function () {
             }
         ];
 
-        const lang = CommonParams.get('lang').replace('_', '-');
+        const lang = getDateTimePickerLanguage(CommonParams.get('lang'));
         currentChart = new window.Chart(queryChartCanvas, {
             type: 'scatter',
             data: { datasets: datasets },
@@ -624,12 +627,20 @@ AJAX.registerOnload('table/zoom_search.js', function () {
                     x: {
                         display: true,
                         title: { display: options.axes.xaxis.label !== '', text: options.axes.xaxis.label },
-                        ticks: { callback: value => xType === 'time' ? (new Date(value)).toLocaleString(lang) : value },
+                        ticks: {
+                            callback: value => xType === 'time'
+                                ? formatDateTimePickerAxisValue(Number(value), String(originalXType), lang)
+                                : value,
+                        },
                     },
                     y: {
                         display: true,
                         title: { display: options.axes.yaxis.label !== '', text: options.axes.yaxis.label },
-                        ticks: { callback: value => yType === 'time' ? (new Date(value)).toLocaleString(lang) : value },
+                        ticks: {
+                            callback: value => yType === 'time'
+                                ? formatDateTimePickerAxisValue(Number(value), String(originalYType), lang)
+                                : value,
+                        },
                     }
                 },
                 onClick (e: Event) {

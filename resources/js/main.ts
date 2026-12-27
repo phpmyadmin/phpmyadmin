@@ -15,6 +15,7 @@ import checkNumberOfFields from './modules/functions/checkNumberOfFields.ts';
 import onloadNavigation from './modules/navigation/event-loader.ts';
 import { onloadFunctions, teardownFunctions } from './modules/functions/event-loader.ts';
 import { ThemeColorModeToggle } from './modules/themes-manager.ts';
+import { destroyDateTimePickers } from './modules/functions/dateTimePicker.ts';
 
 AJAX.registerOnload('main.js', () => AJAX.removeSubmitEvents());
 $(AJAX.loadEventHandler());
@@ -38,6 +39,7 @@ AJAX.registerOnload('main.js', Config.on());
 $.ajaxPrefilter(addNoCacheToAjaxRequests);
 
 AJAX.registerTeardown('main.js', teardownFunctions());
+AJAX.registerTeardown('main.js', () => destroyDateTimePickers());
 AJAX.registerOnload('main.js', onloadFunctions());
 
 $(dismissNotifications());

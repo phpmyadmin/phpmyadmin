@@ -5,6 +5,7 @@ import { addDatepicker, getSqlEditor, slidingMessage } from './modules/functions
 import { Navigation } from './modules/navigation.ts';
 import { ajaxRemoveMessage, ajaxShowMessage } from './modules/ajax-message.ts';
 import getJsConfirmCommonParam from './modules/functions/getJsConfirmCommonParam.ts';
+import { destroyDateTimePickers } from './modules/functions/dateTimePicker.ts';
 
 AJAX.registerTeardown('triggers.js', function () {
     $(document).off('click', 'a.ajax.add_anchor, a.ajax.edit_anchor');
@@ -311,9 +312,6 @@ const DatabaseTriggers = {
                     addDatepicker($(this).css('width', '95%'), 'datetime');
                 });
 
-                // @ts-ignore
-                $.datepicker.initialized = false;
-
                 if ($('input[name=editor_process_edit]').length > 0) {
                     isEditMode = true;
                 }
@@ -332,6 +330,7 @@ const DatabaseTriggers = {
             }, { once: true });
 
             triggersEditorModal.addEventListener('hidden.bs.modal', function () {
+                destroyDateTimePickers(triggersEditorModal);
                 const triggersEditorModalSaveButton = document.getElementById('triggersEditorModalSaveButton');
                 triggersEditorModalSaveButton?.removeEventListener('click', triggersEditorModalSaveEventHandler);
                 document.getElementById('triggersEditorModal').querySelector('.modal-body').innerHTML = '<div class="spinner-border" role="status">' +
@@ -512,11 +511,6 @@ AJAX.registerOnload('triggers.js', function () {
      */
     $(document).on('click', 'a.ajax.add_anchor, a.ajax.edit_anchor', function (event) {
         event.preventDefault();
-
-        if ($(this).hasClass('add_anchor')) {
-            // @ts-ignore
-            $.datepicker.initialized = false;
-        }
 
         DatabaseTriggers.editorDialog($(this).hasClass('add_anchor'), $(this));
     });
