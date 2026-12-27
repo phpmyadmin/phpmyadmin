@@ -70,7 +70,7 @@ jobs:
             INFECTION_GIT_DIFF_BASE="origin/$GITHUB_REF_NAME^"; else \
             INFECTION_GIT_DIFF_BASE="origin/$GITHUB_BASE_REF"; fi
           infection --threads=max --git-diff-lines --git-diff-base="$INFECTION_GIT_DIFF_BASE" \
-            --logger-github --ignore-msi-with-no-mutations --only-covered --no-interaction --no-progress
+            --logger-github --ignore-msi-with-no-mutations --no-interaction --no-progress
 
       - name: Run Infection for all files
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
