@@ -17,6 +17,7 @@ use PhpMyAdmin\Tests\Stubs\ResponseRenderer as ResponseRendererStub;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use ReflectionException;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -24,7 +25,6 @@ use Throwable;
 
 use function base64_decode;
 use function base64_encode;
-use function function_exists;
 use function is_readable;
 use function json_decode;
 use function json_encode;
@@ -309,12 +309,9 @@ class AuthenticationCookieTest extends AbstractTestCase
         ];
     }
 
+    #[RequiresPhpExtension('curl')]
     public function testAuthCheckCaptchaWithoutRemoteAddr(): void
     {
-        if (! function_exists('curl_init') || ! function_exists('curl_exec')) {
-            self::markTestSkipped('The curl extension is required to fail the request locally.');
-        }
-
         $config = Config::getInstance();
         $config->set('CaptchaRequestParam', 'g-recaptcha');
         $config->set('CaptchaResponseParam', 'g-recaptcha-response');
