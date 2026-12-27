@@ -24,6 +24,7 @@ use Throwable;
 
 use function base64_decode;
 use function base64_encode;
+use function function_exists;
 use function is_readable;
 use function json_decode;
 use function json_encode;
@@ -306,6 +307,28 @@ class AuthenticationCookieTest extends AbstractTestCase
             'empty string' => [''],
             'array' => [['token']],
         ];
+    }
+
+    public function testAuthCheckCaptchaWithoutRemoteAddr(): void
+    {
+        if (! function_exists('curl_init') || ! function_exists('curl_exec')) {
+            self::markTestSkipped('The curl extension is required to fail the request locally.');
+        }
+
+        $config = Config::getInstance();
+        $config->set('CaptchaRequestParam', 'g-recaptcha');
+        $config->set('CaptchaResponseParam', 'g-recaptcha-response');
+        $config->set('CaptchaLoginPrivateKey', 'testprivkey');
+        $config->set('CaptchaLoginPublicKey', 'testpubkey');
+        // Malformed URL: curl fails without leaving the machine
+        $config->set('CaptchaSiteVerifyURL', 'http://');
+        $_POST['g-recaptcha-response'] = 'token';
+        $_POST['pma_username'] = 'testPMAUser';
+        unset($_SERVER['REMOTE_ADDR']);
+
+        // Core::getIp() returns false here, it must not reach ReCaptcha::verify() as a bool
+        self::assertFalse($this->object->readCredentials());
+        self::assertNotSame('', AuthenticationCookie::$connectionError);
     }
 
     public function testLogoutDelete(): void

@@ -15738,7 +15738,7 @@ parameters:
 				Use dependency injection instead\.$#
 			'''
 			identifier: staticMethod.deprecated
-			count: 20
+			count: 21
 			path: tests/unit/Plugins/Auth/AuthenticationCookieTest.php
 
 		-
