@@ -193,6 +193,7 @@ cleanup_composer_vendors() {
         vendor/twig/twig/README.rst \
         vendor/twig/twig/src/Test/ \
         vendor/phpdocumentor/reflection-common/.yamllint.yaml \
+        vendor/pragmarx/google2fa-qrcode/phpstan.neon.dist \
         vendor/psr/event-dispatcher/.editorconfig \
         vendor/psr/http-message/docs/ \
         vendor/slim/psr7/phpunit.xml.dist \
@@ -200,11 +201,17 @@ cleanup_composer_vendors() {
         vendor/spomky-labs/cbor-php/.github/
 
     rm \
+        vendor/doctrine/deprecations/UPGRADE.md \
         vendor/phpmyadmin/motranslator/CODE_OF_CONDUCT.md \
         vendor/phpmyadmin/motranslator/CONTRIBUTING.md \
         vendor/phpmyadmin/motranslator/PERFORMANCE.md \
         vendor/phpmyadmin/shapefile/CONTRIBUTING.md \
         vendor/phpstan/phpdoc-parser/UPGRADING.md \
+        vendor/pragmarx/google2fa/CODE_OF_CONDUCT.md \
+        vendor/pragmarx/google2fa/CONTRIBUTING.md \
+        vendor/pragmarx/google2fa/SECURITY.md \
+        vendor/pragmarx/google2fa/SUPPORT.md \
+        vendor/spomky-labs/aes-key-wrap/SECURITY.md \
         vendor/spomky-labs/cbor-php/CODE_OF_CONDUCT.md \
         vendor/spomky-labs/cbor-php/RELEASES.md \
         vendor/spomky-labs/cbor-php/SECURITY.md \
