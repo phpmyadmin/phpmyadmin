@@ -748,13 +748,6 @@ abstract class TestBase extends TestCase
         return $element;
     }
 
-    public function waitUntilElementIsStale(WebDriverElement $element, int $timeoutInSeconds = 30): void
-    {
-        $this->webDriver->wait($timeoutInSeconds, 500)->until(
-            WebDriverExpectedCondition::stalenessOf($element),
-        );
-    }
-
     /**
      * Wait for an element to disappear
      *
@@ -1049,20 +1042,16 @@ abstract class TestBase extends TestCase
 
     /**
      * Wait for AJAX completion
+     *
+     * The state is polled with synchronous scripts because the previous action may also load a new page:
+     * an asynchronous script fails with a "script timeout" when the page is replaced just as it starts.
      */
     public function waitAjax(): void
     {
-        /* Wait while code is loading */
-        $this->webDriver->executeAsyncScript(
-            'var callback = arguments[arguments.length - 1];'
-            . 'function startWaitingForAjax() {'
-            . '    if (! window.AJAX.active) {'
-            . '        callback();'
-            . '    } else {'
-            . '        setTimeout(startWaitingForAjax, 200);'
-            . '    }'
-            . '}'
-            . 'startWaitingForAjax();',
+        $this->webDriver->wait(30, 200)->until(
+            fn (): bool => $this->webDriver->executeScript(
+                'return Boolean(window.AJAX) && ! window.AJAX.active;',
+            ) === true,
         );
     }
 

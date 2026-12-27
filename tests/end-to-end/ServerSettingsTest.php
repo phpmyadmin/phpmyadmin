@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Selenium;
 
-use Facebook\WebDriver\WebDriverBy;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Large;
 
@@ -31,12 +30,13 @@ class ServerSettingsTest extends TestBase
      */
     private function saveConfig(): void
     {
-        $this->scrollToBottom();
+        // saveConfig() is called more than once per test and Apply loads a new page. Without the message of a
+        // previous save, the ".alert-success" found below can only come from the page loaded by this save.
+        $this->webDriver->executeScript(
+            "document.querySelectorAll('.alert-success').forEach((alert) => alert.remove());",
+        );
 
-        // saveConfig() is called more than once per test. Switching settings tabs does
-        // not reload #page_content, so the ".alert-success" from a previous save is still
-        // in the DOM here.
-        $previousAlerts = $this->webDriver->findElements(WebDriverBy::cssSelector('.alert-success'));
+        $this->scrollToBottom();
 
         $this->waitForElement(
             'xpath',
@@ -44,13 +44,7 @@ class ServerSettingsTest extends TestBase
             . " and contains(@class, 'active')]//input[@value='Apply']",
         )->click();
 
-        if ($previousAlerts !== []) {
-            $this->waitUntilElementIsStale($previousAlerts[0]);
-        }
-
-        $this->waitAjax();
-
-        $success = $this->waitUntilElementIsPresent('cssSelector', '.alert-success', 5);
+        $success = $this->waitForElement('cssSelector', '.alert-success');
         self::assertStringContainsString('Configuration has been saved', $success->getText());
     }
 
