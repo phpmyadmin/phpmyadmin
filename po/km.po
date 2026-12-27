@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-12-25 23:51+0000\n"
-"Last-Translator: SeyhaLite <seyhalite@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 14:11+0000\n"
+"Last-Translator: Clément Ferrier <clfer@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Khmer (Central) <https://hosted.weblate.org/projects/"
 "phpmyadmin/5-2/km/>\n"
 "Language: km\n"
@@ -13732,9 +13732,9 @@ msgid "Create version %1$s of %2$s"
 msgstr "បង្កើតជំនាន់ %1$s នៃ %2$s"
 
 #: templates/create_tracking_version.twig:15
-#, php-format
+#, fuzzy, php-format
 msgid "Create version %1$s"
-msgstr "កំណែចុងក្រោយ"
+msgstr "បង្កើតកំណែ %1$s"
 
 #: templates/create_tracking_version.twig:21
 msgid "Track these data definition statements:"
@@ -13891,7 +13891,7 @@ msgid "See table structure"
 msgstr "មើលរចនាសម្ព័ន្ធតារាង"
 
 #: templates/database/designer/database_tables.twig:91
-#, php-format
+#, fuzzy, php-format
 msgid "Select \"%s\""
 msgstr "ជ្រើសយកទាំងអស់"
 
@@ -13943,7 +13943,7 @@ msgstr "បង្កើតតារាង"
 #: templates/database/designer/main.twig:94
 #: templates/database/designer/main.twig:271
 msgid "Create relationship"
-msgstr "កំណែចុងក្រោយ"
+msgstr ""
 
 #: templates/database/designer/main.twig:105
 #: templates/database/designer/main.twig:108
@@ -17701,7 +17701,7 @@ msgstr "ផ្ទាំងកម្រិតតារាង"
 #, fuzzy
 #| msgid "Last version"
 msgid "Delete user group"
-msgstr "កំណែចុងក្រោយ"
+msgstr "លុបក្រុមអ្នកប្រើ"
 
 #: templates/server/user_groups/user_listings.twig:1
 #, php-format
@@ -18590,7 +18590,7 @@ msgstr "សន្ទស្សន៍ស្វ័យប្រវត្តិបន
 #: templates/table/tracking/main.twig:64 templates/table/tracking/main.twig:91
 #: templates/table/tracking/main.twig:92
 msgid "Delete version"
-msgstr "កំណែចុងក្រោយ"
+msgstr ""
 
 #: templates/table/tracking/main.twig:102
 #, php-format
