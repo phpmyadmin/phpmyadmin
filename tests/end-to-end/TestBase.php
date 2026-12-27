@@ -749,6 +749,17 @@ abstract class TestBase extends TestCase
     }
 
     /**
+     * Remove elements from the page, so that an element found later can only be a new one
+     */
+    public function removeElements(string $cssSelector): void
+    {
+        $this->webDriver->executeScript(
+            'document.querySelectorAll(arguments[0]).forEach((element) => element.remove());',
+            [$cssSelector],
+        );
+    }
+
+    /**
      * Wait for an element to disappear
      *
      * @param string $func Locate using - byCss, byXPath, etc

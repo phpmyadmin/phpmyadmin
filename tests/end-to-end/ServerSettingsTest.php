@@ -32,9 +32,7 @@ class ServerSettingsTest extends TestBase
     {
         // saveConfig() is called more than once per test and Apply loads a new page. Without the message of a
         // previous save, the ".alert-success" found below can only come from the page loaded by this save.
-        $this->webDriver->executeScript(
-            "document.querySelectorAll('.alert-success').forEach((alert) => alert.remove());",
-        );
+        $this->removeElements('.alert-success');
 
         $this->scrollToBottom();
 
