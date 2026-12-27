@@ -4551,13 +4551,11 @@
       <code><![CDATA[self::$authServer]]></code>
     </MixedAssignment>
     <PossiblyInvalidArgument>
-      <code><![CDATA[$_POST[$config->config->CaptchaResponseParam]]]></code>
       <code><![CDATA[$_POST['pma_username']]]></code>
       <code><![CDATA[$_REQUEST['pma_servername']]]></code>
       <code><![CDATA[$_REQUEST['pma_servername']]]></code>
       <code><![CDATA[$password]]></code>
       <code><![CDATA[$tmpHost]]></code>
-      <code><![CDATA[Core::getIp()]]></code>
     </PossiblyInvalidArgument>
     <PossiblyInvalidPropertyAssignmentValue>
       <code><![CDATA[$password]]></code>
@@ -4566,7 +4564,6 @@
       <code><![CDATA[$_GET['session_expired']]]></code>
     </RiskyCast>
     <RiskyTruthyFalsyComparison>
-      <code><![CDATA[empty($_POST[$config->config->CaptchaResponseParam])]]></code>
       <code><![CDATA[ini_get('allow_url_fopen')]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
