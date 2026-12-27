@@ -197,7 +197,13 @@ return [
     ],
     Middleware\SessionHandling::class => [
         'class' => Middleware\SessionHandling::class,
-        'arguments' => [Config::class, ErrorHandler::class, Template::class, ResponseFactory::class],
+        'arguments' => [
+            Config::class,
+            ErrorHandler::class,
+            Template::class,
+            ResponseFactory::class,
+            Randomizer::class,
+        ],
     ],
     Middleware\EncryptedQueryParamsHandling::class => ['class' => Middleware\EncryptedQueryParamsHandling::class],
     Middleware\UrlParamsSetting::class => [
@@ -313,7 +319,7 @@ return [
     Maintenance::class => ['class' => Maintenance::class, 'arguments' => [DatabaseInterface::class]],
     AuthenticationPluginFactory::class => [
         'class' => AuthenticationPluginFactory::class,
-        'arguments' => [ResponseRenderer::class],
+        'arguments' => [ResponseRenderer::class, Randomizer::class],
     ],
     Relation::class => ['class' => Relation::class, 'arguments' => [DatabaseInterface::class, Config::class]],
     RelationCleanup::class => [

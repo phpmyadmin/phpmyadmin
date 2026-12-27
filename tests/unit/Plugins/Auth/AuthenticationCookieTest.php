@@ -18,6 +18,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use Random\Randomizer;
 use ReflectionException;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -56,7 +57,7 @@ class AuthenticationCookieTest extends AbstractTestCase
         Current::$database = 'db';
         Current::$table = 'table';
         $_POST['pma_password'] = '';
-        $this->object = new AuthenticationCookie(new ResponseRendererStub());
+        $this->object = new AuthenticationCookie(new ResponseRendererStub(), new Randomizer());
         $_SERVER['PHP_SELF'] = '/phpmyadmin/index.php';
         Config::getInstance()->selectedServer['DisableIS'] = false;
         AuthenticationCookie::$connectionError = '';
@@ -70,7 +71,7 @@ class AuthenticationCookieTest extends AbstractTestCase
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(true);
 
-        $this->object = new AuthenticationCookie($responseRenderer);
+        $this->object = new AuthenticationCookie($responseRenderer, new Randomizer());
 
         $response = $this->object->showLoginForm();
 
@@ -557,7 +558,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -623,7 +624,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -651,7 +652,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -685,7 +686,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -722,7 +723,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 

@@ -179,7 +179,7 @@ class AuthenticationSignon extends AuthenticationPlugin
                 $pmaToken = $_SESSION['PMA_single_signon_token'];
             }
 
-            $hmacSecret = $_SESSION['PMA_single_signon_HMAC_secret'] ?? Util::generateRandom(16);
+            $hmacSecret = $_SESSION['PMA_single_signon_HMAC_secret'] ?? $this->randomizer->getBytes(16);
 
             /* End single signon session */
             if (! defined('TESTSUITE')) {

@@ -22,7 +22,6 @@ use function abs;
 use function array_key_exists;
 use function array_map;
 use function array_unique;
-use function bin2hex;
 use function chr;
 use function count;
 use function ctype_digit;
@@ -52,12 +51,10 @@ use function mb_strtolower;
 use function mb_substr;
 use function min;
 use function number_format;
-use function ord;
 use function parse_url;
 use function preg_match;
 use function preg_quote;
 use function preg_replace;
-use function random_bytes;
 use function range;
 use function reset;
 use function round;
@@ -1534,32 +1531,6 @@ class Util
         }
 
         return trim((string) $value);
-    }
-
-    /**
-     * Generates random string consisting of ASCII chars
-     *
-     * @param int  $length Length of string
-     * @param bool $asHex  (optional) Send the result as hex
-     */
-    public static function generateRandom(int $length, bool $asHex = false): string
-    {
-        $result = '';
-
-        /** @infection-ignore-all */
-        while (strlen($result) < $length) {
-            // Get random byte and strip highest bit
-            // to get ASCII only range
-            $byte = ord(random_bytes(1)) & 0x7f;
-            // We want only ASCII chars and no DEL character (127)
-            if ($byte <= 32 || $byte === 127) {
-                continue;
-            }
-
-            $result .= chr($byte);
-        }
-
-        return $asHex ? bin2hex($result) : $result;
     }
 
     /**

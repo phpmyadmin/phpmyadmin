@@ -23,6 +23,7 @@ use PhpMyAdmin\Session;
 use PhpMyAdmin\Template;
 use PhpMyAdmin\Url;
 use PhpMyAdmin\Util;
+use Random\Randomizer;
 
 use function __;
 use function array_keys;
@@ -54,8 +55,10 @@ abstract class AuthenticationPlugin
 
     public Template $template;
 
-    final public function __construct(protected readonly ResponseRenderer $responseRenderer)
-    {
+    final public function __construct(
+        protected readonly ResponseRenderer $responseRenderer,
+        protected readonly Randomizer $randomizer,
+    ) {
         $this->ipAllowDeny = new IpAllowDeny();
         $this->template = new Template(Config::getInstance());
     }
@@ -241,7 +244,7 @@ abstract class AuthenticationPlugin
         if (! $success) {
             /* Generate session token if missing; regeneration happens on successful login */
             if (Session::getToken() === '') {
-                Session::secure();
+                Session::secure($this->randomizer);
             }
 
             $response = $this->showLoginForm();
