@@ -4,9 +4,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin-docs 4.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2026-12-13 15:38+0000\n"
-"Last-Translator: William Desportes "
-"<williamdes@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-28 22:52+0000\n"
+"Last-Translator: Clément Ferrier <clfer@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
 "fr/>\n"
 "Language: fr\n"
@@ -1014,7 +1013,7 @@ msgstr ""
 "le serveur, enlever les journaux InnoDB, placer la nouvelle valeur dans "
 "my.cnf, démarrer le serveur, puis vérifier les journaux d'erreurs. Voir "
 "aussi <a href=\"https://mysqldatabaseadministration.blogspot.com/2007/01/"
-"increase-innodblogfilesize-proper-way.html\">cet article de blogue</a>"
+"increase-innodblogfilesize-proper-way.html\">cet article de blog.</a>"
 
 #: libraries/advisory_rules_generic.php:626
 #: libraries/advisory_rules_generic.php:653
@@ -1055,7 +1054,7 @@ msgstr ""
 "les journaux InnoDB, placer la nouvelle valeur dans my.cnf, démarrer le "
 "serveur, puis vérifier les journaux d'erreurs. Voir aussi <a href=\"https://"
 "mysqldatabaseadministration.blogspot.com/2007/01/increase-innodblogfilesize-"
-"proper-way.html\">cet article de blogue</a>"
+"proper-way.html\">cet article de blog.</a>"
 
 #: libraries/advisory_rules_generic.php:676
 #, php-format
