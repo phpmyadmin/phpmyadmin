@@ -68,7 +68,7 @@ class TwigLintCommand extends Command
         $this->addOption('show-deprecations', null, InputOption::VALUE_NONE, 'Show deprecations as errors');
     }
 
-    /** @return string[] */
+    /** @return list<string> */
     protected function findFiles(string $baseFolder): array
     {
         /* Open the handle */

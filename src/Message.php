@@ -38,7 +38,7 @@ final class Message implements Stringable
     /**
      * holds parameters
      *
-     * @var array<self|string|int|float>
+     * @var list<self|string|int|float>
      */
     private array $params = [];
 
