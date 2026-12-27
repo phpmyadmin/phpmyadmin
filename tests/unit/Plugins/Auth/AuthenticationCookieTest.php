@@ -273,14 +273,19 @@ class AuthenticationCookieTest extends AbstractTestCase
         self::assertSame(302, $response->getStatusCode());
     }
 
-    public function testAuthCheckCaptcha(): void
+    /** @param string|string[]|null $captchaResponse */
+    #[DataProvider('missingCaptchaResponseProvider')]
+    public function testAuthCheckCaptcha(string|array|null $captchaResponse): void
     {
         $config = Config::getInstance();
         $config->set('CaptchaRequestParam', 'g-recaptcha');
         $config->set('CaptchaResponseParam', 'g-recaptcha-response');
         $config->set('CaptchaLoginPrivateKey', 'testprivkey');
         $config->set('CaptchaLoginPublicKey', 'testpubkey');
-        $_POST['g-recaptcha-response'] = '';
+        if ($captchaResponse !== null) {
+            $_POST['g-recaptcha-response'] = $captchaResponse;
+        }
+
         $_POST['pma_username'] = 'testPMAUser';
 
         self::assertFalse(
@@ -291,6 +296,16 @@ class AuthenticationCookieTest extends AbstractTestCase
             'Missing Captcha verification, maybe it has been blocked by adblock?',
             AuthenticationCookie::$connectionError,
         );
+    }
+
+    /** @return array<string, array{string|string[]|null}> */
+    public static function missingCaptchaResponseProvider(): array
+    {
+        return [
+            'missing' => [null],
+            'empty string' => [''],
+            'array' => [['token']],
+        ];
     }
 
     public function testLogoutDelete(): void
