@@ -62,6 +62,12 @@ class ProceduresTest extends TestBase
             'SELECT @@GLOBAL.SQL_MODE as globalsqm;',
             function () use (&$sqlMode): void {
                 $this->scrollIntoView('extraOptionsButton');
+                // The query box slides up when the results are displayed, and moves the button while it does
+                $this->webDriver->wait(30, 100)->until(function (): bool {
+                    return $this->webDriver->executeScript(
+                        'return jQuery("#sqlqueryform :animated").length === 0;',
+                    ) === true;
+                });
                 $this->waitForElement('id', 'extraOptionsButton')->click();
                 $this->waitForElement('cssSelector', '#extraOptions.collapse.show');
                 $this->waitForElement('xpath', '//label[contains(., "Full texts")]')->click();

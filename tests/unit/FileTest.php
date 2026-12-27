@@ -9,9 +9,12 @@ use PhpMyAdmin\Import\ImportSettings;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use ReflectionProperty;
 
 use function bin2hex;
 use function file_get_contents;
+use function sys_get_temp_dir;
+use function tempnam;
 
 #[CoversClass(File::class)]
 class FileTest extends AbstractTestCase
@@ -67,6 +70,20 @@ class FileTest extends AbstractTestCase
         $file->open();
         self::assertSame("TEST FILE\n", $file->read(100));
         $file->close();
+    }
+
+    public function testRepeatedCleanUpAfterClose(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'pma');
+        self::assertIsString($path);
+
+        $file = new File($path);
+        (new ReflectionProperty(File::class, 'isTemp'))->setValue($file, true);
+        $file->close();
+
+        self::assertFileDoesNotExist($path);
+        self::assertTrue($file->cleanUp());
+        unset($file);
     }
 
     /** @return array<array{string, string}> */

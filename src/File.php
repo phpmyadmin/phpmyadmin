@@ -103,7 +103,11 @@ final class File
     public function cleanUp(): bool
     {
         if ($this->isTemp) {
-            return unlink($this->name);
+            if (! unlink($this->name)) {
+                return false;
+            }
+
+            $this->isTemp = false;
         }
 
         return true;
