@@ -3,11 +3,7 @@
     {{ t('Please scan following QR code into the two-factor authentication app on your device and enter authentication code it generates.') }}
 </p>
 <p>
-    {% if has_imagick %}
-        <img src="{{ image }}">
-    {% else %}
-        {{ image|raw }}
-    {% endif %}
+    <img src="{{ image }}">
 </p>
 <p>
     {{ t('Secret/key:') }} <strong>{{ secret }}</strong>
