@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-27 00:23+0000\n"
-"PO-Revision-Date: 2026-12-27 09:54+0000\n"
-"Last-Translator: William Desportes "
-"<williamdes@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-27 14:11+0000\n"
+"Last-Translator: Clément Ferrier <clfer@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Khmer (Central) <https://hosted.weblate.org/projects/"
 "phpmyadmin/master/km/>\n"
 "Language: km\n"
@@ -1480,7 +1479,7 @@ msgid "See table structure"
 msgstr "មើលរចនាសម្ព័ន្ធតារាង"
 
 #: resources/templates/database/designer/database_tables.twig:93
-#, php-format
+#, fuzzy, php-format
 msgid "Select \"%s\""
 msgstr "ជ្រើសយកទាំងអស់"
 
