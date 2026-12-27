@@ -194,7 +194,7 @@ class EventsTest extends TestBase
         $this->waitForElement('xpath', '//div[contains(., "Event scheduler status")]');
 
         $this->byPartialLinkText('Drop')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->waitAjaxMessage();
 

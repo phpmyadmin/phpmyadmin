@@ -202,7 +202,7 @@ class ProceduresTest extends TestBase
         $this->waitForElement('id', 'checkAllCheckbox');
 
         $this->byPartialLinkText('Drop')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->waitAjaxMessage();
 

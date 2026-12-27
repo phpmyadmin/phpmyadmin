@@ -50,7 +50,7 @@ class StructureTest extends TestBase
     {
         $this->byXPath("(//a[contains(., 'Empty')])[1]")->click();
 
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $success = $this->waitForElement('cssSelector', '.alert-success');
         self::assertStringContainsString('Table test_table has been emptied.', $success->getText());
