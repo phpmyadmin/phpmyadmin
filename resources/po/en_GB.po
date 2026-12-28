@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-27 00:23+0000\n"
-"PO-Revision-Date: 2026-11-14 17:51+0000\n"
+"PO-Revision-Date: 2026-12-28 22:52+0000\n"
 "Last-Translator: Andi Chandler <andibing@users.noreply.hosted.weblate.org>\n"
 "Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/"
 "phpmyadmin/master/en_GB/>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -8750,7 +8750,7 @@ msgstr "Cyrillic"
 #: src/Charsets/Collation.php:166
 msgctxt "Collation"
 msgid "Latin"
-msgstr ""
+msgstr "Latin"
 
 #: src/Charsets/Collation.php:178
 msgctxt "Collation variant"
@@ -8898,12 +8898,9 @@ msgid "Thai"
 msgstr "Thai"
 
 #: src/Charsets/Collation.php:240
-#, fuzzy
-#| msgctxt "Collation"
-#| msgid "Estonian"
 msgctxt "Collation"
 msgid "Bosnian"
-msgstr "Estonian"
+msgstr "Bosnian"
 
 #: src/Charsets/Collation.php:241
 msgctxt "Collation"
@@ -8938,7 +8935,7 @@ msgstr "Estonian"
 #: src/Charsets/Collation.php:249
 msgctxt "Collation"
 msgid "Galician"
-msgstr ""
+msgstr "Galician"
 
 #: src/Charsets/Collation.php:252
 msgctxt "Collation"
@@ -8968,7 +8965,7 @@ msgstr "Lithuanian"
 #: src/Charsets/Collation.php:259
 msgctxt "Collation"
 msgid "Mongolian"
-msgstr ""
+msgstr "Mongolian"
 
 #: src/Charsets/Collation.php:260
 msgctxt "Collation"
@@ -8978,12 +8975,12 @@ msgstr "Burmese"
 #: src/Charsets/Collation.php:261
 msgctxt "Collation"
 msgid "Norwegian Bokmål"
-msgstr ""
+msgstr "Norwegian Bokmål"
 
 #: src/Charsets/Collation.php:262
 msgctxt "Collation"
 msgid "Norwegian Nynorsk"
-msgstr ""
+msgstr "Norwegian Nynorsk"
 
 #: src/Charsets/Collation.php:263
 msgctxt "Collation"
@@ -9003,7 +9000,7 @@ msgstr "Romanian"
 #: src/Charsets/Collation.php:268
 msgctxt "Collation"
 msgid "Serbian"
-msgstr ""
+msgstr "Serbian"
 
 #: src/Charsets/Collation.php:269
 msgctxt "Collation"
@@ -12336,33 +12333,24 @@ msgstr ""
 "[doc@cfg_blowfish_secret]documentation[/doc]."
 
 #: src/Controllers/HomeController.php:350
-#, fuzzy
-#| msgid ""
-#| "The configuration file needs a valid key for query encryption. A "
-#| "temporary key was automatically generated for you. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgid ""
 "The configuration file needs a valid key for URL query encryption. A "
 "temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"The configuration file needs a valid key for query encryption. A temporary "
-"key was automatically generated for you. Please refer to the "
+"The configuration file needs a valid key for URL query encryption. A "
+"temporary key was automatically generated for you. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 
 #: src/Controllers/HomeController.php:360
-#, fuzzy, php-format
-#| msgid ""
-#| "The query encryption key in the configuration file is longer than "
-#| "necessary. It should only be %d bytes long. Please refer to the "
-#| "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
+#, php-format
 msgid ""
 "The URL query encryption key in the configuration file is longer than "
 "necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 msgstr ""
-"The query encryption key in the configuration file is longer than necessary. "
-"It should only be %d bytes long. Please refer to the "
+"The URL query encryption key in the configuration file is longer than "
+"necessary. It should only be %d bytes long. Please refer to the "
 "[doc@cfg_URLQueryEncryptionSecretKey]documentation[/doc]."
 
 #: src/Controllers/HomeController.php:378
@@ -12452,10 +12440,9 @@ msgstr ""
 "[doc@faq1-16]FAQ 1.16[/doc]."
 
 #: src/Controllers/Import/ImportController.php:452
-#, fuzzy, php-format
-#| msgid "This MySQL server does not support the %s storage engine."
+#, php-format
 msgid "The server does not support the character set %s."
-msgstr "This MySQL server does not support the %s storage engine."
+msgstr "The server does not support the character set %s."
 
 #: src/Controllers/Import/ImportController.php:523
 #, php-format
@@ -15696,7 +15683,7 @@ msgstr "Link not found!"
 #: src/Encoding.php:164
 #, php-format
 msgid "The text could not be converted from %s to %s."
-msgstr ""
+msgstr "The text could not be converted from %s to %s."
 
 #: src/Engines/Innodb.php:30
 msgid "Data home directory"
@@ -15989,10 +15976,8 @@ msgid "Event %1$s has been created."
 msgstr "Event %1$s has been created."
 
 #: src/Events/Events.php:99
-#, fuzzy
-#| msgid "Session not found."
 msgid "Event not found."
-msgstr "Session not found."
+msgstr "Event not found."
 
 #: src/Events/Events.php:128
 msgid "Sorry, we failed to restore the dropped event."
@@ -16292,10 +16277,9 @@ msgid "The trigger name cannot end with a space character."
 msgstr "The trigger name cannot end with a space character."
 
 #: src/Import/Import.php:333
-#, fuzzy, php-format
-#| msgid "The table name cannot end with a space character."
+#, php-format
 msgid "The file is not valid in the character set %s."
-msgstr "The table name cannot end with a space character."
+msgstr "The file is not valid in the character set %s."
 
 #: src/Import/Import.php:957
 msgid ""
@@ -18434,10 +18418,8 @@ msgid "Trigger %1$s has been created."
 msgstr "Trigger %1$s has been created."
 
 #: src/Triggers/Triggers.php:102
-#, fuzzy
-#| msgid "Session not found."
 msgid "Trigger not found."
-msgstr "Session not found."
+msgstr "Trigger not found."
 
 #: src/Triggers/Triggers.php:131
 msgid "Sorry, we failed to restore the dropped trigger."
