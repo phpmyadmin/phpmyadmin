@@ -356,17 +356,17 @@ final class Events
     /**
      * Returns details about the EVENTs for a specific database.
      *
-     * @param string $db   db name
-     * @param string $name event name
+     * @param DatabaseName $db   db name
+     * @param string       $name event name
      *
      * @return array{name:string, type:string, status:string}[] information about EVENTs
      */
-    public function getDetails(string $db, string $name = ''): array
+    public function getDetails(DatabaseName $db, string $name = ''): array
     {
         if (! $this->config->selectedServer['DisableIS']) {
             $query = QueryGenerator::getInformationSchemaEventsRequest(
                 Util::getCollateForIS($this->dbi),
-                $this->dbi->quoteString($db),
+                $this->dbi->quoteString($db->getName()),
                 $name === '' ? null : $this->dbi->quoteString($name),
             );
         } else {
@@ -401,9 +401,9 @@ final class Events
         return is_string($result) ? $result : null;
     }
 
-    public function getEventDefinition(string $db, string $name): string|null
+    public function getEventDefinition(DatabaseName $db, string $name): string|null
     {
-        return self::getDefinition($this->dbi, $db, $name);
+        return self::getDefinition($this->dbi, $db->getName(), $name);
     }
 
     public function hasEventPrivilege(DatabaseName $databaseName): bool

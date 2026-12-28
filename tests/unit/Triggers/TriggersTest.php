@@ -60,7 +60,7 @@ class TriggersTest extends AbstractTestCase
         $dbi = $this->createDatabaseInterface($dbiDummy);
         $triggers = new Triggers($dbi, new DbTableExists($dbi));
 
-        self::assertSame(['table1', 'table2'], $triggers->getTables('test_db'));
+        self::assertSame(['table1', 'table2'], $triggers->getTables(DatabaseName::from('test_db')));
         $dbiDummy->assertAllQueriesConsumed();
     }
 

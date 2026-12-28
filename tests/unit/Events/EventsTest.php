@@ -9,6 +9,7 @@ use PhpMyAdmin\Current;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Events\Events;
 use PhpMyAdmin\Http\Factory\ServerRequestFactory;
+use PhpMyAdmin\Identifiers\DatabaseName;
 use PhpMyAdmin\Query\Generator as QueryGenerator;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -52,7 +53,7 @@ class EventsTest extends AbstractTestCase
 
         self::assertSame(
             [['name' => 'test_event', 'type' => 'ONE TIME', 'status' => 'ENABLED']],
-            $events->getDetails('test_db', 'test_event'),
+            $events->getDetails(DatabaseName::from('test_db'), 'test_event'),
         );
         $dbiDummy->assertAllQueriesConsumed();
     }
@@ -76,7 +77,7 @@ class EventsTest extends AbstractTestCase
                 ['name' => 'a_event', 'type' => 'ONE TIME', 'status' => 'ENABLED'],
                 ['name' => 'b_event', 'type' => 'RECURRING', 'status' => 'DISABLED'],
             ],
-            $events->getDetails('test_db'),
+            $events->getDetails(DatabaseName::from('test_db')),
         );
         $dbiDummy->assertAllQueriesConsumed();
     }
@@ -92,7 +93,10 @@ class EventsTest extends AbstractTestCase
         );
         $events = new Events($this->createDatabaseInterface($dbiDummy), new Config());
 
-        self::assertSame('CREATE EVENT `test_event`', $events->getEventDefinition('test_db', 'test_event'));
+        self::assertSame(
+            'CREATE EVENT `test_event`',
+            $events->getEventDefinition(DatabaseName::from('test_db'), 'test_event'),
+        );
         $dbiDummy->assertAllQueriesConsumed();
     }
 
