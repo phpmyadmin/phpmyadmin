@@ -256,4 +256,65 @@ final class IndexControllerTest extends AbstractTestCase
             (string) $response->getBody(),
         );
     }
+
+    public function testAddEventWithAjaxReturnsTheNewRow(): void
+    {
+        Current::$server = 2;
+        $config = new Config();
+        $config->selectedServer['DisableIS'] = true;
+
+        $dbiDummy = $this->createDbiDummy();
+        // phpcs:disable Generic.Files.LineLength.TooLong
+        $dbiDummy->removeDefaultResults();
+        $dbiDummy->addSelectDb('test_db');
+        $dbiDummy->addResult(
+            "SHOW GLOBAL VARIABLES LIKE 'event_scheduler'",
+            [['event_scheduler', 'ON']],
+            ['Variable_name', 'Value'],
+        );
+        $dbiDummy->addResult("CREATE EVENT `test_event` ON SCHEDULE AT '2030-01-01 00:00:00' ON COMPLETION NOT PRESERVE DO SELECT 1", true);
+        $dbiDummy->addResult(
+            "SHOW EVENTS FROM `test_db` WHERE `Name` = 'test_event'",
+            [['test_event', 'ONE TIME', 'ENABLED']],
+            ['Name', 'Type', 'Status'],
+        );
+        $dbiDummy->addResult('SELECT CURRENT_USER();', [['definer@localhost']], ['CURRENT_USER()']);
+        $dbiDummy->addResult(
+            "SELECT `PRIVILEGE_TYPE` FROM `INFORMATION_SCHEMA`.`USER_PRIVILEGES` WHERE GRANTEE='''definer''@''localhost''' AND PRIVILEGE_TYPE='EVENT'",
+            [['EVENT']],
+            ['PRIVILEGE_TYPE'],
+        );
+        // phpcs:enable
+        $dbi = $this->createDatabaseInterface($dbiDummy, $config);
+        $responseRenderer = new ResponseRenderer();
+        $responseRenderer->setAjax(true);
+
+        $request = ServerRequestFactory::create()->createServerRequest('POST', 'https://example.com/')
+            ->withHeader('X-Requested-With', 'XMLHttpRequest')
+            ->withQueryParams(['db' => 'test_db'])
+            ->withParsedBody([
+                'editor_process_add' => '1',
+                'item_name' => 'test_event',
+                'item_type' => 'ONE TIME',
+                'item_execute_at' => '2030-01-01 00:00:00',
+                'item_definition' => 'SELECT 1',
+            ]);
+
+        (new IndexController(
+            $responseRenderer,
+            new Template($config),
+            new Events($dbi, $config),
+            new DbTableExists($dbi),
+        ))($request);
+
+        $dbiDummy->assertAllSelectsConsumed();
+        $dbiDummy->assertAllQueriesConsumed();
+
+        $json = $responseRenderer->getJSONResult();
+        self::assertSame('TEST_EVENT', $json['name']);
+        self::assertTrue($json['insert']);
+        self::assertIsString($json['new_row']);
+        self::assertStringContainsString('db=test_db', $json['new_row']);
+        self::assertStringContainsString('DROP EVENT IF EXISTS `test_event`', $json['new_row']);
+    }
 }

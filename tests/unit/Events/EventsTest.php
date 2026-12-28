@@ -9,6 +9,7 @@ use PhpMyAdmin\Current;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Events\Events;
 use PhpMyAdmin\Http\Factory\ServerRequestFactory;
+use PhpMyAdmin\Query\Generator as QueryGenerator;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -34,6 +35,65 @@ class EventsTest extends AbstractTestCase
         $config->selectedServer['DisableIS'] = false;
 
         $this->events = new Events(DatabaseInterface::getInstance(), $config);
+    }
+
+    public function testGetDetailsFromShowEvents(): void
+    {
+        $config = new Config();
+        $config->selectedServer['DisableIS'] = true;
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->removeDefaultResults();
+        $dbiDummy->addResult(
+            "SHOW EVENTS FROM `test_db` WHERE `Name` = 'test_event'",
+            [['test_event', 'ONE TIME', 'ENABLED']],
+            ['Name', 'Type', 'Status'],
+        );
+        $events = new Events($this->createDatabaseInterface($dbiDummy, $config), $config);
+
+        self::assertSame(
+            [['name' => 'test_event', 'type' => 'ONE TIME', 'status' => 'ENABLED']],
+            $events->getDetails('test_db', 'test_event'),
+        );
+        $dbiDummy->assertAllQueriesConsumed();
+    }
+
+    public function testGetDetailsFromInformationSchema(): void
+    {
+        $config = new Config();
+        $config->selectedServer['DisableIS'] = false;
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->removeDefaultResults();
+        $dbiDummy->addResult('SELECT @@lower_case_table_names', [['0']]);
+        $dbiDummy->addResult(
+            QueryGenerator::getInformationSchemaEventsRequest('COLLATE utf8_bin', "'test_db'", null),
+            [['b_event', 'RECURRING', 'DISABLED'], ['a_event', 'ONE TIME', 'ENABLED']],
+            ['Name', 'Type', 'Status'],
+        );
+        $events = new Events($this->createDatabaseInterface($dbiDummy, $config), $config);
+
+        self::assertSame(
+            [
+                ['name' => 'a_event', 'type' => 'ONE TIME', 'status' => 'ENABLED'],
+                ['name' => 'b_event', 'type' => 'RECURRING', 'status' => 'DISABLED'],
+            ],
+            $events->getDetails('test_db'),
+        );
+        $dbiDummy->assertAllQueriesConsumed();
+    }
+
+    public function testGetEventDefinition(): void
+    {
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->removeDefaultResults();
+        $dbiDummy->addResult(
+            'SHOW CREATE EVENT `test_db`.`test_event`',
+            [['CREATE EVENT `test_event`']],
+            ['Create Event'],
+        );
+        $events = new Events($this->createDatabaseInterface($dbiDummy), new Config());
+
+        self::assertSame('CREATE EVENT `test_event`', $events->getEventDefinition('test_db', 'test_event'));
+        $dbiDummy->assertAllQueriesConsumed();
     }
 
     /**
