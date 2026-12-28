@@ -2662,9 +2662,7 @@ const makeGrid = function (t, enableResize = undefined, enableReorder = undefine
 
                     const headers: string[] = [];
                     $(g.t).find('thead th.cell-selected').each(function () {
-                        headers.push(
-                            $(this).find('a')[0].childNodes[0].nodeValue.trim(),
-                        );
+                        headers.push((this.dataset.column ?? this.textContent).trim());
                     });
 
                     if (headers.length > 0) {
