@@ -213,14 +213,26 @@ class EncodingTest extends AbstractTestCase
         self::assertSame(['utf-8', 'ISO-2022-CN', 'ISO2022CN'], Encoding::listEncodings());
     }
 
+    /**
+     * @requires extension mbstring
+     */
+    #[RequiresPhpExtension('mbstring')]
     public function testListEncodingsKeepsUppercaseMbCharsets(): void
     {
         Encoding::setEngine(Encoding::ENGINE_MB);
-        $GLOBALS['cfg']['AvailableCharsets'] = ['utf-8', 'SJIS', 'SJIS-win'];
+        $GLOBALS['cfg']['AvailableCharsets'] = [
+            'utf-8',
+            'SJIS',
+            'SJIS-win',
+            'gb2312',
+            'BIG_FIVE',
+            'ISO-2022-CN-EXT',
+            'not-an-encoding',
+        ];
 
-        $result = Encoding::listEncodings();
-        self::assertContains('SJIS', $result);
-        self::assertContains('SJIS-win', $result);
-        self::assertContains('utf-8', $result);
+        self::assertSame(
+            ['utf-8', 'SJIS', 'SJIS-win'],
+            Encoding::listEncodings()
+        );
     }
 }
