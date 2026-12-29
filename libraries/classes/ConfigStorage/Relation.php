@@ -30,6 +30,7 @@ use function htmlspecialchars;
 use function implode;
 use function in_array;
 use function is_array;
+use function is_file;
 use function is_scalar;
 use function is_string;
 use function ksort;
@@ -1515,7 +1516,13 @@ class Relation
     public function getDefaultPmaTableNames(array $tableNameReplacements): array
     {
         $pma_tables = [];
-        $create_tables_file = (string) file_get_contents(SQL_DIR . 'create_tables.sql');
+        $createTablesFilePath = SQL_DIR . 'create_tables.sql';
+        if (! is_file($createTablesFilePath)) {
+            // The sql/ directory is optional; see FAQ 1.44
+            return $pma_tables;
+        }
+
+        $create_tables_file = (string) file_get_contents($createTablesFilePath);
 
         $queries = explode(';', $create_tables_file);
 
@@ -1645,6 +1652,21 @@ class Relation
                 if ($create) {
                     if ($createQueries == null) { // first create
                         $createQueries = $this->getDefaultPmaTableNames($tableNameReplacements);
+                        if ($createQueries === []) {
+                            $createTablesFilePath = SQL_DIR . 'create_tables.sql';
+                            // The file is missing or has no CREATE TABLE statements
+                            $GLOBALS['message'] = sprintf(
+                                __(
+                                    'The SQL file %s needed to create the phpMyAdmin'
+                                    . ' configuration storage is missing or does not'
+                                    . ' contain valid queries to do the setup.'
+                                ),
+                                $createTablesFilePath
+                            );
+
+                            return;
+                        }
+
                         if (! $this->dbi->selectDb($db, DatabaseInterface::CONNECT_CONTROL)) {
                             $GLOBALS['message'] = $this->dbi->getError(DatabaseInterface::CONNECT_CONTROL);
 
