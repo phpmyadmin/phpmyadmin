@@ -111,6 +111,7 @@ phpMyAdmin - ChangeLog
 - issue #20617 Fix undefined array key "field_name"
 - issue #20618 Fix undefined array key 0 in HttpRequest
 - issue #20635 Skip generated columns when exporting query results as SQL
+- issue        Fix HttpRequest losing the request behind a proxy without curl
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table
