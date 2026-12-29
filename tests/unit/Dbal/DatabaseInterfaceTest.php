@@ -1156,7 +1156,7 @@ final class DatabaseInterfaceTest extends AbstractTestCase
         self::assertSame($expected, SessionCache::get('is_grantuser'));
     }
 
-    /** @param list<non-empty-list<string>>|false $result */
+    /** @param list<non-empty-list<string|null>>|false $result */
     #[TestWith([[['NONE']]])]
     #[TestWith([[[null]]])]
     #[TestWith([[]])]
@@ -1307,7 +1307,7 @@ final class DatabaseInterfaceTest extends AbstractTestCase
         self::assertSame($expected, SessionCache::get('is_createuser'));
     }
 
-    /** @param list<non-empty-list<string>>|false $result */
+    /** @param list<non-empty-list<string|null>>|false $result */
     #[TestWith([[['NONE']]])]
     #[TestWith([[[null]]])]
     #[TestWith([[]])]

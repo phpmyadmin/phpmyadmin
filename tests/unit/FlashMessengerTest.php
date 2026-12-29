@@ -28,6 +28,7 @@ final class FlashMessengerTest extends AbstractTestCase
         $flashMessenger = new FlashMessenger();
         self::assertArrayNotHasKey(self::STORAGE_KEY, $_SESSION);
         $flashMessenger->addMessage('error', 'Error');
+        self::assertArrayHasKey(self::STORAGE_KEY, $_SESSION);
         self::assertSame(
             [['context' => 'error', 'message' => 'Error', 'statement' => '']],
             $_SESSION[self::STORAGE_KEY],
@@ -40,6 +41,7 @@ final class FlashMessengerTest extends AbstractTestCase
         $flashMessenger = new FlashMessenger();
         self::assertArrayNotHasKey(self::STORAGE_KEY, $_SESSION);
         $flashMessenger->addMessage('success', 'Success!', 'SELECT 1;');
+        self::assertArrayHasKey(self::STORAGE_KEY, $_SESSION);
         self::assertSame(
             [['context' => 'success', 'message' => 'Success!', 'statement' => 'SELECT 1;']],
             $_SESSION[self::STORAGE_KEY],
