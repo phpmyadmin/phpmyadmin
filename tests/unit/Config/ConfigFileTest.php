@@ -81,7 +81,7 @@ class ConfigFileTest extends AbstractTestCase
         $this->object->set(self::SIMPLE_KEY_WITH_DEFAULT_VALUE, $defaultSimpleValue);
         $this->object->set('Servers/1/host', $defaultHost);
         $this->object->set('Servers/2/host', $defaultHost);
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
 
         /**
          * Case 2: persistent keys should be always present in flat array,
@@ -89,7 +89,7 @@ class ConfigFileTest extends AbstractTestCase
          */
         $this->object->setPersistKeys(array_keys($defaultConfig));
         $this->object->resetConfigData();
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
         self::assertSame(
             $defaultConfig,
             $this->object->getConfigArray(),
@@ -167,8 +167,8 @@ class ConfigFileTest extends AbstractTestCase
 
         $this->object->resetConfigData();
 
-        self::assertEmpty($this->object->getConfig());
-        self::assertEmpty($this->object->getConfigArray());
+        self::assertCount(0, $this->object->getConfig());
+        self::assertCount(0, $this->object->getConfigArray());
     }
 
     /**
@@ -234,7 +234,7 @@ class ConfigFileTest extends AbstractTestCase
 
         // default values are not written
         $this->object->set(self::SIMPLE_KEY_WITH_DEFAULT_VALUE, $defaultValue);
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
     }
 
     /**
@@ -249,7 +249,7 @@ class ConfigFileTest extends AbstractTestCase
             [self::SIMPLE_KEY_WITH_DEFAULT_VALUE => $defaultValue],
         );
         $this->object->set(self::SIMPLE_KEY_WITH_DEFAULT_VALUE, $defaultValue);
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
 
         // but if config.inc.php differs from the default values,
         // allow to overwrite with value from the default values
