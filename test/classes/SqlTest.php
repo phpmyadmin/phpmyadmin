@@ -6,6 +6,7 @@ namespace PhpMyAdmin\Tests;
 
 use PhpMyAdmin\ConfigStorage\Relation;
 use PhpMyAdmin\ConfigStorage\RelationCleanup;
+use PhpMyAdmin\ConfigStorage\RelationParameters;
 use PhpMyAdmin\FieldMetadata;
 use PhpMyAdmin\Operations;
 use PhpMyAdmin\ParseAnalyze;
@@ -909,5 +910,40 @@ class SqlTest extends AbstractTestCase
             ],
         ];
         self::assertSame($expected, $method->invoke($this->sql, $profiling));
+    }
+
+    public function testStoreTheQueryAsBookmarkKeepsBlankDatabaseBookmark(): void
+    {
+        $GLOBALS['cfg']['Server']['user'] = 'root';
+        $relationParameters = RelationParameters::fromArray([
+            'db' => 'phpmyadmin',
+            'bookmarkwork' => true,
+            'bookmark' => 'pma_bookmark',
+        ]);
+        $_SESSION['relation'] = [$GLOBALS['server'] => $relationParameters->toArray()];
+
+        $this->dummyDbi->addResult(
+            'SELECT * FROM `phpmyadmin`.`pma_bookmark` WHERE ( `user` = \'\' OR `user` = \'root\' )'
+                . ' AND ( dbase = \'\' OR dbase = \'sakila\' ) ORDER BY label ASC',
+            [['1', 'sakila', 'root', 'daily', 'SELECT 1;'], ['2', '', '', 'daily', 'SELECT 2;']],
+            ['id', 'dbase', 'user', 'label', 'query']
+        );
+        $this->dummyDbi->addResult('DELETE FROM `phpmyadmin`.`pma_bookmark` WHERE id = 1', []);
+        $this->dummyDbi->addResult(
+            'INSERT INTO `phpmyadmin`.`pma_bookmark` (id, dbase, user, query, label)'
+                . ' VALUES (NULL, \'sakila\', \'root\', \'SELECT 3;\', \'daily\')',
+            []
+        );
+
+        $this->sql->storeTheQueryAsBookmark(
+            $relationParameters->bookmarkFeature,
+            'sakila',
+            'root',
+            'SELECT 3;',
+            'daily',
+            true
+        );
+
+        $this->assertAllQueriesConsumed();
     }
 }
