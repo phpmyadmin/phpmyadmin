@@ -146,6 +146,41 @@ final class ImportMediawikiTest extends AbstractTestCase
         self::assertTrue(ImportSettings::$finished);
     }
 
+    public function testDoImportKeepsPipesInCellData(): void
+    {
+        ImportSettings::$importFile = 'none';
+        Import::$importText = "<!--\nTable data for `pipes`\n-->\n"
+            . "{| class=\"wikitable\"\n"
+            . "|+'''pipes'''\n"
+            . "|-\n"
+            . " ! id\n"
+            . " ! value\n"
+            . "|-\n"
+            . " | 1\n"
+            . " | a | b\n"
+            . "|-\n"
+            . " | 2 || [[Page|label]]\n"
+            . "|}\n";
+
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->addResult(
+            'SELECT 1 FROM information_schema.VIEWS'
+            . ' WHERE TABLE_SCHEMA = \'mediawiki_DB\' AND TABLE_NAME = \'pipes\'',
+            [],
+        );
+
+        $this->getImportMediawiki($this->createDatabaseInterface($dummyDbi))->doImport();
+
+        self::assertSame(
+            'CREATE DATABASE IF NOT EXISTS `mediawiki_DB` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;'
+            . 'CREATE TABLE IF NOT EXISTS `mediawiki_DB`.`pipes` (`id` int(1), `value` varchar(14));'
+            . 'INSERT INTO `mediawiki_DB`.`pipes` (`id`, `value`) VALUES (1, \'a | b\'),' . "\n"
+            . ' (2, \'[[Page|label]]\');',
+            Current::$sqlQuery,
+        );
+        $dummyDbi->assertAllQueriesConsumed();
+    }
+
     private function getImportMediawiki(DatabaseInterface|null $dbi = null): ImportMediawiki
     {
         $dbiObject = $dbi ?? $this->createDatabaseInterface();
