@@ -66,6 +66,22 @@ class HttpRequestTest extends AbstractTestCase
         self::assertSame('user:pass', $options[CURLOPT_PROXYUSERPWD]);
     }
 
+    /**
+     * @requires extension curl
+     */
+    #[RequiresPhpExtension('curl')]
+    public function testCurlOptionsForCustomMethodThroughProxyWithoutCredentials(): void
+    {
+        $this->setProxy(false);
+        $options = $this->getOptions('getCurlOptions', 'PUT', 'data', '');
+
+        self::assertSame('PUT', $options[CURLOPT_CUSTOMREQUEST]);
+        self::assertArrayNotHasKey(CURLOPT_POSTFIELDS, $options);
+        self::assertArrayNotHasKey(CURLOPT_HTTPHEADER, $options);
+        self::assertSame('proxy.example.com:3128', $options[CURLOPT_PROXY]);
+        self::assertArrayNotHasKey(CURLOPT_PROXYUSERPWD, $options);
+    }
+
     public function testStreamContextOptionsForGet(): void
     {
         $options = $this->getOptions('getStreamContextOptions', 'GET', null, '');
@@ -97,6 +113,24 @@ class HttpRequestTest extends AbstractTestCase
             'Content-Type: application/json',
             'Proxy-Authorization: Basic dXNlcjpwYXNz',
         ], $options['http']['header']);
+    }
+
+    public function testStreamContextOptionsForCustomMethodThroughProxyWithoutCredentials(): void
+    {
+        $this->setProxy(false);
+        $options = $this->getOptions('getStreamContextOptions', 'PUT', 'data', '');
+
+        self::assertSame(
+            [
+                'method' => 'PUT',
+                'request_fulluri' => true,
+                'timeout' => 10,
+                'user_agent' => 'phpMyAdmin',
+                'proxy' => 'proxy.example.com:3128',
+                'header' => ['Accept: */*'],
+            ],
+            $options['http']
+        );
     }
 
     /**
@@ -162,11 +196,11 @@ class HttpRequestTest extends AbstractTestCase
         ];
     }
 
-    private function setProxy(): void
+    private function setProxy(bool $withCredentials = true): void
     {
         $GLOBALS['cfg']['ProxyUrl'] = 'proxy.example.com:3128';
-        $GLOBALS['cfg']['ProxyUser'] = 'user';
-        $GLOBALS['cfg']['ProxyPass'] = 'pass';
+        $GLOBALS['cfg']['ProxyUser'] = $withCredentials ? 'user' : '';
+        $GLOBALS['cfg']['ProxyPass'] = $withCredentials ? 'pass' : '';
     }
 
     private function getOptions(string $function, string $method, ?string $content, string $header): array
