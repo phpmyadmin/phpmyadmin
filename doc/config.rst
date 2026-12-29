@@ -3016,9 +3016,12 @@ Languages
     :default: ``[...]``
 
     Available character sets for MySQL conversion. You can add your own
-    (any of supported by recode/iconv) or remove these which you don't
-    use. Character sets will be shown in same order as here listed, so if
-    you frequently use some of these move them to the top.
+    (any supported by recode/iconv or mbstring) or remove those you do not
+    use. With the ``mb`` recoding engine, only entries matching an encoding
+    reported by ``mb_list_encodings()`` are shown (case-insensitively), so
+    aliases not listed there are omitted. Character sets will be shown in
+    the same order as here listed, so if you frequently use some of these
+    move them to the top.
 
 Web server settings
 -------------------
