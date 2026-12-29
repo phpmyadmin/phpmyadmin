@@ -6,6 +6,7 @@ namespace PhpMyAdmin\Tests\Table;
 
 use PhpMyAdmin\Config;
 use PhpMyAdmin\ConfigStorage\Relation;
+use PhpMyAdmin\ConfigStorage\RelationParameters;
 use PhpMyAdmin\Current;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Table\ColumnsDefinition;
@@ -15,7 +16,9 @@ use PhpMyAdmin\Transformations;
 use PhpMyAdmin\UserPrivileges;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionProperty;
 
+use function array_column;
 use function array_merge;
 
 use const MYSQLI_TYPE_STRING;
@@ -216,6 +219,60 @@ class ColumnsDefinitionTest extends AbstractTestCase
         ];
 
         self::assertEquals($expected, $actual);
+    }
+
+    public function testDisplayFormKeepsPostedValuesWhenAddingColumns(): void
+    {
+        $dbi = $this->createDatabaseInterface($this->createDbiDummy());
+        DatabaseInterface::$instance = $dbi;
+
+        $relationParameters = RelationParameters::fromArray([
+            RelationParameters::DATABASE => 'pmadb',
+            RelationParameters::COLUMN_INFO => 'column_info',
+            RelationParameters::COMM_WORK => true,
+            RelationParameters::MIME_WORK => true,
+        ]);
+        (new ReflectionProperty(Relation::class, 'cache'))->setValue(null, $relationParameters);
+
+        Current::$database = 'test_db';
+        Current::$table = '';
+        $_POST = [
+            'submit_num_fields' => '1',
+            'field_name' => ['json_column'],
+            'field_type' => ['TEXT'],
+            'field_comments' => ['column comment'],
+            'field_mimetype' => ['Text_Plain'],
+            'field_transformation' => ['Output/Text_Plain_Json.php'],
+            'field_transformation_options' => ["'output'"],
+            'field_input_transformation' => ['Input/Text_Plain_JsonEditor.php'],
+            'field_input_transformation_options' => ["'input'"],
+        ];
+
+        $relation = new Relation($dbi);
+        $columnsDefinition = new ColumnsDefinition($dbi, $relation, new Transformations($dbi, $relation));
+
+        $actual = $columnsDefinition->displayForm(new UserPrivileges(), '/table/create', 2);
+
+        self::assertIsArray($actual['content_cells']);
+        $columnMetas = array_column($actual['content_cells'], 'column_meta');
+        self::assertSame(['json_column', null], array_column($columnMetas, 'Field'));
+        self::assertSame(['column comment', ''], array_column($actual['content_cells'], 'comment'));
+        self::assertSame([
+            [
+                'mimetype' => 'Text_Plain',
+                'transformation' => 'Output/Text_Plain_Json.php',
+                'transformation_options' => "'output'",
+                'input_transformation' => 'Input/Text_Plain_JsonEditor.php',
+                'input_transformation_options' => "'input'",
+            ],
+            [
+                'mimetype' => '',
+                'transformation' => '',
+                'transformation_options' => '',
+                'input_transformation' => '',
+                'input_transformation_options' => '',
+            ],
+        ], array_column($actual['content_cells'], 'mime'));
     }
 
     /**
