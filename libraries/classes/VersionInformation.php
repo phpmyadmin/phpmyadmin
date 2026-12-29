@@ -30,12 +30,12 @@ use const PHP_VERSION;
  */
 class VersionInformation
 {
-    /** @var HttpRequest */
+    /** @var HttpRequest|null */
     private $httpRequest;
 
     public function __construct(?HttpRequest $httpRequest = null)
     {
-        $this->httpRequest = $httpRequest ?? new HttpRequest();
+        $this->httpRequest = $httpRequest;
     }
 
     /**
@@ -60,7 +60,8 @@ class VersionInformation
         } else {
             $save = true;
             $file = 'https://www.phpmyadmin.net/home_page/version.json';
-            $response = $this->httpRequest->create($file, 'GET');
+            $httpRequest = $this->httpRequest ?? new HttpRequest();
+            $response = $httpRequest->create($file, 'GET');
         }
 
         $response = $response ?: '{}';
