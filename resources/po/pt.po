@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-27 00:23+0000\n"
-"PO-Revision-Date: 2026-03-24 13:09+0000\n"
+"PO-Revision-Date: 2026-12-30 21:52+0000\n"
 "Last-Translator: Horus68 <horus68@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/phpmyadmin/"
 "master/pt/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -1876,10 +1876,8 @@ msgstr "Adicionar como"
 
 #. l10n: Short label for the comparison operator of a criteria row (=, >, LIKE, IN, BETWEEN…)
 #: resources/templates/database/multi_table_query/form.twig:90
-#, fuzzy
-#| msgid "Open"
 msgid "Op"
-msgstr "Abrir"
+msgstr "Ab"
 
 #: resources/templates/database/multi_table_query/form.twig:116
 #: src/Config/ConfigFile.php:546 src/Config/ConfigFile.php:558
@@ -2492,10 +2490,9 @@ msgid "Inside column:"
 msgstr "Dentro da coluna:"
 
 #: resources/templates/database/search/results.twig:3
-#, fuzzy, php-format
-#| msgid "Search results for \"<i>%s</i>\" %s:"
+#, php-format
 msgid "Search results for \"%s\" %s:"
-msgstr "Procurar resultados para \"<i>%s</i>\" %s:"
+msgstr "Procurar resultados para \"%s\" %s:"
 
 #: resources/templates/database/search/results.twig:11
 #, php-format
@@ -13046,16 +13043,12 @@ msgid "Please enter the SQL query first."
 msgstr "Por favor, introduza primeiro a consulta SQL."
 
 #: src/Controllers/JavaScriptMessagesController.php:144
-#, fuzzy
-#| msgid "With selected:"
 msgid "Nothing selected"
-msgstr "Com os seleccionados:"
+msgstr "Nada selecionado"
 
 #: src/Controllers/JavaScriptMessagesController.php:146
-#, fuzzy
-#| msgid "Extra options"
 msgid "Enter an option"
-msgstr "Opções extra"
+msgstr "Indicar uma opção"
 
 #: src/Controllers/JavaScriptMessagesController.php:149
 msgid "The host name is empty!"
@@ -13668,7 +13661,7 @@ msgstr "Continuando para a próxima forma…"
 #: src/Controllers/JavaScriptMessagesController.php:405
 #, php-format
 msgid "The first step of normalization is complete for table '%s'."
-msgstr "A primeira forma de normalização da tabela '%s' foi concluída."
+msgstr "A primeira etapa de normalização da tabela '%s' foi concluída."
 
 #: src/Controllers/JavaScriptMessagesController.php:406
 #: src/Normalization.php:519 src/Normalization.php:578
@@ -13678,7 +13671,7 @@ msgstr "Fim da forma de normalização"
 
 #: src/Controllers/JavaScriptMessagesController.php:407
 msgid "Second step of normalization (2NF)"
-msgstr "Segunda forma de normalização (2NF)"
+msgstr "Segundo passo de normalização (2NF)"
 
 #. l10n: Display text for calendar close link
 #: src/Controllers/JavaScriptMessagesController.php:408
@@ -13747,14 +13740,12 @@ msgid "Enter new table name"
 msgstr "Novo nome da tabela"
 
 #: src/Controllers/JavaScriptMessagesController.php:427
-#, fuzzy
-#| msgid "New column name"
 msgid "Enter column name"
-msgstr "Novo nome da coluna"
+msgstr "Indicar nome da coluna"
 
 #: src/Controllers/JavaScriptMessagesController.php:428
 msgid "Third step of normalization (3NF)"
-msgstr "Terceira forma de normalização (3NF)"
+msgstr "Terceiro passo de normalização (3NF)"
 
 #: src/Controllers/JavaScriptMessagesController.php:429
 msgid "Confirm transitive dependencies"
@@ -13832,10 +13823,8 @@ msgstr ""
 "direito."
 
 #: src/Controllers/JavaScriptMessagesController.php:462
-#, fuzzy
-#| msgid "Zoom search"
 msgid "Zoom search instructions"
-msgstr "Pesquisa avançada"
+msgstr "Instruções de pesquisa com zoom"
 
 #: src/Controllers/JavaScriptMessagesController.php:463
 msgid "Select two columns"
@@ -17227,7 +17216,7 @@ msgstr ""
 #: src/Normalization.php:515
 #, php-format
 msgid "The second step of normalization is complete for table '%1$s'."
-msgstr "A segunda etapa da normalização está completa para a tabela '%1$s'."
+msgstr "A segunda etapa da normalização da tabela '%1$s' foi concluída."
 
 #: src/Normalization.php:567 src/Normalization.php:727
 #: src/Normalization.php:802
@@ -17245,7 +17234,7 @@ msgstr ""
 
 #: src/Normalization.php:663
 msgid "The third step of normalization is complete."
-msgstr "A terceira etapa da normalização está completa."
+msgstr "A terceira etapa da normalização foi concluída."
 
 #: src/Normalization.php:778
 #, php-format
