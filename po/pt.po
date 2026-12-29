@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 4.9.7-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2020-10-10 13:32-0300\n"
-"PO-Revision-Date: 2026-03-25 11:09+0000\n"
+"PO-Revision-Date: 2026-12-30 21:52+0000\n"
 "Last-Translator: Horus68 <horus68@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/phpmyadmin/4-"
 "9/pt/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ajax.php:21 ajax.php:50 export.php:196 libraries/classes/Export.php:1095
 msgid "Bad type!"
@@ -2048,7 +2048,7 @@ msgstr "Continuando para a próxima forma…"
 #: js/messages.php:450
 #, php-format
 msgid "The first step of normalization is complete for table '%s'."
-msgstr "A primeira forma de normalização da tabela '%s' foi concluída."
+msgstr "A primeira etapa de normalização da tabela '%s' foi concluída."
 
 #: js/messages.php:451 libraries/classes/Normalization.php:510
 #: libraries/classes/Normalization.php:557
@@ -2059,7 +2059,7 @@ msgstr "Fim da forma de normalização"
 
 #: js/messages.php:452
 msgid "Second step of normalization (2NF)"
-msgstr "Segunda forma de normalização (2NF)"
+msgstr "Segundo passo de normalização (2NF)"
 
 #. l10n: Display text for calendar close link
 #: js/messages.php:453 js/messages.php:782
@@ -2122,7 +2122,7 @@ msgstr "Criar a próxima tabela"
 
 #: js/messages.php:476
 msgid "Third step of normalization (3NF)"
-msgstr "Terceira forma de normalização (3NF)"
+msgstr "Terceiro passo de normalização (3NF)"
 
 #: js/messages.php:477
 msgid "Confirm transitive dependencies"
@@ -8810,7 +8810,7 @@ msgstr ""
 #: libraries/classes/Normalization.php:505
 #, php-format
 msgid "The second step of normalization is complete for table '%1$s'."
-msgstr "A segunda etapa da normalização está completa para a tabela '%1$s'."
+msgstr "A segunda etapa da normalização da tabela '%1$s' foi concluída."
 
 #: libraries/classes/Normalization.php:545
 #: libraries/classes/Normalization.php:695
@@ -8829,7 +8829,7 @@ msgstr ""
 
 #: libraries/classes/Normalization.php:639
 msgid "The third step of normalization is complete."
-msgstr "A terceira etapa da normalização está completa."
+msgstr "A terceira etapa da normalização foi concluída."
 
 #: libraries/classes/Normalization.php:746
 #, php-format
