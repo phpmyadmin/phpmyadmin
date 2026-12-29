@@ -195,6 +195,39 @@ class ResultsTest extends AbstractTestCase
     }
 
     /**
+     * @param int|string|null      $expected
+     * @param array<string, mixed> $session
+     *
+     * @dataProvider providerForGetSessionMaxRows
+     */
+    #[DataProvider('providerForGetSessionMaxRows')]
+    public function testGetSessionMaxRows($expected, array $session): void
+    {
+        $_SESSION = $session;
+
+        $actual = $this->callFunction(
+            $this->object,
+            DisplayResults::class,
+            'getSessionMaxRows',
+            []
+        );
+
+        self::assertSame($expected, $actual);
+    }
+
+    /** @return array<string, array{int|string|null, array<string, mixed>}> */
+    public static function providerForGetSessionMaxRows(): array
+    {
+        return [
+            'no tmpval' => [null, []],
+            'no max_rows' => [null, ['tmpval' => []]],
+            'integer max_rows' => [100, ['tmpval' => ['max_rows' => 100]]],
+            'string max_rows' => ['all', ['tmpval' => ['max_rows' => 'all']]],
+            'unsupported max_rows type' => [null, ['tmpval' => ['max_rows' => []]]],
+        ];
+    }
+
+    /**
      * Provider for testGetTableNavigationButton
      *
      * @return array array data for testGetTableNavigationButton
