@@ -361,7 +361,7 @@ final class SaveController implements InvocableController
             'field_virtuality',
         ];
         foreach ($fields as $field) {
-            if ($_POST[$field][$i] != $_POST[$field . '_orig'][$i]) {
+            if (($_POST[$field][$i] ?? '') !== ($_POST[$field . '_orig'][$i] ?? '')) {
                 return true;
             }
         }
