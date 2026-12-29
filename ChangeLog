@@ -112,6 +112,15 @@ phpMyAdmin - ChangeLog
 - issue #20618 Fix undefined array key 0 in HttpRequest
 - issue #20635 Skip generated columns when exporting query results as SQL
 - issue        Fix HttpRequest losing the request behind a proxy without curl
+- issue #20047 Fix case where user preferences are not removed
+- issue #20072 Fix display of timestamp after inline edit
+- issue #20119 Check also for WebKit when requesting fullscreen
+- issue #20139 Fix data is undefined when saving or reading user preferences
+- issue #20174 Bump tracekit version from 0.4.7 to 0.4.9
+- issue #20612 Specify that the query in 'query encryption' is the URL query
+- issue #20462 Do not regenerate session on every login form render
+- issue #20697 Prevent repeated deletion of temporary import files
+- issue #17713 Show clear error when SQL setup files are missing
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table
