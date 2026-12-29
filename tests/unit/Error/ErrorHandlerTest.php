@@ -104,7 +104,7 @@ class ErrorHandlerTest extends AbstractTestCase
     public function testGetErrors(): void
     {
         $errors = $this->object->getErrors();
-        self::assertEmpty($errors);
+        self::assertCount(0, $errors);
         self::assertArrayNotHasKey('errors', $_SESSION);
 
         $error = new Error(E_WARNING, 'Saved', 'file.php', 1);

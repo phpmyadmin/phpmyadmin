@@ -212,6 +212,6 @@ final class NestedArrayTest extends TestCase
         self::assertArrayNotHasKey(1, $arr['sarr'][0]);
 
         $arr = NestedArray::remove('sarr/0/2', $arr);
-        self::assertEmpty($arr);
+        self::assertCount(0, $arr);
     }
 }
