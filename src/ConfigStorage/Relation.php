@@ -33,6 +33,7 @@ use function file_get_contents;
 use function htmlspecialchars;
 use function implode;
 use function in_array;
+use function is_file;
 use function is_string;
 use function ksort;
 use function mb_check_encoding;
@@ -1232,7 +1233,13 @@ class Relation
     public function getCreateTableSqlQueries(array $tableNameReplacements): array
     {
         $pmaTables = [];
-        $createTablesFile = (string) file_get_contents(SQL_DIR . 'create_tables.sql');
+        $createTablesFilePath = SQL_DIR . 'create_tables.sql';
+        if (! is_file($createTablesFilePath)) {
+            // The sql/ directory is optional; see FAQ 1.44
+            return $pmaTables;
+        }
+
+        $createTablesFile = (string) file_get_contents($createTablesFilePath);
 
         $queries = explode(';', $createTablesFile);
 
@@ -1332,6 +1339,21 @@ class Relation
         $createQueries = [];
         if ($create) {
             $createQueries = $this->getCreateTableSqlQueries($tableNameReplacements);
+            if ($createQueries === []) {
+                $createTablesFilePath = SQL_DIR . 'create_tables.sql';
+                // The file is missing or has no CREATE TABLE statements
+                Current::$message = Message::error(sprintf(
+                    __(
+                        'The SQL file %s needed to create the phpMyAdmin'
+                        . ' configuration storage is missing or does not'
+                        . ' contain valid queries to do the setup.',
+                    ),
+                    $createTablesFilePath,
+                ));
+
+                return;
+            }
+
             if (! $this->dbi->selectDb($db, ConnectionType::ControlUser)) {
                 Current::$message = Message::error($this->dbi->getError(ConnectionType::ControlUser));
 
