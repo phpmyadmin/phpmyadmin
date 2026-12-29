@@ -181,7 +181,7 @@ final class SaveController implements InvocableController
                 if (
                     isset($_POST['field_collation'][$i], $_POST['field_collation_orig'][$i])
                     && $_POST['field_collation'][$i] !== $_POST['field_collation_orig'][$i]
-                    && ! in_array($_POST['field_orig'][$i], $columnsWithIndex)
+                    && ! in_array($_POST['field_orig'][$i], $columnsWithIndex, true)
                 ) {
                     $blobType = match ($_POST['field_type_orig'][$i]) {
                         'MEDIUMTEXT' => 'MEDIUMBLOB',
