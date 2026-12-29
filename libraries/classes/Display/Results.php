@@ -771,8 +771,12 @@ class Results
     /** @return int|string|null */
     private function getSessionMaxRows()
     {
-        $tmpval = (array) ($_SESSION['tmpval'] ?? []);
-        $maxRows = $tmpval['max_rows'] ?? null;
+        if (! isset($_SESSION['tmpval']) || ! is_array($_SESSION['tmpval'])) {
+            return null;
+        }
+
+        /** @psalm-suppress MixedAssignment */
+        $maxRows = $_SESSION['tmpval']['max_rows'] ?? null;
 
         return is_int($maxRows) || is_string($maxRows) ? $maxRows : null;
     }
@@ -796,8 +800,12 @@ class Results
                 'sql_query' => $this->properties['sql_query'],
                 'goto' => $this->properties['goto'],
                 'is_browse_distinct' => $this->properties['is_browse_distinct'],
-                'session_max_rows' => $this->getSessionMaxRows(),
             ];
+
+            $sessionMaxRows = $this->getSessionMaxRows();
+            if ($sessionMaxRows !== null) {
+                $urlParams['session_max_rows'] = $sessionMaxRows;
+            }
 
             $output = $this->template->render('display/results/page_selector', [
                 'url_params' => $urlParams,
@@ -1238,8 +1246,9 @@ class Results
         ];
 
         // Keep the number of rows (25, 50, 100, ...) when changing sort key value
-        if (isset($_SESSION['tmpval']) && isset($_SESSION['tmpval']['max_rows'])) {
-            $hiddenFields['session_max_rows'] = $_SESSION['tmpval']['max_rows'];
+        $sessionMaxRows = $this->getSessionMaxRows();
+        if ($sessionMaxRows !== null) {
+            $hiddenFields['session_max_rows'] = $sessionMaxRows;
         }
 
         $isIndexUsed = false;

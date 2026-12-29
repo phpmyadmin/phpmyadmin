@@ -15670,7 +15670,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'max_rows' on mixed\\.$#"
-			count: 20
+			count: 19
 			path: libraries/classes/Display/Results.php
 
 		-
