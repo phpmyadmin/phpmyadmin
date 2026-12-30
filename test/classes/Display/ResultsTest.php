@@ -195,6 +195,46 @@ class ResultsTest extends AbstractTestCase
     }
 
     /**
+     * @dataProvider providerForTestGetTableNavigationForwardButtons
+     */
+    #[DataProvider('providerForTestGetTableNavigationForwardButtons')]
+    public function testGetTableNavigationForwardButtons(
+        int $pos,
+        int $unlimNumRows,
+        bool $isExactCount,
+        bool $hasForwardButtons
+    ): void {
+        $_SESSION[' PMA_token '] = 'token';
+        $this->setSessionTmpval(['pos' => $pos, 'max_rows' => 25]);
+        $this->object->properties['sql_query'] = 'SELECT * FROM `test_table` WHERE `id` > 0';
+        $this->object->properties['num_rows'] = 25;
+        $this->object->properties['unlim_num_rows'] = $unlimNumRows;
+        $this->object->properties['is_exact_count'] = $isExactCount;
+
+        $navigation = $this->callFunction(
+            $this->object,
+            DisplayResults::class,
+            'getTableNavigation',
+            [$pos + 25, $pos - 25, true, []]
+        );
+
+        self::assertIsArray($navigation);
+        self::assertSame($hasForwardButtons, $navigation['move_forward_buttons'] !== '');
+    }
+
+    /** @return array<string, array{int, int, bool, bool}> */
+    public static function providerForTestGetTableNavigationForwardButtons(): array
+    {
+        return [
+            'last page, lower than MaxExactCount' => [49950, 49975, false, false],
+            'last page, exact count equal to MaxExactCount' => [49975, 50000, true, false],
+            'last page, exact count greater than MaxExactCount' => [54975, 55000, true, false],
+            'middle page, exact count greater than MaxExactCount' => [25000, 55000, true, true],
+            'last page, estimated count greater than MaxExactCount' => [54975, 55000, false, true],
+        ];
+    }
+
+    /**
      * @param int|string|null      $expected
      * @param array<string, mixed> $session
      *

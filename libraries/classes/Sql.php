@@ -729,21 +729,27 @@ class Sql
             // due to $find_real_end == true
             if ($justBrowsing) {
                 // Get row count (is approximate for InnoDB)
-                $unlimNumRows = $this->dbi->getTable($db, $table)->countRecords();
+                $tableObject = $this->dbi->getTable($db, $table);
+                $unlimNumRows = $tableObject->countRecords();
                 /**
                  * @todo Can we know at this point that this is InnoDB,
                  *       (in this case there would be no need for getting
                  *       an exact count)?
                  */
-                if ($unlimNumRows < $GLOBALS['cfg']['MaxExactCount']) {
+                if (
+                    $unlimNumRows < $GLOBALS['cfg']['MaxExactCount']
+                    || $tableObject->isEngine(['MYISAM', 'MEMORY'])
+                ) {
                     // Get the exact count if approximate count
-                    // is less than MaxExactCount
+                    // is less than MaxExactCount, or if counting is quick because
+                    // the storage engine stores the exact number of rows.
+                    // The table status can't be used for these engines, MySQL 8 caches it
+                    // (see information_schema_stats_expiry).
                     /**
                      * @todo In countRecords(), MaxExactCount is also verified,
                      *       so can we avoid checking it twice?
                      */
-                    $unlimNumRows = $this->dbi->getTable($db, $table)
-                        ->countRecords(true);
+                    $unlimNumRows = $tableObject->countRecords(true);
                 }
             } else {
                 /** @var SelectStatement $statement */
@@ -810,6 +816,35 @@ class Sql
     }
 
     /**
+     * Whether the number of rows of a browsed table is known to be exact, even if it is not lower than MaxExactCount
+     *
+     * @param int|string $unlimNumRows number of rows returned by {@see countQueryResults()}
+     * @psalm-param int|numeric-string $unlimNumRows
+     */
+    private function isExactTableCount(string $db, string $table, $unlimNumRows): bool
+    {
+        // Display\Results already treats lower numbers as exact
+        if ($unlimNumRows < $GLOBALS['cfg']['MaxExactCount']) {
+            return false;
+        }
+
+        $tableObject = $this->dbi->getTable($db, $table);
+        // The number of rows of a view can be limited by MaxExactCountViews
+        if ($tableObject->isView()) {
+            return false;
+        }
+
+        // The rows were counted by Table::countRecords()
+        if ($this->dbi->getCache()->getCachedTableContent([$db, $table, 'ExactRows']) !== null) {
+            return true;
+        }
+
+        // The table status has the exact number of rows for these storage engines.
+        // They only exist in MariaDB, which does not cache it like MySQL 8 does.
+        return $tableObject->isEngine(['ARIA', 'SEQUENCE']);
+    }
+
+    /**
      * Function to handle all aspects relating to executing the query
      *
      * @param array       $analyzedSqlResults  analyzed sql results
@@ -825,6 +860,7 @@ class Sql
      *  ResultInterface|false|null,
      *  int|numeric-string,
      *  int|numeric-string,
+     *  bool,
      *  array<string, string>|null,
      *  array|null
      * }
@@ -847,6 +883,7 @@ class Sql
             $result = null;
             $numRows = 0;
             $unlimNumRows = 0;
+            $isExactCount = true;
             $profilingResults = null;
         } else { // If we don't ask to see the php code
             Profiling::enable($this->dbi);
@@ -896,6 +933,8 @@ class Sql
             $justBrowsing = self::isJustBrowsing($analyzedSqlResults, $findRealEnd ?? null);
 
             $unlimNumRows = $this->countQueryResults($numRows, $justBrowsing, $db, $table ?? '', $analyzedSqlResults);
+            // The number of rows can only be an estimate when just browsing a table
+            $isExactCount = ! $justBrowsing || $this->isExactTableCount($db, $table ?? '', $unlimNumRows);
 
             $this->cleanupRelations($db, $table ?? '', $_POST['dropped_column'] ?? null, ! empty($_POST['purge']));
 
@@ -921,6 +960,7 @@ class Sql
             $result,
             $numRows,
             $unlimNumRows,
+            $isExactCount,
             $profilingResults,
             $extraData,
         ];
@@ -1215,6 +1255,7 @@ class Sql
      * @param ResultInterface|false|null $result               result of the executed query
      * @param array                      $analyzedSqlResults   analyzed sql results
      * @param bool                       $isLimitedDisplay     Show only limited operations or not
+     * @param bool                       $isExactCount         whether $unlimNumRows is known to be exact
      * @psalm-param int|numeric-string $unlimNumRows
      * @psalm-param int|numeric-string $numRows
      */
@@ -1227,7 +1268,8 @@ class Sql
         ?array $showTable,
         $result,
         array $analyzedSqlResults,
-        $isLimitedDisplay = false
+        $isLimitedDisplay = false,
+        bool $isExactCount = false
     ): string {
         $printView = isset($_POST['printview']) && $_POST['printview'] == '1' ? '1' : null;
         $tableHtml = '';
@@ -1315,7 +1357,8 @@ class Sql
                 $showTable,
                 $printView,
                 $editable,
-                $isBrowseDistinct
+                $isBrowseDistinct,
+                $isExactCount
             );
 
             if (! is_bool($result)) {
@@ -1421,6 +1464,7 @@ class Sql
      * @param array|null                 $profilingResults     profiling results
      * @param string                     $sqlQuery             sql query
      * @param string|null                $completeQuery        complete sql query
+     * @param bool                       $isExactCount         whether $unlimNumRows is known to be exact
      * @psalm-param int|numeric-string $unlimNumRows
      * @psalm-param int|numeric-string $numRows
      *
@@ -1439,7 +1483,8 @@ class Sql
         $dispMessage,
         ?array $profilingResults,
         $sqlQuery,
-        ?string $completeQuery
+        ?string $completeQuery,
+        bool $isExactCount
     ): string {
         global $showtable;
 
@@ -1569,7 +1614,9 @@ class Sql
             $numRows,
             $showtable,
             $result,
-            $analyzedSqlResults
+            $analyzedSqlResults,
+            false,
+            $isExactCount
         );
 
         $bookmarkSupportHtml = '';
@@ -1748,6 +1795,7 @@ class Sql
             $result,
             $numRows,
             $unlimNumRows,
+            $isExactCount,
             $profilingResults,
             $extraData,
         ] = $this->executeTheQuery(
@@ -1793,7 +1841,8 @@ class Sql
                 $dispMessage,
                 $profilingResults,
                 $sqlQuery,
-                $completeQuery
+                $completeQuery,
+                $isExactCount
             );
         }
 
