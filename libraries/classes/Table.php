@@ -1174,6 +1174,8 @@ class Table implements Stringable
                  */
                 $statement = $parser->statements[0];
 
+                $exportSqlPlugin->keepViewDefinition($parser);
+
                 // Changing the destination.
                 $statement->name = $destination;
 

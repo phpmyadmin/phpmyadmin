@@ -1601,7 +1601,8 @@ class TableTest extends AbstractTestCase
             ->willReturn([
                 'ad',
                 'CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost`' .
-                    ' SQL SECURITY DEFINER VIEW `ad` AS select `aa`.`bb`.`ac` AS `ac` from `bb`',
+                    ' SQL SECURITY DEFINER VIEW `ad` AS select `aa`.`bb`.`ac` AS `ac`,' .
+                    'case when `aa`.`bb`.`ac` < 5 then NULL else `aa`.`bb`.`ac` end AS `ad` from `bb`',
                 'utf8mb4',
                 'utf8mb4_unicode_ci',
             ]);
@@ -1620,7 +1621,8 @@ class TableTest extends AbstractTestCase
         self::assertTrue($return);
         self::assertStringContainsString('DROP TABLE IF EXISTS `bb`.`ad`;', $GLOBALS['sql_query']);
         self::assertStringContainsString('CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost`' .
-            ' SQL SECURITY DEFINER VIEW `bb`.`ad`  AS SELECT `bb`.`ac` AS `ac` FROM `bb` ;', $GLOBALS['sql_query']);
+            ' SQL SECURITY DEFINER VIEW `bb`.`ad`  AS select `bb`.`ac` AS `ac`,' .
+            'case when `bb`.`ac` < 5 then NULL else `bb`.`ac` end AS `ad` from `bb`   ;', $GLOBALS['sql_query']);
         self::assertStringContainsString('DROP VIEW `aa`.`ad`;', $GLOBALS['sql_query']);
     }
 
