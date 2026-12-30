@@ -43,7 +43,7 @@ build:
                   file: 'cs-data'                 # The reporter filename
                   format: 'php-cs-checkstyle'     # The supported format by Scrutinizer
           -
-              command: php -d memory_limit=1G ./vendor/bin/phpstan analyze --error-format=checkstyle | sed '/^\s*$/d' > phpstan-checkstyle.xml
+              command: /home/scrutinizer/.phpenv/shims/php -d memory_limit=1G -f ./vendor/bin/phpstan -- analyze --error-format=checkstyle | sed '/^\s*$/d' > phpstan-checkstyle.xml
               analysis:
                   file: phpstan-checkstyle.xml
                   format: 'general-checkstyle'
