@@ -2463,7 +2463,7 @@ class ExportSql extends ExportPlugin
                         (int) $row[$j],
                         (int) $fieldsMeta[$j]->length
                     ) . "'";
-                } elseif ($fieldsMeta[$j]->isMappedTypeGeometry) {
+                } elseif ($fieldsMeta[$j]->isMappedTypeGeometry && $row[$j] !== '') {
                     // export GIS types as hex
                     $values[] = '0x' . bin2hex($row[$j]);
                 } elseif (! empty($GLOBALS['exporting_metadata']) && $row[$j] === '@LAST_PAGE') {

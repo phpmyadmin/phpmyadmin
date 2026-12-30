@@ -36,6 +36,7 @@ use const MYSQLI_NUM_FLAG;
 use const MYSQLI_PRI_KEY_FLAG;
 use const MYSQLI_TYPE_BLOB;
 use const MYSQLI_TYPE_FLOAT;
+use const MYSQLI_TYPE_GEOMETRY;
 use const MYSQLI_TYPE_LONG;
 use const MYSQLI_TYPE_STRING;
 use const MYSQLI_UNIQUE_KEY_FLAG;
@@ -1104,6 +1105,16 @@ class ExportSqlTest extends AbstractTestCase
         self::assertStringContainsString('(NULL, \'test\', 0x3130, 0x36, 0x000a0d1a);', $result);
 
         self::assertStringContainsString('SET IDENTITY_INSERT &quot;table&quot; OFF;', $result);
+    }
+
+    public function testExportDataWithEmptyGeometry(): void
+    {
+        $query = 'SELECT geom FROM test_table';
+        $field = new FieldMetadata(MYSQLI_TYPE_GEOMETRY, 0, new stdClass());
+        $this->dummyDbi->addResult($query, [['']], ['geom'], [$field]);
+
+        $this->expectOutputString("\nINSERT INTO test_table VALUES('');\n");
+        self::assertTrue($this->object->exportData('test_db', 'test_table', "\n", '', $query));
     }
 
     public function testExportDataWithUpdate(): void
