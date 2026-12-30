@@ -606,6 +606,97 @@ class SqlTest extends AbstractTestCase
         $this->assertAllQueriesConsumed();
     }
 
+    /**
+     * @dataProvider providerForTestExecuteTheQueryIsExactCount
+     */
+    #[DataProvider('providerForTestExecuteTheQueryIsExactCount')]
+    public function testExecuteTheQueryIsExactCount(string $sqlQuery, ?bool $findRealEnd, bool $isExactCount): void
+    {
+        $_SESSION['tmpval'] = ['max_rows' => 25, 'pos' => 0];
+        $this->dummyDbi->addResult($sqlQuery, [['1'], ['2']], ['id']);
+
+        $result = $this->callFunction(
+            $this->sql,
+            Sql::class,
+            'executeTheQuery',
+            [
+                $this->parseAndAnalyze($sqlQuery),
+                $sqlQuery,
+                false,
+                'my_dataset',
+                'company_users',
+                $findRealEnd,
+                null,
+                null,
+            ]
+        );
+
+        self::assertIsArray($result);
+        self::assertSame($isExactCount, $result[3]);
+        $this->assertAllQueriesConsumed();
+    }
+
+    /** @return array<string, array{string, bool|null, bool}> */
+    public static function providerForTestExecuteTheQueryIsExactCount(): array
+    {
+        return [
+            'just browsing' => ['SELECT * FROM company_users', null, false],
+            'just browsing, finding the real end' => ['SELECT * FROM company_users', true, true],
+            'with a condition' => ['SELECT * FROM company_users WHERE id > 0', null, true],
+        ];
+    }
+
+    /**
+     * @param array<string, string> $tableStatus
+     *
+     * @dataProvider providerForTestExecuteTheQueryIsExactCountWhenBrowsing
+     */
+    #[DataProvider('providerForTestExecuteTheQueryIsExactCountWhenBrowsing')]
+    public function testExecuteTheQueryIsExactCountWhenBrowsing(array $tableStatus, bool $isExactCount): void
+    {
+        $_SESSION['tmpval'] = ['max_rows' => 2, 'pos' => 49998];
+        $sqlQuery = 'SELECT * FROM company_users';
+        $this->dummyDbi->addResult($sqlQuery, [['49999'], ['50000']], ['id']);
+        $this->dbi->getCache()->cacheTableContent(['my_dataset', 'company_users'], $tableStatus);
+
+        $result = $this->callFunction(
+            $this->sql,
+            Sql::class,
+            'executeTheQuery',
+            [
+                $this->parseAndAnalyze($sqlQuery),
+                $sqlQuery,
+                false,
+                'my_dataset',
+                'company_users',
+                null,
+                null,
+                null,
+            ]
+        );
+
+        self::assertIsArray($result);
+        self::assertSame('50000', $result[2]);
+        self::assertSame($isExactCount, $result[3]);
+        $this->assertAllQueriesConsumed();
+    }
+
+    /** @return array<string, array{array<string, string>, bool}> */
+    public static function providerForTestExecuteTheQueryIsExactCountWhenBrowsing(): array
+    {
+        $table = ['TABLE_TYPE' => 'BASE TABLE', 'Rows' => '50000'];
+
+        return [
+            'MyISAM' => [$table + ['ENGINE' => 'MyISAM'], true],
+            'Aria' => [$table + ['ENGINE' => 'Aria'], true],
+            'MEMORY' => [$table + ['ENGINE' => 'MEMORY'], true],
+            'SEQUENCE' => [$table + ['ENGINE' => 'SEQUENCE'], true],
+            'InnoDB, estimated' => [$table + ['ENGINE' => 'InnoDB'], false],
+            'InnoDB, counted' => [$table + ['ENGINE' => 'InnoDB', 'ExactRows' => '50000'], true],
+            'view, limited by MaxExactCountViews' => [['TABLE_TYPE' => 'VIEW', 'ExactRows' => '50000'], false],
+        ];
+    }
+
     public function testExecuteQueryAndSendQueryResponse(): void
     {
         $this->dummyDbi->addSelectDb('sakila');

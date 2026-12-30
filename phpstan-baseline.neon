@@ -33965,7 +33965,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'MaxExactCount' on mixed\\.$#"
-			count: 1
+			count: 2
 			path: libraries/classes/Sql.php
 
 		-

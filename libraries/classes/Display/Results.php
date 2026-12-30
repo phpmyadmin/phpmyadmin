@@ -134,6 +134,7 @@ class Results
      *   goto: string,
      *   sql_query: string,
      *   unlim_num_rows: int|numeric-string|false,
+     *   is_exact_count: bool,
      *   fields_meta: FieldMetadata[],
      *   is_count: bool|null,
      *   is_export: bool|null,
@@ -175,6 +176,9 @@ class Results
 
         /* the total number of rows returned by the SQL query without any appended "LIMIT" clause programmatically */
         'unlim_num_rows' => 0,
+
+        /* whether unlim_num_rows is known to be exact, even if it is not lower than MaxExactCount */
+        'is_exact_count' => false,
 
         /* meta information about fields */
         'fields_meta' => [],
@@ -414,6 +418,7 @@ class Results
      * @param string|null               $printView        print view was requested
      * @param bool                      $editable         whether the results set is editable
      * @param bool                      $isBrowseDistinct whether browsing distinct values
+     * @param bool                      $isExactCount     whether $unlimNumRows is known to be exact
      * @psalm-param int|numeric-string $unlimNumRows
      * @psalm-param int|numeric-string $numRows
      */
@@ -434,7 +439,8 @@ class Results
         ?array $showTable,
         $printView,
         $editable,
-        $isBrowseDistinct
+        $isBrowseDistinct,
+        bool $isExactCount = false
     ): void {
         $this->properties['unlim_num_rows'] = $unlimNumRows;
         $this->properties['fields_meta'] = $fieldsMeta;
@@ -453,6 +459,7 @@ class Results
         $this->properties['printview'] = $printView;
         $this->properties['editable'] = $editable;
         $this->properties['is_browse_distinct'] = $isBrowseDistinct;
+        $this->properties['is_exact_count'] = $isExactCount;
     }
 
     /**
@@ -909,9 +916,10 @@ class Results
 
     private function isExactCount(): bool
     {
-        // If we have the full page of rows, we don't know
-        // if there are more unless unlimNumRows is smaller than MaxExactCount
-        return $this->properties['unlim_num_rows'] < $GLOBALS['cfg']['MaxExactCount']
+        // If we have the full page of rows, we don't know if there are more
+        // unless the rows were really counted or unlimNumRows is smaller than MaxExactCount
+        return $this->properties['is_exact_count']
+            || $this->properties['unlim_num_rows'] < $GLOBALS['cfg']['MaxExactCount']
             || $_SESSION['tmpval']['max_rows'] === self::ALL_ROWS
             || $this->properties['num_rows'] < $_SESSION['tmpval']['max_rows'];
     }
