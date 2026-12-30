@@ -23,6 +23,7 @@ use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\DummyResult;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -767,15 +768,9 @@ class ExportSqlTest extends AbstractTestCase
     /**
      * @dataProvider providerForTestGetTableDefKeepsViewDefinition
      */
+    #[DataProvider('providerForTestGetTableDefKeepsViewDefinition')]
     public function testGetTableDefKeepsViewDefinition(string $definition): void
     {
-        unset(
-            $GLOBALS['sql_compatibility'],
-            $GLOBALS['sql_drop_table'],
-            $GLOBALS['sql_if_not_exists'],
-            $GLOBALS['sql_simple_view_export'],
-            $GLOBALS['sql_or_replace_view']
-        );
         $GLOBALS['sql_backquotes'] = true;
         $GLOBALS['sql_view_current_user'] = true;
 

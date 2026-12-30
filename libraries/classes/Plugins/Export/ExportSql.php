@@ -2870,6 +2870,7 @@ class ExportSql extends ExportPlugin
             return;
         }
 
+        /** @var array<int, Token> $tokens */
         $tokens = $parser->list->tokens ?? [];
         foreach ($tokens as $index => $token) {
             if ($token->type !== Token::TYPE_KEYWORD || $token->keyword !== 'AS') {
