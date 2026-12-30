@@ -170,7 +170,7 @@ final readonly class IndexController implements InvocableController
                 $mode = 'edit';
             }
 
-            $tables = $this->triggers->getTables($databaseName->getName());
+            $tables = $this->triggers->getTables($databaseName);
             $editor = $this->template->render('triggers/editor_form', [
                 'db' => $databaseName->getName(),
                 'table' => $table,

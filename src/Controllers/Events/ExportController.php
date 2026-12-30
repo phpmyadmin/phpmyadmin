@@ -43,7 +43,7 @@ final readonly class ExportController implements InvocableController
         $schedulerStatus = $this->events->getEventSchedulerStatus();
         $eventName = $this->getEventName($request->getQueryParam('item_name'));
         if ($schedulerStatus !== 'DISABLED' && $eventName !== '') {
-            $exportData = $this->events->getEventDefinition($databaseName->getName(), $eventName);
+            $exportData = $this->events->getEventDefinition($databaseName, $eventName);
 
             if ($exportData === null || $exportData === '') {
                 $exportData = false;

@@ -53,7 +53,7 @@ final readonly class IndexController implements InvocableController
             if ($request->isAjax()) {
                 if (Current::$message instanceof Message && Current::$message->isSuccess()) {
                     $itemName = $request->getParsedBodyParamAsString('item_name');
-                    $events = $this->events->getDetails($databaseName->getName(), $itemName);
+                    $events = $this->events->getDetails($databaseName, $itemName);
                     if ($events === []) {
                         $this->response->setRequestStatus(false);
                         $this->response->addJSON(
@@ -188,7 +188,7 @@ final readonly class IndexController implements InvocableController
         $hasPrivilege = $this->events->hasEventPrivilege($databaseName);
         $items = [];
         if ($schedulerStatus !== 'DISABLED') {
-            $items = $this->events->getDetails($databaseName->getName());
+            $items = $this->events->getDetails($databaseName);
         }
 
         $this->response->render('events/index', [

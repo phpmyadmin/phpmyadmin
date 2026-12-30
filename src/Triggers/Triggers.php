@@ -257,12 +257,12 @@ class Triggers
     }
 
     /** @return list<non-empty-string> */
-    public function getTables(string $db): array
+    public function getTables(DatabaseName $db): array
     {
         $query = sprintf(
             'SELECT `TABLE_NAME` FROM `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=%s'
             . " AND `TABLE_TYPE` IN ('BASE TABLE', 'SYSTEM VERSIONED')",
-            $this->dbi->quoteString($db),
+            $this->dbi->quoteString($db->getName()),
         );
         $tables = $this->dbi->fetchSingleColumn($query);
         Assert::allStringNotEmpty($tables);

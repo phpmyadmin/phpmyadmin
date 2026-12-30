@@ -196,6 +196,48 @@ final class IndexControllerTest extends AbstractTestCase
         self::assertSame($expected, $actual);
     }
 
+    public function testAddTriggerFormListsTheTables(): void
+    {
+        Current::$server = 2;
+        Current::$database = 'test_db';
+        Current::$table = '';
+        $config = new Config();
+        Config::$instance = $config;
+        $config->selectedServer['DisableIS'] = true;
+
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->removeDefaultResults();
+        $dbiDummy->addSelectDb('test_db');
+        $dbiDummy->addResult(
+            'SELECT `TABLE_NAME` FROM `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=\'test_db\''
+            . " AND `TABLE_TYPE` IN ('BASE TABLE', 'SYSTEM VERSIONED')",
+            [['first_table'], ['second_table']],
+            ['TABLE_NAME'],
+        );
+        $dbi = $this->createDatabaseInterface($dbiDummy);
+        DatabaseInterface::$instance = $dbi;
+        $response = new ResponseRenderer();
+
+        $request = ServerRequestFactory::create()->createServerRequest('GET', 'http://example.com/')
+            ->withQueryParams(['db' => 'test_db', 'add_item' => '1']);
+
+        $dbTableExists = new DbTableExists($dbi);
+        (new IndexController(
+            $response,
+            new Template($config),
+            $dbi,
+            new Triggers($dbi, $dbTableExists),
+            $dbTableExists,
+        ))($request);
+
+        $dbiDummy->assertAllSelectsConsumed();
+        $dbiDummy->assertAllQueriesConsumed();
+
+        $html = $response->getHTMLResult();
+        self::assertStringContainsString('first_table', $html);
+        self::assertStringContainsString('second_table', $html);
+    }
+
     public function testWithoutTriggers(): void
     {
         Current::$server = 2;

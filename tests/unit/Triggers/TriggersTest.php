@@ -47,6 +47,23 @@ class TriggersTest extends AbstractTestCase
         $this->triggers = new Triggers($dbi, $dbTableExists);
     }
 
+    public function testGetTables(): void
+    {
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->removeDefaultResults();
+        $dbiDummy->addResult(
+            'SELECT `TABLE_NAME` FROM `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=\'test_db\''
+            . " AND `TABLE_TYPE` IN ('BASE TABLE', 'SYSTEM VERSIONED')",
+            [['table1'], ['table2']],
+            ['TABLE_NAME'],
+        );
+        $dbi = $this->createDatabaseInterface($dbiDummy);
+        $triggers = new Triggers($dbi, new DbTableExists($dbi));
+
+        self::assertSame(['table1', 'table2'], $triggers->getTables(DatabaseName::from('test_db')));
+        $dbiDummy->assertAllQueriesConsumed();
+    }
+
     /**
      * Test for getQueryFromRequest
      *
