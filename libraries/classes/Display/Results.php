@@ -917,7 +917,7 @@ class Results
     private function isExactCount(): bool
     {
         // If we have the full page of rows, we don't know if there are more
-        // unless the rows were really counted or unlimNumRows is smaller than MaxExactCount
+        // unless unlimNumRows is known to be exact or is smaller than MaxExactCount
         return $this->properties['is_exact_count']
             || $this->properties['unlim_num_rows'] < $GLOBALS['cfg']['MaxExactCount']
             || $_SESSION['tmpval']['max_rows'] === self::ALL_ROWS

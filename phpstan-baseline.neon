@@ -47393,7 +47393,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'DisableIS' on mixed\\.$#"
-			count: 2
+			count: 3
 			path: test/classes/SqlTest.php
 
 		-
@@ -47412,6 +47412,16 @@ parameters:
 			path: test/classes/SqlTest.php
 
 		-
+			message: "#^Cannot access offset 'MaxExactCount' on mixed\\.$#"
+			count: 1
+			path: test/classes/SqlTest.php
+
+		-
+			message: "#^Cannot access offset 'MaxRows' on mixed\\.$#"
+			count: 1
+			path: test/classes/SqlTest.php
+
+		-
 			message: "#^Cannot access offset 'RememberSorting' on mixed\\.$#"
 			count: 1
 			path: test/classes/SqlTest.php
@@ -47423,7 +47433,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'Server' on mixed\\.$#"
-			count: 3
+			count: 5
 			path: test/classes/SqlTest.php
 
 		-
@@ -47458,7 +47468,7 @@ parameters:
 
 		-
 			message: "#^Cannot access offset 'user' on mixed\\.$#"
-			count: 1
+			count: 2
 			path: test/classes/SqlTest.php
 
 		-

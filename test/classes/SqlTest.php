@@ -17,6 +17,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use stdClass;
 
+use function strpos;
+
 use const MYSQLI_TYPE_SHORT;
 use const MYSQLI_TYPE_TIMESTAMP;
 use const MYSQLI_TYPE_VAR_STRING;
@@ -648,15 +650,24 @@ class SqlTest extends AbstractTestCase
 
     /**
      * @param array<string, string> $tableStatus
+     * @param string|null           $countedRows result of the count query, null if the rows must not be counted
      *
      * @dataProvider providerForTestExecuteTheQueryIsExactCountWhenBrowsing
      */
     #[DataProvider('providerForTestExecuteTheQueryIsExactCountWhenBrowsing')]
-    public function testExecuteTheQueryIsExactCountWhenBrowsing(array $tableStatus, bool $isExactCount): void
-    {
+    public function testExecuteTheQueryIsExactCountWhenBrowsing(
+        array $tableStatus,
+        ?string $countedRows,
+        string $unlimNumRows,
+        bool $isExactCount
+    ): void {
         $_SESSION['tmpval'] = ['max_rows' => 2, 'pos' => 49998];
         $sqlQuery = 'SELECT * FROM company_users';
         $this->dummyDbi->addResult($sqlQuery, [['49999'], ['50000']], ['id']);
+        if ($countedRows !== null) {
+            $this->dummyDbi->addResult('SELECT COUNT(*) FROM `my_dataset`.`company_users`', [[$countedRows]]);
+        }
+
         $this->dbi->getCache()->cacheTableContent(['my_dataset', 'company_users'], $tableStatus);
 
         $result = $this->callFunction(
@@ -676,24 +687,122 @@ class SqlTest extends AbstractTestCase
         );
 
         self::assertIsArray($result);
-        self::assertSame('50000', $result[2]);
+        self::assertSame($unlimNumRows, $result[2]);
         self::assertSame($isExactCount, $result[3]);
         $this->assertAllQueriesConsumed();
     }
 
-    /** @return array<string, array{array<string, string>, bool}> */
+    /** @return array<string, array{array<string, string>, string|null, string, bool}> */
     public static function providerForTestExecuteTheQueryIsExactCountWhenBrowsing(): array
     {
         $table = ['TABLE_TYPE' => 'BASE TABLE', 'Rows' => '50000'];
 
         return [
-            'MyISAM' => [$table + ['ENGINE' => 'MyISAM'], true],
-            'Aria' => [$table + ['ENGINE' => 'Aria'], true],
-            'MEMORY' => [$table + ['ENGINE' => 'MEMORY'], true],
-            'SEQUENCE' => [$table + ['ENGINE' => 'SEQUENCE'], true],
-            'InnoDB, estimated' => [$table + ['ENGINE' => 'InnoDB'], false],
-            'InnoDB, counted' => [$table + ['ENGINE' => 'InnoDB', 'ExactRows' => '50000'], true],
-            'view, limited by MaxExactCountViews' => [['TABLE_TYPE' => 'VIEW', 'ExactRows' => '50000'], false],
+            'MyISAM' => [$table + ['ENGINE' => 'MyISAM'], '50000', '50000', true],
+            'MyISAM, outdated table status' => [$table + ['ENGINE' => 'MyISAM'], '51000', '51000', true],
+            'MEMORY, outdated table status' => [$table + ['ENGINE' => 'MEMORY'], '51000', '51000', true],
+            'Aria' => [$table + ['ENGINE' => 'Aria'], null, '50000', true],
+            'SEQUENCE' => [$table + ['ENGINE' => 'SEQUENCE'], null, '50000', true],
+            'InnoDB, estimated' => [$table + ['ENGINE' => 'InnoDB'], null, '50000', false],
+            'InnoDB, estimate lower than MaxExactCount' => [
+                ['TABLE_TYPE' => 'BASE TABLE', 'Rows' => '49000', 'ENGINE' => 'InnoDB'],
+                '50000',
+                '50000',
+                true,
+            ],
+            'view, limited by MaxExactCountViews' => [
+                ['TABLE_TYPE' => 'VIEW', 'ExactRows' => '50000'],
+                null,
+                '50000',
+                false,
+            ],
+        ];
+    }
+
+    /**
+     * The table status always reports 3 rows, like MySQL 8 does until its cached statistics expire.
+     *
+     * @dataProvider providerForTestNextPageButtonWhenBrowsing
+     */
+    #[DataProvider('providerForTestNextPageButtonWhenBrowsing')]
+    public function testNextPageButtonWhenBrowsing(string $countedRows, bool $hasNextButton): void
+    {
+        $GLOBALS['db'] = 'sakila';
+        $GLOBALS['table'] = 'country';
+        $GLOBALS['sql_query'] = 'SELECT * FROM `country`';
+        $GLOBALS['cfg']['MaxExactCount'] = 3;
+        $GLOBALS['cfg']['MaxRows'] = 3;
+        $GLOBALS['cfg']['Server']['DisableIS'] = true;
+        $GLOBALS['cfg']['Server']['user'] = 'user';
+
+        $this->dummyDbi->addSelectDb('sakila');
+        $this->dummyDbi->addResult(
+            'SELECT * FROM `country` LIMIT 0, 3',
+            [['1'], ['2'], ['3']],
+            ['country_id'],
+            [new FieldMetadata(MYSQLI_TYPE_SHORT, 0, (object) ['length' => 5])]
+        );
+        $this->dummyDbi->addResult(
+            'SHOW TABLE STATUS FROM `sakila` WHERE `Name` LIKE \'country%\'',
+            [['country', 'MyISAM', '3', '']],
+            ['Name', 'Engine', 'Rows', 'Comment']
+        );
+        $this->dummyDbi->addResult('SELECT COUNT(*) FROM `sakila`.`country`', [[$countedRows]]);
+        $this->dummyDbi->addResult(
+            'SELECT TABLE_NAME FROM information_schema.VIEWS'
+            . ' WHERE TABLE_SCHEMA = \'sakila\' AND TABLE_NAME = \'country\' AND IS_UPDATABLE = \'YES\'',
+            []
+        );
+        $this->dummyDbi->addResult(
+            'SHOW CREATE TABLE `sakila`.`country`',
+            [['country', 'CREATE TABLE `country` (`country_id` smallint(5) NOT NULL) ENGINE=MyISAM']],
+            ['Table', 'Create Table']
+        );
+        $this->dummyDbi->addResult(
+            'SHOW FULL COLUMNS FROM `sakila`.`country`',
+            [['country_id', 'smallint(5)', null, 'NO', 'PRI', null, '', 'select', '']],
+            ['Field', 'Type', 'Collation', 'Null', 'Key', 'Default', 'Extra', 'Privileges', 'Comment']
+        );
+        $this->dummyDbi->addResult(
+            'SHOW COLUMNS FROM `sakila`.`country`',
+            [['country_id', 'smallint(5)', 'NO', 'PRI', null, '']],
+            ['Field', 'Type', 'Null', 'Key', 'Default', 'Extra']
+        );
+        // Not always used, the indexes can already be in the static registry of the Index class
+        $this->dummyDbi->addResult(
+            'SHOW INDEXES FROM `sakila`.`country`',
+            [['country', '0', 'PRIMARY', 'country_id']],
+            ['Table', 'Non_unique', 'Key_name', 'Column_name']
+        );
+
+        $actual = $this->sql->executeQueryAndSendQueryResponse(
+            null,
+            false,
+            'sakila',
+            'country',
+            null,
+            null,
+            null,
+            null,
+            null,
+            'index.php?route=/sql',
+            null,
+            null,
+            'SELECT * FROM `country`',
+            null
+        );
+
+        // Make sure that the navigation is displayed
+        self::assertStringContainsString('name="session_max_rows"', $actual);
+        self::assertSame($hasNextButton, strpos($actual, 'title="Next"') !== false);
+    }
+
+    /** @return array<string, array{string, bool}> */
+    public static function providerForTestNextPageButtonWhenBrowsing(): array
+    {
+        return [
+            'last page' => ['3', false],
+            'more rows than in the table status' => ['4', true],
         ];
     }
 

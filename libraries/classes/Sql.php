@@ -729,21 +729,27 @@ class Sql
             // due to $find_real_end == true
             if ($justBrowsing) {
                 // Get row count (is approximate for InnoDB)
-                $unlimNumRows = $this->dbi->getTable($db, $table)->countRecords();
+                $tableObject = $this->dbi->getTable($db, $table);
+                $unlimNumRows = $tableObject->countRecords();
                 /**
                  * @todo Can we know at this point that this is InnoDB,
                  *       (in this case there would be no need for getting
                  *       an exact count)?
                  */
-                if ($unlimNumRows < $GLOBALS['cfg']['MaxExactCount']) {
+                if (
+                    $unlimNumRows < $GLOBALS['cfg']['MaxExactCount']
+                    || $tableObject->isEngine(['MYISAM', 'MEMORY'])
+                ) {
                     // Get the exact count if approximate count
-                    // is less than MaxExactCount
+                    // is less than MaxExactCount, or if counting is quick because
+                    // the storage engine stores the exact number of rows.
+                    // The table status can't be used for these engines, MySQL 8 caches it
+                    // (see information_schema_stats_expiry).
                     /**
                      * @todo In countRecords(), MaxExactCount is also verified,
                      *       so can we avoid checking it twice?
                      */
-                    $unlimNumRows = $this->dbi->getTable($db, $table)
-                        ->countRecords(true);
+                    $unlimNumRows = $tableObject->countRecords(true);
                 }
             } else {
                 /** @var SelectStatement $statement */
@@ -817,7 +823,7 @@ class Sql
      */
     private function isExactTableCount(string $db, string $table, $unlimNumRows): bool
     {
-        // Lower numbers are always counted, see countQueryResults()
+        // Display\Results already treats lower numbers as exact
         if ($unlimNumRows < $GLOBALS['cfg']['MaxExactCount']) {
             return false;
         }
@@ -833,8 +839,9 @@ class Sql
             return true;
         }
 
-        // These storage engines store the exact number of rows
-        return $tableObject->isEngine(['MYISAM', 'ARIA', 'MEMORY', 'SEQUENCE']);
+        // The table status has the exact number of rows for these storage engines.
+        // They only exist in MariaDB, which does not cache it like MySQL 8 does.
+        return $tableObject->isEngine(['ARIA', 'SEQUENCE']);
     }
 
     /**
