@@ -64,7 +64,6 @@ use function mb_strtoupper;
 use function mb_substr;
 use function md5;
 use function mt_getrandmax;
-use function pack;
 use function preg_match;
 use function preg_replace;
 use function random_int;
@@ -4320,15 +4319,13 @@ class Results
 
         // if we want to use a text transformation on a BLOB column
         if ($transformationPlugin !== null) {
-            $posMimeOctetstream = strpos(
+            $posMimeOctetstream = stripos(
                 $transformationPlugin->getMIMESubtype(),
                 'Octetstream'
             );
             $posMimeText = strpos($transformationPlugin->getMIMEType(), 'Text');
-            if ($posMimeOctetstream || $posMimeText !== false) {
-                // Applying Transformations on hex string of binary data
-                // seems more appropriate
-                $result = pack('H*', bin2hex($content));
+            if ($posMimeOctetstream !== false || $posMimeText !== false) {
+                $result = $content;
             }
         }
 

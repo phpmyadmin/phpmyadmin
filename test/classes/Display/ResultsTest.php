@@ -11,6 +11,7 @@ use PhpMyAdmin\FieldMetadata;
 use PhpMyAdmin\Html\Generator;
 use PhpMyAdmin\Message;
 use PhpMyAdmin\ParseAnalyze;
+use PhpMyAdmin\Plugins\Transformations\Output\Application_Octetstream_Hex;
 use PhpMyAdmin\Plugins\Transformations\Output\Text_Plain_External;
 use PhpMyAdmin\Plugins\Transformations\Text_Plain_Link;
 use PhpMyAdmin\Plugins\TransformationsPlugin;
@@ -684,6 +685,18 @@ class ResultsTest extends AbstractTestCase
                 $url_params,
                 null,
                 '1001',
+            ],
+            [
+                false,
+                false,
+                'BLOB',
+                'hello',
+                new Application_Octetstream_Hex(),
+                [],
+                $meta,
+                $url_params,
+                null,
+                '68 65 6c 6c 6f',
             ],
             [
                 false,
