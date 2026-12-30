@@ -48,3 +48,9 @@ build:
               analysis:
                   file: phpstan-checkstyle.xml
                   format: 'general-checkstyle'
+          -
+              command: /home/scrutinizer/.phpenv/shims/php -d memory_limit=1G -f ./vendor/bin/psalm -- --no-progress --output-format=checkstyle | sed '/^\s*$/d' > psalm-checkstyle.xml
+              idle_timeout: 900
+              analysis:
+                  file: psalm-checkstyle.xml
+                  format: 'general-checkstyle'
