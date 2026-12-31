@@ -1235,8 +1235,13 @@ class InsertEditTest extends AbstractTestCase
         $dbi = $this->createMock(DatabaseInterface::class);
 
         $dbi->expects(self::once())
+            ->method('quoteString')
+            ->with('1')
+            ->willReturn("'1'");
+
+        $dbi->expects(self::once())
             ->method('tryQuery')
-            ->with('SELECT `TABLE_COMMENT` FROM `information_schema`.`TABLES` WHERE `f`=1 LIMIT 1')
+            ->with("SELECT `TABLE_COMMENT` FROM `information_schema`.`TABLES` WHERE `f`='1' LIMIT 1")
             ->willReturn($resultStub);
 
         $resultStub->expects(self::once())
@@ -1262,7 +1267,7 @@ class InsertEditTest extends AbstractTestCase
             new IniReader(),
         );
 
-        $result = $this->insertEdit->getDisplayValueForForeignTableColumn('=1', $map, 'f');
+        $result = $this->insertEdit->getDisplayValueForForeignTableColumn('1', $map, 'f');
 
         self::assertSame('2', $result);
     }
@@ -1279,26 +1284,26 @@ class InsertEditTest extends AbstractTestCase
         $map['f']['foreign_field'] = 'f';
         $map = new Foreigners($map);
 
-        $result = $this->insertEdit->getLinkForRelationalDisplayField($map, 'f', '=1', 'a>', 'b<');
+        $result = $this->insertEdit->getLinkForRelationalDisplayField($map, 'f', 'a>', 'b<');
 
-        $sqlSignature = Core::signSqlQuery('SELECT * FROM `information_schema`.`TABLES` WHERE `f`=1');
+        $sqlSignature = Core::signSqlQuery("SELECT * FROM `information_schema`.`TABLES` WHERE `f`='b<'");
 
         self::assertSame(
             '<a href="index.php?route=/sql&db=information_schema&table=TABLES&pos=0&'
             . 'sql_signature=' . $sqlSignature . '&'
             . 'sql_query=SELECT+%2A+FROM+%60information_schema%60.%60TABLES%60+WHERE'
-            . '+%60f%60%3D1&lang=en" title="a&gt;">b&lt;</a>',
+            . '+%60f%60%3D%27b%3C%27&lang=en" title="a&gt;">b&lt;</a>',
             $result,
         );
 
         $_SESSION['tmpval']['relational_display'] = 'D';
-        $result = $this->insertEdit->getLinkForRelationalDisplayField($map, 'f', '=1', 'a>', 'b<');
+        $result = $this->insertEdit->getLinkForRelationalDisplayField($map, 'f', 'a>', 'b<');
 
         self::assertSame(
             '<a href="index.php?route=/sql&db=information_schema&table=TABLES&pos=0&'
             . 'sql_signature=' . $sqlSignature . '&'
             . 'sql_query=SELECT+%2A+FROM+%60information_schema%60.%60TABLES%60+WHERE'
-            . '+%60f%60%3D1&lang=en" title="b&lt;">a&gt;</a>',
+            . '+%60f%60%3D%27b%3C%27&lang=en" title="b&lt;">a&gt;</a>',
             $result,
         );
     }

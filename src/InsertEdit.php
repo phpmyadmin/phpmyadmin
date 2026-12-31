@@ -866,13 +866,13 @@ class InsertEdit
     /**
      * Column to display from the foreign table?
      *
-     * @param string $whereComparison string that contain relation field value
-     * @param string $relationField   relation field
+     * @param string $relationFieldValue string that contain relation field value
+     * @param string $relationField      relation field
      *
      * @return string display value from the foreign table
      */
     public function getDisplayValueForForeignTableColumn(
-        string $whereComparison,
+        string $relationFieldValue,
         Foreigners $foreigners,
         string $relationField,
     ): string {
@@ -889,7 +889,7 @@ class InsertEdit
                 . ' FROM ' . Util::backquote($foreigner['foreign_db'])
                 . '.' . Util::backquote($foreigner['foreign_table'])
                 . ' WHERE ' . Util::backquote($foreigner['foreign_field'])
-                . $whereComparison
+                . '=' . $this->dbi->quoteString($relationFieldValue)
                 . ' LIMIT 1';
             $dispresult = $this->dbi->tryQuery($dispsql);
             if ($dispresult && $dispresult->numRows() > 0) {
@@ -904,7 +904,6 @@ class InsertEdit
      * Display option in the cell according to user choices
      *
      * @param string $relationField      relation field
-     * @param string $whereComparison    string that contain relation field value
      * @param string $dispval            display value from the foreign table
      * @param string $relationFieldValue relation field value
      *
@@ -913,7 +912,6 @@ class InsertEdit
     public function getLinkForRelationalDisplayField(
         Foreigners $foreigners,
         string $relationField,
-        string $whereComparison,
         string $dispval,
         string $relationFieldValue,
     ): string {
@@ -937,7 +935,7 @@ class InsertEdit
             . Util::backquote($foreigner['foreign_db'])
             . '.' . Util::backquote($foreigner['foreign_table'])
             . ' WHERE ' . Util::backquote($foreigner['foreign_field'])
-            . $whereComparison;
+            . '=' . $this->dbi->quoteString($relationFieldValue);
         $urlParams = [
             'db' => $foreigner['foreign_db'],
             'table' => $foreigner['foreign_table'],

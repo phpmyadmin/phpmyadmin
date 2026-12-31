@@ -1522,7 +1522,6 @@
       <code><![CDATA[$multiEditColumnsType[$key] ?? '']]></code>
       <code><![CDATA[$multiEditFuncs[$key] ?? '']]></code>
       <code><![CDATA[$multiEditSalt[$key] ?? null]]></code>
-      <code><![CDATA[$relationField]]></code>
       <code><![CDATA[$relationFieldValue]]></code>
     </MixedArgument>
     <MixedArgumentTypeCoercion>
@@ -1561,9 +1560,6 @@
       <code><![CDATA[$whereClause]]></code>
       <code><![CDATA[ChangeController::$unsavedValues[$rowNumber]]]></code>
     </MixedAssignment>
-    <MixedOperand>
-      <code><![CDATA[$relationFieldValue]]></code>
-    </MixedOperand>
     <PossiblyInvalidArrayAssignment>
       <code><![CDATA[UrlParams::$params['where_clause'][]]]></code>
     </PossiblyInvalidArrayAssignment>
