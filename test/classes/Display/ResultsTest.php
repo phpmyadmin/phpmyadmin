@@ -205,14 +205,15 @@ class ResultsTest extends AbstractTestCase
     {
         $_SESSION = $session;
 
-        $actual = $this->callFunction(
-            $this->object,
-            DisplayResults::class,
-            'getSessionMaxRows',
-            []
+        self::assertSame(
+            $expected,
+            $this->callFunction(
+                $this->object,
+                DisplayResults::class,
+                'getSessionMaxRows',
+                []
+            )
         );
-
-        self::assertSame($expected, $actual);
     }
 
     /** @return array<string, array{int|string|null, array<string, mixed>}> */
