@@ -873,8 +873,9 @@ class Config
      * removes cookie
      *
      * @param string $cookieName name of cookie to remove
+     * @param bool   $httponly   whether cookie is only for HTTP (and not for scripts)
      */
-    public function removeCookie(string $cookieName): bool
+    public function removeCookie(string $cookieName, bool $httponly = true): bool
     {
         $httpCookieName = $this->getCookieName($cookieName);
 
@@ -886,7 +887,7 @@ class Config
             return true;
         }
 
-        $optionalParams = $this->getCookieOptions(time() - 3600, true);
+        $optionalParams = $this->getCookieOptions(time() - 3600, $httponly);
 
         if (PHP_VERSION_ID < 70300) {
             return setcookie(
@@ -924,7 +925,7 @@ class Config
             // default value is used
             if ($this->issetCookie($cookie)) {
                 // remove cookie
-                return $this->removeCookie($cookie);
+                return $this->removeCookie($cookie, $httponly);
             }
 
             return false;
@@ -932,7 +933,7 @@ class Config
 
         if (strlen($value) === 0 && $this->issetCookie($cookie)) {
             // remove cookie, value is empty
-            return $this->removeCookie($cookie);
+            return $this->removeCookie($cookie, $httponly);
         }
 
         $httpCookieName = $this->getCookieName($cookie);
