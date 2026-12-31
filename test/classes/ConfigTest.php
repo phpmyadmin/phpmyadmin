@@ -968,6 +968,49 @@ class ConfigTest extends AbstractTestCase
     }
 
     /**
+     * Test for getCookiePath
+     */
+    public function testGetCookiePath(): void
+    {
+        $this->object->set('CookieSameSite', 'Strict');
+
+        self::assertSame(
+            $this->object->getRootPath() . '; SameSite=Strict',
+            $this->callFunction($this->object, Config::class, 'getCookiePath', [true, 'Strict'])
+        );
+        self::assertSame(
+            $this->object->getRootPath(),
+            $this->callFunction($this->object, Config::class, 'getCookiePath', [false, 'Strict'])
+        );
+    }
+
+    /**
+     * Test for getCookieOptions
+     */
+    public function testGetCookieOptions(): void
+    {
+        $this->object->set('CookieSameSite', 'Strict');
+        $this->object->set('is_https', true);
+
+        $expectedPath = $this->object->getRootPath();
+        if (PHP_VERSION_ID < 70300) {
+            $expectedPath .= '; SameSite=Strict';
+        }
+
+        self::assertSame(
+            [
+                'expires' => 123,
+                'path' => $expectedPath,
+                'domain' => '',
+                'secure' => true,
+                'httponly' => false,
+                'samesite' => 'Strict',
+            ],
+            $this->callFunction($this->object, Config::class, 'getCookieOptions', [123, false])
+        );
+    }
+
+    /**
      * Test for getTempDir
      *
      * @group file-system
