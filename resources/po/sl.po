@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 6.0.0-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-12-27 00:23+0000\n"
-"PO-Revision-Date: 2025-09-22 11:47+0000\n"
-"Last-Translator: Domen <mitenem@outlook.com>\n"
+"PO-Revision-Date: 2027-01-01 00:52+0000\n"
+"Last-Translator: Domen <mitenem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/phpmyadmin/"
 "master/sl/>\n"
 "Language: sl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: resources/templates/base.twig:40 resources/templates/login/header.twig:13
 msgid "Javascript must be enabled past this point!"
@@ -12584,7 +12584,7 @@ msgid ""
 msgstr ""
 "Kakor koli, ob zadnjem zagonu ni bilo razčlenjenih nič podatkov, kar po "
 "navadi pomeni, da phpMyAdmin ne bo mogel dokončati tega uvoza, razen če "
-"povečate vaše časovne omejitve PHP."
+"povečate časovne omejitve PHP."
 
 #: src/Controllers/Import/ImportController.php:640
 #: src/Controllers/Sql/SqlController.php:138
