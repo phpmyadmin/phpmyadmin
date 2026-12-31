@@ -4,17 +4,17 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.1.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2022-04-21 15:39-0300\n"
-"PO-Revision-Date: 2022-04-23 11:51+0000\n"
-"Last-Translator: Domen <mitenem@outlook.com>\n"
+"PO-Revision-Date: 2027-01-01 00:52+0000\n"
+"Last-Translator: Domen <mitenem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/phpmyadmin/5-1/"
 "sl/>\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n"
-"%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 4.12.1-dev\n"
+"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
+"n%100==4 ? 2 : 3;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -5425,7 +5425,7 @@ msgid ""
 msgstr ""
 "Kakor koli, ob zadnjem zagonu ni bilo razčlenjenih nič podatkov, kar po "
 "navadi pomeni, da phpMyAdmin ne bo mogel dokončati tega uvoza, razen če "
-"povečate vaše časovne omejitve PHP."
+"povečate časovne omejitve PHP."
 
 #: libraries/classes/Controllers/ImportController.php:787
 #: libraries/classes/Controllers/SqlController.php:169
@@ -17801,7 +17801,7 @@ msgstr "Dodaj nov strežnik"
 
 #: templates/setup/servers/index.twig:17
 msgid "Something went wrong."
-msgstr ""
+msgstr "Prišlo je do napake."
 
 #: templates/sql/bookmark.twig:11 templates/sql/bookmark.twig:29
 msgid "Bookmark this SQL query"
