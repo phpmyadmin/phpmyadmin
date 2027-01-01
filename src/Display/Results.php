@@ -557,6 +557,18 @@ class Results
             && ! empty($statementInfo->statement->from[0]->table);
     }
 
+    private function getSessionMaxRows(): int|string|null
+    {
+        if (! isset($_SESSION['tmpval']) || ! is_array($_SESSION['tmpval'])) {
+            return null;
+        }
+
+        /** @psalm-suppress MixedAssignment */
+        $maxRows = $_SESSION['tmpval']['max_rows'] ?? null;
+
+        return is_int($maxRows) || is_string($maxRows) ? $maxRows : null;
+    }
+
     /**
      * Possibly return a page selector for table navigation
      *
@@ -577,6 +589,11 @@ class Results
                 'goto' => $this->goto,
                 'is_browse_distinct' => $this->isBrowseDistinct,
             ];
+
+            $sessionMaxRows = $this->getSessionMaxRows();
+            if ($sessionMaxRows !== null) {
+                $urlParams['session_max_rows'] = $sessionMaxRows;
+            }
 
             $output = $this->template->render('display/results/page_selector', [
                 'url_params' => $urlParams,
@@ -692,7 +709,7 @@ class Results
         $sqlMd5 = md5($this->server . $this->db . $this->sqlQuery);
         $sessionMaxRows = $isLimitedDisplay
             ? 0
-            : (int) $_SESSION['tmpval']['query'][$sqlMd5]['max_rows'];
+            : (int) ($_SESSION['tmpval']['query'][$sqlMd5]['max_rows'] ?? $this->getSessionMaxRows() ?? 0);
 
         // Prepare Display column comments if enabled
         $commentsMap = $this->getTableCommentsArray($statementInfo->statement);
@@ -866,8 +883,9 @@ class Results
         ];
 
         // Keep the number of rows (25, 50, 100, ...) when changing sort key value
-        if (isset($_SESSION['tmpval']['max_rows'])) {
-            $hiddenFields['session_max_rows'] = $_SESSION['tmpval']['max_rows'];
+        $sessionMaxRows = $this->getSessionMaxRows();
+        if ($sessionMaxRows !== null) {
+            $hiddenFields['session_max_rows'] = $sessionMaxRows;
         }
 
         $isIndexUsed = false;
@@ -3002,6 +3020,7 @@ class Results
             'save_cells_at_once' => $this->config->config->SaveCellsAtOnce,
             'default_sliders_state' => $this->config->config->InitialSlidersState,
             'is_browse_distinct' => $this->isBrowseDistinct,
+            'session_max_rows' => $this->getSessionMaxRows(),
         ]);
     }
 

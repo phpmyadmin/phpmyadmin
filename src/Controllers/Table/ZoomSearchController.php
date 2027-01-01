@@ -182,9 +182,7 @@ final class ZoomSearchController implements InvocableController
             'data_label' => $dataLabel,
             'criteria_column_names' => $criteriaColumnNames,
             'criteria_column_types' => $_POST['criteriaColumnTypes'] ?? null,
-            'max_plot_limit' => ! empty($_POST['maxPlotLimit'])
-                ? (int) $_POST['maxPlotLimit']
-                : $this->config->config->maxRowPlotLimit,
+            'max_plot_limit' => $this->getMaxPlotLimit(),
         ]);
     }
 
@@ -249,6 +247,20 @@ final class ZoomSearchController implements InvocableController
     }
 
     /**
+     * Return the validated maximum number of rows to plot.
+     */
+    private function getMaxPlotLimit(): int
+    {
+        /** @var int|string|null $maxPlotLimit */
+        $maxPlotLimit = $_POST['maxPlotLimit'] ?? null;
+        if ($maxPlotLimit === null || $maxPlotLimit === '') {
+            return $this->config->config->maxRowPlotLimit;
+        }
+
+        return (int) $maxPlotLimit;
+    }
+
+    /**
      * Zoom submit action
      *
      * @param string $dataLabel Data label
@@ -258,7 +270,7 @@ final class ZoomSearchController implements InvocableController
     {
         //Query generation part
         $sqlQuery = $this->search->buildSqlQuery();
-        $sqlQuery .= ' LIMIT ' . $_POST['maxPlotLimit'];
+        $sqlQuery .= ' LIMIT ' . $this->getMaxPlotLimit();
 
         //Query execution part
         $result = $this->dbi->query($sqlQuery . ';');

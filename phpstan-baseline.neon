@@ -3208,18 +3208,6 @@ parameters:
 			path: src/Controllers/Table/TrackingController.php
 
 		-
-			message: '#^Binary operation "\." between '' LIMIT '' and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Controllers/Table/ZoomSearchController.php
-
-		-
-			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 1
-			path: src/Controllers/Table/ZoomSearchController.php
-
-		-
 			message: '#^Cannot access offset 0 on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 3
@@ -3234,18 +3222,6 @@ parameters:
 		-
 			message: '#^Cannot access offset int\<0, 3\> on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Controllers/Table/ZoomSearchController.php
-
-		-
-			message: '#^Cannot cast mixed to int\.$#'
-			identifier: cast.int
-			count: 1
-			path: src/Controllers/Table/ZoomSearchController.php
-
-		-
-			message: '#^Construct empty\(\) is not allowed\. Use more strict comparison\.$#'
-			identifier: empty.notAllowed
 			count: 1
 			path: src/Controllers/Table/ZoomSearchController.php
 
@@ -4428,7 +4404,7 @@ parameters:
 		-
 			message: '#^Cannot access offset ''max_rows'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 14
+			count: 13
 			path: src/Display/Results.php
 
 		-
@@ -13006,45 +12982,9 @@ parameters:
 			path: src/Utils/HttpRequest.php
 
 		-
-			message: '#^Cannot access offset 0 on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: src/Utils/HttpRequest.php
-
-		-
-			message: '#^Offset 1 might not exist on array\{\}\|array\{non\-falsy\-string, numeric\-string\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: src/Utils/HttpRequest.php
-
-		-
 			message: '#^Only booleans are allowed in an if condition, string\|false given\.$#'
 			identifier: if.condNotBoolean
 			count: 1
-			path: src/Utils/HttpRequest.php
-
-		-
-			message: '#^Parameter \#2 \$subject of function preg_match expects string, mixed given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Utils/HttpRequest.php
-
-		-
-			message: '#^Parameter \#3 \$value of function curl_setopt expects array\|string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Utils/HttpRequest.php
-
-		-
-			message: '#^Parameter \#3 \$value of function curl_setopt expects bool, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Utils/HttpRequest.php
-
-		-
-			message: '#^Parameter \#3 \$value of function curl_setopt expects non\-empty\-string, string given\.$#'
-			identifier: argument.type
-			count: 2
 			path: src/Utils/HttpRequest.php
 
 		-
@@ -14676,7 +14616,7 @@ parameters:
 				Use dependency injection instead\.$#
 			'''
 			identifier: staticMethod.deprecated
-			count: 2
+			count: 3
 			path: tests/unit/Controllers/Table/ZoomSearchControllerTest.php
 
 		-
@@ -16518,7 +16458,7 @@ parameters:
 				Use dependency injection instead\.$#
 			'''
 			identifier: staticMethod.deprecated
-			count: 4
+			count: 6
 			path: tests/unit/VersionInformationTest.php
 
 		-
@@ -16574,3 +16514,8 @@ parameters:
 			identifier: staticMethod.alreadyNarrowedType
 			count: 1
 			path: tests/unit/VersionTest.php
+		-
+			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: src/Controllers/Table/ZoomSearchController.php

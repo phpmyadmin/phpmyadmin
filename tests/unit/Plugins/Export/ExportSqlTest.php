@@ -44,6 +44,7 @@ use const MYSQLI_NUM_FLAG;
 use const MYSQLI_PRI_KEY_FLAG;
 use const MYSQLI_TYPE_BLOB;
 use const MYSQLI_TYPE_FLOAT;
+use const MYSQLI_TYPE_GEOMETRY;
 use const MYSQLI_TYPE_LONG;
 use const MYSQLI_TYPE_STRING;
 use const MYSQLI_UNIQUE_KEY_FLAG;
@@ -1161,6 +1162,66 @@ final class ExportSqlTest extends AbstractTestCase
             '&quot;name&quot; = NULL WHERE CONCAT(`tbl`.`pma`) IS NULL;',
             $result,
         );
+    }
+
+    public function testExportDataWithEmptyGeometry(): void
+    {
+        $dbi = $this->createMock(DatabaseInterface::class);
+
+        $fields = [
+            FieldHelper::fromArray([
+                'type' => MYSQLI_TYPE_GEOMETRY,
+                'name' => 'geom',
+                'orgname' => 'geom',
+                'table' => 'table',
+                'orgtable' => 'table',
+                'length' => 0,
+            ]),
+        ];
+
+        $resultStub = $this->createMock(DummyResult::class);
+
+        $dbi->expects(self::once())
+            ->method('getFieldsMeta')
+            ->with($resultStub)
+            ->willReturn($fields);
+
+        $dbi->expects(self::once())
+            ->method('tryQuery')
+            ->with('SELECT geom FROM test_table', ConnectionType::User, DatabaseInterface::QUERY_UNBUFFERED)
+            ->willReturn($resultStub);
+
+        $resultStub->expects(self::once())
+            ->method('numFields')
+            ->willReturn(1);
+
+        $resultStub->expects(self::exactly(2))
+            ->method('fetchRow')
+            ->willReturn([''], []);
+
+        $tableObj = $this->createMock(Table::class);
+        $tableObj->expects(self::once())
+            ->method('isMerge')
+            ->willReturn(false);
+        $tableObj->expects(self::once())
+            ->method('isView')
+            ->willReturn(false);
+
+        $dbi->method('getTable')->willReturn($tableObj);
+
+        $request = ServerRequestFactory::create()->createServerRequest('POST', 'https://example.com/')
+            ->withParsedBody(['sql_backquotes' => 'true']);
+
+        $exportSql = $this->getExportSql($dbi);
+        $exportSql->setExportOptions($request, new Export());
+
+        ob_start();
+        $exportSql->exportData('test_db', 'test_table', 'SELECT geom FROM test_table');
+        $result = ob_get_clean();
+
+        self::assertIsString($result);
+
+        self::assertStringContainsString("INSERT INTO `test_table` (`geom`) VALUES\n('');", $result);
     }
 
     public function testExportDataWithGeneratedColumns(): void

@@ -14,6 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Medium;
+use ReflectionMethod;
 use ReflectionProperty;
 
 use function file_put_contents;
@@ -356,6 +357,69 @@ class ConfigTest extends AbstractTestCase
                 'other',
             ),
         );
+    }
+
+    /**
+     * Test for getCookieOptions
+     */
+    public function testGetCookieOptions(): void
+    {
+        $this->object->set('CookieSameSite', 'Strict');
+        $this->object->set('PmaAbsoluteUri', 'https://example.net/');
+
+        self::assertSame(
+            [
+                'expires' => 123,
+                'path' => $this->object->getRootPath(),
+                'domain' => '',
+                'secure' => true,
+                'httponly' => false,
+                'samesite' => 'Strict',
+            ],
+            (new ReflectionMethod(Config::class, 'getCookieOptions'))->invoke($this->object, 123, false),
+        );
+    }
+
+    /** @return array<string, array{string, string|null}> */
+    public static function providerForSetCookieRemovalPassesHttponly(): array
+    {
+        return [
+            'empty value' => ['', null],
+            'default value' => ['default', 'default'],
+        ];
+    }
+
+    /**
+     * Test that removing a cookie through setCookie() passes the httponly flag
+     */
+    #[DataProvider('providerForSetCookieRemovalPassesHttponly')]
+    public function testSetCookieRemovalPassesHttponly(string $value, string|null $default): void
+    {
+        $config = $this->getMockBuilder(Config::class)
+            ->onlyMethods(['removeCookie'])
+            ->getMock();
+        $config->expects(self::once())
+            ->method('removeCookie')
+            ->with('TEST_HTTPONLY_COOKIE', false)
+            ->willReturn(true);
+        $httpCookieName = $config->getCookieName('TEST_HTTPONLY_COOKIE');
+        $_COOKIE[$httpCookieName] = 'existing';
+
+        self::assertTrue($config->setCookie('TEST_HTTPONLY_COOKIE', $value, $default, null, false));
+
+        unset($_COOKIE[$httpCookieName]);
+    }
+
+    /**
+     * Test for removeCookie with httponly disabled
+     */
+    public function testRemoveCookieWithHttponlyFalse(): void
+    {
+        $cookieName = $this->object->getCookieName('TEST_REMOVE_COOKIE');
+        $_COOKIE[$cookieName] = 'value';
+
+        self::assertTrue($this->object->removeCookie('TEST_REMOVE_COOKIE', false));
+        self::assertFalse($this->object->issetCookie('TEST_REMOVE_COOKIE'));
     }
 
     /**

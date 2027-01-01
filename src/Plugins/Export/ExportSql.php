@@ -2139,7 +2139,7 @@ class ExportSql extends ExportPlugin
                 } elseif ($metaInfo->isMappedTypeBit) {
                     // detection of 'bit' works only on mysqli extension
                     $values[] = "b'" . Util::printableBitValue((int) $row[$j], $metaInfo->length) . "'";
-                } elseif ($metaInfo->isMappedTypeGeometry) {
+                } elseif ($metaInfo->isMappedTypeGeometry && $row[$j] !== '') {
                     // export GIS types as hex
                     $values[] = '0x' . bin2hex($row[$j]);
                 } elseif (self::$exportingMetadata && $row[$j] === '@LAST_PAGE') {

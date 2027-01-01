@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PhpMyAdmin\Tests\Controllers\Table;
 
 use PhpMyAdmin\Config;
+use PhpMyAdmin\ConfigStorage\Foreigners;
 use PhpMyAdmin\ConfigStorage\Relation;
 use PhpMyAdmin\Controllers\Table\ZoomSearchController;
 use PhpMyAdmin\Current;
@@ -12,12 +13,15 @@ use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\DbTableExists;
 use PhpMyAdmin\Http\Factory\ServerRequestFactory;
 use PhpMyAdmin\Table\Search;
+use PhpMyAdmin\Table\SearchColumns;
 use PhpMyAdmin\Table\SearchForm;
 use PhpMyAdmin\Template;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PhpMyAdmin\UrlParams;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionMethod;
 
 #[CoversClass(ZoomSearchController::class)]
 final class ZoomSearchControllerTest extends AbstractTestCase
@@ -134,5 +138,67 @@ final class ZoomSearchControllerTest extends AbstractTestCase
         ];
 
         self::assertSame($expected, $response->getJSONResult());
+    }
+
+    /** @param array<int, string>|string|null $maxPlotLimit */
+    #[DataProvider('providerForTestZoomSubmitActionSanitizesMaxPlotLimit')]
+    public function testZoomSubmitActionSanitizesMaxPlotLimit(array|string|null $maxPlotLimit, int $expectedLimit): void
+    {
+        Current::$database = 'test_db';
+        Current::$table = 'test_table';
+        $config = Config::getInstance();
+        $config->selectedServer['DisableIS'] = true;
+
+        $_POST = ['zoom_submit' => '1', 'table' => 'test_table'];
+        if ($maxPlotLimit !== null) {
+            $_POST['maxPlotLimit'] = $maxPlotLimit;
+        }
+
+        $dbiDummy = $this->createDbiDummy();
+        $dbi = $this->createDatabaseInterface($dbiDummy);
+        DatabaseInterface::$instance = $dbi;
+
+        $dbiDummy->addResult('SELECT * FROM `test_table` LIMIT ' . $expectedLimit . ';', []);
+
+        $response = new ResponseRenderer();
+        $template = new Template($config);
+        $controller = new ZoomSearchController(
+            $response,
+            new Search($dbi),
+            new SearchForm($dbi, new Relation($dbi), $template, $config),
+            new Relation($dbi),
+            $dbi,
+            new DbTableExists($dbi),
+            $config,
+        );
+
+        (new ReflectionMethod(ZoomSearchController::class, 'zoomSubmitAction'))->invoke(
+            $controller,
+            'name',
+            'index.php',
+            new SearchColumns([], [], [], [], [], false, new Foreigners()),
+        );
+
+        $dbiDummy->assertAllQueriesConsumed();
+    }
+
+    /**
+     * Data provider for test testZoomSubmitActionSanitizesMaxPlotLimit()
+     *
+     * @return array<string, array{array<int, string>|string|null, int}>
+     */
+    public static function providerForTestZoomSubmitActionSanitizesMaxPlotLimit(): array
+    {
+        return [
+            'valid' => ['42', 42],
+            'injection procedure' => ['1 PROCEDURE ANALYSE()', 1],
+            'injection outfile' => ['1 INTO OUTFILE "/tmp/x"', 1],
+            'zero' => ['0', 0],
+            'negative' => ['-1', -1],
+            'non numeric' => ['abc', 0],
+            'array' => [['1'], 1],
+            'empty string defaults' => ['', 500],
+            'missing defaults' => [null, 500],
+        ];
     }
 }

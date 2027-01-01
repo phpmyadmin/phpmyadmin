@@ -1796,15 +1796,10 @@
       <code><![CDATA[$row[$_POST['criteriaColumnNames'][1]]]]></code>
     </PossiblyInvalidArrayOffset>
     <PossiblyInvalidOperand>
-      <code><![CDATA[$_POST['maxPlotLimit']]]></code>
       <code><![CDATA[$_POST['where_clause']]]></code>
     </PossiblyInvalidOperand>
-    <RiskyCast>
-      <code><![CDATA[$_POST['maxPlotLimit']]]></code>
-    </RiskyCast>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[$_POST['get_data_row']]]></code>
-      <code><![CDATA[empty($_POST['maxPlotLimit'])]]></code>
     </RiskyTruthyFalsyComparison>
     <WeakHash>
       <code><![CDATA[md5($columnName)]]></code>
@@ -2453,10 +2448,7 @@
       <code><![CDATA[$_SESSION['tmpval']['pos']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['possible_as_geometry']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['query']]]></code>
-      <code><![CDATA[$_SESSION['tmpval']['query']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['query'][$sqlMd5]]]></code>
-      <code><![CDATA[$_SESSION['tmpval']['query'][$sqlMd5]]]></code>
-      <code><![CDATA[$_SESSION['tmpval']['query'][$sqlMd5]['max_rows']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['relational_display']]]></code>
       <code><![CDATA[$_SESSION['tmpval']['repeat_cells']]]></code>
@@ -2515,7 +2507,6 @@
       <code><![CDATA[$firstShownRec]]></code>
       <code><![CDATA[$firstShownRec]]></code>
       <code><![CDATA[$geoOption]]></code>
-      <code><![CDATA[$hiddenFields['session_max_rows']]]></code>
       <code><![CDATA[$identifier]]></code>
       <code><![CDATA[$lastShownRec]]></code>
       <code><![CDATA[$meta->name]]></code>
@@ -6899,15 +6890,6 @@
       <code><![CDATA[$http_response_header]]></code>
       <code><![CDATA[$http_response_header]]></code>
     </DeprecatedSyntax>
-    <MixedArgument>
-      <code><![CDATA[$http_response_header[0]]]></code>
-    </MixedArgument>
-    <MixedArrayAccess>
-      <code><![CDATA[$http_response_header[0]]]></code>
-    </MixedArrayAccess>
-    <MixedAssignment>
-      <code><![CDATA[$http_response_header]]></code>
-    </MixedAssignment>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[ini_get('allow_url_fopen')]]></code>
     </RiskyTruthyFalsyComparison>
@@ -7788,6 +7770,7 @@
   </file>
   <file src="tests/unit/Controllers/Table/ZoomSearchControllerTest.php">
     <DeprecatedMethod>
+      <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
@@ -8819,14 +8802,13 @@
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
       <code><![CDATA[Config::getInstance()]]></code>
+      <code><![CDATA[Config::getInstance()]]></code>
+      <code><![CDATA[Config::getInstance()]]></code>
     </DeprecatedMethod>
     <InvalidPropertyAssignmentValue>
       <code><![CDATA[Config::getInstance()->settings]]></code>
       <code><![CDATA[Config::getInstance()->settings]]></code>
       <code><![CDATA[Config::getInstance()->settings]]></code>
     </InvalidPropertyAssignmentValue>
-    <MixedArrayAccess>
-      <code><![CDATA[$_SESSION['cache']['version_check']]]></code>
-    </MixedArrayAccess>
   </file>
 </files>

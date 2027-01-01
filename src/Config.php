@@ -431,7 +431,7 @@ class Config
      *
      * @param string $cookieName name of cookie to remove
      */
-    public function removeCookie(string $cookieName): bool
+    public function removeCookie(string $cookieName, bool $httponly = true): bool
     {
         $httpCookieName = $this->getCookieName($cookieName);
 
@@ -443,14 +443,7 @@ class Config
             return true;
         }
 
-        return setcookie(
-            $httpCookieName,
-            '',
-            time() - 3600,
-            $this->getRootPath(),
-            '',
-            $this->isHttps(),
-        );
+        return setcookie($httpCookieName, '', $this->getCookieOptions(time() - 3600, $httponly));
     }
 
     /**
@@ -474,7 +467,7 @@ class Config
             // default value is used
             if ($this->issetCookie($cookie)) {
                 // remove cookie
-                return $this->removeCookie($cookie);
+                return $this->removeCookie($cookie, $httponly);
             }
 
             return false;
@@ -482,7 +475,7 @@ class Config
 
         if ($value === '' && $this->issetCookie($cookie)) {
             // remove cookie, value is empty
-            return $this->removeCookie($cookie);
+            return $this->removeCookie($cookie, $httponly);
         }
 
         $httpCookieName = $this->getCookieName($cookie);
@@ -506,22 +499,37 @@ class Config
                 return true;
             }
 
-            $cookieSameSite = $this->config->CookieSameSite;
-
-            $optionalParams = [
-                'expires' => $validity,
-                'path' => $this->getRootPath(),
-                'domain' => '',
-                'secure' => $this->isHttps(),
-                'httponly' => $httponly,
-                'samesite' => $cookieSameSite,
-            ];
-
-            return setcookie($httpCookieName, $value, $optionalParams);
+            return setcookie($httpCookieName, $value, $this->getCookieOptions($validity, $httponly));
         }
 
         // cookie has already $value as value
         return true;
+    }
+
+    /**
+     * Build the cookie options shared by setCookie() and removeCookie().
+     *
+     * @return array{
+     *     expires: int,
+     *     path: string,
+     *     domain: string,
+     *     secure: bool,
+     *     httponly: bool,
+     *     samesite: 'Lax'|'Strict'|'None'
+     * }
+     */
+    private function getCookieOptions(int $expires, bool $httponly): array
+    {
+        $cookieSameSite = $this->config->CookieSameSite;
+
+        return [
+            'expires' => $expires,
+            'path' => $this->getRootPath(),
+            'domain' => '',
+            'secure' => $this->isHttps(),
+            'httponly' => $httponly,
+            'samesite' => $cookieSameSite,
+        ];
     }
 
     /**

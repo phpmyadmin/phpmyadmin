@@ -3054,8 +3054,10 @@ Languages
 
     Available character sets for MySQL conversion. You can add your own
     (any of supported by mbstring/iconv) or remove these which you don't
-    use. Character sets will be shown in same order as here listed, so if
-    you frequently use some of these move them to the top.
+    use. With the ``mb`` recoding engine, only entries accepted by mbstring
+    are shown, matched case-insensitively, so aliases that mbstring does not
+    know about are omitted. Character sets will be shown in same order as
+    here listed, so if you frequently use some of these move them to the top.
 
     Example configuration:
 

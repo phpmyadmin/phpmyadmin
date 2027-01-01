@@ -1760,4 +1760,44 @@ class ResultsTest extends AbstractTestCase
 
         self::assertSame('ORDER BY `c`.`COUNT(*)` DESC', $data[0]);
     }
+
+    /** @param array<string, mixed>|null $session */
+    #[DataProvider('providerForTestGetSessionMaxRows')]
+    public function testGetSessionMaxRows(array|null $session, int|string|null $expected): void
+    {
+        if ($session === null) {
+            unset($_SESSION['tmpval']);
+        } else {
+            $_SESSION['tmpval'] = $session;
+        }
+
+        self::assertSame(
+            $expected,
+            (new ReflectionMethod(DisplayResults::class, 'getSessionMaxRows'))->invoke($this->object),
+        );
+    }
+
+    /** @return array<string, array{array<string, mixed>|null, int|string|null}> */
+    public static function providerForTestGetSessionMaxRows(): array
+    {
+        return [
+            'no session' => [null, null],
+            'missing value' => [[], null],
+            'all' => [['max_rows' => 'all'], 'all'],
+            'number' => [['max_rows' => 100], 100],
+            'invalid value' => [['max_rows' => ['100']], null],
+        ];
+    }
+
+    public function testGetHtmlPageSelectorKeepsSessionMaxRows(): void
+    {
+        $_SESSION['tmpval'] = ['pos' => 0, 'max_rows' => 100];
+        (new ReflectionProperty(DisplayResults::class, 'unlimNumRows'))->setValue($this->object, 1000);
+
+        $result = (new ReflectionMethod(DisplayResults::class, 'getHtmlPageSelector'))->invoke($this->object);
+
+        self::assertIsArray($result);
+        self::assertIsString($result[0]);
+        self::assertStringContainsString('name="session_max_rows" value="100"', $result[0]);
+    }
 }
