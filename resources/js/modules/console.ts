@@ -438,10 +438,10 @@ const ConsoleResizer = {
 
         ConsoleResizer.posY = event.pageY;
         ConsoleResizer.height = Console.$consoleContent.height();
-        $(document).on('mousemove', ConsoleResizer.mouseMove);
-        $(document).on('mouseup', ConsoleResizer.mouseUp);
+        $(document).on('mousemove.consoleresizer', ConsoleResizer.mouseMove);
+        $(document).on('mouseup.consoleresizer', ConsoleResizer.mouseUp);
         // Disable text selection while resizing
-        $(document).on('selectstart', function () {
+        $(document).on('selectstart.consoleresizer', function () {
             return false;
         });
     },
@@ -477,9 +477,9 @@ const ConsoleResizer = {
     mouseUp: function (): void {
         config.setHeight(Math.round(ConsoleResizer.resultHeight));
         Console.show();
-        $(document).off('mousemove');
-        $(document).off('mouseup');
-        $(document).off('selectstart');
+        $(document).off('mousemove.consoleresizer');
+        $(document).off('mouseup.consoleresizer');
+        $(document).off('selectstart.consoleresizer');
     },
     /**
      * Used for console resizer initialize
