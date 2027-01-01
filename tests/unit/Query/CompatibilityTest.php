@@ -184,4 +184,32 @@ class CompatibilityTest extends TestCase
         yield ['MariaDB', 100501, 'SHOW MASTER STATUS'];
         yield ['MySQL', 100502, 'SHOW BINARY LOG STATUS'];
     }
+
+    #[DataProvider('supportsShowRoutinePrivilegeProvider')]
+    public function testSupportsShowRoutinePrivilege(
+        bool $expected,
+        bool $isMariaDb,
+        bool $isPercona,
+        int $version,
+    ): void {
+        $dbi = self::createStub(DatabaseInterface::class);
+        $dbi->method('isMariaDB')->willReturn($isMariaDb);
+        $dbi->method('isPercona')->willReturn($isPercona);
+        $dbi->method('getVersion')->willReturn($version);
+
+        self::assertSame($expected, Compatibility::supportsShowRoutinePrivilege($dbi));
+    }
+
+    /** @return array<string, array{bool, bool, bool, int}> */
+    public static function supportsShowRoutinePrivilegeProvider(): array
+    {
+        return [
+            'MySQL 8.0.19' => [false, false, false, 80019],
+            'MySQL 8.0.20' => [true, false, false, 80020],
+            'Percona 8.0.19' => [false, false, true, 80019],
+            'Percona 8.0.20' => [true, false, true, 80020],
+            'MariaDB 10.6.0' => [false, true, false, 100600],
+            'MariaDB 11.4.0' => [false, true, false, 110400],
+        ];
+    }
 }

@@ -372,6 +372,7 @@ class Privileges
             ['Alter_routine_priv', 'ALTER ROUTINE', __('Allows altering and dropping stored routines.')],
             ['Create_user_priv', 'CREATE USER', __('Allows creating, dropping and renaming user accounts.')],
             ['Execute_priv', 'EXECUTE', __('Allows executing stored routines.')],
+            ['Show_routine_priv', 'SHOW_ROUTINE', __('Allows viewing the definitions of stored routines.')],
         ];
     }
 
@@ -541,6 +542,14 @@ class Privileges
             }
         }
 
+        $supportsShowRoutinePrivilege = Compatibility::supportsShowRoutinePrivilege($this->dbi);
+        if ($db === '*' && $supportsShowRoutinePrivilege) {
+            $row['Show_routine_priv'] = $this->username !== null
+                && $this->hasShowRoutinePrivilege($username, $hostname)
+                ? 'Y'
+                : 'N';
+        }
+
         return $this->template->render('server/privileges/privileges_table', [
             'is_global' => $db === '*',
             'is_database' => $table === '*',
@@ -548,6 +557,7 @@ class Privileges
             'columns' => $columns,
             'has_submit' => $submit,
             'supports_references_privilege' => Compatibility::supportsReferencesPrivilege($this->dbi),
+            'supports_show_routine_privilege' => $supportsShowRoutinePrivilege,
             'is_mariadb' => $this->dbi->isMariaDB(),
         ]);
     }
@@ -1735,7 +1745,14 @@ class Privileges
     {
         $configurableMenusFeature = $this->relation->getRelationParameters()->configurableMenusFeature;
 
+        $showRoutineUsers = $this->getUsersWithShowRoutinePrivilege();
         while ($row = $result->fetchAssoc()) {
+            if ($showRoutineUsers !== null) {
+                $row['Show_routine_priv'] = isset($showRoutineUsers[$row['User'] ?? ''][$row['Host'] ?? ''])
+                    ? 'Y'
+                    : 'N';
+            }
+
             $row['privs'] = $this->extractPrivInfo($row, true);
             $dbRights[$row['User']][$row['Host']] = $row;
         }
@@ -3199,6 +3216,41 @@ class Privileges
         }
 
         return $userPrivileges;
+    }
+
+    private function hasShowRoutinePrivilege(string $username, string $hostname): bool
+    {
+        $sqlQuery = 'SELECT 1 FROM `mysql`.`global_grants`'
+            . ' WHERE `USER` = ' . $this->dbi->quoteString($username)
+            . ' AND `HOST` = ' . $this->dbi->quoteString($hostname)
+            . " AND `PRIV` = 'SHOW_ROUTINE' LIMIT 1;";
+        $result = $this->dbi->tryQuery($sqlQuery);
+
+        return $result !== false && $result->fetchValue() !== false;
+    }
+
+    /** @return array<string, array<string, true>>|null */
+    private function getUsersWithShowRoutinePrivilege(): array|null
+    {
+        if (! Compatibility::supportsShowRoutinePrivilege($this->dbi)) {
+            return null;
+        }
+
+        $result = $this->dbi->tryQuery(
+            "SELECT `USER`, `HOST` FROM `mysql`.`global_grants` WHERE `PRIV` = 'SHOW_ROUTINE';",
+        );
+        if ($result === false) {
+            return null;
+        }
+
+        $users = [];
+        while ($row = $result->fetchAssoc()) {
+            $user = $row['USER'] ?? '';
+            $host = $row['HOST'] ?? '';
+            $users[$user][$host] = true;
+        }
+
+        return $users;
     }
 
     private function getUserHostCondition(string $username, string $hostname): string

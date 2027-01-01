@@ -124,6 +124,13 @@ class Compatibility
         return $dbi->getVersion() >= 50622;
     }
 
+    public static function supportsShowRoutinePrivilege(DatabaseInterface $dbi): bool
+    {
+        // https://dev.mysql.com/doc/refman/8.0/en/privileges-provided.html#priv_show-routine
+        // Dynamic global privilege added in MySQL 8.0.20.
+        return self::isMySqlOrPerconaDb($dbi) && $dbi->getVersion() >= 80020;
+    }
+
     public static function isIntegersSupportLength(string $type, string $length, DatabaseInterface $dbi): bool
     {
         // MySQL Removed the Integer types' length from versions >= 8.0.18
