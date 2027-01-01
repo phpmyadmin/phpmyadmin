@@ -1950,17 +1950,20 @@ Cookie authentication options
     will be used internally by the :term:`Sodium` extension: you won't be prompted for this encryption key.
 
     Since a binary string is usually not printable, it can be converted into a hexadecimal representation (using a
-    function like `sodium_bin2hex <https://www.php.net/sodium_bin2hex>`_) and then used in the configuration file. For
-    example:
+    function like `sodium_bin2hex <https://www.php.net/sodium_bin2hex>`_) and then used in the configuration file. You
+    can provide the 64-character hexadecimal string directly (phpMyAdmin converts it to binary internally), or pass it
+    through `sodium_hex2bin <https://www.php.net/sodium_hex2bin>`_. For example:
 
     .. code-block:: php
 
-        // The string is a hexadecimal representation of a 32-bytes long string of random bytes.
+        // A 64-character hexadecimal representation of a 32-bytes long string of random bytes.
+        $cfg['blowfish_secret'] = 'f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851';
+
+        // Alternatively, using sodium_hex2bin() directly:
         $cfg['blowfish_secret'] = sodium_hex2bin('f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851');
 
-    Using a binary string is recommended. However, if all 32 bytes of the string are visible
-    characters, then a function like `sodium_bin2hex <https://www.php.net/sodium_bin2hex>`_ is not required. For
-    example:
+    Using a binary string (or its 64-character hexadecimal representation) is recommended. However, if all 32 bytes of
+    the string are visible characters, then a 32-character string can also be used directly. For example:
 
     .. code-block:: php
 
@@ -1969,9 +1972,10 @@ Cookie authentication options
 
     .. warning::
 
-        The encryption key must be 32 bytes long. If it is longer than the length of bytes, only the first 32 bytes will
-        be used, and if it is shorter, a new temporary key will be automatically generated for you. However, this
-        temporary key will only last for the duration of the session.
+        The encryption key must be 32 bytes long (or a 64-character hexadecimal string representing 32 bytes). If it is
+        longer than 32 bytes and is not a valid 64-character hexadecimal string, only the first 32 bytes will be used,
+        and if it is shorter, a new temporary key will be automatically generated for you. However, this temporary key
+        will only last for the duration of the session.
 
     .. note::
 
@@ -1991,6 +1995,11 @@ Cookie authentication options
         `sodium\_crypto\_secretbox <https://www.php.net/sodium_crypto_secretbox>`_ and
         `sodium\_crypto\_secretbox\_open <https://www.php.net/sodium_crypto_secretbox_open>`_ PHP functions to encrypt
         and decrypt cookies, respectively.
+
+    .. versionchanged:: 6.0.0
+
+        Since version 6.0.0, a 64-character hexadecimal string is accepted directly and converted to its 32-byte binary
+        representation internally using `sodium_hex2bin <https://www.php.net/sodium_hex2bin>`_.
 
     .. seealso:: :ref:`faq2_10`
 

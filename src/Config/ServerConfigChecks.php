@@ -11,6 +11,7 @@ use PhpMyAdmin\Core;
 use PhpMyAdmin\Sanitize;
 use PhpMyAdmin\Setup\Index as SetupIndex;
 use PhpMyAdmin\Url;
+use SodiumException;
 
 use function __;
 use function function_exists;
@@ -18,6 +19,7 @@ use function htmlspecialchars;
 use function ini_get;
 use function mb_strlen;
 use function sodium_crypto_secretbox_keygen;
+use function sodium_hex2bin;
 use function sprintf;
 
 use const SODIUM_CRYPTO_SECRETBOX_KEYBYTES;
@@ -125,7 +127,7 @@ class ServerConfigChecks
             );
             $serverName = htmlspecialchars($serverName);
 
-            if ($cookieAuthServer && mb_strlen($blowfishSecret, '8bit') !== SODIUM_CRYPTO_SECRETBOX_KEYBYTES) {
+            if ($cookieAuthServer && ! $this->isValidBlowfishSecret($blowfishSecret)) {
                 $blowfishSecretSet = true;
                 $this->cfg->set('blowfish_secret', sodium_crypto_secretbox_keygen());
             }
@@ -243,6 +245,24 @@ class ServerConfigChecks
         }
 
         return $serverName;
+    }
+
+    private function isValidBlowfishSecret(string $blowfishSecret): bool
+    {
+        $length = mb_strlen($blowfishSecret, '8bit');
+        if ($length === SODIUM_CRYPTO_SECRETBOX_KEYBYTES) {
+            return true;
+        }
+
+        if ($length === SODIUM_CRYPTO_SECRETBOX_KEYBYTES * 2) {
+            try {
+                return mb_strlen(sodium_hex2bin($blowfishSecret), '8bit') === SODIUM_CRYPTO_SECRETBOX_KEYBYTES;
+            } catch (SodiumException) {
+                return false;
+            }
+        }
+
+        return false;
     }
 
     /**

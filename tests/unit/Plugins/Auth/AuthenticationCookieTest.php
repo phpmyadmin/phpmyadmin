@@ -33,6 +33,7 @@ use function mb_strlen;
 use function ob_get_clean;
 use function ob_start;
 use function random_bytes;
+use function sodium_hex2bin;
 use function str_repeat;
 use function time;
 
@@ -779,6 +780,22 @@ class AuthenticationCookieTest extends AbstractTestCase
         $result = $method->invoke($this->object, null);
 
         self::assertSame($key, $result);
+    }
+
+    public function testGetEncryptionSecretConfiguredWithHexString(): void
+    {
+        $method = new ReflectionMethod(AuthenticationCookie::class, 'getEncryptionSecret');
+
+        $hexKey = 'f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851';
+        $config = new Config();
+        $config->set('blowfish_secret', $hexKey);
+        Config::$instance = $config;
+        $_SESSION['encryption_key'] = '';
+
+        $result = $method->invoke($this->object, null);
+
+        self::assertSame(sodium_hex2bin($hexKey), $result);
+        self::assertSame(SODIUM_CRYPTO_SECRETBOX_KEYBYTES, mb_strlen($result, '8bit'));
     }
 
     public function testGetSessionEncryptionSecretConfigured(): void

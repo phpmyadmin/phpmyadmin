@@ -9,6 +9,7 @@ namespace PhpMyAdmin\Setup;
 
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Version;
+use SodiumException;
 
 use function array_is_list;
 use function array_keys;
@@ -21,6 +22,7 @@ use function mb_strlen;
 use function preg_replace;
 use function sodium_bin2hex;
 use function sodium_crypto_secretbox_keygen;
+use function sodium_hex2bin;
 use function sprintf;
 use function str_contains;
 use function strtr;
@@ -184,8 +186,22 @@ class ConfigGenerator
     /** @psalm-return non-empty-string */
     private static function getBlowfishSecretKey(mixed $key): string
     {
-        if (is_string($key) && mb_strlen($key, '8bit') === SODIUM_CRYPTO_SECRETBOX_KEYBYTES) {
-            return $key;
+        if (is_string($key) && $key !== '') {
+            $length = mb_strlen($key, '8bit');
+            if ($length === SODIUM_CRYPTO_SECRETBOX_KEYBYTES) {
+                return $key;
+            }
+
+            if ($length === SODIUM_CRYPTO_SECRETBOX_KEYBYTES * 2) {
+                try {
+                    $decodedKey = sodium_hex2bin($key);
+                    if ($decodedKey !== '') {
+                        return $decodedKey;
+                    }
+                } catch (SodiumException) {
+                    // Fall through and generate a new key.
+                }
+            }
         }
 
         return sodium_crypto_secretbox_keygen();

@@ -113,6 +113,27 @@ class ConfigGeneratorTest extends AbstractTestCase
             $method->invoke(null, 'blowfish_secret', str_repeat('a', SODIUM_CRYPTO_SECRETBOX_KEYBYTES), "\n"),
         );
 
+        $hexSecret = 'f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851';
+        self::assertSame(
+            '$cfg[\'blowfish_secret\'] = \sodium_hex2bin(\'' . $hexSecret . '\');' . "\n",
+            $method->invoke(null, 'blowfish_secret', $hexSecret, "\n"),
+        );
+
+        /** @var string $actualInvalidHex */
+        $actualInvalidHex = $method->invoke(
+            null,
+            'blowfish_secret',
+            str_repeat('g', SODIUM_CRYPTO_SECRETBOX_KEYBYTES * 2),
+            "\n",
+        );
+        self::assertStringStartsWith('$cfg[\'blowfish_secret\'] = \sodium_hex2bin(\'', $actualInvalidHex);
+        self::assertStringEndsWith('\');' . "\n", $actualInvalidHex);
+        $piecesInvalidHex = explode('\'', $actualInvalidHex);
+        self::assertCount(5, $piecesInvalidHex);
+        $binaryStringInvalidHex = hex2bin($piecesInvalidHex[3]);
+        self::assertIsString($binaryStringInvalidHex);
+        self::assertSame(SODIUM_CRYPTO_SECRETBOX_KEYBYTES, mb_strlen($binaryStringInvalidHex, '8bit'));
+
         /** @var string $actual */
         $actual = $method->invoke(null, 'blowfish_secret', 'invalid secret', "\n");
         self::assertStringStartsWith('$cfg[\'blowfish_secret\'] = \sodium_hex2bin(\'', $actual);
