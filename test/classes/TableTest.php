@@ -1212,6 +1212,57 @@ class TableTest extends AbstractTestCase
     }
 
     /**
+     * Test that UNSIGNED and ZEROFILL attributes are dropped for non-numeric types
+     */
+    public function testGenerateAlterDropsUnsignedForNonNumericTypes(): void
+    {
+        $result = Table::generateAlter(
+            'id_customer',
+            'id_customer',
+            'VARCHAR',
+            '20',
+            'UNSIGNED',
+            '',
+            'YES',
+            'NULL',
+            '',
+            '',
+            '',
+            '',
+            '',
+            ''
+        );
+        self::assertSame('`id_customer` `id_customer` VARCHAR(20) NULL DEFAULT NULL', $result);
+
+        $result = Table::generateAlter(
+            'id_customer',
+            'id_customer',
+            'VARCHAR',
+            '20',
+            'UNSIGNED ZEROFILL',
+            '',
+            'YES',
+            'NULL',
+            '',
+            '',
+            '',
+            '',
+            '',
+            ''
+        );
+        self::assertSame('`id_customer` `id_customer` VARCHAR(20) NULL DEFAULT NULL', $result);
+
+        $result = Table::generateFieldSpec('id_customer', 'TEXT', '', 'ZEROFILL', '', false, 'NONE');
+        self::assertSame('`id_customer` TEXT', $result);
+
+        $result = Table::generateFieldSpec('id_customer', 'INT', '11', 'UNSIGNED', '', false, 'NONE');
+        self::assertSame('`id_customer` INT(11) UNSIGNED', $result);
+
+        $result = Table::generateFieldSpec('id_customer', 'DECIMAL', '10,2', 'UNSIGNED', '', false, 'NONE');
+        self::assertSame('`id_customer` DECIMAL(10,2) UNSIGNED', $result);
+    }
+
+    /**
      * Test for rename
      */
     public function testRename(): void
