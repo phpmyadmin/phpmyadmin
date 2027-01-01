@@ -123,6 +123,7 @@ phpMyAdmin - ChangeLog
 - issue #17713 Show clear error when SQL setup files are missing
 - issue #19728 Match available charsets case-insensitively
 - issue #20540 Fix SQL export of zero-length geometry values
+- issue        [security] Fix POST-only SQL injection in Zoom search via maxPlotLimit
 
 5.2.3 (2025-10-07)
 - issue #19548 Fix missing tooltip in status monitor log table

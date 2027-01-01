@@ -224,6 +224,20 @@ class ZoomSearchController extends AbstractController
     }
 
     /**
+     * Return the validated maximum number of rows to plot.
+     */
+    private function getMaxPlotLimit(): int
+    {
+        /** @var int|string|null $maxPlotLimit */
+        $maxPlotLimit = $_POST['maxPlotLimit'] ?? null;
+        if ($maxPlotLimit === null || $maxPlotLimit === '') {
+            return (int) $GLOBALS['cfg']['maxRowPlotLimit'];
+        }
+
+        return (int) $maxPlotLimit;
+    }
+
+    /**
      * Display selection form action
      *
      * @param string $dataLabel Data label
@@ -262,9 +276,7 @@ class ZoomSearchController extends AbstractController
             'keys' => $keys,
             'criteria_column_names' => $criteria_column_names,
             'criteria_column_types' => $_POST['criteriaColumnTypes'] ?? null,
-            'max_plot_limit' => ! empty($_POST['maxPlotLimit'])
-                ? intval($_POST['maxPlotLimit'])
-                : intval($GLOBALS['cfg']['maxRowPlotLimit']),
+            'max_plot_limit' => $this->getMaxPlotLimit(),
         ]);
     }
 
@@ -338,7 +350,7 @@ class ZoomSearchController extends AbstractController
     {
         //Query generation part
         $sql_query = $this->search->buildSqlQuery();
-        $sql_query .= ' LIMIT ' . $_POST['maxPlotLimit'];
+        $sql_query .= ' LIMIT ' . $this->getMaxPlotLimit();
 
         //Query execution part
         $result = $this->dbi->query($sql_query . ';');

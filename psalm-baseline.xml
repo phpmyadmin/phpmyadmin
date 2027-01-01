@@ -4166,6 +4166,9 @@
       <code>$_POST['maxPlotLimit']</code>
       <code>$_POST['where_clause']</code>
     </PossiblyInvalidOperand>
+    <RedundantCast occurrences="1">
+      <code>(int) $GLOBALS['cfg']['maxRowPlotLimit']</code>
+    </RedundantCast>
     <RedundantCastGivenDocblockType occurrences="1">
       <code>(int) $fields_meta[$i]-&gt;length</code>
     </RedundantCastGivenDocblockType>
