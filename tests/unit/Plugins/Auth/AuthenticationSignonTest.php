@@ -248,6 +248,24 @@ class AuthenticationSignonTest extends AbstractTestCase
         self::assertFalse(Core::checkSqlQuerySignature($whereClause, $signature));
     }
 
+    public function testReadCredentialsReplacesEmptyHmacSecret(): void
+    {
+        $config = Config::getInstance();
+        $config->selectedServer['SignonScript'] = '';
+        $config->selectedServer['SignonSession'] = 'session123';
+        $_COOKIE['session123'] = true;
+        $_SESSION = [
+            'PMA_single_signon_user' => 'user123',
+            'PMA_single_signon_token' => 'pmaToken',
+            'PMA_single_signon_HMAC_secret' => '',
+        ];
+
+        self::assertTrue($this->object->readCredentials());
+        $secret = self::sessionString('PMA_single_signon_HMAC_secret');
+        self::assertNotSame('', $secret);
+        self::assertSame($secret, self::sessionString(' HMAC_secret '));
+    }
+
     public function testReadCredentialsWithoutToken(): void
     {
         $config = Config::getInstance();
