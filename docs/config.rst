@@ -83,6 +83,11 @@ Basic settings
 
         This is supported since phpMyAdmin 4.8.0.
 
+    .. versionchanged:: 6.0.0
+
+        Since version 6.0.0, log messages include the SQL server hostname (for example, ``user@host``) when a host is
+        configured.
+
     Configure authentication logging destination. Failed (or all, depending on
     :config:option:`$cfg['AuthLogSuccess']`) authentication attempts will be
     logged according to this directive:
