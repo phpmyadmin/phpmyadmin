@@ -852,14 +852,18 @@ The above example will output something similar to:
 
     f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851
 
-And then this hexadecimal value can be used in the configuration file.
+And then this 64-character hexadecimal value can be used directly in the configuration file:
+
+.. code-block:: php
+
+    $cfg['blowfish_secret'] = 'f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851';
+
+Alternatively (or for older phpMyAdmin versions), `sodium_hex2bin <https://www.php.net/sodium_hex2bin>`_ can be used
+to convert the hexadecimal value to the binary format explicitly:
 
 .. code-block:: php
 
     $cfg['blowfish_secret'] = sodium_hex2bin('f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851');
-
-The `sodium_hex2bin <https://www.php.net/sodium_hex2bin>`_ function is used here to convert the hexadecimal value back to the
-binary format.
 
 .. _faqlimitations:
 

@@ -12,6 +12,7 @@ use PhpMyAdmin\Config\Settings\Schema;
 use PhpMyAdmin\Config\Settings\Server;
 use PhpMyAdmin\Config\Settings\SqlQueryBox;
 use PhpMyAdmin\Config\Settings\Transformations;
+use SodiumException;
 
 use function __;
 use function array_map;
@@ -22,12 +23,15 @@ use function is_array;
 use function is_int;
 use function is_scalar;
 use function is_string;
+use function mb_strlen;
 use function min;
+use function sodium_hex2bin;
 use function sprintf;
 use function strtoupper;
 
 use const DIRECTORY_SEPARATOR;
 use const ROOT_PATH;
+use const SODIUM_CRYPTO_SECRETBOX_KEYBYTES;
 use const TEMP_DIR;
 use const VERSION_CHECK_DEFAULT;
 
@@ -349,7 +353,7 @@ final class Settings
     /**
      * The 'cookie' auth_type uses the Sodium extension to encrypt the cookies. If at least one server configuration
      * uses 'cookie' auth_type, enter here a generated string of random bytes to be used as an encryption key. The
-     * encryption key must be 32 bytes long.
+     * encryption key must be 32 bytes long, or a 64-character hexadecimal string representing 32 bytes.
      *
      * ```php
      * $cfg['blowfish_secret'] = '';
@@ -3108,7 +3112,16 @@ final class Settings
             return '';
         }
 
-        return (string) $settings['blowfish_secret'];
+        $blowfishSecret = (string) $settings['blowfish_secret'];
+        if (mb_strlen($blowfishSecret, '8bit') === SODIUM_CRYPTO_SECRETBOX_KEYBYTES * 2) {
+            try {
+                return sodium_hex2bin($blowfishSecret);
+            } catch (SodiumException) {
+                return $blowfishSecret;
+            }
+        }
+
+        return $blowfishSecret;
     }
 
     /**

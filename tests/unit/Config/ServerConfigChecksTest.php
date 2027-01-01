@@ -180,4 +180,50 @@ class ServerConfigChecksTest extends AbstractTestCase
         self::assertArrayNotHasKey('blowfish_secret_created', $messages['notice']);
         self::assertArrayNotHasKey('error', $messages);
     }
+
+    #[RequiresPhpExtension('bz2')]
+    #[RequiresPhpExtension('zip')]
+    public function testBlowfishWithValidHexSecret(): void
+    {
+        $hexSecret = 'f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851';
+        $_SESSION[$this->sessionID] = [];
+        $_SESSION[$this->sessionID]['blowfish_secret'] = $hexSecret;
+        $_SESSION[$this->sessionID]['Servers'] = ['1' => ['host' => 'localhost', 'auth_type' => 'cookie']];
+
+        $configChecker = new ServerConfigChecks($this->configFile);
+        $configChecker->performConfigChecks();
+
+        $secret = $this->configFile->get('blowfish_secret');
+        self::assertSame($hexSecret, $secret);
+        $messages = $_SESSION['messages'] ?? null;
+        self::assertIsArray($messages);
+        self::assertArrayHasKey('notice', $messages);
+        self::assertIsArray($messages['notice']);
+        self::assertArrayNotHasKey('blowfish_secret_created', $messages['notice']);
+        self::assertArrayNotHasKey('error', $messages);
+    }
+
+    #[RequiresPhpExtension('bz2')]
+    #[RequiresPhpExtension('zip')]
+    public function testBlowfishWithInvalidHexSecret(): void
+    {
+        $_SESSION[$this->sessionID] = [];
+        $_SESSION[$this->sessionID]['blowfish_secret'] = str_repeat('g', SODIUM_CRYPTO_SECRETBOX_KEYBYTES * 2);
+        $_SESSION[$this->sessionID]['Servers'] = [
+            '1' => ['host' => 'localhost', 'ssl' => true, 'auth_type' => 'cookie', 'AllowRoot' => false],
+        ];
+
+        $configChecker = new ServerConfigChecks($this->configFile);
+        $configChecker->performConfigChecks();
+
+        $secret = $this->configFile->get('blowfish_secret');
+        self::assertIsString($secret);
+        self::assertSame(SODIUM_CRYPTO_SECRETBOX_KEYBYTES, mb_strlen($secret, '8bit'));
+        $messages = $_SESSION['messages'] ?? null;
+        self::assertIsArray($messages);
+        self::assertArrayHasKey('notice', $messages);
+        self::assertIsArray($messages['notice']);
+        self::assertArrayHasKey('blowfish_secret_created', $messages['notice']);
+        self::assertArrayNotHasKey('error', $messages);
+    }
 }

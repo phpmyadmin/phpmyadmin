@@ -20,6 +20,8 @@ use PHPUnit\Framework\TestCase;
 use function array_keys;
 use function array_map;
 use function array_merge;
+use function sodium_hex2bin;
+use function str_repeat;
 
 use const DIRECTORY_SEPARATOR;
 use const ROOT_PATH;
@@ -776,10 +778,23 @@ class SettingsTest extends TestCase
     /** @return iterable<string, array{mixed, string}> */
     public static function valuesForBlowfishSecretProvider(): iterable
     {
+        $hexLower = 'f16ce59f45714194371b48fe362072dc3b019da7861558cd4ad29e4d6fb13851';
+        $hexUpper = 'F16CE59F45714194371B48FE362072DC3B019DA7861558CD4AD29E4D6FB13851';
+        $hexMixed = 'f16cE59f45714194371b48FE362072dc3b019da7861558cd4ad29e4d6fb13851';
+        $binary = sodium_hex2bin($hexLower);
+
         yield 'null value' => [null, ''];
         yield 'valid value' => ['', ''];
         yield 'valid value 2' => ['blowfish_secret', 'blowfish_secret'];
         yield 'valid value with type coercion' => [1234, '1234'];
+        yield '32-byte binary string' => [$binary, $binary];
+        yield '32-char hex string is not decoded' => [str_repeat('a', 32), str_repeat('a', 32)];
+        yield '64-char lowercase hex string' => [$hexLower, $binary];
+        yield '64-char uppercase hex string' => [$hexUpper, $binary];
+        yield '64-char mixed-case hex string' => [$hexMixed, $binary];
+        yield '64-char non-hex string is unchanged' => [str_repeat('g', 64), str_repeat('g', 64)];
+        yield '62-char hex string is unchanged' => [str_repeat('a', 62), str_repeat('a', 62)];
+        yield '66-char hex string is unchanged' => [str_repeat('a', 66), str_repeat('a', 66)];
     }
 
     /** @param array<int, Server> $expected */
