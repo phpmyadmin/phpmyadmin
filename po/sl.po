@@ -4,8 +4,8 @@ msgstr ""
 "Project-Id-Version: phpMyAdmin 5.2.4-dev\n"
 "Report-Msgid-Bugs-To: translators@phpmyadmin.net\n"
 "POT-Creation-Date: 2026-11-18 15:48+0000\n"
-"PO-Revision-Date: 2023-11-23 05:05+0000\n"
-"Last-Translator: Domen <mitenem@outlook.com>\n"
+"PO-Revision-Date: 2027-01-01 00:52+0000\n"
+"Last-Translator: Domen <mitenem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/phpmyadmin/5-2/"
 "sl/>\n"
 "Language: sl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.2.1-rc\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: libraries/advisory_rules_generic.php:9
 msgid "Uptime below one day"
@@ -5475,7 +5475,7 @@ msgid ""
 msgstr ""
 "Kakor koli, ob zadnjem zagonu ni bilo razčlenjenih nič podatkov, kar po "
 "navadi pomeni, da phpMyAdmin ne bo mogel dokončati tega uvoza, razen če "
-"povečate vaše časovne omejitve PHP."
+"povečate časovne omejitve PHP."
 
 #: libraries/classes/Controllers/Import/ImportController.php:736
 #: libraries/classes/Controllers/Sql/SqlController.php:169
