@@ -229,8 +229,8 @@
                   <td>
             <form action="index.php?route=/sql&lang=en" method="post">
               <input type="hidden" name="db" value="test_db"><input type="hidden" name="table" value="test_table"><input type="hidden" name="server" value="1"><input type="hidden" name="sql_query" value="SELECT `test_table`.* FROM `test_table`;"><input type="hidden" name="is_browse_distinct" value=""><input type="hidden" name="goto" value="index.php?route=/database/multi-table-query&amp;lang=en"><input type="hidden" name="session_max_rows" value="all"><input type="hidden" name="pos" value="0"><input type="hidden" name="token" value="token">
-              <input type="checkbox" name="navig" id="showAll_%d" class="showAllRows" value="all">
-              <label for="showAll_%d">Show all</label>
+              <input type="checkbox" name="navig" id="showAll_%dBottom" class="showAllRows" value="all">
+              <label for="showAll_%dBottom">Show all</label>
             </form>
           </td>
           <td><div class="navigation_separator">|</div></td>
@@ -251,8 +251,8 @@
           <form action="index.php?route=/sql&lang=en" method="post" class="maxRowsForm">
             <input type="hidden" name="db" value="test_db"><input type="hidden" name="table" value="test_table"><input type="hidden" name="server" value="1"><input type="hidden" name="sql_query" value="SELECT `test_table`.* FROM `test_table`;"><input type="hidden" name="is_browse_distinct" value=""><input type="hidden" name="goto" value="index.php?route=/database/multi-table-query&amp;lang=en"><input type="hidden" name="pos" value="0"><input type="hidden" name="unlim_num_rows" value="3"><input type="hidden" name="token" value="token">
 
-            <label for="sessionMaxRowsSelect">Number of rows:</label>
-            <select class="autosubmit" name="session_max_rows" id="sessionMaxRowsSelect">
+            <label for="sessionMaxRowsSelectBottom">Number of rows:</label>
+            <select class="autosubmit" name="session_max_rows" id="sessionMaxRowsSelectBottom">
                                                           <option value="25" selected>25</option>
                               <option value="50">50</option>
                               <option value="100">100</option>
@@ -265,10 +265,10 @@
         <td class="largescreenonly">
           <div class="row g-1 p-1 align-items-center">
             <div class="col-auto">
-              <label for="filterRows" class="col-form-label">Filter rows:</label>
+              <label for="filterRowsBottom" class="col-form-label">Filter rows:</label>
             </div>
             <div class="col-auto">
-              <input type="text" id="filterRows" class="filter_rows form-control"
+              <input type="text" id="filterRowsBottom" class="filter_rows form-control"
                     placeholder="Search this table" data-for="%d">
             </div>
           </div>
