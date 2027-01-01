@@ -16329,11 +16329,6 @@ parameters:
 			path: libraries/classes/Display/Results.php
 
 		-
-			message: "#^Only booleans are allowed in \\|\\|, int\\<0, max\\>\\|false given on the left side\\.$#"
-			count: 1
-			path: libraries/classes/Display/Results.php
-
-		-
 			message: "#^Parameter \\#1 \\$analyzedSqlResults of static method PhpMyAdmin\\\\Sql\\:\\:isJustBrowsing\\(\\) expects array\\<string, mixed\\>, array given\\.$#"
 			count: 1
 			path: libraries/classes/Display/Results.php
