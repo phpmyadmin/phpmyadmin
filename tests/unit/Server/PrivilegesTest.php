@@ -2032,4 +2032,142 @@ class PrivilegesTest extends AbstractTestCase
         yield ['pma_host', 'thishost', ''];
         yield ['global', '', 'global'];
     }
+
+    public function testShowRoutinePrivilegeInPrivilegesTable(): void
+    {
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->addResult(
+            "SELECT * FROM `mysql`.`user` WHERE `User` = 'pma_username' AND `Host` = 'localhost';",
+            [['N']],
+            ['Select_priv'],
+        );
+        $dummyDbi->addResult(
+            "SELECT 1 FROM `mysql`.`global_grants` WHERE `USER` = 'pma_username'"
+            . " AND `HOST` = 'localhost' AND `PRIV` = 'SHOW_ROUTINE' LIMIT 1;",
+            [['1']],
+            ['1'],
+        );
+        $dbi = $this->createDatabaseInterface($dummyDbi);
+        $dbi->setVersion(['@@version' => '8.0.20', '@@version_comment' => 'MySQL Community Server - GPL']);
+
+        $serverPrivileges = $this->getPrivileges($dbi);
+        $serverPrivileges->username = 'pma_username';
+        $serverPrivileges->hostname = 'localhost';
+
+        $html = $serverPrivileges->getHtmlToDisplayPrivilegesTable();
+        $dummyDbi->assertAllQueriesConsumed();
+
+        self::assertStringContainsString('name="Show_routine_priv" id="checkbox_Show_routine_priv"', $html);
+        self::assertStringContainsString('SHOW_ROUTINE', $html);
+        self::assertMatchesRegularExpression('/name="Show_routine_priv"[^>]+checked/', $html);
+    }
+
+    public function testShowRoutinePrivilegeNotShownOnUnsupportedServer(): void
+    {
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->addResult(
+            "SELECT * FROM `mysql`.`user` WHERE `User` = 'pma_username' AND `Host` = 'localhost';",
+            [['N']],
+            ['Select_priv'],
+        );
+        $dbi = $this->createDatabaseInterface($dummyDbi);
+        $dbi->setVersion(['@@version' => '10.6.0-MariaDB', '@@version_comment' => 'mariadb.org binary distribution']);
+
+        $serverPrivileges = $this->getPrivileges($dbi);
+        $serverPrivileges->username = 'pma_username';
+        $serverPrivileges->hostname = 'localhost';
+
+        $html = $serverPrivileges->getHtmlToDisplayPrivilegesTable();
+        $dummyDbi->assertAllQueriesConsumed();
+
+        self::assertStringNotContainsString('Show_routine_priv', $html);
+    }
+
+    public function testExtractPrivInfoWithShowRoutinePrivilege(): void
+    {
+        $serverPrivileges = $this->getPrivileges($this->createDatabaseInterface());
+
+        self::assertSame(
+            ['SHOW_ROUTINE'],
+            $serverPrivileges->extractPrivInfo(['Select_priv' => 'N', 'Show_routine_priv' => 'Y']),
+        );
+        self::assertSame(
+            ['<dfn title="Allows viewing the definitions of stored routines.">SHOW_ROUTINE</dfn>'],
+            $serverPrivileges->extractPrivInfo(['Select_priv' => 'N', 'Show_routine_priv' => 'Y'], true),
+        );
+
+        $_POST = ['Show_routine_priv' => 'Y', 'grant_count' => '2'];
+        self::assertSame(['SHOW_ROUTINE'], $serverPrivileges->extractPrivInfo());
+    }
+
+    public function testGetUsersOverviewWithShowRoutinePrivilege(): void
+    {
+        $config = new Config();
+        $config->selectedServer['DisableIS'] = false;
+        Config::$instance = $config;
+        (new ReflectionProperty(Relation::class, 'cache'))->setValue(null, RelationParameters::fromArray([]));
+
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->addResult(
+            "SELECT `USER`, `HOST` FROM `mysql`.`global_grants` WHERE `PRIV` = 'SHOW_ROUTINE';",
+            [['dev_user', 'localhost']],
+            ['USER', 'HOST'],
+        );
+        // phpcs:ignore Generic.Files.LineLength.TooLong
+        $dummyDbi->addResult("SELECT 1 FROM `INFORMATION_SCHEMA`.`USER_PRIVILEGES` WHERE `PRIVILEGE_TYPE` = 'CREATE USER' AND '''pma_test''@''localhost''' LIKE `GRANTEE` UNION SELECT 1 FROM mysql.user WHERE `create_user_priv` = 'Y' COLLATE utf8_general_ci AND 'pma_test' LIKE `User` AND '' LIKE `Host` LIMIT 1", [['1']]);
+
+        $dbi = $this->createDatabaseInterface($dummyDbi);
+        $dbi->setVersion(['@@version' => '8.0.20', '@@version_comment' => 'MySQL Community Server - GPL']);
+
+        $serverPrivileges = $this->getPrivileges($dbi);
+
+        $resultStub = self::createStub(DummyResult::class);
+        $resultStub->method('fetchAssoc')->willReturnOnConsecutiveCalls(
+            ['User' => 'dev_user', 'Host' => 'localhost', 'Select_priv' => 'N', 'Grant_priv' => 'N'],
+            ['User' => 'other_user', 'Host' => 'localhost', 'Select_priv' => 'N', 'Grant_priv' => 'N'],
+            [],
+        );
+
+        $html = $serverPrivileges->getUsersOverview($resultStub, []);
+        $dummyDbi->assertAllQueriesConsumed();
+
+        self::assertStringContainsString(
+            '<dfn title="Allows viewing the definitions of stored routines.">SHOW_ROUTINE</dfn>',
+            $html,
+        );
+        self::assertStringContainsString('<dfn title="No privileges.">USAGE</dfn>', $html);
+    }
+
+    public function testGetUsersOverviewWithGlobalGrantsQueryFailure(): void
+    {
+        $config = new Config();
+        $config->selectedServer['DisableIS'] = false;
+        Config::$instance = $config;
+        (new ReflectionProperty(Relation::class, 'cache'))->setValue(null, RelationParameters::fromArray([]));
+
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->addResult(
+            "SELECT `USER`, `HOST` FROM `mysql`.`global_grants` WHERE `PRIV` = 'SHOW_ROUTINE';",
+            false,
+        );
+        // phpcs:ignore Generic.Files.LineLength.TooLong
+        $dummyDbi->addResult("SELECT 1 FROM `INFORMATION_SCHEMA`.`USER_PRIVILEGES` WHERE `PRIVILEGE_TYPE` = 'CREATE USER' AND '''pma_test''@''localhost''' LIKE `GRANTEE` UNION SELECT 1 FROM mysql.user WHERE `create_user_priv` = 'Y' COLLATE utf8_general_ci AND 'pma_test' LIKE `User` AND '' LIKE `Host` LIMIT 1", [['1']]);
+
+        $dbi = $this->createDatabaseInterface($dummyDbi);
+        $dbi->setVersion(['@@version' => '8.0.20', '@@version_comment' => 'MySQL Community Server - GPL']);
+
+        $serverPrivileges = $this->getPrivileges($dbi);
+
+        $resultStub = self::createStub(DummyResult::class);
+        $resultStub->method('fetchAssoc')->willReturnOnConsecutiveCalls(
+            ['User' => 'dev_user', 'Host' => 'localhost', 'Select_priv' => 'N', 'Grant_priv' => 'N'],
+            [],
+        );
+
+        $html = $serverPrivileges->getUsersOverview($resultStub, []);
+        $dummyDbi->assertAllQueriesConsumed();
+
+        self::assertStringContainsString('<dfn title="No privileges.">USAGE</dfn>', $html);
+        self::assertStringNotContainsString('SHOW_ROUTINE', $html);
+    }
 }

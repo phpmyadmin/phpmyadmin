@@ -642,6 +642,21 @@
           </code>
         </label>
       </div>
+
+      {% if supports_show_routine_privilege %}
+        <div class="item">
+          {% set grant_count = grant_count + 1 %}
+          <input type="checkbox" class="checkall" name="Show_routine_priv" id="checkbox_Show_routine_priv" value="Y" title="
+            {{- t('Allows viewing the definitions of stored routines.') }}"{{ (row['Show_routine_priv'] ?? null) == 'Y' ? ' checked' }}>
+          <label for="checkbox_Show_routine_priv">
+            <code>
+              <dfn title="{{ t('Allows viewing the definitions of stored routines.') }}">
+                SHOW_ROUTINE
+              </dfn>
+            </code>
+          </label>
+        </div>
+      {% endif %}
     {% else %}
       <div class="item">
         {% set grant_count = grant_count + 1 %}
