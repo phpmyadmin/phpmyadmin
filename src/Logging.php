@@ -49,14 +49,17 @@ class Logging
      *
      * @param string $user   user name
      * @param string $status status message
+     * @param string $host   SQL server host
      */
-    public static function getLogMessage(string $user, string $status): string
+    public static function getLogMessage(string $user, string $status, string $host): string
     {
+        $userWithHost = $host !== '' ? $user . '@' . $host : $user;
+
         if ($status === 'ok') {
-            return 'user authenticated: ' . $user . ' from ' . Core::getIp();
+            return 'user authenticated: ' . $userWithHost . ' from ' . Core::getIp();
         }
 
-        return 'user denied: ' . $user . ' (' . $status . ') from ' . Core::getIp();
+        return 'user denied: ' . $userWithHost . ' (' . $status . ') from ' . Core::getIp();
     }
 
     /**
@@ -86,7 +89,7 @@ class Logging
             return;
         }
 
-        $message = self::getLogMessage($user, $status);
+        $message = self::getLogMessage($user, $status, $config->selectedServer['host']);
         if ($logFile === 'syslog') {
             if (function_exists('syslog')) {
                 @openlog('phpMyAdmin', LOG_NDELAY | LOG_PID, LOG_AUTHPRIV);
