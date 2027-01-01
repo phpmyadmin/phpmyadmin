@@ -18,6 +18,8 @@ class CreateTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         $this->navigateDatabase($this->databaseName);
     }
 

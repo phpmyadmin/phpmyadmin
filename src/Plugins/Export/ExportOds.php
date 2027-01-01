@@ -26,7 +26,7 @@ use function __;
 use function bin2hex;
 use function date;
 use function htmlspecialchars;
-use function is_string;
+use function preg_match;
 use function strtotime;
 
 /**
@@ -212,10 +212,13 @@ class ExportOds extends ExportPlugin
                         . htmlspecialchars($field)
                         . '</text:p>'
                         . '</table:table-cell>';
-                } elseif ($fieldsMeta[$j]->isType(FieldMetadata::TYPE_TIME)) {
+                } elseif (
+                    $fieldsMeta[$j]->isType(FieldMetadata::TYPE_TIME)
+                    && preg_match('/^(-?)(\d+):(\d{2}):(\d{2}(?:\.\d+)?)$/', $field, $timeParts) === 1
+                ) {
                     $this->buffer .= '<table:table-cell office:value-type="time"'
                         . ' office:time-value="'
-                        . date('\P\TH\Hi\Ms\S', strtotime($field))
+                        . $timeParts[1] . 'PT' . $timeParts[2] . 'H' . $timeParts[3] . 'M' . $timeParts[4] . 'S'
                         . '" table:style-name="TimeCell">'
                         . '<text:p>'
                         . htmlspecialchars($field)
@@ -281,18 +284,5 @@ class ExportOds extends ExportPlugin
             $exportConfig->ods_null,
         );
         // phpcs:enable Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
-    }
-
-    private function setStringValue(mixed $fromRequest, string $fromConfig): string
-    {
-        if (is_string($fromRequest) && $fromRequest !== '') {
-            return $fromRequest;
-        }
-
-        if ($fromConfig !== '') {
-            return $fromConfig;
-        }
-
-        return '';
     }
 }

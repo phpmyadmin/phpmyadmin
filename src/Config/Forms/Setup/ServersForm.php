@@ -13,7 +13,7 @@ use function __;
 
 class ServersForm extends BaseForm
 {
-    /** @return mixed[] */
+    /** @return array<string, array{'Servers': array<int, array<string|int>>}> */
     public static function getForms(): array
     {
         // phpcs:disable Squiz.Arrays.ArrayDeclaration.KeySpecified,Squiz.Arrays.ArrayDeclaration.NoKeySpecified
@@ -96,5 +96,10 @@ class ServersForm extends BaseForm
         ];
 
         // phpcs:enable
+    }
+
+    public static function getName(): string
+    {
+        return '';
     }
 }

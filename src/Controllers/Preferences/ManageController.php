@@ -23,6 +23,7 @@ use PhpMyAdmin\ResponseRenderer;
 use PhpMyAdmin\Routing\Route;
 use PhpMyAdmin\Theme\ThemeManager;
 use PhpMyAdmin\Util;
+use PhpMyAdmin\Utils\IniReader;
 
 use function __;
 use function array_merge;
@@ -58,6 +59,7 @@ final readonly class ManageController implements InvocableController
         private ThemeManager $themeManager,
         private ResponseFactory $responseFactory,
         private UserPreferencesHandler $userPreferencesHandler,
+        private IniReader $iniReader,
     ) {
     }
 
@@ -112,7 +114,6 @@ final readonly class ManageController implements InvocableController
                 && isset($_FILES['import_file'])
                 && is_array($_FILES['import_file'])
                 && $_FILES['import_file']['error'] == UPLOAD_ERR_OK
-                && isset($_FILES['import_file']['tmp_name'])
                 && is_string($_FILES['import_file']['tmp_name'])
                 && is_uploaded_file($_FILES['import_file']['tmp_name'])
             ) {
@@ -140,7 +141,7 @@ final readonly class ManageController implements InvocableController
             } else {
                 // sanitize input values: treat them as though
                 // they came from HTTP POST request
-                $formDisplay = new UserFormList($configFile);
+                $formDisplay = new UserFormList($configFile, $this->config);
                 $newConfig = $configFile->getFlatDefaultConfig();
                 if ($request->hasBodyParam('import_merge')) {
                     $newConfig = array_merge($newConfig, $configFile->getConfigArray());
@@ -153,7 +154,7 @@ final readonly class ManageController implements InvocableController
                 }
 
                 $configFile->resetConfigData();
-                $allOk = $formDisplay->process(true, false);
+                $allOk = $formDisplay->process();
                 $allOk = $allOk && ! $formDisplay->hasErrors();
                 $_POST = $postParamBackup;
 
@@ -252,7 +253,7 @@ final readonly class ManageController implements InvocableController
 
         $this->response->render('preferences/manage/main', [
             'error' => $error instanceof Message ? $error->getDisplay() : '',
-            'max_upload_size' => Util::getUploadSizeInBytes(),
+            'max_upload_size' => $this->iniReader->getUploadSizeInBytes(),
             'exists_setup_and_not_exists_config' => @file_exists(ROOT_PATH . 'setup/index.php')
                 && ! @file_exists(CONFIG_FILE),
         ]);

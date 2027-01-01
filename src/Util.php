@@ -22,7 +22,6 @@ use function abs;
 use function array_key_exists;
 use function array_map;
 use function array_unique;
-use function bin2hex;
 use function chr;
 use function count;
 use function ctype_digit;
@@ -38,8 +37,6 @@ use function htmlspecialchars;
 use function htmlspecialchars_decode;
 use function implode;
 use function in_array;
-use function ini_get;
-use function ini_parse_quantity;
 use function is_array;
 use function is_object;
 use function is_scalar;
@@ -54,12 +51,10 @@ use function mb_strtolower;
 use function mb_substr;
 use function min;
 use function number_format;
-use function ord;
 use function parse_url;
 use function preg_match;
 use function preg_quote;
 use function preg_replace;
-use function random_bytes;
 use function range;
 use function reset;
 use function round;
@@ -91,9 +86,6 @@ use const STR_PAD_LEFT;
  */
 class Util
 {
-    public static string|null $uploadMaxFilesize = null;
-    public static string|null $postMaxSize = null;
-
     /**
      * Checks whether configuration value tells to show icons.
      *
@@ -1074,9 +1066,9 @@ class Util
      * Formats user string, expanding @VARIABLES@, accepting strftime format
      * string.
      *
-     * @param string                     $string  Text where to do expansion.
-     * @param callable|null              $escape  Function to call for escaping variable values.
-     * @param array<string, string|null> $updates Array with overrides for default parameters (obtained from GLOBALS).
+     * @param string                $string  Text where to do expansion.
+     * @param callable|null         $escape  Function to call for escaping variable values.
+     * @param array<string, string> $updates Array with overrides for default parameters (obtained from GLOBALS).
      * @psalm-param callable(string):string|null $escape
      */
     public static function expandUserString(
@@ -1542,32 +1534,6 @@ class Util
     }
 
     /**
-     * Generates random string consisting of ASCII chars
-     *
-     * @param int  $length Length of string
-     * @param bool $asHex  (optional) Send the result as hex
-     */
-    public static function generateRandom(int $length, bool $asHex = false): string
-    {
-        $result = '';
-
-        /** @infection-ignore-all */
-        while (strlen($result) < $length) {
-            // Get random byte and strip highest bit
-            // to get ASCII only range
-            $byte = ord(random_bytes(1)) & 0x7f;
-            // We want only ASCII chars and no DEL character (127)
-            if ($byte <= 32 || $byte === 127) {
-                continue;
-            }
-
-            $result .= chr($byte);
-        }
-
-        return $asHex ? bin2hex($result) : $result;
-    }
-
-    /**
      * Wrapper around php's set_time_limit
      *
      * @param int<0, max> $timeLimit
@@ -1728,39 +1694,6 @@ class Util
         }
 
         return '';
-    }
-
-    /**
-     * Maximum upload size as limited by PHP
-     * Used with permission from Moodle (https://moodle.org/) by Martin Dougiamas
-     */
-    public static function getUploadSizeInBytes(): int
-    {
-        $fileSize = self::$uploadMaxFilesize ?? ini_get('upload_max_filesize');
-        if ($fileSize === '' || $fileSize === false) {
-            $fileSize = '5M';
-        }
-
-        $size = self::getRealSize($fileSize);
-        $postSize = self::$postMaxSize ?? ini_get('post_max_size');
-        if ($postSize !== '' && $postSize !== false) {
-            $size = min($size, self::getRealSize($postSize));
-        }
-
-        return $size;
-    }
-
-    /**
-     * Converts numbers like 10M into bytes
-     */
-    public static function getRealSize(string $size): int
-    {
-        if ($size === '') {
-            return 0;
-        }
-
-        // Using error suppression operator because ini_parse_quantity() can throw a warning if the value is invalid
-        return @ini_parse_quantity($size);
     }
 
     public static function unquoteDefaultValue(string $value): string

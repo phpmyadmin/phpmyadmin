@@ -17,6 +17,8 @@ use PhpMyAdmin\Tests\Stubs\ResponseRenderer as ResponseRendererStub;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
+use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use Random\Randomizer;
 use ReflectionException;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -55,7 +57,7 @@ class AuthenticationCookieTest extends AbstractTestCase
         Current::$database = 'db';
         Current::$table = 'table';
         $_POST['pma_password'] = '';
-        $this->object = new AuthenticationCookie(new ResponseRendererStub());
+        $this->object = new AuthenticationCookie(new ResponseRendererStub(), new Randomizer());
         $_SERVER['PHP_SELF'] = '/phpmyadmin/index.php';
         Config::getInstance()->selectedServer['DisableIS'] = false;
         AuthenticationCookie::$connectionError = '';
@@ -69,7 +71,7 @@ class AuthenticationCookieTest extends AbstractTestCase
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(true);
 
-        $this->object = new AuthenticationCookie($responseRenderer);
+        $this->object = new AuthenticationCookie($responseRenderer, new Randomizer());
 
         $response = $this->object->showLoginForm();
 
@@ -273,14 +275,19 @@ class AuthenticationCookieTest extends AbstractTestCase
         self::assertSame(302, $response->getStatusCode());
     }
 
-    public function testAuthCheckCaptcha(): void
+    /** @param string|string[]|null $captchaResponse */
+    #[DataProvider('missingCaptchaResponseProvider')]
+    public function testAuthCheckCaptcha(string|array|null $captchaResponse): void
     {
         $config = Config::getInstance();
         $config->set('CaptchaRequestParam', 'g-recaptcha');
         $config->set('CaptchaResponseParam', 'g-recaptcha-response');
         $config->set('CaptchaLoginPrivateKey', 'testprivkey');
         $config->set('CaptchaLoginPublicKey', 'testpubkey');
-        $_POST['g-recaptcha-response'] = '';
+        if ($captchaResponse !== null) {
+            $_POST['g-recaptcha-response'] = $captchaResponse;
+        }
+
         $_POST['pma_username'] = 'testPMAUser';
 
         self::assertFalse(
@@ -291,6 +298,35 @@ class AuthenticationCookieTest extends AbstractTestCase
             'Missing Captcha verification, maybe it has been blocked by adblock?',
             AuthenticationCookie::$connectionError,
         );
+    }
+
+    /** @return array<string, array{string|string[]|null}> */
+    public static function missingCaptchaResponseProvider(): array
+    {
+        return [
+            'missing' => [null],
+            'empty string' => [''],
+            'array' => [['token']],
+        ];
+    }
+
+    #[RequiresPhpExtension('curl')]
+    public function testAuthCheckCaptchaWithoutRemoteAddr(): void
+    {
+        $config = Config::getInstance();
+        $config->set('CaptchaRequestParam', 'g-recaptcha');
+        $config->set('CaptchaResponseParam', 'g-recaptcha-response');
+        $config->set('CaptchaLoginPrivateKey', 'testprivkey');
+        $config->set('CaptchaLoginPublicKey', 'testpubkey');
+        // Malformed URL: curl fails without leaving the machine
+        $config->set('CaptchaSiteVerifyURL', 'http://');
+        $_POST['g-recaptcha-response'] = 'token';
+        $_POST['pma_username'] = 'testPMAUser';
+        unset($_SERVER['REMOTE_ADDR']);
+
+        // Core::getIp() returns false here, it must not reach ReCaptcha::verify() as a bool
+        self::assertFalse($this->object->readCredentials());
+        self::assertNotSame('', AuthenticationCookie::$connectionError);
     }
 
     public function testLogoutDelete(): void
@@ -312,6 +348,7 @@ class AuthenticationCookieTest extends AbstractTestCase
 
     public function testLogout(): void
     {
+        Current::$server = 1;
         $config = Config::getInstance();
         $config->set('LoginCookieDeleteAll', false);
         $config->set('PmaAbsoluteUri', '');
@@ -381,6 +418,7 @@ class AuthenticationCookieTest extends AbstractTestCase
 
     public function testAuthCheckDecryptUser(): void
     {
+        Current::$server = 1;
         $_REQUEST['old_usr'] = '';
         $_POST['pma_username'] = '';
         $_COOKIE['pmaServer-1'] = 'pmaServ1';
@@ -407,6 +445,7 @@ class AuthenticationCookieTest extends AbstractTestCase
 
     public function testAuthCheckDecryptPassword(): void
     {
+        Current::$server = 1;
         $_REQUEST['old_usr'] = '';
         $_POST['pma_username'] = '';
         $_COOKIE['pmaServer-1'] = 'pmaServ1';
@@ -438,6 +477,7 @@ class AuthenticationCookieTest extends AbstractTestCase
 
     public function testAuthCheckAuthFails(): void
     {
+        Current::$server = 1;
         $_REQUEST['old_usr'] = '';
         $_POST['pma_username'] = '';
         $_COOKIE['pmaServer-1'] = 'pmaServ1';
@@ -518,7 +558,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -584,7 +624,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -612,7 +652,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -646,7 +686,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 
@@ -683,7 +723,7 @@ class AuthenticationCookieTest extends AbstractTestCase
     {
         $responseRenderer = new ResponseRendererStub();
         $this->object = $this->getMockBuilder(AuthenticationCookie::class)
-            ->setConstructorArgs([$responseRenderer])
+            ->setConstructorArgs([$responseRenderer, new Randomizer()])
             ->onlyMethods(['showLoginForm'])
             ->getMock();
 

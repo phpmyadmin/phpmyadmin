@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Page;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class EditFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $editForm = new EditForm(new ConfigFile([]), 1);
+        $editForm = new EditForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', EditForm::getName());
 
         $forms = $editForm->getRegisteredForms();
@@ -63,29 +64,6 @@ final class EditFormTest extends AbstractTestCase
                 'LongtextDoubleTextarea' => 'LongtextDoubleTextarea',
             ],
             $form->fields,
-        );
-    }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(
-            [
-                'ProtectBinary',
-                'ShowFunctionFields',
-                'ShowFieldTypesInDataEditView',
-                'InsertRows',
-                'ForeignKeyDropdownOrder',
-                'ForeignKeyMaxLimit',
-                'CharEditing',
-                'MinSizeForInputField',
-                'MaxSizeForInputField',
-                'CharTextareaCols',
-                'CharTextareaRows',
-                'TextareaCols',
-                'TextareaRows',
-                'LongtextDoubleTextarea',
-            ],
-            EditForm::getFields(),
         );
     }
 }

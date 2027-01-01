@@ -19,6 +19,8 @@ class OperationsTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         // MYISAM ENGINE to allow for column-based order selection
         // while table also has a PRIMARY key
         $this->dbQuery(
@@ -167,7 +169,7 @@ class OperationsTest extends TestBase
         $this->scrollToBottom();
         $this->waitUntilElementIsVisible('id', 'drop_tbl_anchor', 30);
         $this->byId('truncate_tbl_anchor')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
         $this->waitAjax();
 
         $success = $this->waitForElement('cssSelector', '.alert-success');
@@ -190,7 +192,7 @@ class OperationsTest extends TestBase
         $dropLink = $this->waitUntilElementIsVisible('partialLinkText', 'Delete the table (DROP)', 30);
         $this->scrollToBottom();
         $dropLink->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
         $this->waitAjax();
 
         $success = $this->waitForElement('cssSelector', '.alert-success');

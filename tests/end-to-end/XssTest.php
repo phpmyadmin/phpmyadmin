@@ -12,11 +12,6 @@ use PHPUnit\Framework\Attributes\Large;
 class XssTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
      * Tests the SQL query tab with a null query
      */
     public function testQueryTabWithNullValue(): void

@@ -207,7 +207,6 @@ class Form
 
         // $this->fields is an array of the form: [0..n] => 'field path'
         // change numeric indexes to contain field names (last part of the path)
-        /** @var string[] $paths */
         $paths = $this->fields;
         $this->fields = [];
         foreach ($paths as $path) {

@@ -497,6 +497,22 @@ class UserPreferencesTest extends AbstractTestCase
         );
     }
 
+    public function testApplyWithInvalidLoginCookieValidity(): void
+    {
+        $config = Config::getInstance();
+        $dbi = DatabaseInterface::getInstance();
+        $userPreferences = new UserPreferences(
+            $dbi,
+            new Relation($dbi, $config),
+            new Template($config),
+            $config,
+            new Clock(),
+        );
+        $result = $userPreferences->apply(['LoginCookieValidity' => '', 'FirstDayOfCalendar' => 1]);
+
+        self::assertSame(['FirstDayOfCalendar' => 1], $result);
+    }
+
     /**
      * Test for persistOption
      */

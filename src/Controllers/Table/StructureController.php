@@ -117,8 +117,8 @@ readonly class StructureController implements InvocableController
     /**
      * Displays the table structure ('show table' works correct since 3.23.03)
      *
-     * @param Column[]       $fields           Fields
-     * @param (string|int)[] $columnsWithIndex Columns with index
+     * @param Column[] $fields           Fields
+     * @param string[] $columnsWithIndex Columns with index
      * @psalm-param non-empty-string $route
      */
     private function displayStructure(
@@ -173,7 +173,6 @@ readonly class StructureController implements InvocableController
         $columnsList = [];
         $attributes = [];
         $displayedFields = [];
-        $rowComments = [];
         $extractedColumnSpecs = [];
         $collations = [];
         foreach ($fields as $field) {
@@ -189,18 +188,16 @@ readonly class StructureController implements InvocableController
             $displayedFields[$rownum] = new stdClass();
             $displayedFields[$rownum]->text = $field->field;
             $displayedFields[$rownum]->icon = '';
-            $rowComments[$rownum] = '';
 
             if (isset($commentsMap[$field->field])) {
                 $displayedFields[$rownum]->comment = $commentsMap[$field->field];
-                $rowComments[$rownum] = $commentsMap[$field->field];
             }
 
             if ($primaryIndex !== null && $primaryIndex->hasColumn($field->field)) {
                 $displayedFields[$rownum]->icon .= Generator::getImage('b_primary', __('Primary'));
             }
 
-            if (in_array($field->field, $columnsWithIndex)) {
+            if (in_array($field->field, $columnsWithIndex, true)) {
                 $displayedFields[$rownum]->icon .= Generator::getImage('bd_primary', __('Index'));
             }
 
@@ -239,7 +236,6 @@ readonly class StructureController implements InvocableController
             'extracted_columnspecs' => $extractedColumnSpecs,
             'columns_with_index' => $columnsWithIndex,
             'central_list' => $centralList,
-            'comments_map' => $commentsMap,
             'browse_mime' => $this->config->config->BrowseMIME,
             'show_column_comments' => $this->config->config->ShowColumnComments,
             'show_stats' => $this->config->config->ShowStats,
@@ -252,7 +248,6 @@ readonly class StructureController implements InvocableController
             'default_sliders_state' => $this->config->config->InitialSlidersState,
             'attributes' => $attributes,
             'displayed_fields' => $displayedFields,
-            'row_comments' => $rowComments,
             'route' => $route,
         ]);
     }

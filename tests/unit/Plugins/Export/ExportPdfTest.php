@@ -16,12 +16,10 @@ use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyMainGroup;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\RadioPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\TextPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
 use ReflectionProperty;
 
 use function __;
@@ -41,13 +39,7 @@ final class ExportPdfTest extends AbstractTestCase
     {
         $exportPdf = $this->getExportPdf();
 
-        $method = new ReflectionMethod(ExportPdf::class, 'setProperties');
-        $method->invoke($exportPdf, null);
-
-        $attrProperties = new ReflectionProperty(ExportPdf::class, 'properties');
-        $properties = $attrProperties->getValue($exportPdf);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportPdf->getProperties();
 
         self::assertSame(
             'PDF',

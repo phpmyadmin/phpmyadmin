@@ -546,7 +546,7 @@ class CentralColumns
                 . ' SET col_type = ' . $this->dbi->quoteString($colType, ConnectionType::ControlUser)
                 . ', col_name = ' . $this->dbi->quoteString($colName, ConnectionType::ControlUser)
                 . ', col_length = ' . $this->dbi->quoteString($colLength, ConnectionType::ControlUser)
-                . ', col_isNull = ' . $colIsNull
+                . ', col_isNull = ' . (int) $colIsNull
                 . ', col_collation = ' . $this->dbi->quoteString($collation, ConnectionType::ControlUser)
                 . ', col_extra = \''
                 . implode(',', [$colExtra, $colAttribute]) . '\''

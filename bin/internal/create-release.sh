@@ -34,6 +34,7 @@ do_sign=1
 do_pull=0
 do_daily=0
 do_revision=0
+php_version=""
 
 while [ $# -gt 0 ] ; do
     case "$1" in
@@ -76,9 +77,14 @@ while [ $# -gt 0 ] ; do
             # Skip one position, the value
             shift
             ;;
+        --php-version)
+            php_version="$2"
+            # Skip one position, the value
+            shift
+            ;;
         --help)
             echo "Usages:"
-            echo "  create-release.sh <version> <from_branch> [--tag] [--stable] [--test] [--ci] [--daily] [--revision-info] [--compressions] [--kits] [--no-sign]"
+            echo "  create-release.sh <version> <from_branch> [--tag] [--stable] [--test] [--ci] [--daily] [--revision-info] [--compressions] [--kits] [--no-sign] [--php-version]"
             echo ""
             echo "If --tag is specified, release tag is automatically created (use this for all releases including pre-releases)"
             echo "If --stable is specified, the STABLE branch is updated with this release"
@@ -89,6 +95,7 @@ while [ $# -gt 0 ] ; do
             echo "If --revision-info is specified, the output files will contain git revision info"
             echo "If --compressions is specified, it changes the compressions available. Space separated values. Valid values: $COMPRESSIONS"
             echo "If --kits is specified, it changes the kits to be built. Space separated values. Valid values: $KITS"
+            echo "If --php-version is specified, the dependencies are locked for that PHP version instead of the platform one from composer.json"
             echo ""
             echo "Examples:"
             echo "  create-release.sh 5.2.2-dev QA_5_2"
@@ -191,26 +198,28 @@ cleanup_composer_vendors() {
         vendor/nikic/fast-route/.hhconfig \
         vendor/nikic/fast-route/FastRoute.hhi \
         vendor/twig/twig/README.rst \
-        vendor/webmozart/assert/.php-cs-fixer.php \
         vendor/twig/twig/src/Test/ \
         vendor/phpdocumentor/reflection-common/.yamllint.yaml \
+        vendor/pragmarx/google2fa-qrcode/phpstan.neon.dist \
         vendor/psr/event-dispatcher/.editorconfig \
         vendor/psr/http-message/docs/ \
-        vendor/pragmarx/google2fa/.github/ \
-        vendor/pragmarx/google2fa-qrcode/.scrutinizer.yml \
-        vendor/pragmarx/google2fa-qrcode/.travis.yml \
-        vendor/pragmarx/google2fa-qrcode/phpunit.xml \
-        vendor/pragmarx/google2fa-qrcode/tests \
         vendor/slim/psr7/phpunit.xml.dist \
         vendor/slim/psr7/tests/ \
         vendor/spomky-labs/cbor-php/.github/
 
     rm \
+        vendor/brick/math/CHANGELOG.md \
+        vendor/doctrine/deprecations/UPGRADE.md \
         vendor/phpmyadmin/motranslator/CODE_OF_CONDUCT.md \
         vendor/phpmyadmin/motranslator/CONTRIBUTING.md \
         vendor/phpmyadmin/motranslator/PERFORMANCE.md \
         vendor/phpmyadmin/shapefile/CONTRIBUTING.md \
         vendor/phpstan/phpdoc-parser/UPGRADING.md \
+        vendor/pragmarx/google2fa/CODE_OF_CONDUCT.md \
+        vendor/pragmarx/google2fa/CONTRIBUTING.md \
+        vendor/pragmarx/google2fa/SECURITY.md \
+        vendor/pragmarx/google2fa/SUPPORT.md \
+        vendor/spomky-labs/aes-key-wrap/SECURITY.md \
         vendor/spomky-labs/cbor-php/CODE_OF_CONDUCT.md \
         vendor/spomky-labs/cbor-php/RELEASES.md \
         vendor/spomky-labs/cbor-php/SECURITY.md \
@@ -487,6 +496,10 @@ composer config version "$version"
 cp composer.json composer.json.backup
 COMPOSER_VERSION="$(composer --version)"
 echo "* Running composer (version: $COMPOSER_VERSION)"
+if [ -n "$php_version" ] ; then
+    echo "* Using the user specified PHP version: $php_version"
+    composer config platform.php "$php_version"
+fi
 composer install --no-interaction --no-dev
 
 # Parse the required versions from composer.json
@@ -592,7 +605,7 @@ for kit in $KITS ; do
         # Template test files
         rm -r resources/templates/test/
         rm phpunit.xml
-        rm .editorconfig .browserslistrc .eslintignore .jshintrc .eslintrc.json .stylelintrc.json psalm.xml psalm-baseline.xml phpstan.neon.dist phpstan-baseline.neon phpcs.xml jest.config.cjs infection.json5.dist .phpstorm.meta.php
+        rm .editorconfig .browserslistrc .eslintignore .jshintrc .eslintrc.json .stylelintrc.json psalm.xml psalm-baseline.xml phpstan.neon.dist phpstan-baseline.neon phpcs.xml jest.config.cjs infection.json5 .phpstorm.meta.php
         # Gettext po files (if they were not removed by ./bin/internal/lang-cleanup.sh)
         rm -rf resources/po
         # Documentation source code

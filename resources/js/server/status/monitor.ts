@@ -455,7 +455,7 @@ AJAX.registerOnload('server/status/monitor.js', function () {
         return false;
     });
 
-    $('#monitorDoneRearrangeChartButton').on('click', function (event) {
+    $('#monitorDoneRearrangeChartButton').on('click', function () {
         editMode = false;
         $('#chartGrid').sortableTable('destroy');
         saveMonitor();
@@ -544,7 +544,7 @@ AJAX.registerOnload('server/status/monitor.js', function () {
         saveMonitor(); // Save settings
     });
 
-    $('#monitorAddNewChartButton').on('click', function (event) {
+    $('#monitorAddNewChartButton').on('click', function () {
         $('#addChartButton').on('click', function () {
             const type = $('input[name="chartType"]:checked').val();
 
@@ -1350,9 +1350,9 @@ AJAX.registerOnload('server/status/monitor.js', function () {
                         }
 
                         // @ts-ignore
-                        const minDate = new Date(event.chart.scales.x.ticks[0].value);
-                        // @ts-ignore
-                        const maxDate = new Date(event.chart.scales.x.ticks[4].value);
+                        const ticks = event.chart.scales.x.ticks;
+                        const minDate = new Date(ticks[0].value);
+                        const maxDate = new Date(ticks[ticks.length - 1].value);
                         getLogAnalyseDialog(minDate, maxDate);
                     },
                 },

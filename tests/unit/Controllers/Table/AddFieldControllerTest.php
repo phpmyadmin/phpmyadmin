@@ -24,6 +24,7 @@ class AddFieldControllerTest extends AbstractTestCase
 {
     public function testInvoke(): void
     {
+        Current::$server = 1;
         Current::$database = 'test_db';
         Current::$table = 'test_table';
         $config = Config::getInstance();
@@ -37,7 +38,7 @@ class AddFieldControllerTest extends AbstractTestCase
 
         $dummyDbi = $this->createDbiDummy();
         $dummyDbi->addSelectDb('test_db');
-        $dummyDbi->addResult('SELECT 1 FROM `test_db`.`test_table` LIMIT 1;', [['1']]);
+        $dummyDbi->addResult('SHOW TABLES FROM `test_db` LIKE \'test\\\\_table\';', [['test_table']]);
         $dbi = $this->createDatabaseInterface($dummyDbi);
         DatabaseInterface::$instance = $dbi;
 
@@ -50,7 +51,7 @@ class AddFieldControllerTest extends AbstractTestCase
             'length' => '',
             'extracted_columnspec' => [],
             'submit_attribute' => null,
-            'comments_map' => [],
+            'comment' => '',
             'fields_meta' => null,
             'is_backup' => false,
             'move_columns' => [],
@@ -168,7 +169,7 @@ class AddFieldControllerTest extends AbstractTestCase
                     'Text_Plain_Substring\\.php',
                 ],
             ],
-            'mime_map' => [],
+            'mime' => [],
         ];
 
         $relation = new Relation($dbi);
@@ -210,7 +211,7 @@ class AddFieldControllerTest extends AbstractTestCase
             'charsets' => [
                 [
                     'name' => 'armscii8',
-                    'description' => 'armscii8_general_ci',
+                    'description' => 'ARMSCII-8 Armenian',
                     'collations' => [['name' => 'armscii8_general_ci', 'description' => 'Armenian, case-insensitive']],
                 ],
                 [
@@ -228,7 +229,7 @@ class AddFieldControllerTest extends AbstractTestCase
                 ],
                 [
                     'name' => 'utf8mb4',
-                    'description' => 'utf8mb4_0900_ai_ci',
+                    'description' => 'UTF-8 Unicode',
                     'collations' => [
                         ['name' => 'utf8mb4_general_ci', 'description' => 'Unicode (UCA 4.0.0), case-insensitive'],
                     ],

@@ -18,6 +18,8 @@ class TrackingTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         $this->dbQuery(
             'USE `' . $this->databaseName . '`;'
             . 'CREATE TABLE `test_table` ('
@@ -153,7 +155,7 @@ class TrackingTest extends TestBase
         $this->moveto($ele);
         $this->click();
 
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->waitAjax();
         $success = $this->waitForElement('cssSelector', '.alert-success');

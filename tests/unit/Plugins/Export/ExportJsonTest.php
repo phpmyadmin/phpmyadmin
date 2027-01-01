@@ -11,14 +11,11 @@ use PhpMyAdmin\Plugins\Export\ExportJson;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyMainGroup;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\HiddenPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PhpMyAdmin\Version;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
-use ReflectionProperty;
 
 #[CoversClass(ExportJson::class)]
 #[Medium]
@@ -35,13 +32,7 @@ final class ExportJsonTest extends AbstractTestCase
     {
         $exportJson = $this->getExportJson();
 
-        $method = new ReflectionMethod(ExportJson::class, 'setProperties');
-        $method->invoke($exportJson, null);
-
-        $attrProperties = new ReflectionProperty(ExportJson::class, 'properties');
-        $properties = $attrProperties->getValue($exportJson);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportJson->getProperties();
 
         self::assertSame(
             'JSON',

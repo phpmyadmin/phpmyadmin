@@ -132,7 +132,7 @@ const DatabaseTriggers = {
             bootstrap.Modal.getOrCreateInstance(triggersExportModal).show();
         }
     },
-    editorDialog: function (isNew, $this) {
+    editorDialog: function ($this) {
         const that = this;
         /**
          * @var $edit_row jQuery object containing the reference to
@@ -205,8 +205,8 @@ const DatabaseTriggers = {
                     // Sometimes, like when moving a trigger from
                     // a table to another one, the new row should
                     // not be inserted into the list. In this case
-                    // "data.insert" will be set to false.
-                    if (data.insert) {
+                    // "data.new_row" will not be set.
+                    if (data.new_row) {
                         // Insert the new row at the correct
                         // location in the list of items
                         /**
@@ -255,25 +255,6 @@ const DatabaseTriggers = {
                             $('#nothing2display').show('slow');
                         });
                     }
-
-                    // Now we have inserted the row at the correct
-                    // position, but surely at least some row classes
-                    // are wrong now. So we will iterate through
-                    // all rows and assign correct classes to them
-                    /**
-                     * @var ct Count of processed rows
-                     */
-                    let ct = 0;
-                    /**
-                     * @var rowclass Class to be attached to the row
-                     *               that is being processed
-                     */
-                    let rowclass = '';
-                    $('table.data').find('tr').has('td').each(function () {
-                        rowclass = (ct % 2 === 0) ? 'odd' : 'even';
-                        $(this).removeClass().addClass(rowclass);
-                        ct++;
-                    });
 
                     // If this is the first item being added, remove
                     // the "No items" message and show the list.
@@ -381,30 +362,13 @@ const DatabaseTriggers = {
                     // about to remove, so after the removal there will be
                     // nothing to show in the table, so we hide it.
                     $table.hide('slow', function () {
-                        $(this).find('tr.even, tr.odd').remove();
+                        $currRow.remove();
                         $('.withSelected').remove();
                         $('#nothing2display').show('slow');
                     });
                 } else {
                     $currRow.hide('slow', function () {
                         $(this).remove();
-                        // Now we have removed the row from the list, but maybe
-                        // some row classes are wrong now. So we will iterate
-                        // through all rows and assign correct classes to them.
-                        /**
-                         * @var ct Count of processed rows
-                         */
-                        let ct = 0;
-                        /**
-                         * @var rowclass Class to be attached to the row
-                         *               that is being processed
-                         */
-                        let rowclass = '';
-                        $table.find('tr').has('td').each(function () {
-                            rowclass = (ct % 2 === 1) ? 'odd' : 'even';
-                            $(this).removeClass().addClass(rowclass);
-                            ct++;
-                        });
                     });
                 }
 
@@ -464,30 +428,11 @@ const DatabaseTriggers = {
                         // about to remove, so after the removal there will be
                         // nothing to show in the table, so we hide it.
                         $table.hide('slow', function () {
-                            $(this).find('tr.even, tr.odd').remove();
+                            $currRow.remove();
                             $('.withSelected').remove();
                             $('#nothing2display').show('slow');
                         });
                     } else {
-                        $currRow.hide('fast', function () {
-                            // we will iterate
-                            // through all rows and assign correct classes to them.
-                            /**
-                             * @var ct Count of processed rows
-                             */
-                            let ct = 0;
-                            /**
-                             * @var rowclass Class to be attached to the row
-                             *               that is being processed
-                             */
-                            let rowclass = '';
-                            $table.find('tr').has('td').each(function () {
-                                rowclass = (ct % 2 === 1) ? 'odd' : 'even';
-                                $(this).removeClass().addClass(rowclass);
-                                ct++;
-                            });
-                        });
-
                         $currRow.remove();
                     }
 
@@ -518,7 +463,7 @@ AJAX.registerOnload('triggers.js', function () {
             $.datepicker.initialized = false;
         }
 
-        DatabaseTriggers.editorDialog($(this).hasClass('add_anchor'), $(this));
+        DatabaseTriggers.editorDialog($(this));
     });
 
     /**

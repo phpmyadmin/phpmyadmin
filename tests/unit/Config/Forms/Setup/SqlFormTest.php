@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Setup;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class SqlFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $sqlForm = new SqlForm(new ConfigFile([]), 1);
+        $sqlForm = new SqlForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('SQL queries', SqlForm::getName());
 
         $forms = $sqlForm->getRegisteredForms();

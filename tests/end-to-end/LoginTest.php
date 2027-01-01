@@ -12,21 +12,9 @@ use PHPUnit\Framework\Attributes\Large;
 class LoginTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
-     * Login before starting this test
+     * Do not automatically log in before each test
      */
     protected bool $login = false;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->logOutIfLoggedIn();
-    }
 
     /**
      * Test for successful login
@@ -36,7 +24,6 @@ class LoginTest extends TestBase
         $this->login();
         $this->waitForElement('xpath', '//*[@id="server-breadcrumb"]');
         self::assertTrue($this->isSuccessLogin());
-        $this->logOutIfLoggedIn();
     }
 
     /**
@@ -47,5 +34,16 @@ class LoginTest extends TestBase
         $this->login('Admin', 'Admin');
         $this->waitForElement('xpath', '//*[@class="alert alert-danger" and contains(.,\'Access denied for\')]');
         self::assertTrue($this->isUnsuccessLogin());
+    }
+
+    public function testLogout(): void
+    {
+        $this->login();
+        $this->waitForElement('xpath', '//*[@id="server-breadcrumb"]');
+
+        $this->byCssSelector('img.icon.ic_s_loggoff')->click();
+
+        $this->waitForElement('id', 'input_username');
+        self::assertFalse($this->isLoggedIn());
     }
 }

@@ -16,13 +16,10 @@ use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\BoolPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\HiddenPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\TextPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use function ob_get_clean;
 use function ob_start;
@@ -44,13 +41,7 @@ final class ExportCsvTest extends AbstractTestCase
     {
         $exportCsv = $this->getExportCsv();
 
-        $method = new ReflectionMethod(ExportCsv::class, 'setProperties');
-        $method->invoke($exportCsv, null);
-
-        $attrProperties = new ReflectionProperty(ExportCsv::class, 'properties');
-        $properties = $attrProperties->getValue($exportCsv);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportCsv->getProperties();
 
         self::assertSame(
             'CSV',

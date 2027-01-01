@@ -184,7 +184,7 @@ class AuthenticationSignon extends AuthenticationPlugin
                 ! isset($_SESSION['PMA_single_signon_HMAC_secret'])
                 || ! is_string($_SESSION['PMA_single_signon_HMAC_secret'])
             ) {
-                $_SESSION['PMA_single_signon_HMAC_secret'] = Util::generateRandom(16);
+                $_SESSION['PMA_single_signon_HMAC_secret'] = $this->randomizer->getBytes(16);
             }
 
             $hmacSecret = $_SESSION['PMA_single_signon_HMAC_secret'];

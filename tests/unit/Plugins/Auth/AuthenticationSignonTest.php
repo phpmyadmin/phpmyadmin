@@ -17,6 +17,7 @@ use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
+use Random\Randomizer;
 
 use function session_get_cookie_params;
 use function session_id;
@@ -43,7 +44,7 @@ class AuthenticationSignonTest extends AbstractTestCase
         DatabaseInterface::$instance = $this->createDatabaseInterface();
         Current::$database = 'db';
         Current::$table = 'table';
-        $this->object = new AuthenticationSignon(new ResponseRenderer());
+        $this->object = new AuthenticationSignon(new ResponseRenderer(), new Randomizer());
     }
 
     public function testAuth(): void
@@ -53,7 +54,7 @@ class AuthenticationSignonTest extends AbstractTestCase
         $_REQUEST = [];
         $responseRenderer = new ResponseRenderer();
         $responseRenderer->setAjax(false);
-        $this->object = new AuthenticationSignon($responseRenderer);
+        $this->object = new AuthenticationSignon($responseRenderer, new Randomizer());
         $response = $this->object->showLoginForm();
         self::assertStringContainsString('You must set SignonURL!', (string) $response->getBody());
     }
@@ -192,7 +193,7 @@ class AuthenticationSignonTest extends AbstractTestCase
 
         for ($request = 0; $request < 2; $request++) {
             unset($_SESSION[' PMA_token '], $_SESSION[' HMAC_secret ']);
-            $this->object = new AuthenticationSignon(new ResponseRenderer());
+            $this->object = new AuthenticationSignon(new ResponseRenderer(), new Randomizer());
 
             self::assertTrue($this->object->readCredentials());
             self::assertSame('user123', $this->object->user);
@@ -224,7 +225,7 @@ class AuthenticationSignonTest extends AbstractTestCase
 
         // TESTSUITE skips session switching; clear phpMyAdmin's copy for the next request.
         unset($_SESSION[' HMAC_secret ']);
-        $this->object = new AuthenticationSignon(new ResponseRenderer());
+        $this->object = new AuthenticationSignon(new ResponseRenderer(), new Randomizer());
 
         self::assertTrue($this->object->readCredentials());
         self::assertSame($secret, self::sessionString('PMA_single_signon_HMAC_secret'));
@@ -237,7 +238,7 @@ class AuthenticationSignonTest extends AbstractTestCase
             'PMA_single_signon_user' => 'user123',
             'PMA_single_signon_token' => 'newToken',
         ];
-        $this->object = new AuthenticationSignon(new ResponseRenderer());
+        $this->object = new AuthenticationSignon(new ResponseRenderer(), new Randomizer());
 
         self::assertTrue($this->object->readCredentials());
         $newSecret = self::sessionString('PMA_single_signon_HMAC_secret');
@@ -260,7 +261,7 @@ class AuthenticationSignonTest extends AbstractTestCase
                 ' PMA_token ' => 'existingToken',
                 ' HMAC_secret ' => 'existingSecret',
             ];
-            $this->object = new AuthenticationSignon(new ResponseRenderer());
+            $this->object = new AuthenticationSignon(new ResponseRenderer(), new Randomizer());
 
             self::assertTrue($this->object->readCredentials());
             self::assertSame('existingToken', self::sessionString(' PMA_token '));

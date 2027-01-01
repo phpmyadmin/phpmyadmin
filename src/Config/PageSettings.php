@@ -42,6 +42,7 @@ class PageSettings
     public function __construct(
         private readonly UserPreferences $userPreferences,
         private readonly ResponseRenderer $responseRenderer,
+        private readonly Config $config,
     ) {
     }
 
@@ -66,10 +67,10 @@ class PageSettings
 
         $this->groupName = $formGroupName;
 
-        $configFile = new ConfigFile(Config::getInstance()->baseSettings);
+        $configFile = new ConfigFile($this->config->baseSettings);
         $this->userPreferences->pageInit($configFile);
 
-        $formDisplay = new $formClass($configFile);
+        $formDisplay = new $formClass($configFile, $this->config);
 
         // Process form
         $error = null;

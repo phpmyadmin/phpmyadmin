@@ -23,10 +23,10 @@ class VersionTest extends AbstractTestCase
         self::assertIsInt(Version::MAJOR);
         self::assertIsInt(Version::MINOR);
         self::assertIsInt(Version::PATCH);
-        self::assertTrue(Version::MAJOR >= 5);// @phpstan-ignore-line Just checking
-        self::assertTrue(Version::MINOR >= 0);// @phpstan-ignore-line Just checking
-        self::assertTrue(Version::PATCH >= 0);// @phpstan-ignore-line Just checking
-        self::assertTrue(Version::ID >= 50000);// @phpstan-ignore-line Just checking
+        self::assertGreaterThanOrEqual(5, Version::MAJOR);
+        self::assertGreaterThanOrEqual(0, Version::MINOR);
+        self::assertGreaterThanOrEqual(0, Version::PATCH);
+        self::assertGreaterThanOrEqual(50000, Version::ID); // @phpstan-ignore staticMethod.alreadyNarrowedType
         if (defined('VERSION_SUFFIX')) {
             self::assertIsString(VERSION_SUFFIX);
         }

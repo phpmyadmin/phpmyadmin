@@ -20,6 +20,7 @@ use PhpMyAdmin\Template;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\ResponseRenderer;
 use PhpMyAdmin\Transformations;
+use PhpMyAdmin\Utils\IniReader;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(ChangeController::class)]
@@ -33,7 +34,7 @@ final class ChangeControllerTest extends AbstractTestCase
 
         $dummyDbi = $this->createDbiDummy();
         $dummyDbi->addSelectDb('test_db');
-        $dummyDbi->addResult('SELECT 1 FROM `test_db`.`test_table` LIMIT 1;', [['1']]);
+        $dummyDbi->addResult('SHOW TABLES FROM `test_db` LIKE \'test\\\\_table\';', [['test_table']]);
         $dummyDbi->addResult(
             'SELECT * FROM `test_db`.`test_table` LIMIT 1;',
             [['1', 'abcd', '2011-01-20 02:00:02']],
@@ -48,7 +49,7 @@ final class ChangeControllerTest extends AbstractTestCase
         $template = new Template($config);
         $relation = new Relation($dbi, $config);
         $userPreferences = new UserPreferences($dbi, $relation, $template, $config, new Clock());
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('Edit');
 
         $request = ServerRequestFactory::create()->createServerRequest('POST', 'http://example.com/')
@@ -65,6 +66,7 @@ final class ChangeControllerTest extends AbstractTestCase
             $template,
             $config,
             $response,
+            new IniReader(),
         );
 
         (new ChangeController(
@@ -143,7 +145,7 @@ final class ChangeControllerTest extends AbstractTestCase
 
         $dummyDbi = $this->createDbiDummy();
         $dummyDbi->addSelectDb('test_db');
-        $dummyDbi->addResult('SELECT 1 FROM `test_db`.`test_table` LIMIT 1;', [['1']]);
+        $dummyDbi->addResult('SHOW TABLES FROM `test_db` LIKE \'test\\\\_table\';', [['test_table']]);
         $dummyDbi->addResult(
             'SELECT * FROM `test_db`.`test_table` LIMIT 1;',
             [['1', 'abcd', '2011-01-20 02:00:02']],
@@ -158,7 +160,7 @@ final class ChangeControllerTest extends AbstractTestCase
         $relation = new Relation($dbi, $config);
         $template = new Template($config);
         $userPreferences = new UserPreferences($dbi, $relation, $template, $config, new Clock());
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('Edit');
 
         $request = ServerRequestFactory::create()->createServerRequest('GET', 'http://example.com/')
@@ -177,6 +179,7 @@ final class ChangeControllerTest extends AbstractTestCase
             $template,
             $config,
             $response,
+            new IniReader(),
         );
 
         (new ChangeController(

@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace PhpMyAdmin\Plugins;
 
 use Exception;
+use PhpMyAdmin\Clock\Clock;
 use PhpMyAdmin\Config;
+use PhpMyAdmin\Config\UserPreferences;
+use PhpMyAdmin\ConfigStorage\Relation;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Exceptions\AuthenticationFailure;
 use PhpMyAdmin\Footer;
@@ -15,11 +18,12 @@ use PhpMyAdmin\IpAllowDeny;
 use PhpMyAdmin\Logging;
 use PhpMyAdmin\Message;
 use PhpMyAdmin\ResponseRenderer;
+use PhpMyAdmin\Security\TwoFactor;
 use PhpMyAdmin\Session;
 use PhpMyAdmin\Template;
-use PhpMyAdmin\TwoFactor;
 use PhpMyAdmin\Url;
 use PhpMyAdmin\Util;
+use Random\Randomizer;
 
 use function __;
 use function array_keys;
@@ -51,8 +55,10 @@ abstract class AuthenticationPlugin
 
     public Template $template;
 
-    final public function __construct(protected readonly ResponseRenderer $responseRenderer)
-    {
+    final public function __construct(
+        protected readonly ResponseRenderer $responseRenderer,
+        protected readonly Randomizer $randomizer,
+    ) {
         $this->ipAllowDeny = new IpAllowDeny();
         $this->template = new Template(Config::getInstance());
     }
@@ -236,8 +242,10 @@ abstract class AuthenticationPlugin
 
         /* Show login form (this exits) */
         if (! $success) {
-            /* Force generating of new session */
-            Session::secure();
+            /* Generate session token if missing; regeneration happens on successful login */
+            if (Session::getToken() === '') {
+                Session::secure($this->randomizer);
+            }
 
             $response = $this->showLoginForm();
             if ($response !== null) {
@@ -299,10 +307,19 @@ abstract class AuthenticationPlugin
      */
     public function checkTwoFactor(ServerRequest $request): Response|null
     {
-        $twofactor = new TwoFactor($this->user);
+        $config = Config::getInstance();
+        $dbi = DatabaseInterface::getInstance($config);
+        $userPreferences = new UserPreferences(
+            $dbi,
+            new Relation($dbi, $config),
+            $this->template,
+            $config,
+            new Clock(),
+        );
+        $twoFactor = new TwoFactor($userPreferences, $config, $this->user);
 
         /* Do we need to show the form? */
-        if ($twofactor->check($request)) {
+        if ($twoFactor->check($request)) {
             return null;
         }
 
@@ -315,8 +332,8 @@ abstract class AuthenticationPlugin
             __('You have enabled two factor authentication, please confirm your login.'),
         ));
         $this->responseRenderer->addHTML($this->template->render('login/twofactor', [
-            'form' => $twofactor->render($request),
-            'show_submit' => $twofactor->showSubmit(),
+            'form' => $twoFactor->render($request),
+            'show_submit' => $twoFactor->showSubmit(),
         ]));
         $this->responseRenderer->addHTML($this->template->render('login/footer'));
         $this->responseRenderer->addHTML(Footer::renderFooter());

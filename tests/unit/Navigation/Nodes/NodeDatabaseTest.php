@@ -81,14 +81,14 @@ class NodeDatabaseTest extends AbstractTestCase
         self::assertSame('test2', $tables[1]->realName);
 
         $views = $parent->getDatabaseObjects($relationParameters, 'views', 0);
-        self::assertEmpty($views);
+        self::assertCount(0, $views);
 
         $functions = $parent->getDatabaseObjects($relationParameters, 'functions', 0);
         self::assertSame('testFunction', $functions[0]->realName);
         self::assertCount(1, $functions);
 
-        self::assertEmpty($parent->getDatabaseObjects($relationParameters, 'procedures', 0));
-        self::assertEmpty($parent->getDatabaseObjects($relationParameters, 'events', 0));
+        self::assertCount(0, $parent->getDatabaseObjects($relationParameters, 'procedures', 0));
+        self::assertCount(0, $parent->getDatabaseObjects($relationParameters, 'events', 0));
     }
 
     /**

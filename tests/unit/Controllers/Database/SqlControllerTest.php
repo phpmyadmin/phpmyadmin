@@ -27,6 +27,7 @@ final class SqlControllerTest extends AbstractTestCase
 {
     public function testController(): void
     {
+        Current::$server = 1;
         $_SERVER['SCRIPT_NAME'] = 'index.php';
         Current::$database = 'test_db';
 
@@ -57,7 +58,11 @@ final class SqlControllerTest extends AbstractTestCase
         return new SqlController(
             $responseRenderer,
             new SqlQueryForm($template, $dbi, new BookmarkRepository($dbi, $relation, $config)),
-            new PageSettings(new UserPreferences($dbi, $relation, $template, $config, new Clock()), $responseRenderer),
+            new PageSettings(
+                new UserPreferences($dbi, $relation, $template, $config, new Clock()),
+                $responseRenderer,
+                $config,
+            ),
             new DbTableExists($dbi),
         );
     }

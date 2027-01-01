@@ -105,9 +105,9 @@ final class SaveController implements InvocableController
             );
 
             // find the remembered sort expression
-            $sortedCol = $this->tableObj->getUiProp(UiProperty::SortedColumn);
+            $sortedCol = $this->tableObj->getSortedColumn();
             // if the old column name is part of the remembered sort expression
-            if (str_contains((string) $sortedCol, Util::backquote($_POST['field_orig'][$i]))) {
+            if ($sortedCol !== null && str_contains($sortedCol, Util::backquote($_POST['field_orig'][$i]))) {
                 // delete the whole remembered sort expression
                 $this->tableObj->removeUiProp(UiProperty::SortedColumn);
             }
@@ -181,7 +181,7 @@ final class SaveController implements InvocableController
                 if (
                     isset($_POST['field_collation'][$i], $_POST['field_collation_orig'][$i])
                     && $_POST['field_collation'][$i] !== $_POST['field_collation_orig'][$i]
-                    && ! in_array($_POST['field_orig'][$i], $columnsWithIndex)
+                    && ! in_array($_POST['field_orig'][$i], $columnsWithIndex, true)
                 ) {
                     $blobType = match ($_POST['field_type_orig'][$i]) {
                         'MEDIUMTEXT' => 'MEDIUMBLOB',
@@ -361,7 +361,7 @@ final class SaveController implements InvocableController
             'field_virtuality',
         ];
         foreach ($fields as $field) {
-            if ($_POST[$field][$i] != $_POST[$field . '_orig'][$i]) {
+            if (($_POST[$field][$i] ?? '') !== ($_POST[$field . '_orig'][$i] ?? '')) {
                 return true;
             }
         }

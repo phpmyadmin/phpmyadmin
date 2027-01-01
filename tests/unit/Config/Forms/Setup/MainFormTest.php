@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Setup;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class MainFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $mainForm = new MainForm(new ConfigFile([]), 1);
+        $mainForm = new MainForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('Main panel', MainForm::getName());
 
         $forms = $mainForm->getRegisteredForms();

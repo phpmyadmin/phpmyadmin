@@ -20,6 +20,7 @@ class CreateDropDatabaseTest extends TestBase
 
         /* TODO: For now this tests needs superuser for deleting database */
         $this->skipIfNotSuperUser();
+        $this->createDatabase();
     }
 
     /**
@@ -70,7 +71,7 @@ class CreateDropDatabaseTest extends TestBase
         $multSubmit = $this->byCssSelector('#bulkActionDropButton');
         $this->scrollToElement($multSubmit);
         $multSubmit->click();
-        $this->byCssSelector('#dropDatabaseModalDropButton')->click();
+        $this->waitUntilElementIsVisible('id', 'dropDatabaseModalDropButton', 30)->click();
 
         $this->waitForElementNotPresent(
             'cssSelector',

@@ -14,11 +14,6 @@ use function trim;
 class ChangePasswordTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
      * Tests the changing of the password
      */
     public function testChangePassword(): void

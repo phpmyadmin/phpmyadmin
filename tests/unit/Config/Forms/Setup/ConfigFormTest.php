@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Setup;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class ConfigFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $configForm = new ConfigForm(new ConfigFile([]), 1);
+        $configForm = new ConfigForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', ConfigForm::getName());
 
         $forms = $configForm->getRegisteredForms();
@@ -34,10 +35,5 @@ final class ConfigFormTest extends AbstractTestCase
         self::assertSame(1, $form->index);
         self::assertSame([], $form->default);
         self::assertSame(['DefaultLang' => 'DefaultLang', 'ServerDefault' => 'ServerDefault'], $form->fields);
-    }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(['DefaultLang', 'ServerDefault'], ConfigForm::getFields());
     }
 }

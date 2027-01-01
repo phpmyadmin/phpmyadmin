@@ -108,8 +108,6 @@ class NormalizationTest extends AbstractTestCase
         $userPrivileges = new UserPrivileges();
         $config->selectedServer['DisableIS'] = false;
         DatabaseInterface::$instance = $this->dbi;
-        $db = 'testdb';
-        $table = 'mytable';
         $numFields = 1;
         $relation = new Relation($this->dbi);
         $normalization = new Normalization(
@@ -118,7 +116,7 @@ class NormalizationTest extends AbstractTestCase
             new Transformations($this->dbi, $relation),
             new Template($config),
         );
-        $result = $normalization->getHtmlForCreateNewColumn($userPrivileges, $numFields, $db, $table);
+        $result = $normalization->getHtmlForCreateNewColumn($userPrivileges, $numFields);
         self::assertStringContainsString('<table id="table_columns"', $result);
     }
 
@@ -264,9 +262,10 @@ class NormalizationTest extends AbstractTestCase
         $tablesName->col1 = 'PMA_table1';
         $partialDependencies = ['id' => ['col2']];
         $result = $this->normalization->createNewTablesFor2NF($partialDependencies, $tablesName, $table, $db);
-        self::assertArrayHasKey('legendText', $result);
-        self::assertArrayHasKey('headText', $result);
-        self::assertArrayHasKey('queryError', $result);
+        self::assertSame(__('End of step'), $result['legendText']);
+        $expected = '<h3>The second step of normalization is complete for table \'' . $table . '\'.</h3>';
+        self::assertSame($expected, $result['headText']);
+        self::assertFalse($result['queryError']);
         $partialDependencies = ['id' => ['col2'], 'col1' => ['col2']];
         $result1 = $this->normalization->createNewTablesFor2NF($partialDependencies, $tablesName, $table, $db);
         self::assertArrayHasKey('extra', $result1);
@@ -317,14 +316,17 @@ class NormalizationTest extends AbstractTestCase
             ],
         ];
         $result = $this->normalization->createNewTablesFor3NF($newTables, $db);
-        self::assertArrayHasKey('legendText', $result);
-        self::assertArrayHasKey('headText', $result);
-        self::assertArrayHasKey('queryError', $result);
+        self::assertSame(__('End of step'), $result['legendText']);
+        self::assertSame('<h3>' . __('The third step of normalization is complete.') . '</h3>', $result['headText']);
+        self::assertFalse($result['queryError']);
+        self::assertArrayHasKey('extra', $result);
+        self::assertSame('', $result['extra']);
         $newTables1 = [];
         $result1 = $this->normalization->createNewTablesFor3NF($newTables1, $db);
-        self::assertArrayHasKey('queryError', $result1);
         self::assertSame(__('End of step'), $result1['legendText']);
+        self::assertSame('<h3>' . __('The third step of normalization is complete.') . '</h3>', $result1['headText']);
         self::assertFalse($result1['queryError']);
+        self::assertArrayNotHasKey('extra', $result1);
     }
 
     /**

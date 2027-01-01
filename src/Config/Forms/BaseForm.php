@@ -7,10 +7,9 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\FormDisplay;
-
-use function is_int;
 
 /**
  * Base form for user preferences
@@ -21,9 +20,9 @@ abstract class BaseForm extends FormDisplay
      * @param ConfigFile $configFile Config file instance
      * @param int|null   $serverId   0 if new server, validation; >= 1 if editing a server
      */
-    final public function __construct(ConfigFile $configFile, int|null $serverId = null)
+    final public function __construct(ConfigFile $configFile, Config $config, int|null $serverId = null)
     {
-        parent::__construct($configFile);
+        parent::__construct($configFile, $config);
 
         foreach (static::getForms() as $formName => $form) {
             $this->registerForm($formName, $form, $serverId);
@@ -47,39 +46,9 @@ abstract class BaseForm extends FormDisplay
      * End group blocks with:
      * ':group:end'
      *
-     * @return mixed[]
-     *
-     * @todo This should be abstract, but that does not work in PHP 5
+     * @return array<string, string[]|array{Servers: array<int, array<int|string, string|int>>}>
      */
-    public static function getForms(): array
-    {
-        return [];
-    }
+    abstract public static function getForms(): array;
 
-    /**
-     * Returns list of fields used in the form.
-     *
-     * @return list<string>
-     */
-    public static function getFields(): array
-    {
-        $names = [];
-        foreach (static::getForms() as $form) {
-            foreach ($form as $k => $v) {
-                $names[] = is_int($k) ? $v : $k;
-            }
-        }
-
-        return $names;
-    }
-
-    /**
-     * Returns name of the form
-     *
-     * @todo This should be abstract, but that does not work in PHP 5
-     */
-    public static function getName(): string
-    {
-        return '';
-    }
+    abstract public static function getName(): string;
 }

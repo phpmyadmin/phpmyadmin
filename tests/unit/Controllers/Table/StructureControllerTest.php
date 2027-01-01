@@ -55,7 +55,7 @@ class StructureControllerTest extends AbstractTestCase
 
         $this->dummyDbi->addSelectDb('test_db');
         $this->dummyDbi->addSelectDb('test_db');
-        $this->dummyDbi->addResult('SELECT 1 FROM `test_db`.`test_table` LIMIT 1;', [[1]]);
+        $this->dummyDbi->addResult('SHOW TABLES FROM `test_db` LIKE \'test\\\\_table\';', [['test_table']]);
         $this->dummyDbi->addResult(
             'SHOW COLLATION',
             [
@@ -86,7 +86,7 @@ class StructureControllerTest extends AbstractTestCase
         $template = new Template($config);
         $userPreferences = new UserPreferences($this->dbi, $relation, $template, $config, new Clock());
         $response = new ResponseRenderer();
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('TableStructure');
         $fields = $this->dbi->getColumns(Current::$database, Current::$table);
 
@@ -134,7 +134,6 @@ class StructureControllerTest extends AbstractTestCase
             ],
             'columns_with_index' => [],
             'central_list' => [],
-            'comments_map' => [],
             'browse_mime' => true,
             'show_column_comments' => true,
             'show_stats' => false,
@@ -154,7 +153,6 @@ class StructureControllerTest extends AbstractTestCase
                 2 => ['text' => 'name', 'icon' => ''],
                 3 => ['text' => 'datetimefield', 'icon' => ''],
             ],
-            'row_comments' => [1 => '', 2 => '', 3 => ''],
             'route' => '/table/structure',
         ]);
 

@@ -35,7 +35,7 @@ final readonly class VersionCheckController implements InvocableController
         $versionDetails = $this->versionInformation->getLatestVersions();
 
         if ($versionDetails === null) {
-            return $response->write((string) json_encode([]));
+            return $response->write('[]');
         }
 
         $latestCompatible = $this->versionInformation->getLatestCompatibleVersion($versionDetails);

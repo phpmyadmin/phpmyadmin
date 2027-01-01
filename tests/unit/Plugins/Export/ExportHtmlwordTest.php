@@ -22,12 +22,12 @@ use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\BoolPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\RadioPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\TextPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PhpMyAdmin\Triggers\Event;
 use PhpMyAdmin\Triggers\Timing;
 use PhpMyAdmin\Triggers\Trigger;
+use PhpMyAdmin\Utils\IniReader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
 use ReflectionMethod;
@@ -55,13 +55,7 @@ final class ExportHtmlwordTest extends AbstractTestCase
     {
         $exportHtmlword = $this->getExportHtmlword();
 
-        $method = new ReflectionMethod(ExportHtmlword::class, 'setProperties');
-        $method->invoke($exportHtmlword, null);
-
-        $attrProperties = new ReflectionProperty(ExportHtmlword::class, 'properties');
-        $properties = $attrProperties->getValue($exportHtmlword);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportHtmlword->getProperties();
 
         self::assertSame(
             'Microsoft Word 2000',
@@ -611,7 +605,7 @@ final class ExportHtmlwordTest extends AbstractTestCase
         $request = ServerRequestFactory::create()->createServerRequest('POST', 'https://example.com/')
             ->withParsedBody(['htmlword_structure_or_data' => 'structure']);
         $exportHtmlword->setExportOptions($request, new SettingsExport());
-        $export = new Export($dbi, new OutputHandler(), $this->createPluginFactory($dbi));
+        $export = new Export($dbi, new OutputHandler(), $this->createPluginFactory($dbi), new IniReader());
         ob_start();
         $export->exportTable(
             'test_db',

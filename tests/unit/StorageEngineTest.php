@@ -248,9 +248,7 @@ class StorageEngineTest extends AbstractTestCase
     public function testHasMroongaEngine(): void
     {
         $this->dummyDbi->addResult('SELECT mroonga_command(\'object_list\');', [
-            [
-                (string) json_encode([]), // Fake result
-            ],
+            ['[]'], // Fake result
         ]);
         self::assertTrue(StorageEngine::hasMroongaEngine());
         self::assertTrue(StorageEngine::hasMroongaEngine()); // Does not call any query

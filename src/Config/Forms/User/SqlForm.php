@@ -7,13 +7,11 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms\User;
 
-use PhpMyAdmin\Config\Forms\BaseForm;
-
 use function __;
 
-class SqlForm extends BaseForm
+class SqlForm extends UserPreferencesForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         return [

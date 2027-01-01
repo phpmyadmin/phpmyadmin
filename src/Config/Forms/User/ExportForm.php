@@ -7,13 +7,11 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Config\Forms\User;
 
-use PhpMyAdmin\Config\Forms\BaseForm;
-
 use function __;
 
-class ExportForm extends BaseForm
+class ExportForm extends UserPreferencesForm
 {
-    /** @return mixed[] */
+    /** @return array<string, string[]> */
     public static function getForms(): array
     {
         // phpcs:disable Squiz.Arrays.ArrayDeclaration.KeySpecified,Squiz.Arrays.ArrayDeclaration.NoKeySpecified

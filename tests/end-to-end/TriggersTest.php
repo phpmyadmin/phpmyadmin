@@ -18,6 +18,8 @@ class TriggersTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         $this->dbQuery(
             'USE `' . $this->databaseName . '`;'
             . 'CREATE TABLE `test_table` ('
@@ -171,7 +173,7 @@ class TriggersTest extends TestBase
         $this->waitForElement('id', 'checkAllCheckbox');
 
         $this->byPartialLinkText('Drop')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->waitAjaxMessage();
 

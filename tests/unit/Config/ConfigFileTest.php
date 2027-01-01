@@ -6,6 +6,7 @@ namespace PhpMyAdmin\Tests\Config;
 
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Settings;
+use PhpMyAdmin\Current;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
@@ -35,6 +36,7 @@ class ConfigFileTest extends AbstractTestCase
     {
         parent::setUp();
 
+        Current::$server = 1;
         $this->object = new ConfigFile();
     }
 
@@ -79,7 +81,7 @@ class ConfigFileTest extends AbstractTestCase
         $this->object->set(self::SIMPLE_KEY_WITH_DEFAULT_VALUE, $defaultSimpleValue);
         $this->object->set('Servers/1/host', $defaultHost);
         $this->object->set('Servers/2/host', $defaultHost);
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
 
         /**
          * Case 2: persistent keys should be always present in flat array,
@@ -87,7 +89,7 @@ class ConfigFileTest extends AbstractTestCase
          */
         $this->object->setPersistKeys(array_keys($defaultConfig));
         $this->object->resetConfigData();
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
         self::assertSame(
             $defaultConfig,
             $this->object->getConfigArray(),
@@ -165,8 +167,8 @@ class ConfigFileTest extends AbstractTestCase
 
         $this->object->resetConfigData();
 
-        self::assertEmpty($this->object->getConfig());
-        self::assertEmpty($this->object->getConfigArray());
+        self::assertCount(0, $this->object->getConfig());
+        self::assertCount(0, $this->object->getConfigArray());
     }
 
     /**
@@ -232,7 +234,7 @@ class ConfigFileTest extends AbstractTestCase
 
         // default values are not written
         $this->object->set(self::SIMPLE_KEY_WITH_DEFAULT_VALUE, $defaultValue);
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
     }
 
     /**
@@ -247,7 +249,7 @@ class ConfigFileTest extends AbstractTestCase
             [self::SIMPLE_KEY_WITH_DEFAULT_VALUE => $defaultValue],
         );
         $this->object->set(self::SIMPLE_KEY_WITH_DEFAULT_VALUE, $defaultValue);
-        self::assertEmpty($this->object->getConfig());
+        self::assertCount(0, $this->object->getConfig());
 
         // but if config.inc.php differs from the default values,
         // allow to overwrite with value from the default values
@@ -274,6 +276,15 @@ class ConfigFileTest extends AbstractTestCase
 
         $localhostValue = $this->object->getDefault('Servers/1/host');
         self::assertSame($localhostValue, $flatDefaultConfig['Servers/1/host']);
+
+        self::assertSame([null, 100, 50], $flatDefaultConfig['DefaultTransformations/TextImageLink']);
+        self::assertSame([null, null, null], $flatDefaultConfig['DefaultTransformations/TextLink']);
+        self::assertSame(
+            [100, 100, 'wrapper_link' => null, 'wrapper_params' => []],
+            $flatDefaultConfig['DefaultTransformations/Inline'],
+        );
+        self::assertSame([], $flatDefaultConfig['TrustedProxies']);
+        self::assertArrayNotHasKey('DefaultTransformations/TextLink/0', $flatDefaultConfig);
 
         $settings = new Settings([]);
         $cfg = $settings->asArray();

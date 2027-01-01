@@ -15,11 +15,6 @@ use function random_bytes;
 class CreateRemoveUserTest extends TestBase
 {
     /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = false;
-
-    /**
      * Username for the user
      */
     private string $txtUsername;
@@ -101,7 +96,7 @@ class CreateRemoveUserTest extends TestBase
         $this->byId('dropUsersDbCheckbox')->click();
 
         $this->byId('buttonGo')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
         $this->acceptAlert();
 
         $success = $this->waitForElement('cssSelector', '.alert-success');

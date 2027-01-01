@@ -26,7 +26,7 @@ final class FeaturesFormTest extends AbstractTestCase
         $config->set('UserprefsDeveloperTab', true);
         Config::$instance = $config;
 
-        $featuresForm = new FeaturesForm(new ConfigFile([]), 1);
+        $featuresForm = new FeaturesForm(new ConfigFile([]), $config, 1);
         self::assertSame('Features', FeaturesForm::getName());
 
         $forms = $featuresForm->getRegisteredForms();

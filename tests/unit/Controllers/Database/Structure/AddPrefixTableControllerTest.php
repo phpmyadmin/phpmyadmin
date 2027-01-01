@@ -31,6 +31,7 @@ final class AddPrefixTableControllerTest extends AbstractTestCase
 {
     public function testAddPrefix(): void
     {
+        Current::$server = 1;
         (new ReflectionProperty(RecentFavoriteTables::class, 'instances'))->setValue(null, []);
         $_SESSION['tmpval'] = [];
         $_SERVER['SCRIPT_NAME'] = 'index.php';
@@ -78,7 +79,11 @@ final class AddPrefixTableControllerTest extends AbstractTestCase
             new Replication($dbi),
             $dbi,
             new TrackingChecker($dbi, $relation),
-            new PageSettings(new UserPreferences($dbi, $relation, $template, $config, new Clock()), $responseRenderer),
+            new PageSettings(
+                new UserPreferences($dbi, $relation, $template, $config, new Clock()),
+                $responseRenderer,
+                $config,
+            ),
             new DbTableExists($dbi),
             $config,
         );

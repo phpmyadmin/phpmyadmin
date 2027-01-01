@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMyAdmin\Tests\Config\Forms\Setup;
 
+use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Form;
 use PhpMyAdmin\Config\FormDisplay;
@@ -22,7 +23,7 @@ final class ServersFormTest extends AbstractTestCase
     {
         Form::resetGroupCounter();
 
-        $serversForm = new ServersForm(new ConfigFile([]), 1);
+        $serversForm = new ServersForm(new ConfigFile([]), new Config(), 1);
         self::assertSame('', ServersForm::getName());
 
         $forms = $serversForm->getRegisteredForms();
@@ -163,10 +164,5 @@ final class ServersFormTest extends AbstractTestCase
             ],
             $form->fields,
         );
-    }
-
-    public function testGetFields(): void
-    {
-        self::assertSame(['Servers', 'Servers', 'Servers', 'Servers', 'Servers'], ServersForm::getFields());
     }
 }

@@ -234,7 +234,7 @@ use const VERSION_CHECK_DEFAULT;
  *     DisableShortcutKeys: bool,
  *     Console: ConsoleSettingsType,
  *     DefaultTransformations: TransformationsSettingsType,
- *     FirstDayOfCalendar: int<0, max>,
+ *     FirstDayOfCalendar: int<1, 7>,
  * }
  */
 final class Settings
@@ -2605,12 +2605,12 @@ final class Settings
      * Set default for FirstDayOfCalendar
      *
      * ```php
-     * $cfg['FirstDayOfCalendar'] = 0;
+     * $cfg['FirstDayOfCalendar'] = 7;
      * ```
      *
      * @link https://docs.phpmyadmin.net/en/latest/config.html#cfg_FirstDayOfCalendar
      *
-     * @psalm-var 0|positive-int
+     * @psalm-var int<1, 7>
      */
     public int $FirstDayOfCalendar;
 
@@ -5523,16 +5523,16 @@ final class Settings
     /**
      * @param array<int|string, mixed> $settings
      *
-     * @psalm-return 0|positive-int
+     * @psalm-return int<1, 7>
      */
     private function setFirstDayOfCalendar(array $settings): int
     {
         if (! isset($settings['FirstDayOfCalendar'])) {
-            return 0;
+            return 7;
         }
 
         $firstDayOfCalendar = (int) $settings['FirstDayOfCalendar'];
 
-        return $firstDayOfCalendar >= 1 && $firstDayOfCalendar <= 7 ? $firstDayOfCalendar : 0;
+        return $firstDayOfCalendar >= 1 && $firstDayOfCalendar <= 6 ? $firstDayOfCalendar : 7;
     }
 }

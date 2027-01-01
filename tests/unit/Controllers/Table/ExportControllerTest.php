@@ -14,6 +14,7 @@ use PhpMyAdmin\Controllers\Table\ExportController;
 use PhpMyAdmin\Current;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Encoding;
+use PhpMyAdmin\Error\ErrorHandler;
 use PhpMyAdmin\Export\Export;
 use PhpMyAdmin\Export\Options;
 use PhpMyAdmin\Export\TemplateModel;
@@ -56,7 +57,7 @@ class ExportControllerTest extends AbstractTestCase
         $relation = new Relation($dbi, $config);
         $template = new Template($config);
         $userPreferences = new UserPreferences($dbi, $relation, $template, $config, new Clock());
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
         $pageSettings->init('Export');
         $pluginFactory = $this->createPluginFactory($dbi, $config);
         $exportList = $pluginFactory->getAllExportPlugins(ExportType::Table, true);
@@ -119,6 +120,7 @@ class ExportControllerTest extends AbstractTestCase
             $userPreferences,
             new LanguageManager($config),
             new ThemeManager(),
+            new ErrorHandler(),
         );
         $options = new Options($relation, new TemplateModel($dbi), $userPreferencesHandler);
 
@@ -142,7 +144,7 @@ class ExportControllerTest extends AbstractTestCase
         $relation = new Relation($dbi, $config);
         $template = new Template($config);
         $userPreferences = new UserPreferences($dbi, $relation, $template, $config, new Clock());
-        $pageSettings = new PageSettings($userPreferences, $response);
+        $pageSettings = new PageSettings($userPreferences, $response, $config);
 
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
@@ -150,6 +152,7 @@ class ExportControllerTest extends AbstractTestCase
             $userPreferences,
             new LanguageManager($config),
             new ThemeManager(),
+            new ErrorHandler(),
         );
         $options = new Options($relation, new TemplateModel($dbi), $userPreferencesHandler);
 

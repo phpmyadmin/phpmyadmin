@@ -12,13 +12,10 @@ use PhpMyAdmin\Plugins\Export\ExportPhparray;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyMainGroup;
 use PhpMyAdmin\Properties\Options\Groups\OptionsPropertyRootGroup;
 use PhpMyAdmin\Properties\Options\Items\HiddenPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use function ob_get_clean;
 use function ob_start;
@@ -41,13 +38,7 @@ final class ExportPhparrayTest extends AbstractTestCase
     {
         $exportPhparray = $this->getExportPhparray();
 
-        $method = new ReflectionMethod(ExportPhparray::class, 'setProperties');
-        $method->invoke($exportPhparray, null);
-
-        $attrProperties = new ReflectionProperty(ExportPhparray::class, 'properties');
-        $properties = $attrProperties->getValue($exportPhparray);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportPhparray->getProperties();
 
         self::assertSame(
             'PHP array',

@@ -194,9 +194,9 @@ class ErrorHandler
         string $errstr,
         string $errfile,
         int $errline,
-    ): false {
+    ): true {
         if (! function_exists('error_reporting')) {
-            return false;
+            return true;
         }
 
         /**
@@ -214,7 +214,7 @@ class ErrorHandler
             $this->addError($errstr, $errno, $errfile, $errline);
         }
 
-        return false;
+        return true;
     }
 
     /**

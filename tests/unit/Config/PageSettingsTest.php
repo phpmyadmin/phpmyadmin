@@ -50,7 +50,7 @@ class PageSettingsTest extends AbstractTestCase
             $config,
             new Clock(),
         );
-        $object = new PageSettings($userPreferences, new ResponseRenderer());
+        $object = new PageSettings($userPreferences, new ResponseRenderer(), $config);
         $object->init('NonExistent');
 
         self::assertSame('', $object->getHTML());
@@ -62,6 +62,7 @@ class PageSettingsTest extends AbstractTestCase
     #[BackupStaticProperties(true)]
     public function testShowGroupBrowse(): void
     {
+        Current::$server = 1;
         $config = Config::getInstance();
         $dbi = DatabaseInterface::getInstance();
         $userPreferences = new UserPreferences(
@@ -71,7 +72,7 @@ class PageSettingsTest extends AbstractTestCase
             $config,
             new Clock(),
         );
-        $object = new PageSettings($userPreferences, new ResponseRenderer());
+        $object = new PageSettings($userPreferences, new ResponseRenderer(), $config);
         $object->init('Browse');
 
         $html = $object->getHTML();
@@ -129,7 +130,7 @@ class PageSettingsTest extends AbstractTestCase
             $config,
             new Clock(),
         );
-        $pageSettings = new PageSettings($userPreferences, new ResponseRenderer());
+        $pageSettings = new PageSettings($userPreferences, new ResponseRenderer(), $config);
         $pageSettings->init('Navi', 'pma_navigation_settings');
 
         $html = $pageSettings->getHTML();

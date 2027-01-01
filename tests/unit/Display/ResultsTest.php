@@ -503,6 +503,20 @@ class ResultsTest extends AbstractTestCase
             ],
             [
                 'all',
+                "a  b\nc <b>",
+                'grid_edit',
+                $meta2,
+                [],
+                $urlParams,
+                false,
+                null,
+                [],
+                '<td data-decimals="0" data-type="string" '
+                . 'data-originallength="10" '
+                . 'class="grid_edit pre_wrap">' . "a  b\nc &lt;b&gt;</td>\n",
+            ],
+            [
+                'all',
                 'foo bar baz',
                 'grid_edit',
                 $meta2,
@@ -646,10 +660,10 @@ class ResultsTest extends AbstractTestCase
         $output = (new ReflectionMethod(DisplayResults::class, 'getRowValues'))->invokeArgs($this->object, [
             ['3600', 'true'],
             0,
-            false,
+            null,
             [],
             'disabled',
-            false,
+            null,
             $query,
             Query::getAll($query)->statement,
         ]);
@@ -660,7 +674,7 @@ class ResultsTest extends AbstractTestCase
         self::assertStringContainsString('>T<', $output);
     }
 
-    /** @return mixed[][] */
+    /** @return array<array{string, string, array<string, string>, string, string}> */
     public static function dataProviderGetSortOrderHiddenInputs(): array
     {
         // SQL to add the column
@@ -1733,5 +1747,17 @@ class ResultsTest extends AbstractTestCase
                 . ', `Country`.`Population` ASC, `Country`.`Code2` ' . $querySortDirection, // sortOrderColumns
             '', // orderImg
         ], $data);
+    }
+
+    public function testGetSingleAndMultiSortUrlsWithFunctionColumnFromDerivedTable(): void
+    {
+        $data = (new ReflectionMethod(DisplayResults::class, 'getSingleAndMultiSortUrls'))->invokeArgs($this->object, [
+            [new SortExpression('c', 'COUNT(*)', 'ASC', '`c`.`COUNT(*)`')],
+            'c',
+            'COUNT(*)',
+            FieldHelper::fromArray(['type' => MYSQLI_TYPE_LONG]),
+        ]);
+
+        self::assertSame('ORDER BY `c`.`COUNT(*)` DESC', $data[0]);
     }
 }

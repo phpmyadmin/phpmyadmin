@@ -9,13 +9,9 @@ use PHPUnit\Framework\Attributes\CoversNothing;
 #[CoversNothing]
 class SqlQueryTest extends TestBase
 {
-    /**
-     * Setup the browser environment to run the selenium test case
-     */
-    protected function setUp(): void
+    private function createTestTable(): void
     {
-        parent::setUp();
-
+        $this->createDatabase();
         $this->dbQuery(
             'USE `' . $this->databaseName . '`;'
             . 'CREATE TABLE `test_table` ('
@@ -70,6 +66,7 @@ class SqlQueryTest extends TestBase
      */
     public function testDatabaseSqlQuery(): void
     {
+        $this->createTestTable();
         $this->navigateDatabase($this->databaseName);
 
         $this->waitForElement('partialLinkText', 'SQL')->click();
@@ -102,6 +99,7 @@ class SqlQueryTest extends TestBase
      */
     public function testTableSqlQuery(): void
     {
+        $this->createTestTable();
         $this->navigateTable('test_table');
 
         $this->waitForElement('partialLinkText', 'SQL')->click();
@@ -136,7 +134,14 @@ class SqlQueryTest extends TestBase
 
     private function assertInlineEdit(): void
     {
-        $this->waitForElement('cssSelector', 'a.inline_edit_sql')->click();
+        $inlineEditLink = $this->waitForElement('cssSelector', 'a.inline_edit_sql');
+        // The query box slides up when the results are displayed, and moves the link while it does
+        $this->webDriver->wait(30, 100)->until(function (): bool {
+            return $this->webDriver->executeScript(
+                'return jQuery("#sqlqueryform :animated").length === 0;',
+            ) === true;
+        });
+        $inlineEditLink->click();
         // empty current query
         $this->typeInTextArea('', 1);
 

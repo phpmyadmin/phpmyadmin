@@ -623,6 +623,7 @@ class LanguageManager
             'te|telugu',
             'te_IN',
         ],
+        'tg' => ['tg', 'Tajik', 'Тоҷикӣ', 'tg|tajik', ''],
         'th' => [
             'th',
             'Thai',

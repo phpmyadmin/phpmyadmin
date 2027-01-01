@@ -67,7 +67,7 @@ abstract class TestBase extends TestCase
     /**
      * Name of database for the test
      */
-    public string $databaseName;
+    protected string $databaseName = '';
 
     /**
      * The session Id (Browserstack)
@@ -80,11 +80,6 @@ abstract class TestBase extends TestCase
     private string|null $sqlWindowHandle = null;
 
     private const SESSION_REST_URL = 'https://api.browserstack.com/automate/sessions/';
-
-    /**
-     * Create a test database for this test class
-     */
-    protected bool $createDatabase = true;
 
     /**
      * Login before starting this test
@@ -140,28 +135,19 @@ abstract class TestBase extends TestCase
         $this->navigateTo('');
         $this->webDriver->manage()->window()->maximize();
 
-        if ($this->login) {
-            $this->login();
-        }
-
-        if (! $this->createDatabase) {
-            // Stop here, we where not asked to create a database
+        if (! $this->login) {
             return;
         }
 
-        $this->createDatabase();
+        $this->login();
     }
 
-    /**
-     * Create a test database
-     */
     protected function createDatabase(): void
     {
         $this->databaseName = $this->getDbPrefix() . bin2hex(random_bytes(4));
         $this->dbQuery(
             'CREATE DATABASE IF NOT EXISTS `' . $this->databaseName . '`; USE `' . $this->databaseName . '`;',
         );
-        $this->createDatabase = true;
     }
 
     public function getDbPrefix(): string
@@ -762,10 +748,14 @@ abstract class TestBase extends TestCase
         return $element;
     }
 
-    public function waitUntilElementIsStale(WebDriverElement $element, int $timeoutInSeconds = 30): void
+    /**
+     * Remove elements from the page, so that an element found later can only be a new one
+     */
+    public function removeElements(string $cssSelector): void
     {
-        $this->webDriver->wait($timeoutInSeconds, 500)->until(
-            WebDriverExpectedCondition::stalenessOf($element),
+        $this->webDriver->executeScript(
+            'document.querySelectorAll(arguments[0]).forEach((element) => element.remove());',
+            [$cssSelector],
         );
     }
 
@@ -1063,20 +1053,16 @@ abstract class TestBase extends TestCase
 
     /**
      * Wait for AJAX completion
+     *
+     * The state is polled with synchronous scripts because the previous action may also load a new page:
+     * an asynchronous script fails with a "script timeout" when the page is replaced just as it starts.
      */
     public function waitAjax(): void
     {
-        /* Wait while code is loading */
-        $this->webDriver->executeAsyncScript(
-            'var callback = arguments[arguments.length - 1];'
-            . 'function startWaitingForAjax() {'
-            . '    if (! window.AJAX.active) {'
-            . '        callback();'
-            . '    } else {'
-            . '        setTimeout(startWaitingForAjax, 200);'
-            . '    }'
-            . '}'
-            . 'startWaitingForAjax();',
+        $this->webDriver->wait(30, 200)->until(
+            fn (): bool => $this->webDriver->executeScript(
+                'return Boolean(window.AJAX) && ! window.AJAX.active;',
+            ) === true,
         );
     }
 
@@ -1096,7 +1082,7 @@ abstract class TestBase extends TestCase
      */
     protected function tearDown(): void
     {
-        if ($this->createDatabase) {
+        if ($this->databaseName !== '') {
             $this->dbQuery('DROP DATABASE IF EXISTS `' . $this->databaseName . '`;');
         }
 

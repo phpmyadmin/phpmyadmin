@@ -7,22 +7,20 @@ namespace PhpMyAdmin\Tests;
 use PhpMyAdmin\Session;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Random\Engine\Mt19937;
+use Random\Randomizer;
+
+use function hex2bin;
 
 #[CoversClass(Session::class)]
 final class SessionTest extends TestCase
 {
     public function testSecure(): void
     {
-        $_SESSION[' PMA_token '] = null;
-        $_SESSION[' HMAC_secret '] = null;
+        /** @psalm-suppress WeakRandom */
+        Session::secure(new Randomizer(new Mt19937(42)));
 
-        Session::secure();
-
-        /** @psalm-suppress TypeDoesNotContainType */
-        self::assertIsString($_SESSION[' PMA_token ']);
-        self::assertNotEmpty($_SESSION[' PMA_token ']);
-        /** @psalm-suppress TypeDoesNotContainType */
-        self::assertIsString($_SESSION[' HMAC_secret ']);
-        self::assertNotEmpty($_SESSION[' HMAC_secret ']);
+        self::assertSame('66dce15fb33deacb5c0362f30e95f52e', $_SESSION[' PMA_token ']);
+        self::assertSame(hex2bin('6af463bb47d499c7bcae4199142ccb98'), $_SESSION[' HMAC_secret ']);
     }
 }

@@ -254,6 +254,7 @@ final class FindReplaceController implements InvocableController
         // change the collation of the 2nd operand to a case sensitive
         // binary collation to make sure that the comparison is case sensitive
         $sqlQuery .= ' GROUP BY ' . Util::backquote($column)
+            . ', CAST(' . Util::backquote($column) . ' AS BINARY)'
             . ' ORDER BY ' . Util::backquote($column) . ' ASC';
 
         $result = $this->dbi->fetchResult($sqlQuery, 0);
@@ -302,6 +303,7 @@ final class FindReplaceController implements InvocableController
                     foreach ($toReplace as $row) {
                         $sqlQuery .= "\n WHEN " . Util::backquote($column)
                             . ' = ' . $this->dbi->quoteString($row[0])
+                            . ' COLLATE ' . $charSet . '_bin'
                             . ' THEN ' . $this->dbi->quoteString($row[1]);
                     }
 

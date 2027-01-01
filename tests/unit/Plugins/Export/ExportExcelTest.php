@@ -16,13 +16,10 @@ use PhpMyAdmin\Properties\Options\Items\BoolPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\HiddenPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\SelectPropertyItem;
 use PhpMyAdmin\Properties\Options\Items\TextPropertyItem;
-use PhpMyAdmin\Properties\Plugins\ExportPluginProperties;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Transformations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use function ob_get_clean;
 use function ob_start;
@@ -35,13 +32,7 @@ final class ExportExcelTest extends AbstractTestCase
     {
         $exportExcel = $this->getExportExcel();
 
-        $method = new ReflectionMethod(ExportExcel::class, 'setProperties');
-        $method->invoke($exportExcel, null);
-
-        $attrProperties = new ReflectionProperty(ExportExcel::class, 'properties');
-        $properties = $attrProperties->getValue($exportExcel);
-
-        self::assertInstanceOf(ExportPluginProperties::class, $properties);
+        $properties = $exportExcel->getProperties();
 
         self::assertSame(
             'CSV for MS Excel',

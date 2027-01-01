@@ -3266,11 +3266,12 @@ Design customization
 .. config:option:: $cfg['FirstDayOfCalendar']
 
     :type: integer
-    :default: 0
+    :default: 7
 
     This will define the first day of week in the calendar. The number
-    can be set from 0 to 6, which represents the seven days of the week,
-    Sunday to Saturday respectively. This value can also be configured by the user
+    can be set from 1 to 7, which represents the seven days of the week,
+    Monday to Sunday respectively. The value 0 is also accepted for Sunday.
+    This value can also be configured by the user
     in :guilabel:`Settings` -> :guilabel:`Features` -> :guilabel:`General` -> :guilabel:`First day of calendar` field.
 
 Text fields

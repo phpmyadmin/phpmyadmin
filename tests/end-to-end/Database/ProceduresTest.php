@@ -27,6 +27,8 @@ class ProceduresTest extends TestBase
     {
         parent::setUp();
 
+        $this->createDatabase();
+
         if ($this->originalSqlMode === '') {
             $this->originalSqlMode = $this->getSqlMode();
             $this->dbQuery(
@@ -60,6 +62,12 @@ class ProceduresTest extends TestBase
             'SELECT @@GLOBAL.SQL_MODE as globalsqm;',
             function () use (&$sqlMode): void {
                 $this->scrollIntoView('extraOptionsButton');
+                // The query box slides up when the results are displayed, and moves the button while it does
+                $this->webDriver->wait(30, 100)->until(function (): bool {
+                    return $this->webDriver->executeScript(
+                        'return jQuery("#sqlqueryform :animated").length === 0;',
+                    ) === true;
+                });
                 $this->waitForElement('id', 'extraOptionsButton')->click();
                 $this->waitForElement('cssSelector', '#extraOptions.collapse.show');
                 $this->waitForElement('xpath', '//label[contains(., "Full texts")]')->click();
@@ -194,7 +202,7 @@ class ProceduresTest extends TestBase
         $this->waitForElement('id', 'checkAllCheckbox');
 
         $this->byPartialLinkText('Drop')->click();
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->waitAjaxMessage();
 

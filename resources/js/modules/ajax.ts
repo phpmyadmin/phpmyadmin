@@ -14,18 +14,12 @@ import { sprintf } from 'locutus/php/strings/sprintf';
 /**
  * This object handles ajax requests for pages. It also
  * handles the reloading of the main menu and scripts.
- *
- * @test-module AJAX
  */
 const AJAX = {
     /**
      * @var {boolean} active Whether we are busy
      */
     active: false,
-    /**
-     * @var {object} source The object whose event initialized the request
-     */
-    source: null,
     /**
      * @var {object} xhr A reference to the ajax request that is currently running
      */
@@ -224,10 +218,7 @@ const AJAX = {
     },
     handleMenu: {
         replace: function (content) {
-            $('#floating_menubar').html(content)
-                // Remove duplicate wrapper
-                // TODO: don't send it in the response
-                .children().first().remove();
+            $('#floating_menubar').replaceWith(content);
 
             $('#topmenu').menuResizer(mainMenuResizerCallback);
         }
@@ -307,14 +298,13 @@ const AJAX = {
             }
         }
 
-        AJAX.source = $(this);
 
         $('html, body').animate({ scrollTop: 0 }, 'fast');
 
         const url = isLink ? href : $(this).attr('action');
         const argsep = CommonParams.get('arg_separator');
         let params = 'ajax_page_request=true';
-        const dataPost = AJAX.source.getPostData();
+        const dataPost = $(this).getPostData();
         if (! isLink) {
             params += argsep + $(this).serialize();
         } else if (dataPost) {
@@ -889,10 +879,7 @@ const AJAX = {
      */
     loadEventHandler: function () {
         return function () {
-            const menuContent = $('<div></div>')
-                .append($('#server-breadcrumb').clone())
-                .append($('#topmenucontainer').clone())
-                .html();
+            const menuContent = $('#floating_menubar').prop('outerHTML');
 
             // set initial state reload
             let initState = ('state' in window.history && window.history.state !== null);

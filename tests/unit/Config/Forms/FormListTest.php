@@ -8,11 +8,11 @@ use PhpMyAdmin\Config;
 use PhpMyAdmin\Config\ConfigFile;
 use PhpMyAdmin\Config\Forms\BaseForm;
 use PhpMyAdmin\Config\Forms\BaseFormList;
-use PhpMyAdmin\Config\Forms\Page;
+use PhpMyAdmin\Config\Forms\Page\ExportForm as PageExportForm;
 use PhpMyAdmin\Config\Forms\Page\PageFormList;
-use PhpMyAdmin\Config\Forms\Setup;
+use PhpMyAdmin\Config\Forms\Setup\ExportForm as SetupExportForm;
 use PhpMyAdmin\Config\Forms\Setup\SetupFormList;
-use PhpMyAdmin\Config\Forms\User;
+use PhpMyAdmin\Config\Forms\User\ExportForm;
 use PhpMyAdmin\Config\Forms\User\UserFormList;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -27,43 +27,45 @@ class FormListTest extends AbstractTestCase
     /**
      * Tests for preferences forms.
      *
-     * @param string $class  Class to test
-     * @param string $prefix Returned class prefix
-     * @psalm-param class-string<BaseFormList> $class
-     * @psalm-param class-string<BaseForm> $prefix
+     * @param class-string<BaseFormList> $class     Class to test
+     * @param class-string<BaseForm>     $formClass
      */
     #[DataProvider('formObjects')]
-    public function testForms(string $class, string $prefix): void
+    public function testForms(string $class, string $formClass): void
     {
-        $cf = new ConfigFile(Config::getInstance()->baseSettings);
+        $config = new Config();
+        $cf = new ConfigFile($config->baseSettings);
 
         /* Static API */
         self::assertTrue($class::isValid('Export'));
-        self::assertSame($prefix, $class::get('Export'));
+        self::assertSame($formClass, $class::get('Export'));
         foreach ($class::getAllFormNames() as $form) {
             $formClass = $class::get($form);
             self::assertNotNull($formClass);
-            self::assertNotNull($formClass::getName());
         }
 
-        self::assertContains('Export/texytext_columns', $class::getFields());
-
         /* Instance handling */
-        $forms = new $class($cf);
-        self::assertInstanceOf(BaseFormList::class, $forms);
-        self::assertFalse($forms->process());
-        $forms->fixErrors();
+        $forms = new $class($cf, $config);
         self::assertFalse($forms->hasErrors());
         self::assertSame('', $forms->displayErrors());
+
+        self::assertFalse($forms->process());
+        self::assertTrue($forms->hasErrors());
+        self::assertStringContainsString('Missing data for', $forms->displayErrors());
     }
 
     /** @return array<array{class-string<BaseFormList>, class-string<BaseForm>}> */
     public static function formObjects(): array
     {
         return [
-            [User\UserFormList::class, User\ExportForm::class],
-            [Page\PageFormList::class, Page\ExportForm::class],
-            [Setup\SetupFormList::class, Setup\ExportForm::class],
+            [UserFormList::class, ExportForm::class],
+            [PageFormList::class, PageExportForm::class],
+            [SetupFormList::class, SetupExportForm::class],
         ];
+    }
+
+    public function testGetFields(): void
+    {
+        self::assertContains('Export/texytext_columns', UserFormList::getFields());
     }
 }

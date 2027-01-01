@@ -49,6 +49,7 @@ use PhpMyAdmin\Version;
 
 use function __;
 use function array_keys;
+use function array_values;
 use function assert;
 use function bin2hex;
 use function explode;
@@ -1181,14 +1182,14 @@ class ExportSql extends ExportPlugin
             };
 
             $sqlQuery .= Util::backquote($relationParameters->db)
-                . '.' . Util::backquote((string) $relationParams[$type])
+                . '.' . Util::backquote($relationParams[$type])
                 . ' WHERE ' . Util::backquote($dbNameColumn)
                 . ' = ' . $this->dbi->quoteString($db);
             if ($table !== null) {
                 $sqlQuery .= ' AND `table_name` = ' . $this->dbi->quoteString($table);
             }
 
-            $this->exportData((string) $relationParameters->db, (string) $relationParams[$type], $sqlQuery, $aliases);
+            $this->exportData((string) $relationParameters->db, $relationParams[$type], $sqlQuery, $aliases);
         }
     }
 
@@ -1976,6 +1977,8 @@ class ExportSql extends ExportPlugin
             return;
         }
 
+        $nonGeneratedColumns = $this->dbi->getTable($db, $table)->getNonGeneratedColumns(false);
+
         $result = $this->dbi->tryQuery($sqlQuery, ConnectionType::User, DatabaseInterface::QUERY_UNBUFFERED);
         // a possible error: the table has crashed
         $tmpError = $this->dbi->getError();
@@ -1998,9 +2001,21 @@ class ExportSql extends ExportPlugin
         $fieldSet = [];
         /** @infection-ignore-all */
         for ($j = 0; $j < $fieldsCnt; $j++) {
+            if (
+                $nonGeneratedColumns !== []
+                && $fieldsMeta[$j]->orgtable === $table
+                && ! in_array($fieldsMeta[$j]->orgname, $nonGeneratedColumns, true)
+            ) {
+                continue;
+            }
+
             $colAs = $this->getColumnAlias($aliases, $db, $table, $fieldsMeta[$j]->name);
 
             $fieldSet[$j] = Util::backquoteCompat($colAs, $this->compatibility, $this->useSqlBackquotes);
+        }
+
+        if ($fieldSet === []) {
+            return;
         }
 
         if ($this->type === 'UPDATE') {
@@ -2096,6 +2111,10 @@ class ExportSql extends ExportPlugin
             $currentRow++;
             $values = [];
             foreach ($fieldsMeta as $j => $metaInfo) {
+                if (! isset($fieldSet[$j])) {
+                    continue;
+                }
+
                 // NULL
                 if ($row[$j] === null) {
                     $values[] = 'NULL';
@@ -2136,8 +2155,7 @@ class ExportSql extends ExportPlugin
             // should we make update?
             if ($this->type === 'UPDATE') {
                 $insertLine = $schemaInsert;
-                /** @infection-ignore-all */
-                for ($i = 0; $i < $fieldsCnt; $i++) {
+                foreach (array_values($fieldSet) as $i => $field) {
                     if ($i === 0) {
                         $insertLine .= ' ';
                     }
@@ -2147,7 +2165,7 @@ class ExportSql extends ExportPlugin
                         $insertLine .= ',';
                     }
 
-                    $insertLine .= $fieldSet[$i] . ' = ' . $values[$i];
+                    $insertLine .= $field . ' = ' . $values[$i];
                 }
 
                 $insertLine .= ' WHERE ' . (new UniqueCondition($fieldsMeta, $row))->getWhereClause();
@@ -2602,19 +2620,6 @@ class ExportSql extends ExportPlugin
         $this->viewsAsTables = $request->hasBodyParam('sql_views_as_tables');
         $this->hasMetadata = $request->hasBodyParam('sql_metadata');
         // phpcs:enable Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps
-    }
-
-    private function setStringValue(mixed $fromRequest, string $fromConfig): string
-    {
-        if (is_string($fromRequest) && $fromRequest !== '') {
-            return $fromRequest;
-        }
-
-        if ($fromConfig !== '') {
-            return $fromConfig;
-        }
-
-        return '';
     }
 
     /** @return 'NONE'|'ANSI'|'DB2'|'MAXDB'|'MYSQL323'|'MYSQL40'|'MSSQL'|'ORACLE'|'TRADITIONAL' */

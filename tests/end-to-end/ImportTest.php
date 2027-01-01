@@ -34,14 +34,13 @@ class ImportTest extends TestBase
      */
     public function testDbImport(): void
     {
-        $this->dbQuery('CREATE DATABASE IF NOT EXISTS `' . $this->databaseName . '`');
+        $this->createDatabase();
         $this->navigateDatabase($this->databaseName);
 
         $this->doImport('db');
 
         $this->dbQuery(
-            'USE `' . $this->databaseName . '`;'
-            . 'SHOW TABLES FROM `' . $this->databaseName . '`',
+            'SHOW TABLES FROM `' . $this->databaseName . '`',
             function (): void {
                 self::assertTrue($this->isElementPresent('className', 'table_results'));
                 self::assertSame('test_table', $this->getCellByTableClass('table_results', 1, 1));
@@ -55,9 +54,9 @@ class ImportTest extends TestBase
     public function testTableImport(): void
     {
         // setup the db
+        $this->createDatabase();
         $this->dbQuery(
-            'CREATE DATABASE IF NOT EXISTS `' . $this->databaseName . '`;'
-            . 'USE `' . $this->databaseName . '`;'
+            'USE `' . $this->databaseName . '`;'
             . 'CREATE TABLE IF NOT EXISTS `test_table` (`val` int(11) NOT NULL);',
         );
 

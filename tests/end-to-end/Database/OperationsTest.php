@@ -12,6 +12,13 @@ use PHPUnit\Framework\Attributes\Large;
 #[Large]
 class OperationsTest extends TestBase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->createDatabase();
+    }
+
     private function getToDBOperations(): void
     {
         $this->gotoHomepage();
@@ -53,7 +60,7 @@ class OperationsTest extends TestBase
 
         $this->byCssSelector("form#rename_db_form input[type='submit']")->click();
 
-        $this->waitForElement('id', 'functionConfirmOkButton')->click();
+        $this->waitUntilElementIsVisible('id', 'functionConfirmOkButton', 30)->click();
 
         $this->dbQuery(
             'SHOW DATABASES LIKE \'' . $newDbName . '\'',

@@ -17,6 +17,7 @@ use PhpMyAdmin\Plugins\AuthenticationPlugin;
 use PhpMyAdmin\ResponseRenderer;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use Random\Randomizer;
 use ReflectionProperty;
 
 #[CoversClass(AuthenticationPlugin::class)]
@@ -43,7 +44,7 @@ final class AuthenticationPluginTest extends AbstractTestCase
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(false);
 
-        $object = new class ($responseRenderer) extends AuthenticationPlugin {
+        $object = new class ($responseRenderer, new Randomizer()) extends AuthenticationPlugin {
             public function showLoginForm(): Response|null
             {
                 return null;
@@ -105,7 +106,7 @@ final class AuthenticationPluginTest extends AbstractTestCase
         $responseRenderer = ResponseRenderer::getInstance();
         $responseRenderer->setAjax(false);
 
-        $object = new class ($responseRenderer) extends AuthenticationPlugin {
+        $object = new class ($responseRenderer, new Randomizer()) extends AuthenticationPlugin {
             public function showLoginForm(): Response|null
             {
                 return null;
