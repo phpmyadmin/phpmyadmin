@@ -668,11 +668,15 @@ Quick Install
    looks like ``phpMyAdmin-x.x.x-all-languages.tar.gz``.
 #. Ensure you have downloaded a genuine archive, see :ref:`verify`.
 #. Untar or unzip the distribution (be sure to unzip the subdirectories):
-   ``tar -xzvf phpMyAdmin_x.x.x-all-languages.tar.gz`` in your
-   webserver's document root. If you don't have direct access to your
-   document root, put the files in a directory on your local machine,
-   and, after step 4, transfer the directory on your web server using,
-   for example, FTP.
+   ``tar -xzvf phpMyAdmin_x.x.x-all-languages.tar.gz``.
+   As of phpMyAdmin 6.0, it is recommended to place the phpMyAdmin directory
+   outside your web server's document root and configure your web server to
+   serve only the :file:`public/` subdirectory (see :ref:`public_directory`).
+   If you don't have direct access to your web server configuration (for
+   example, on shared hosting), you can place the files in a directory inside
+   your document root — a fallback :file:`index.php` will redirect to
+   :file:`./public/` — and restrict HTTP access to non-public directories
+   (see :ref:`securing`).
 #. Ensure that all the scripts have the appropriate owner (if PHP is
    running in safe mode, having some scripts with an owner different from
    the owner of other scripts will be a problem). See :ref:`faq4_2` and
@@ -690,7 +694,8 @@ Manually creating the file
 To manually create the file, simply use your text editor to create the
 file :file:`config.inc.php` (you can copy :file:`config.sample.inc.php` to get
 a minimal configuration file) in the main (top-level) phpMyAdmin
-directory (the one that contains :file:`index.php`). phpMyAdmin first
+directory (the one that contains :file:`config.sample.inc.php` and the
+:file:`public/` directory, **not** inside :file:`public/`). phpMyAdmin first
 loads the default configuration values and then overrides those values
 with anything found in :file:`config.inc.php`. If the default value is
 okay for a particular setting, there is no need to include it in
@@ -788,6 +793,139 @@ Some openSUSE releases do not include setup script in the package. In case you
 want to generate configuration on these you can download the original package
 from <https://www.phpmyadmin.net/> (which includes the setup script). You can
 also explore a live demo at <https://demo.phpmyadmin.net/master-config/>.
+
+.. _public_directory:
+
+Configuring your web server (``public/`` directory)
++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. versionadded:: 6.0.0
+
+Starting with phpMyAdmin 6.0, all web-accessible entry points and static assets
+have been moved into the :file:`public/` subdirectory:
+
+* :file:`public/index.php` (main application entry point)
+* :file:`public/setup/` (graphical setup script)
+* :file:`public/js/` and :file:`public/themes/` (JavaScript, CSS, and theme assets)
+* :file:`public/favicon.ico` and :file:`public/robots.txt`
+
+All other files and directories — including :file:`config.inc.php`,
+:file:`app/`, :file:`bin/`, :file:`resources/`, :file:`src/`, :file:`tmp/`, and
+:file:`vendor/` — remain in the top-level phpMyAdmin directory and should not
+be exposed over HTTP.
+
+For best security, configure your web server so that its document root (or
+alias) points directly to the :file:`public/` directory. This keeps application
+source code, templates, dependencies, temporary files, and
+:file:`config.inc.php` outside the web root and avoids having ``/public/`` in
+the URL.
+
+Apache
+------
+
+To serve phpMyAdmin on a dedicated virtual host:
+
+.. code-block:: apache
+
+    <VirtualHost *:443>
+        ServerName phpmyadmin.example.com
+        DocumentRoot /path/to/phpmyadmin/public
+
+        <Directory /path/to/phpmyadmin/public>
+            Options -Indexes +FollowSymLinks
+            DirectoryIndex index.php
+            AllowOverride None
+            Require all granted
+        </Directory>
+    </VirtualHost>
+
+To serve phpMyAdmin under a subdirectory such as ``/phpmyadmin``:
+
+.. code-block:: apache
+
+    Alias /phpmyadmin /path/to/phpmyadmin/public
+
+    <Directory /path/to/phpmyadmin/public>
+        Options -Indexes +FollowSymLinks
+        DirectoryIndex index.php
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+Nginx
+-----
+
+To serve phpMyAdmin on a dedicated server block (adjust the ``fastcgi_pass``
+socket or address to match your PHP-FPM configuration):
+
+.. code-block:: nginx
+
+    server {
+        listen 443 ssl;
+        server_name phpmyadmin.example.com;
+        root /path/to/phpmyadmin/public;
+        index index.php;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+
+        location ~ \.php$ {
+            try_files $uri =404;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            fastcgi_pass unix:/run/php/php-fpm.sock;
+        }
+    }
+
+To serve phpMyAdmin under a subdirectory such as ``/phpmyadmin``:
+
+.. code-block:: nginx
+
+    location = /phpmyadmin {
+        return 301 /phpmyadmin/;
+    }
+
+    location ^~ /phpmyadmin/ {
+        alias /path/to/phpmyadmin/public/;
+        index index.php;
+
+        location ~ ^/phpmyadmin/(.+\.php)$ {
+            alias /path/to/phpmyadmin/public/$1;
+            if (!-f $request_filename) {
+                return 404;
+            }
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $request_filename;
+            fastcgi_pass unix:/run/php/php-fpm.sock;
+        }
+    }
+
+Shared hosting and legacy directory layout
+------------------------------------------
+
+If your hosting environment does not allow pointing the web server's document
+root or alias to :file:`public/`, phpMyAdmin includes a fallback
+:file:`index.php` in the top-level directory that redirects browsers to
+:file:`./public/`.
+
+.. warning::
+
+    When serving the top-level phpMyAdmin directory directly, make sure your
+    web server denies HTTP access to :file:`config.inc.php`, :file:`app/`,
+    :file:`bin/`, :file:`resources/`, :file:`src/`, :file:`tmp/`, and
+    :file:`vendor/` (see :ref:`securing`).
+
+Upgrading from phpMyAdmin 5.x
+-----------------------------
+
+When upgrading an existing installation from phpMyAdmin 5.x to 6.0:
+
+* Keep :file:`config.inc.php` in the top-level phpMyAdmin directory (do **not**
+  move it into :file:`public/`).
+* Update your web server's ``DocumentRoot``, ``Alias``, or ``root`` directive
+  to point to the :file:`public/` subdirectory so that existing URLs continue
+  to work without ``/public/`` in the path.
 
 .. _verify:
 
@@ -1227,17 +1365,22 @@ are always ways to make your installation more secure:
 * Ensure your PHP setup follows recommendations for production sites, for example
   `display_errors <https://www.php.net/manual/en/errorfunc.configuration.php#ini.display-errors>`_
   should be disabled.
+* Configure your web server to serve only the :file:`./public/` directory (see
+  :ref:`public_directory`), keeping :file:`config.inc.php`, :file:`./app/`,
+  :file:`./bin/`, :file:`./resources/`, :file:`./src/`, :file:`./tmp/`, and
+  :file:`./vendor/` outside the web root.
 * Remove the ``tests`` directory from phpMyAdmin, unless you are developing and need a test suite.
-* Remove the ``setup`` directory from phpMyAdmin, you will probably not
+* Remove the :file:`./public/setup/` directory from phpMyAdmin, you will probably not
   use it after the initial setup.
 * Properly choose an authentication method - :ref:`cookie`
   is probably the best choice for shared hosting.
-* Deny access to auxiliary files in :file:`./libraries/` or
-  :file:`./templates/` subfolders in your webserver configuration.
-  Such configuration prevents from possible path exposure and cross side
-  scripting vulnerabilities that might happen to be found in that code. For the
-  Apache webserver, this is often accomplished with a :term:`.htaccess` file in
-  those directories.
+* If you cannot configure your web server to serve only :file:`./public/`, deny
+  HTTP access to :file:`./config.inc.php` and non-public subfolders
+  (:file:`./app/`, :file:`./bin/`, :file:`./resources/`, :file:`./src/`,
+  :file:`./vendor/`) in your web server configuration.
+  Such configuration prevents possible path exposure, configuration disclosure,
+  and cross-site scripting vulnerabilities. For the Apache web server, this is
+  often accomplished with a :term:`.htaccess` file or ``<Directory>`` rules.
 * Deny access to temporary files, see :config:option:`$cfg['TempDir']` (if that
   is placed inside your web root, see also :ref:`web-dirs`.
 * It is generally a good idea to protect a public phpMyAdmin installation
