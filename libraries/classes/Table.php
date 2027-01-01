@@ -545,6 +545,14 @@ class Table implements Stringable
             $query .= '(' . $length . ')';
         }
 
+        if (
+            $attribute !== ''
+            && ! self::isTypeSupportingUnsigned($type)
+            && (stripos($attribute, 'UNSIGNED') !== false || stripos($attribute, 'ZEROFILL') !== false)
+        ) {
+            $attribute = '';
+        }
+
         if ($attribute != '') {
             $query .= ' ' . $attribute;
 
@@ -843,6 +851,17 @@ class Table implements Stringable
         }
 
         return $rowCount;
+    }
+
+    /**
+     * Checks whether the column type supports the UNSIGNED/ZEROFILL attributes
+     */
+    private static function isTypeSupportingUnsigned(string $type): bool
+    {
+        $pattern = '/^(TINYINT|SMALLINT|MEDIUMINT|INT|INTEGER|BIGINT|DECIMAL|DEC|NUMERIC|FIXED|FLOAT'
+            . '|DOUBLE(?:\s+PRECISION)?|REAL|BOOL|BOOLEAN)$/i';
+
+        return preg_match($pattern, trim($type)) === 1;
     }
 
     /**
