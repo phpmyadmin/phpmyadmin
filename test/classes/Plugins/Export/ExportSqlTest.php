@@ -23,6 +23,7 @@ use PhpMyAdmin\Tests\AbstractTestCase;
 use PhpMyAdmin\Tests\Stubs\DummyResult;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Medium;
 use ReflectionMethod;
 use ReflectionProperty;
@@ -31,6 +32,8 @@ use stdClass;
 use function array_shift;
 use function ob_get_clean;
 use function ob_start;
+use function preg_replace;
+use function trim;
 
 use const MYSQLI_NUM_FLAG;
 use const MYSQLI_PRI_KEY_FLAG;
@@ -761,6 +764,53 @@ class ExportSqlTest extends AbstractTestCase
         self::assertStringContainsString('ALTER TABLE "table"', $GLOBALS['sql_drop_foreign_keys']);
 
         self::assertStringContainsString('DROP FOREIGN KEY', $GLOBALS['sql_drop_foreign_keys']);
+    }
+
+    /**
+     * @dataProvider providerForTestGetTableDefKeepsViewDefinition
+     */
+    #[DataProvider('providerForTestGetTableDefKeepsViewDefinition')]
+    public function testGetTableDefKeepsViewDefinition(string $definition): void
+    {
+        $GLOBALS['sql_backquotes'] = true;
+        $GLOBALS['sql_view_current_user'] = true;
+
+        $resultStub = $this->createStub(DummyResult::class);
+        $resultStub->method('fetchRow')->willReturn([
+            'view',
+            'CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `db`.`view`'
+            . $definition,
+        ]);
+
+        $dbi = $this->createStub(DatabaseInterface::class);
+        $dbi->method('tryQuery')->willReturn($resultStub);
+        $dbi->method('getTable')->willReturn(new Table('view', 'db', $dbi));
+
+        $GLOBALS['dbi'] = $dbi;
+
+        $result = $this->object->getTableDef('db', 'view', "\n", 'example.com/err', false, false, true);
+
+        self::assertSame(
+            'CREATE ALGORITHM=UNDEFINED SQL SECURITY DEFINER VIEW `view`' . $definition,
+            preg_replace('/ +/', ' ', trim($result))
+        );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function providerForTestGetTableDefKeepsViewDefinition(): array
+    {
+        return [
+            'CASE with column' => [' AS select case when `t`.`a` < 5 then NULL else `t`.`a` end AS `b` from `t`'],
+            'CASE in WHERE' => [' AS select 1 AS `a` from `t` where case when `t`.`a` > 1 then 1 else 0 end = 1'],
+            'UNION after WHERE' => [' AS select 1 AS `a` from `t` where `t`.`a` = 3 union all select 2 AS `a`'],
+            'UNION in parentheses' => [' AS (select `t`.`a` AS `a` from `t`) union (select 2 AS `a`)'],
+            'CHECK OPTION' => [' AS select `t`.`a` AS `a` from `t` where `t`.`a` > 1 WITH LOCAL CHECK OPTION'],
+            'CTE' => [' AS with q as (select `t`.`a` AS `a` from `t`)select `q`.`a` AS `a` from `q`'],
+            'nested CTE' => [' AS with q as (with r as (select 1 AS `a`)select 2 AS `b`)select 3 AS `c` from `q`'],
+            'list of columns' => [' (`b`, `as`) AS select `t`.`a` AS `a`,`t`.`c` AS `c` from `t`'],
+        ];
     }
 
     public function testGetTableDefWithError(): void
@@ -1565,5 +1615,15 @@ END
 SQL;
 
         self::assertSame($expectedQuery, $result);
+
+        $sql_query = 'CREATE VIEW `v` AS select case when `foo`.`baz` > 1 then 1 else `foo`.`id` end AS `c`'
+            . ' from `foo` where `foo`.`baz` < 9 union select `bar`.`xy` AS `xy` from `bar`';
+        $result = $this->object->replaceWithAliases(null, $sql_query, $aliases, $db, 'v');
+
+        self::assertSame(
+            'CREATE VIEW `v`  AS select case when `foo`.`baz` > 1 then 1 else `foo`.`id` end AS `c`'
+            . ' from `foo` where `foo`.`baz` < 9 union select `f`.`n` AS `n` from `f` ',
+            $result
+        );
     }
 }

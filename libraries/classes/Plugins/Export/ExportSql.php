@@ -31,6 +31,7 @@ use PhpMyAdmin\Version;
 
 use function __;
 use function array_keys;
+use function array_slice;
 use function array_values;
 use function bin2hex;
 use function count;
@@ -1597,6 +1598,7 @@ class ExportSql extends ExportPlugin
                  * @var CreateStatement
                  */
                 $statement = $parser->statements[0];
+                $this->keepViewDefinition($parser);
 
                 // exclude definition of current user
                 if ($cfg['Export']['remove_definer_from_definitions'] || isset($GLOBALS['sql_view_current_user'])) {
@@ -2846,7 +2848,44 @@ class ExportSql extends ExportPlugin
             }
         }
 
+        $this->keepViewDefinition($parser);
+
         return $statement->build();
+    }
+
+    /**
+     * Makes a parsed CREATE VIEW statement build the view definition (everything after AS) from the original tokens.
+     *
+     * The parser does not support all the syntax allowed in a SELECT, so
+     * building it from the parsed components could change or break the view.
+     */
+    public function keepViewDefinition(Parser $parser): void
+    {
+        $statement = $parser->statements[0] ?? null;
+        if (
+            ! $statement instanceof CreateStatement
+            || $statement->options === null
+            || $statement->options->has('VIEW') === false
+        ) {
+            return;
+        }
+
+        /** @var array<int, Token> $tokens */
+        $tokens = $parser->list->tokens ?? [];
+        foreach ($tokens as $index => $token) {
+            if ($token->type !== Token::TYPE_KEYWORD || $token->keyword !== 'AS') {
+                continue;
+            }
+
+            // The whitespace after AS is added when building the statement.
+            $hasWhitespace = $tokens[$index + 1]->type === Token::TYPE_WHITESPACE;
+
+            $statement->select = null;
+            $statement->with = null;
+            $statement->body = array_slice($tokens, $index + ($hasWhitespace ? 2 : 1));
+
+            return;
+        }
     }
 
     /**
