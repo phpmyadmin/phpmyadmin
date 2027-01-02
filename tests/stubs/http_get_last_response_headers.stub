@@ -1,0 +1,9 @@
+<?php
+
+/**
+ * Returns the response headers of the last HTTP request performed with the
+ * HTTP stream wrapper, or null when there was none.
+ *
+ * @return list<string>|null
+ */
+function http_get_last_response_headers(): ?array {}

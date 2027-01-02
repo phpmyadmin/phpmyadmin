@@ -11,6 +11,7 @@ parameters:
         - tests
     scanFiles:
         - app/constants.php
+        - tests/stubs/http_get_last_response_headers.stub
     bootstrapFiles:
         - tests/phpstan-constants.php
     stubFiles:

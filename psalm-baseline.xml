@@ -6888,7 +6888,6 @@
     </DeprecatedMethod>
     <DeprecatedSyntax>
       <code><![CDATA[$http_response_header]]></code>
-      <code><![CDATA[$http_response_header]]></code>
     </DeprecatedSyntax>
     <RiskyTruthyFalsyComparison>
       <code><![CDATA[ini_get('allow_url_fopen')]]></code>

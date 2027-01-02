@@ -16,10 +16,10 @@ use function curl_setopt_array;
 use function file_get_contents;
 use function function_exists;
 use function getenv;
+use function http_get_last_response_headers;
 use function ini_get;
 use function is_array;
 use function is_dir;
-use function is_string;
 use function parse_url;
 use function preg_match;
 use function stream_context_create;
@@ -237,12 +237,16 @@ class HttpRequest
     /**
      * Returns the status code of the response, or null when there was no response
      *
-     * @param array<mixed> $responseHeaders Headers as set by the HTTP stream wrapper
+     * @param array<int, string>|null $responseHeaders Headers as set by the HTTP stream wrapper
      */
-    private function getStatusCode(array $responseHeaders): int|null
+    private function getStatusCode(array|null $responseHeaders): int|null
     {
+        if ($responseHeaders === null) {
+            return null;
+        }
+
         $statusLine = $responseHeaders[0] ?? '';
-        if (! is_string($statusLine) || preg_match('#^HTTP/[0-9.]+\s+([0-9]+)#', $statusLine, $matches) !== 1) {
+        if (preg_match('#^HTTP/[0-9.]+\s+([0-9]+)#', $statusLine, $matches) !== 1) {
             return null;
         }
 
@@ -266,16 +270,16 @@ class HttpRequest
         string $header = '',
     ): string|bool|null {
         $context = stream_context_create($this->getStreamContextOptions($method, $content, $header));
+        $http_response_header = [];
         $response = @file_get_contents($url, false, $context);
 
         if (function_exists('http_get_last_response_headers')) {
-            // phpcs:ignore SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly.ReferenceViaFullyQualifiedName
-            $http_response_header = \http_get_last_response_headers();
+            $responseHeaders = http_get_last_response_headers();
+        } else {
+            $responseHeaders = $http_response_header;
         }
 
-        $headers = is_array($http_response_header) ? $http_response_header : [];
-
-        return $this->response($response, $this->getStatusCode($headers), $returnOnlyStatus);
+        return $this->response($response, $this->getStatusCode($responseHeaders), $returnOnlyStatus);
     }
 
     /**

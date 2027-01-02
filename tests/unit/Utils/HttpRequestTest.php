@@ -248,7 +248,7 @@ class HttpRequestTest extends AbstractTestCase
         );
     }
 
-    /** @param string[] $headers */
+    /** @param list<string> $headers */
     #[DataProvider('providerForTestGetStatusCode')]
     public function testGetStatusCode(array $headers, int|null $expected): void
     {
@@ -258,7 +258,7 @@ class HttpRequestTest extends AbstractTestCase
         );
     }
 
-    /** @return array<string, array{string[], int|null}> */
+    /** @return array<string, array{list<string>, int|null}> */
     public static function providerForTestGetStatusCode(): array
     {
         return [
@@ -266,6 +266,7 @@ class HttpRequestTest extends AbstractTestCase
             'HTTP/2 without reason' => [['HTTP/2 404'], 404],
             'no response' => [[], null],
             'not a status line' => [['Content-Length: 200'], null],
+            'empty status line' => [[''], null],
         ];
     }
 

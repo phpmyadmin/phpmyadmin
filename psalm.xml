@@ -37,6 +37,7 @@
     <stubs>
         <file name="tests/stubs/psr.stub"/>
         <file name="tests/stubs/uploadprogress.stub"/>
+        <file name="tests/stubs/http_get_last_response_headers.stub"/>
     </stubs>
 
     <plugins>
