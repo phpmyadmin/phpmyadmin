@@ -29,7 +29,9 @@ describe('AJAX.getFatalErrorHandler', () => {
         undefined,
         null,
         'non-object',
-    ])('does not throw when responseJSON is %p', (responseJSON) => {
+        {},
+        { isErrorResponse: false },
+    ])('falls back to generic error message when responseJSON is %p', (responseJSON) => {
         const handler = AJAX.getFatalErrorHandler();
         const request = {
             status: 500,
@@ -39,6 +41,27 @@ describe('AJAX.getFatalErrorHandler', () => {
         } as unknown as JQuery.jqXHR;
 
         expect(() => handler({} as JQuery.Event, request, { url: 'index.php?route=/sql' })).not.toThrow();
+        expect(ajaxShowMessage).toHaveBeenCalledTimes(1);
+        expect(ajaxShowMessage).toHaveBeenCalledWith(
+            expect.stringContaining('Error in processing request'),
+            false,
+            'error',
+        );
+
+        expect(AJAX.active).toBe(false);
+        expect(AJAX.xhr).toBeNull();
+    });
+
+    test('falls back to generic error message when request has no responseJSON property', () => {
+        const handler = AJAX.getFatalErrorHandler();
+        const request = {
+            status: 500,
+            statusText: 'Internal Server Error',
+            state: () => 'rejected',
+        } as unknown as JQuery.jqXHR;
+
+        expect(() => handler({} as JQuery.Event, request, { url: 'index.php?route=/sql' })).not.toThrow();
+        expect(ajaxShowMessage).toHaveBeenCalledTimes(1);
         expect(ajaxShowMessage).toHaveBeenCalledWith(
             expect.stringContaining('Error in processing request'),
             false,
@@ -63,6 +86,7 @@ describe('AJAX.getFatalErrorHandler', () => {
 
         handler({} as JQuery.Event, request, { url: 'index.php?route=/sql' });
 
+        expect(ajaxShowMessage).toHaveBeenCalledTimes(1);
         expect(ajaxShowMessage).toHaveBeenCalledWith(
             '&lt;b&gt;Server failure&lt;/b&gt;',
             false,
