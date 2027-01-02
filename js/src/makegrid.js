@@ -956,7 +956,10 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
 
                     $editArea.show();
                     $editArea.on('change', 'select', function () {
-                        $(g.cEdit).find('.edit_box').val($(this).val());
+                        var selectedValues = $(this).val().filter(function (value) {
+                            return value !== '';
+                        });
+                        $(g.cEdit).find('.edit_box').val(selectedValues.join(','));
                     });
                     g.isEditCellTextEditable = true;
                 } else if ($td.is('.enum')) {
@@ -987,7 +990,10 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
 
                     $editArea.show();
                     $editArea.on('change', 'select', function () {
-                        $(g.cEdit).find('.edit_box').val($(this).val());
+                        var selectedValues = $(this).val().filter(function (value) {
+                            return value !== '';
+                        });
+                        $(g.cEdit).find('.edit_box').val(selectedValues.join(','));
                     });
                 } else if ($td.is('.set')) {
                     // handle set fields
@@ -1030,7 +1036,10 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
 
                     $editArea.show();
                     $editArea.on('change', 'select', function () {
-                        $(g.cEdit).find('.edit_box').val($(this).val());
+                        var selectedValues = $(this).val().filter(function (value) {
+                            return value !== '';
+                        });
+                        $(g.cEdit).find('.edit_box').val(selectedValues.join(','));
                     });
                 } else if ($td.is('.truncated, .transformed')) {
                     if ($td.is('.to_be_saved')) {   // cell has been edited
@@ -1516,7 +1525,9 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
                     $testElement = $(g.cEdit).find('select');
                     thisFieldParams[fieldName] = $testElement.map(function () {
                         return $(this).val();
-                    }).get().join(',');
+                    }).get().filter(function (value) {
+                        return value !== '';
+                    }).join(',');
                 } else if ($thisField.is('.relation, .enum')) {
                     // for relation and enumeration, take the results from edit box value,
                     // because selected value from drop-down, new window or multiple

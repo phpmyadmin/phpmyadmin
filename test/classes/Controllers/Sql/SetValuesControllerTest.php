@@ -7,6 +7,7 @@ namespace PhpMyAdmin\Tests\Controllers\Sql;
 use PhpMyAdmin\Controllers\Sql\SetValuesController;
 use PhpMyAdmin\Tests\AbstractTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
  * @covers \PhpMyAdmin\Controllers\Sql\SetValuesController
@@ -105,6 +106,61 @@ class SetValuesControllerTest extends AbstractTestCase
                 . '      <option value="b&amp;c" selected>b&amp;c</option>' . "\n"
                 . '      <option value="vrai&amp;amp">vrai&amp;amp</option>' . "\n"
                 . '      <option value=""></option>' . "\n"
+                . '  </select>' . "\n",
+        ], $this->getResponseJsonResult());
+    }
+
+    public function testSuccessAddsEmptyOptionWhenNotDefinedInSet(): void
+    {
+        global $containerBuilder, $_POST;
+
+        self::assertInstanceOf(ContainerBuilder::class, $containerBuilder);
+
+        $this->dummyDbi->addResult(
+            'SHOW COLUMNS FROM `cvv`.`enums` LIKE \'set\'',
+            [
+                [
+                    'set',
+                    'set(\'a\',\'b\')',
+                    'No',
+                    '',
+                    'NULL',
+                    '',
+                ],
+            ],
+            [
+                'Field',
+                'Type',
+                'Null',
+                'Key',
+                'Default',
+                'Extra',
+            ]
+        );
+
+        $_POST = [
+            'ajax_request' => true,
+            'db' => 'cvv',
+            'table' => 'enums',
+            'column' => 'set',
+            'curr_value' => 'a',
+        ];
+        $GLOBALS['db'] = 'cvv';
+        $GLOBALS['table'] = 'enums';
+
+        $containerBuilder->setParameter('db', 'cvv');
+        $containerBuilder->setParameter('table', 'enums');
+        /** @var SetValuesController $sqlController */
+        $sqlController = $containerBuilder->get(SetValuesController::class);
+        $sqlController();
+
+        $this->assertResponseWasSuccessfull();
+
+        self::assertSame([
+            'select' => '<select class="resize-vertical" size="3" multiple>' . "\n"
+                . '    <option value=""></option>' . "\n"
+                . '      <option value="a" selected>a</option>' . "\n"
+                . '      <option value="b">b</option>' . "\n"
                 . '  </select>' . "\n",
         ], $this->getResponseJsonResult());
     }

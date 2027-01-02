@@ -632,7 +632,10 @@ class InsertEdit
                 ];
             }
 
-            $column['select_size'] = min(4, count($column['values']));
+            $column['select_size'] = min(
+                4,
+                count($column['values']) + (in_array('', $enum_set_values, true) ? 0 : 1)
+            );
         }
 
         return [
@@ -1762,8 +1765,20 @@ class InsertEdit
             }
         } elseif ($type === 'set') {
             $currentValue = "''";
-            if (! empty($_POST['fields']['multi_edit'][$rownumber][$key])) {
-                $currentValue = implode(',', $_POST['fields']['multi_edit'][$rownumber][$key]);
+            if (
+                ! empty($_POST['fields']['multi_edit'][$rownumber][$key])
+                && is_array($_POST['fields']['multi_edit'][$rownumber][$key])
+            ) {
+                $selectedValues = [];
+                foreach ($_POST['fields']['multi_edit'][$rownumber][$key] as $value) {
+                    if (! is_string($value) || $value === '') {
+                        continue;
+                    }
+
+                    $selectedValues[] = $value;
+                }
+
+                $currentValue = implode(',', $selectedValues);
                 $currentValue = "'"
                     . $this->dbi->escapeString($currentValue) . "'";
             }
