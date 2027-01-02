@@ -1905,7 +1905,6 @@
     <MixedArrayAccess>
       <code><![CDATA[$column['col_index']]]></code>
       <code><![CDATA[$column['size']]]></code>
-      <code><![CDATA[$column['size']]]></code>
     </MixedArrayAccess>
     <MixedArrayOffset>
       <code><![CDATA[$_POST['field_name'][$column['col_index']]]]></code>

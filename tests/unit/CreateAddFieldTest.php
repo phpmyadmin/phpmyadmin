@@ -505,4 +505,61 @@ class CreateAddFieldTest extends AbstractTestCase
         $sqlQuery = $this->createAddField->getColumnCreationQuery('my_table');
         self::assertSame('ALTER TABLE `my_table` ADD `dd` INT NOT NULL AFTER `d`;', $sqlQuery);
     }
+
+    /**
+     * Regression test for https://github.com/phpmyadmin/phpmyadmin/issues/17697
+     */
+    public function testGetColumnCreationQueryWithMissingOptionalIndexKeys(): void
+    {
+        $_POST = [
+            'db' => 'test_db',
+            'field_where' => 'after',
+            'after_field' => 'id',
+            'table' => 'my_table',
+            'orig_num_fields' => '2',
+            'orig_field_where' => 'after',
+            'orig_after_field' => 'id',
+            'primary_indexes' => json_encode([]),
+            'unique_indexes' => json_encode([]),
+            'indexes' => json_encode([
+                [
+                    'Key_name' => 'idx_cols',
+                    'Index_choice' => 'INDEX',
+                    'columns' => [
+                        ['col_index' => '0'],
+                        ['col_index' => '1', 'size' => '10'],
+                    ],
+                ],
+            ]),
+            'fulltext_indexes' => json_encode([]),
+            'spatial_indexes' => json_encode([]),
+            'field_name' => ['col1', 'col2'],
+            'field_type' => ['INT', 'VARCHAR'],
+            'field_length' => ['', '50'],
+            'field_default_type' => ['NONE', 'NONE'],
+            'field_default_value' => ['', ''],
+            'field_collation' => ['', ''],
+            'field_attribute' => ['', ''],
+            'field_key' => ['index_0', 'index_1'],
+            'field_comments' => ['', ''],
+            'field_virtuality' => ['', ''],
+            'field_expression' => ['', ''],
+            'field_move_to' => ['', ''],
+            'field_mimetype' => ['', ''],
+            'field_transformation' => ['', ''],
+            'field_transformation_options' => ['', ''],
+            'field_input_transformation' => ['', ''],
+            'field_input_transformation_options' => ['', ''],
+            'do_save_data' => '1',
+            'preview_sql' => '1',
+        ];
+
+        $sqlQuery = $this->createAddField->getColumnCreationQuery('my_table');
+        self::assertSame(
+            'ALTER TABLE `my_table` ADD `col1` INT NOT NULL AFTER `id`, '
+            . 'ADD `col2` VARCHAR(50) NOT NULL AFTER `col1`, '
+            . 'ADD INDEX `idx_cols` (`col1`, `col2`(10));',
+            $sqlQuery,
+        );
+    }
 }
