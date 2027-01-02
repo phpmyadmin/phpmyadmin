@@ -13,10 +13,12 @@ use PhpMyAdmin\Core;
 use PhpMyAdmin\Current;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Encoding;
+use PhpMyAdmin\Error\ErrorHandler;
 use PhpMyAdmin\Exceptions\ExportException;
 use PhpMyAdmin\Export\Export;
 use PhpMyAdmin\Export\OutputHandler;
 use PhpMyAdmin\Export\SeparateFiles;
+use PhpMyAdmin\Http\CallbackStream;
 use PhpMyAdmin\Http\Factory\ResponseFactory;
 use PhpMyAdmin\Http\Response;
 use PhpMyAdmin\Http\ServerRequest;
@@ -32,16 +34,22 @@ use PhpMyAdmin\Sanitize;
 use PhpMyAdmin\SqlParser\Parser;
 use PhpMyAdmin\SqlParser\Statements\SelectStatement;
 use PhpMyAdmin\Util;
+use Psr\Clock\ClockInterface;
 use Webmozart\Assert\Assert;
 
 use function __;
 use function count;
 use function function_exists;
+use function header_remove;
 use function in_array;
 use function ini_set;
 use function is_array;
 use function is_string;
 use function register_shutdown_function;
+use function restore_error_handler;
+use function restore_exception_handler;
+use function set_error_handler;
+use function set_exception_handler;
 
 #[Route('/export', ['GET', 'POST'])]
 final readonly class ExportController implements InvocableController
@@ -54,6 +62,8 @@ final readonly class ExportController implements InvocableController
         private UserPreferencesHandler $userPreferencesHandler,
         private DatabaseInterface $dbi,
         private PluginFactory $pluginFactory,
+        private ErrorHandler $errorHandler,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -274,7 +284,56 @@ final readonly class ExportController implements InvocableController
             // this was reported to happen under Plesk)
             ini_set('url_rewriter.tags', '');
             $filename = Sanitize::sanitizeFilename($filename);
-            Core::downloadHeader($filename, $mimeType);
+
+            // The default output in PMA uses gzip,
+            // so if we want to output uncompressed file, we should reset the encoding.
+            // See PHP bug https://github.com/php/php-src/issues/8218
+            header_remove('Content-Encoding');
+
+            $response = $this->responseFactory->createResponse();
+            foreach (Core::getDownloadHeaders($this->clock, $filename, $mimeType) as $name => $value) {
+                $response = $response->withHeader($name, $value);
+            }
+
+            return $response->withBody(new CallbackStream(function () use (
+                $request,
+                $exportPlugin,
+                $exportType,
+                $tableNames,
+                $aliases,
+                $separateFiles,
+                $lockTables,
+                $filename,
+            ): string {
+                set_exception_handler($this->errorHandler->handleException(...));
+                set_error_handler($this->errorHandler->handleError(...));
+
+                try {
+                    $this->runExport(
+                        $request,
+                        $exportPlugin,
+                        $exportType,
+                        $tableNames,
+                        $aliases,
+                        $separateFiles,
+                        $lockTables,
+                    );
+
+                    // Convert the charset if required.
+                    $this->export->outputHandler->convertBufferCharset();
+
+                    // Compression needed?
+                    $this->export->outputHandler->compress($separateFiles !== SeparateFiles::None, $filename);
+
+                    $buffer = $this->export->outputHandler->getBuffer();
+                    $this->export->outputHandler->clearBuffer();
+
+                    return $buffer;
+                } finally {
+                    restore_error_handler();
+                    restore_exception_handler();
+                }
+            }));
         } else {
             // HTML
             if ($exportType === ExportType::Database) {
@@ -292,6 +351,50 @@ final readonly class ExportController implements InvocableController
             echo $this->export->getHtmlForDisplayedExportHeader($exportType, Current::$database, Current::$table);
         }
 
+        $this->runExport($request, $exportPlugin, $exportType, $tableNames, $aliases, $separateFiles, $lockTables);
+
+        if ($saveOnServer && Current::$message !== null) {
+            $location = $this->export->getPageLocationAndSaveMessage($exportType, Current::$message);
+            $this->response->redirect($location);
+
+            return $this->response->response();
+        }
+
+        /**
+         * Send the dump as a file...
+         */
+        if (! OutputHandler::$asFile) {
+            echo $this->export->getHtmlForDisplayedExportFooter($exportType, Current::$database, Current::$table);
+
+            return $this->response->response();
+        }
+
+        // Convert the charset if required.
+        $this->export->outputHandler->convertBufferCharset();
+
+        // Compression needed?
+        $this->export->outputHandler->compress($separateFiles !== SeparateFiles::None, $filename);
+
+        $message = $this->export->outputHandler->closeFile();
+        $location = $this->export->getPageLocationAndSaveMessage($exportType, $message);
+        $this->response->redirect($location);
+
+        return $this->response->response();
+    }
+
+    /**
+     * @param string[] $tableNames
+     * @param mixed[]  $aliases
+     */
+    private function runExport(
+        ServerRequest $request,
+        ExportPlugin $exportPlugin,
+        ExportType $exportType,
+        array $tableNames,
+        array $aliases,
+        SeparateFiles $separateFiles,
+        bool $lockTables,
+    ): void {
         try {
             // Re - initialize
             $this->export->outputHandler->clearBuffer();
@@ -395,37 +498,5 @@ final readonly class ExportController implements InvocableController
         } catch (ExportException $exception) {
             Current::$message ??= Message::error($exception->getMessage());
         }
-
-        if ($saveOnServer && Current::$message !== null) {
-            $location = $this->export->getPageLocationAndSaveMessage($exportType, Current::$message);
-            $this->response->redirect($location);
-
-            return $this->response->response();
-        }
-
-        /**
-         * Send the dump as a file...
-         */
-        if (! OutputHandler::$asFile) {
-            echo $this->export->getHtmlForDisplayedExportFooter($exportType, Current::$database, Current::$table);
-
-            return $this->response->response();
-        }
-
-        // Convert the charset if required.
-        $this->export->outputHandler->convertBufferCharset();
-
-        // Compression needed?
-        $this->export->outputHandler->compress($separateFiles !== SeparateFiles::None, $filename);
-
-        if ($saveOnServer) {
-            $message = $this->export->outputHandler->closeFile();
-            $location = $this->export->getPageLocationAndSaveMessage($exportType, $message);
-            $this->response->redirect($location);
-
-            return $this->response->response();
-        }
-
-        return $this->responseFactory->createResponse()->write($this->export->outputHandler->getBuffer());
     }
 }

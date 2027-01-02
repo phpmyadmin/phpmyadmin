@@ -392,6 +392,8 @@ return [
             UserPreferencesHandler::class,
             DatabaseInterface::class,
             PluginFactory::class,
+            ErrorHandler::class,
+            ClockInterface::class,
         ],
     ],
     Export\TablesController::class => [

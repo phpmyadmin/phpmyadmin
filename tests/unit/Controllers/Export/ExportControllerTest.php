@@ -17,8 +17,10 @@ use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\Error\ErrorHandler;
 use PhpMyAdmin\Export\Export;
 use PhpMyAdmin\Export\OutputHandler;
+use PhpMyAdmin\Http\CallbackStream;
 use PhpMyAdmin\Http\Factory\ResponseFactory;
 use PhpMyAdmin\Http\Factory\ServerRequestFactory;
+use PhpMyAdmin\Http\Middleware\OutputBuffering;
 use PhpMyAdmin\Http\ServerRequest;
 use PhpMyAdmin\I18n\LanguageManager;
 use PhpMyAdmin\Template;
@@ -31,11 +33,21 @@ use PhpMyAdmin\ZipExtension;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 use ReflectionProperty;
 use ZipArchive;
 
+use function assert;
 use function file_put_contents;
 use function htmlspecialchars;
+use function inflate_add;
+use function inflate_get_read_len;
+use function inflate_init;
+use function ob_get_level;
+use function strlen;
+use function substr;
 use function tempnam;
 use function unlink;
 
@@ -45,6 +57,7 @@ use const MYSQLI_PRI_KEY_FLAG;
 use const MYSQLI_TYPE_DATETIME;
 use const MYSQLI_TYPE_DECIMAL;
 use const MYSQLI_TYPE_STRING;
+use const ZLIB_ENCODING_GZIP;
 
 #[CoversClass(ExportController::class)]
 #[AllowMockObjectsWithoutExpectations]
@@ -197,13 +210,15 @@ final class ExportControllerTest extends AbstractTestCase
             COMMIT;
             SQL;
 
+        $errorHandler = new ErrorHandler();
+        $clock = new Clock();
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
             $dbi,
-            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, new Clock()),
+            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, $clock),
             new LanguageManager($config),
             new ThemeManager(),
-            new ErrorHandler(),
+            $errorHandler,
         );
 
         $outputHandler = new OutputHandler();
@@ -216,6 +231,8 @@ final class ExportControllerTest extends AbstractTestCase
             $userPreferencesHandler,
             $dbi,
             $pluginFactory,
+            $errorHandler,
+            $clock,
         );
         $response = $exportController($request);
         $output = $this->getActualOutputForAssertion();
@@ -373,13 +390,15 @@ final class ExportControllerTest extends AbstractTestCase
             COMMIT;
             SQL;
 
+        $errorHandler = new ErrorHandler();
+        $clock = new Clock();
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
             $dbi,
-            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, new Clock()),
+            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, $clock),
             new LanguageManager($config),
             new ThemeManager(),
-            new ErrorHandler(),
+            $errorHandler,
         );
 
         $outputHandler = new OutputHandler();
@@ -392,6 +411,8 @@ final class ExportControllerTest extends AbstractTestCase
             $userPreferencesHandler,
             $dbi,
             $pluginFactory,
+            $errorHandler,
+            $clock,
         );
         $response = $exportController($request);
         $output = $this->getActualOutputForAssertion();
@@ -540,13 +561,15 @@ final class ExportControllerTest extends AbstractTestCase
         $export = $container->get(Export::class);
         (new ReflectionProperty(Export::class, 'dbi'))->setValue($export, $dbi);
 
+        $errorHandler = new ErrorHandler();
+        $clock = new Clock();
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
             $dbi,
-            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, new Clock()),
+            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, $clock),
             new LanguageManager($config),
             new ThemeManager(),
-            new ErrorHandler(),
+            $errorHandler,
         );
 
         $exportController = new ExportController(
@@ -557,12 +580,21 @@ final class ExportControllerTest extends AbstractTestCase
             $userPreferencesHandler,
             $dbi,
             $this->createPluginFactory($dbi, $config, $export->outputHandler),
+            $errorHandler,
+            $clock,
         );
         $response = $exportController($request);
 
-        $output = $this->getActualOutputForAssertion();
+        self::assertInstanceOf(CallbackStream::class, $response->getBody());
+        self::assertSame('attachment; filename="test_table.sql"', $response->getHeaderLine('Content-Disposition'));
+        self::assertSame('text/x-sql', $response->getHeaderLine('Content-Type'));
+        self::assertSame('File Transfer', $response->getHeaderLine('Content-Description'));
+        self::assertSame('binary', $response->getHeaderLine('Content-Transfer-Encoding'));
+        self::assertSame('', $this->getActualOutputForAssertion());
 
         self::assertSame('', (string) $response->getBody());
+        $output = $this->getActualOutputForAssertion();
+
         self::assertStringStartsWith('-- phpMyAdmin SQL Dump', $output);
         self::assertStringEndsWith($expected, $output);
 
@@ -707,13 +739,15 @@ final class ExportControllerTest extends AbstractTestCase
         $export = $container->get(Export::class);
         (new ReflectionProperty(Export::class, 'dbi'))->setValue($export, $dbi);
 
+        $errorHandler = new ErrorHandler();
+        $clock = new Clock();
         $userPreferencesHandler = new UserPreferencesHandler(
             $config,
             $dbi,
-            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, new Clock()),
+            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, $clock),
             new LanguageManager($config),
             new ThemeManager(),
-            new ErrorHandler(),
+            $errorHandler,
         );
 
         $exportController = new ExportController(
@@ -724,8 +758,14 @@ final class ExportControllerTest extends AbstractTestCase
             $userPreferencesHandler,
             $dbi,
             $this->createPluginFactory($dbi, $config, $export->outputHandler),
+            $errorHandler,
+            $clock,
         );
         $response = $exportController($request);
+
+        self::assertInstanceOf(CallbackStream::class, $response->getBody());
+        self::assertSame('attachment; filename="test_table.sql.zip"', $response->getHeaderLine('Content-Disposition'));
+        self::assertSame('application/zip', $response->getHeaderLine('Content-Type'));
 
         $output = (string) $response->getBody();
 
@@ -744,5 +784,264 @@ final class ExportControllerTest extends AbstractTestCase
 
         unset($zipExtension);
         self::assertTrue(unlink($tmpFile));
+    }
+
+    public function testDownloadFileStreamsOutsideOutputBuffering(): void
+    {
+        $config = new Config();
+        Config::$instance = $config;
+        $config->selectedServer['DisableIS'] = true;
+        $config->set('SaveDir', '');
+
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->addResult('SET SQL_MODE=""', []);
+        $dbiDummy->addResult('SELECT @@session.time_zone', [['SYSTEM']]);
+        $dbiDummy->addResult('SET time_zone = "+00:00"', []);
+        $dbiDummy->addResult(
+            'SELECT `id`, `name`, `datetimefield` FROM `test_db`.`test_table`',
+            [
+                ['1', 'abcd', '2011-01-20 02:00:02'],
+                ['2', 'foo', '2010-01-20 02:00:02'],
+                ['3', 'Abcd', '2012-01-20 02:00:02'],
+            ],
+            ['id', 'name', 'datetimefield'],
+        );
+        $dbiDummy->addResult('SET time_zone = "SYSTEM"', []);
+
+        $dbi = $this->createDatabaseInterface($dbiDummy);
+        DatabaseInterface::$instance = $dbi;
+
+        Current::$database = 'test_db';
+        Current::$table = 'test_table';
+
+        $request = ServerRequestFactory::create()->createServerRequest('POST', 'https://example.com/')
+            ->withParsedBody([
+                'db' => 'test_db',
+                'table' => 'test_table',
+                'export_type' => 'table',
+                'export_method' => 'quick',
+                'template_id' => '',
+                'single_table' => '1',
+                'quick_or_custom' => 'quick',
+                'what' => 'sql',
+                'allrows' => '1',
+                'aliases_new' => '',
+                'output_format' => 'sendit',
+                'filename_template' => '@TABLE@',
+                'remember_template' => 'on',
+                'charset' => 'utf-8',
+                'compression' => 'none',
+                'maxsize' => '',
+                'sql_include_comments' => 'y',
+                'sql_header_comment' => '',
+                'sql_use_transaction' => 'y',
+                'sql_compatibility' => 'NONE',
+                'sql_structure_or_data' => 'structure_and_data',
+                'sql_create_table' => 'y',
+                'sql_auto_increment' => 'y',
+                'sql_create_view' => 'y',
+                'sql_create_trigger' => 'y',
+                'sql_backquotes' => 'y',
+                'sql_type' => 'INSERT',
+                'sql_insert_syntax' => 'both',
+                'sql_max_query_size' => '50000',
+                'sql_hex_for_binary' => 'y',
+                'sql_utc_time' => 'y',
+            ]);
+
+        $errorHandler = new ErrorHandler();
+        $clock = new Clock();
+        $outputHandler = new OutputHandler();
+        $pluginFactory = $this->createPluginFactory($dbi, $config, $outputHandler);
+        $userPreferencesHandler = new UserPreferencesHandler(
+            $config,
+            $dbi,
+            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, $clock),
+            new LanguageManager($config),
+            new ThemeManager(),
+            $errorHandler,
+        );
+
+        $exportController = new ExportController(
+            new ResponseRenderer(),
+            new Export($dbi, $outputHandler, $pluginFactory, new IniReader()),
+            ResponseFactory::create(),
+            $config,
+            $userPreferencesHandler,
+            $dbi,
+            $pluginFactory,
+            $errorHandler,
+            $clock,
+        );
+
+        $outerObLevel = ob_get_level();
+        $handler = new class ($exportController) implements RequestHandlerInterface {
+            public function __construct(private ExportController $controller)
+            {
+            }
+
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                assert($request instanceof ServerRequest);
+
+                return ($this->controller)($request);
+            }
+        };
+
+        $response = (new OutputBuffering())->process($request, $handler);
+
+        // OutputBuffering must have ended its buffer before export output is streamed.
+        self::assertSame($outerObLevel, ob_get_level());
+        self::assertInstanceOf(CallbackStream::class, $response->getBody());
+        self::assertSame('', $this->getActualOutputForAssertion());
+
+        echo $response->getBody();
+
+        $output = $this->getActualOutputForAssertion();
+        self::assertStringStartsWith('-- phpMyAdmin SQL Dump', $output);
+        self::assertStringContainsString('INSERT INTO `test_table` (`id`, `name`, `datetimefield`) VALUES', $output);
+
+        $dbiDummy->assertAllQueriesConsumed();
+    }
+
+    #[RequiresPhpExtension('zlib')]
+    public function testDownloadFileWithOnFlyGzipStreamsInOrder(): void
+    {
+        $config = new Config();
+        Config::$instance = $config;
+        $config->selectedServer['DisableIS'] = true;
+        $config->set('SaveDir', '');
+        $config->set('CompressOnFly', true);
+
+        $dbiDummy = $this->createDbiDummy();
+        $dbiDummy->addResult('SET SQL_MODE=""', []);
+        $dbiDummy->addResult('SELECT @@session.time_zone', [['SYSTEM']]);
+        $dbiDummy->addResult('SET time_zone = "+00:00"', []);
+        $dbiDummy->addResult(
+            'SELECT `id`, `name`, `datetimefield` FROM `test_db`.`test_table`',
+            [
+                ['1', 'abcd', '2011-01-20 02:00:02'],
+                ['2', 'foo', '2010-01-20 02:00:02'],
+                ['3', 'Abcd', '2012-01-20 02:00:02'],
+            ],
+            ['id', 'name', 'datetimefield'],
+        );
+        $dbiDummy->addResult('SET time_zone = "SYSTEM"', []);
+
+        $dbi = $this->createDatabaseInterface($dbiDummy);
+        DatabaseInterface::$instance = $dbi;
+
+        Current::$database = 'test_db';
+        Current::$table = 'test_table';
+
+        $request = ServerRequestFactory::create()->createServerRequest('POST', 'https://example.com/')
+            ->withParsedBody([
+                'db' => 'test_db',
+                'table' => 'test_table',
+                'export_type' => 'table',
+                'export_method' => 'quick',
+                'template_id' => '',
+                'single_table' => '1',
+                'quick_or_custom' => 'custom',
+                'what' => 'sql',
+                'allrows' => '1',
+                'aliases_new' => '',
+                'output_format' => 'sendit',
+                'filename_template' => '@TABLE@',
+                'remember_template' => 'on',
+                'charset' => 'utf-8',
+                'compression' => 'gzip',
+                'maxsize' => '',
+                'sql_include_comments' => 'y',
+                'sql_header_comment' => '',
+                'sql_use_transaction' => 'y',
+                'sql_compatibility' => 'NONE',
+                'sql_structure_or_data' => 'structure_and_data',
+                'sql_create_table' => 'y',
+                'sql_auto_increment' => 'y',
+                'sql_create_view' => 'y',
+                'sql_create_trigger' => 'y',
+                'sql_backquotes' => 'y',
+                'sql_type' => 'INSERT',
+                'sql_insert_syntax' => 'both',
+                'sql_max_query_size' => '50000',
+                'sql_hex_for_binary' => 'y',
+                'sql_utc_time' => 'y',
+            ]);
+
+        // Force a tiny memory threshold so OutputHandler flushes multiple gzip members on the fly.
+        $iniReader = self::createStub(IniReader::class);
+        $iniReader->method('getMemoryLimitInBytes')->willReturn(800);
+
+        $errorHandler = new ErrorHandler();
+        $clock = new Clock();
+        $outputHandler = new OutputHandler();
+        $pluginFactory = $this->createPluginFactory($dbi, $config, $outputHandler);
+        $userPreferencesHandler = new UserPreferencesHandler(
+            $config,
+            $dbi,
+            new UserPreferences($dbi, new Relation($dbi, $config), new Template($config), $config, $clock),
+            new LanguageManager($config),
+            new ThemeManager(),
+            $errorHandler,
+        );
+
+        $exportController = new ExportController(
+            new ResponseRenderer(),
+            new Export($dbi, $outputHandler, $pluginFactory, $iniReader),
+            ResponseFactory::create(),
+            $config,
+            $userPreferencesHandler,
+            $dbi,
+            $pluginFactory,
+            $errorHandler,
+            $clock,
+        );
+
+        $handler = new class ($exportController) implements RequestHandlerInterface {
+            public function __construct(private ExportController $controller)
+            {
+            }
+
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                assert($request instanceof ServerRequest);
+
+                return ($this->controller)($request);
+            }
+        };
+
+        $response = (new OutputBuffering())->process($request, $handler);
+        self::assertSame('attachment; filename="test_table.sql.gz"', $response->getHeaderLine('Content-Disposition'));
+        self::assertSame('application/x-gzip', $response->getHeaderLine('Content-Type'));
+
+        echo $response->getBody();
+
+        $compressed = $this->getActualOutputForAssertion();
+        $decompressed = '';
+        $offset = 0;
+        $memberCount = 0;
+        $totalLength = strlen($compressed);
+        while ($offset < $totalLength) {
+            $inflateContext = inflate_init(ZLIB_ENCODING_GZIP);
+            self::assertNotFalse($inflateContext);
+            $chunk = inflate_add($inflateContext, substr($compressed, $offset));
+            self::assertIsString($chunk);
+            $readLength = inflate_get_read_len($inflateContext);
+            self::assertGreaterThan(0, $readLength);
+            $decompressed .= $chunk;
+            $offset += $readLength;
+            $memberCount++;
+        }
+
+        self::assertGreaterThan(1, $memberCount);
+        self::assertStringStartsWith('-- phpMyAdmin SQL Dump', $decompressed);
+        self::assertStringContainsString(
+            'INSERT INTO `test_table` (`id`, `name`, `datetimefield`) VALUES',
+            $decompressed,
+        );
+        self::assertStringEndsWith("/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;\n", $decompressed);
+
+        $dbiDummy->assertAllQueriesConsumed();
     }
 }
