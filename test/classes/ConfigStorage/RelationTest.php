@@ -2012,6 +2012,109 @@ class RelationTest extends AbstractTestCase
         $this->assertAllQueriesConsumed();
     }
 
+    public function testGetRelationParametersWithDisabledCentralColumnsHasAllFeatures(): void
+    {
+        parent::setGlobalDbi();
+
+        $GLOBALS['db'] = '';
+        $GLOBALS['server'] = 1;
+        $GLOBALS['cfg'] = [
+            'Server' => [
+                'user' => 'root',
+                'pmadb' => 'phpmyadmin',
+                'bookmarktable' => 'pma__bookmark',
+                'relation' => 'pma__relation',
+                'table_info' => 'pma__table_info',
+                'table_coords' => 'pma__table_coords',
+                'column_info' => 'pma__column_info',
+                'pdf_pages' => 'pma__pdf_pages',
+                'history' => 'pma__history',
+                'recent' => 'pma__recent',
+                'favorite' => 'pma__favorite',
+                'table_uiprefs' => 'pma__table_uiprefs',
+                'tracking' => 'pma__tracking',
+                'userconfig' => 'pma__userconfig',
+                'users' => 'pma__users',
+                'usergroups' => 'pma__usergroups',
+                'navigationhiding' => 'pma__navigationhiding',
+                'savedsearches' => 'pma__savedsearches',
+                'central_columns' => false,
+                'designer_settings' => 'pma__designer_settings',
+                'export_templates' => 'pma__export_templates',
+            ],
+        ];
+
+        $tables = [
+            'pma__bookmark',
+            'pma__relation',
+            'pma__table_info',
+            'pma__table_coords',
+            'pma__column_info',
+            'pma__pdf_pages',
+            'pma__history',
+            'pma__recent',
+            'pma__favorite',
+            'pma__table_uiprefs',
+            'pma__tracking',
+            'pma__userconfig',
+            'pma__users',
+            'pma__usergroups',
+            'pma__navigationhiding',
+            'pma__savedsearches',
+            'pma__designer_settings',
+            'pma__export_templates',
+        ];
+
+        $tableRows = [];
+        foreach ($tables as $table) {
+            $tableRows[] = [$table];
+        }
+
+        $this->dummyDbi->removeDefaultResults();
+        $this->dummyDbi->addSelectDb('phpmyadmin');
+        $this->dummyDbi->addResult(
+            'SHOW TABLES FROM `phpmyadmin`',
+            $tableRows,
+            ['Tables_in_phpmyadmin']
+        );
+
+        foreach ($tables as $table) {
+            $this->dummyDbi->addResult(
+                'SELECT NULL FROM `' . $table . '` LIMIT 0',
+                [['NULL']],
+                ['NULL']
+            );
+        }
+
+        $this->dummyDbi->addResult(
+            'SHOW COLUMNS FROM `phpmyadmin`.`pma__column_info`'
+            . ' WHERE Field IN (\'input_transformation\', \'input_transformation_options\')',
+            [
+                ['input_transformation'],
+                ['input_transformation_options'],
+            ],
+            ['Field']
+        );
+
+        unset($_SESSION['relation']);
+
+        $relation = new Relation($this->dbi);
+        $relationParameters = $relation->getRelationParameters();
+
+        self::assertNull($relationParameters->centralColumnsFeature);
+        self::assertTrue($relationParameters->hasAllFeatures());
+        self::assertTrue($relationParameters->toArray()['allworks']);
+
+        // Reading back from the session cache should keep allworks/hasAllFeatures true without running queries
+        $cachedRelationParameters = $relation->getRelationParameters();
+        self::assertNull($cachedRelationParameters->centralColumnsFeature);
+        self::assertTrue($cachedRelationParameters->hasAllFeatures());
+        self::assertTrue($cachedRelationParameters->toArray()['allworks']);
+
+        $this->assertAllSelectsConsumed();
+        $this->assertAllQueriesConsumed();
+    }
+
     public function testArePmadbTablesDefinedAndArePmadbTablesAllDisabled(): void
     {
         parent::setGlobalDbi();

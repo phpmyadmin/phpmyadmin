@@ -28,6 +28,7 @@ use PhpMyAdmin\Version;
 use Webmozart\Assert\Assert;
 use Webmozart\Assert\InvalidArgumentException;
 
+use function is_bool;
 use function is_string;
 
 /**
@@ -79,6 +80,8 @@ final class RelationParameters
     public $uiPreferencesFeature;
     /** @var UserPreferencesFeature|null */
     public $userPreferencesFeature;
+    /** @var bool */
+    private $allWorks;
 
     /**
      * @psalm-param non-empty-string|null $user
@@ -103,7 +106,8 @@ final class RelationParameters
         ?SqlHistoryFeature $sqlHistoryFeature = null,
         ?TrackingFeature $trackingFeature = null,
         ?UiPreferencesFeature $uiPreferencesFeature = null,
-        ?UserPreferencesFeature $userPreferencesFeature = null
+        ?UserPreferencesFeature $userPreferencesFeature = null,
+        ?bool $allWorks = null
     ) {
         $this->user = $user;
         $this->db = $db;
@@ -125,6 +129,26 @@ final class RelationParameters
         $this->trackingFeature = $trackingFeature;
         $this->uiPreferencesFeature = $uiPreferencesFeature;
         $this->userPreferencesFeature = $userPreferencesFeature;
+        $this->allWorks = $allWorks ?? (
+            $bookmarkFeature !== null
+            && $browserTransformationFeature !== null
+            && $centralColumnsFeature !== null
+            && $columnCommentsFeature !== null
+            && $configurableMenusFeature !== null
+            && $databaseDesignerSettingsFeature !== null
+            && $displayFeature !== null
+            && $exportTemplatesFeature !== null
+            && $favoriteTablesFeature !== null
+            && $navigationItemsHidingFeature !== null
+            && $pdfFeature !== null
+            && $recentlyUsedTablesFeature !== null
+            && $relationFeature !== null
+            && $savedQueryByExampleSearchesFeature !== null
+            && $sqlHistoryFeature !== null
+            && $trackingFeature !== null
+            && $uiPreferencesFeature !== null
+            && $userPreferencesFeature !== null
+        );
     }
 
     /**
@@ -283,6 +307,8 @@ final class RelationParameters
             }
         }
 
+        $allWorks = isset($params['allworks']) && is_bool($params['allworks']) ? $params['allworks'] : null;
+
         return new self(
             $user,
             $db,
@@ -303,7 +329,8 @@ final class RelationParameters
             $sqlHistoryFeature,
             $trackingFeature,
             $uiPreferencesFeature,
-            $userPreferencesFeature
+            $userPreferencesFeature,
+            $allWorks
         );
     }
 
@@ -438,24 +465,7 @@ final class RelationParameters
 
     public function hasAllFeatures(): bool
     {
-        return $this->bookmarkFeature !== null
-            && $this->browserTransformationFeature !== null
-            && $this->centralColumnsFeature !== null
-            && $this->columnCommentsFeature !== null
-            && $this->configurableMenusFeature !== null
-            && $this->databaseDesignerSettingsFeature !== null
-            && $this->displayFeature !== null
-            && $this->exportTemplatesFeature !== null
-            && $this->favoriteTablesFeature !== null
-            && $this->navigationItemsHidingFeature !== null
-            && $this->pdfFeature !== null
-            && $this->recentlyUsedTablesFeature !== null
-            && $this->relationFeature !== null
-            && $this->savedQueryByExampleSearchesFeature !== null
-            && $this->sqlHistoryFeature !== null
-            && $this->trackingFeature !== null
-            && $this->uiPreferencesFeature !== null
-            && $this->userPreferencesFeature !== null;
+        return $this->allWorks;
     }
 
     /**
