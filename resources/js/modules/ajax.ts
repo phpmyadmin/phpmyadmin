@@ -937,6 +937,8 @@ const AJAX = {
 
                 if (
                     'responseJSON' in request &&
+                    typeof request.responseJSON === 'object' &&
+                    request.responseJSON !== null &&
                     'isErrorResponse' in request.responseJSON &&
                     request.responseJSON.isErrorResponse
                 ) {
