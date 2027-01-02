@@ -262,10 +262,12 @@ Functions.addDateTimePicker = function () {
 Functions.handleRedirectAndReload = function (data) {
     if (parseInt(data.redirect_flag) === 1) {
         // add one more GET param to display session expiry msg
-        if (window.location.href.indexOf('?') === -1) {
-            window.location.href += '?session_expired=1';
-        } else {
-            window.location.href += CommonParams.get('arg_separator') + 'session_expired=1';
+        if (window.location.href.indexOf('session_expired=1') === -1) {
+            if (window.location.href.indexOf('?') === -1) {
+                window.location.href += '?session_expired=1';
+            } else {
+                window.location.href += CommonParams.get('arg_separator') + 'session_expired=1';
+            }
         }
         window.location.reload();
     } else if (parseInt(data.reload_flag) === 1) {
@@ -1872,7 +1874,7 @@ Functions.ajaxShowMessage = function (message, timeout, type) {
     var dismissable = true;
     // Handle the case when a empty data.message is passed.
     // We don't want the empty message
-    if (msg === '') {
+    if (typeof msg === 'string' && msg.trim() === '') {
         return true;
     } else if (! msg) {
         // If the message is undefined, show the default
