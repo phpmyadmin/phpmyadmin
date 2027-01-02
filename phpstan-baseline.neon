@@ -15726,7 +15726,7 @@ parameters:
 				Use dependency injection instead\.$#
 			'''
 			identifier: staticMethod.deprecated
-			count: 13
+			count: 16
 			path: tests/unit/Plugins/Auth/AuthenticationSignonTest.php
 
 		-
