@@ -1,5 +1,7 @@
 /**
  * @package PhpMyAdmin-Designer
+ *
+ * @test-module DesignerMove
  */
 
 /* global DesignerObjects */ // js/designer/objects.js
@@ -16,6 +18,7 @@ var alwaysShowText = false;
 
 AJAX.registerTeardown('designer/move.js', function () {
     $(document).off('fullscreenchange');
+    $(window).off('resize.designerSideMenu');
     $('#selflink').show();
 });
 
@@ -40,10 +43,38 @@ AJAX.registerOnload('designer/move.js', function () {
             var valueSent = 'off';
             DesignerMove.saveValueInConfig('full_screen', valueSent);
         }
+
+        DesignerMove.updateSideMenuHeight();
     });
+
+    $(window).on('resize.designerSideMenu', DesignerMove.updateSideMenuHeight);
+    DesignerMove.updateSideMenuHeight();
 
     $('#selflink').hide();
 });
+
+DesignerMove.updateSideMenuHeight = function () {
+    var sideMenu = document.getElementById('side_menu');
+    if (! sideMenu) {
+        return;
+    }
+
+    var rect = sideMenu.getBoundingClientRect();
+    var top = Math.max(0, rect.top);
+    var bottomOffset = 0;
+    var consoleBar = document.getElementById('pma_console_container');
+    if (consoleBar && ! document.fullscreenElement) {
+        var consoleHeight = consoleBar.getBoundingClientRect().height;
+        if (consoleHeight > 0) {
+            bottomOffset = consoleHeight;
+        }
+    }
+
+    var availableHeight = Math.floor(window.innerHeight - top - bottomOffset);
+    if (availableHeight > 0) {
+        sideMenu.style.maxHeight = availableHeight + 'px';
+    }
+};
 
 DesignerMove.markSaved = function () {
     change = 0;

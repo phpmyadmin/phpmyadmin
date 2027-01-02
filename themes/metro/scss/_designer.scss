@@ -392,10 +392,12 @@ a {
   position: fixed;
   width: auto;
   height: auto;
+  max-height: calc(100vh - 120px);
   background: #efefef;
   border: 1px solid #ccc;
   border-top: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 50;
   padding: 2px;
   margin-top: 0;
@@ -404,6 +406,7 @@ a {
 
 .content_fullscreen .side-menu {
   margin-left: 0;
+  max-height: calc(100vh - 45px);
 }
 
 .side-menu.right {
@@ -421,9 +424,11 @@ a {
   }
 
   a {
-    display: block;
+    display: flex;
+    align-items: center;
     float: none;
     overflow: hidden;
+    white-space: nowrap;
   }
 
   img,
