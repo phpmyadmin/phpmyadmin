@@ -362,7 +362,10 @@ final readonly class ReplaceController implements InvocableController
         if ($returnToSqlQuery !== '') {
             Current::$displayQuery = Current::$sqlQuery;
             Current::$displayMessage = Current::$message;
-            Current::$message = null;
+            if ($gotoInclude === '/sql' || $gotoInclude === '/table/change') {
+                Current::$message = null;
+            }
+
             Current::$sqlQuery = $returnToSqlQuery;
         }
 
