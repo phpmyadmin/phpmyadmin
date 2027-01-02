@@ -4154,8 +4154,9 @@ AJAX.registerOnload('functions.js', function () {
         }); // end $(document).on()
     }
 
-    if ($('textarea[name="view[as]"]').length !== 0) {
-        codeMirrorEditor = Functions.getSqlEditor($('textarea[name="view[as]"]'));
+    var $viewAsTextarea = $('#page_content').find('textarea[name="view[as]"]');
+    if ($viewAsTextarea.length !== 0) {
+        codeMirrorEditor = Functions.getSqlEditor($viewAsTextarea);
     }
 });
 
@@ -4189,6 +4190,9 @@ Functions.createViewModal = function ($this) {
                 codeMirrorEditor = Functions.getSqlEditor($('#createViewModal').find('textarea'));
                 $('input:visible[type=text]', $('#createViewModal')).first().trigger('focus');
                 $('#createViewModal').off('shown.bs.modal');
+            });
+            $('#createViewModal').off('hidden.bs.modal').one('hidden.bs.modal', function () {
+                $('#createViewModal').find('.modal-body').first().empty();
             });
             $('#createViewModal').modal('show');
         } else {
