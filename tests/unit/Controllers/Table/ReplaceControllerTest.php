@@ -18,6 +18,7 @@ use PhpMyAdmin\Controllers\Table\SqlController as TableSqlController;
 use PhpMyAdmin\Current;
 use PhpMyAdmin\Dbal\DatabaseInterface;
 use PhpMyAdmin\FileListing;
+use PhpMyAdmin\Html\Generator;
 use PhpMyAdmin\Http\ServerRequest;
 use PhpMyAdmin\InsertEdit;
 use PhpMyAdmin\Sql;
@@ -210,5 +211,170 @@ class ReplaceControllerTest extends AbstractTestCase
             [['a', 'c'], false, true],
             $result,
         );
+    }
+
+    public function testReplacePreservesMessageAndQueryWhenReturningToTableSql(): void
+    {
+        UrlParams::$params = [];
+        UrlParams::$goto = 'index.php?route=/table/sql';
+        Current::$sqlQuery = 'SELECT * FROM `test_tbl`';
+        Current::$displayQuery = null;
+        Current::$displayMessage = null;
+        Current::$message = null;
+
+        $request = self::createStub(ServerRequest::class);
+        $request->method('getParsedBodyParamAsStringOrNull')->willReturnMap([
+            ['after_insert', null, 'back'],
+        ]);
+        $request->method('getParsedBodyParam')->willReturnMap([
+            ['where_clause', null, ['`test_tbl`.`id` = 1']],
+            ['submit_type', null, 'insert'],
+            ['fields', null, ['multi_edit' => [['val']]]],
+            ['fields_name', null, ['multi_edit' => [['col']]]],
+            ['fields_prev', null, ['multi_edit' => [[]]]],
+            ['funcs', null, ['multi_edit' => [[]]]],
+            ['salt', null, ['multi_edit' => [[]]]],
+            ['fields_type', null, ['multi_edit' => [['varchar']]]],
+            ['fields_null', null, ['multi_edit' => [[]]]],
+            ['fields_null_prev', null, ['multi_edit' => [[]]]],
+            ['auto_increment', null, ['multi_edit' => [[]]]],
+            ['virtual', null, ['multi_edit' => [[]]]],
+        ]);
+
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->cachedAffectedRows = 1;
+        $dbi = $this->createDatabaseInterface($dummyDbi);
+        $config = new Config();
+        $relation = new Relation($dbi, $config);
+        $transformations = new Transformations($dbi, $relation);
+        $template = new Template($config);
+        $response = new ResponseRenderer();
+
+        $tableSqlController = $this->createMock(TableSqlController::class);
+        $tableSqlController->expects(self::once())->method('__invoke')->willReturn($response->response());
+
+        $replaceController = new ReplaceController(
+            $response,
+            new InsertEdit(
+                $dbi,
+                $relation,
+                $transformations,
+                new FileListing(),
+                $template,
+                $config,
+                $response,
+                new IniReader(),
+            ),
+            $transformations,
+            $relation,
+            $dbi,
+            self::createStub(SqlController::class),
+            self::createStub(DatabaseSqlController::class),
+            self::createStub(ChangeController::class),
+            $tableSqlController,
+            $template,
+        );
+
+        $dummyDbi->addSelectDb('my_db');
+        $dummyDbi->addResult(
+            "SELECT COLUMN_NAME, CASE WHEN INSTR(EXTRA, 'DEFAULT_GENERATED') THEN COLUMN_DEFAULT "
+                . "ELSE CONCAT('''', COLUMN_DEFAULT, '''') END AS COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS "
+                . "WHERE TABLE_NAME = 'test_tbl' AND TABLE_SCHEMA = 'my_db'",
+            [['col', null]],
+        );
+        $dummyDbi->addResult("INSERT INTO `test_tbl` (`col`) VALUES ('val')", true);
+
+        $replaceController($request);
+
+        self::assertNotNull(Current::$message);
+        self::assertSame("INSERT INTO `test_tbl` (`col`) VALUES ('val');", Current::$displayQuery);
+        self::assertSame('SELECT * FROM `test_tbl`', Current::$sqlQuery);
+
+        $rendered = Generator::getMessage(Current::$message);
+        self::assertStringContainsString('1 row inserted.', $rendered);
+        self::assertStringContainsString("INSERT INTO `test_tbl` (`col`) VALUES ('val');", $rendered);
+        $dummyDbi->assertAllSelectsConsumed();
+        $dummyDbi->assertAllQueriesConsumed();
+    }
+
+    public function testReplaceClearsMessageWhenReturningToSqlController(): void
+    {
+        UrlParams::$params = [];
+        UrlParams::$goto = 'index.php?route=/sql';
+        Current::$sqlQuery = 'SELECT * FROM `test_tbl`';
+        Current::$displayQuery = null;
+        Current::$displayMessage = null;
+        Current::$message = null;
+
+        $request = self::createStub(ServerRequest::class);
+        $request->method('getParsedBodyParamAsStringOrNull')->willReturnMap([
+            ['after_insert', null, 'back'],
+        ]);
+        $request->method('getParsedBodyParam')->willReturnMap([
+            ['where_clause', null, ['`test_tbl`.`id` = 1']],
+            ['submit_type', null, 'insert'],
+            ['fields', null, ['multi_edit' => [['val']]]],
+            ['fields_name', null, ['multi_edit' => [['col']]]],
+            ['fields_prev', null, ['multi_edit' => [[]]]],
+            ['funcs', null, ['multi_edit' => [[]]]],
+            ['salt', null, ['multi_edit' => [[]]]],
+            ['fields_type', null, ['multi_edit' => [['varchar']]]],
+            ['fields_null', null, ['multi_edit' => [[]]]],
+            ['fields_null_prev', null, ['multi_edit' => [[]]]],
+            ['auto_increment', null, ['multi_edit' => [[]]]],
+            ['virtual', null, ['multi_edit' => [[]]]],
+        ]);
+
+        $dummyDbi = $this->createDbiDummy();
+        $dummyDbi->cachedAffectedRows = 1;
+        $dbi = $this->createDatabaseInterface($dummyDbi);
+        $config = new Config();
+        $relation = new Relation($dbi, $config);
+        $transformations = new Transformations($dbi, $relation);
+        $template = new Template($config);
+        $response = new ResponseRenderer();
+
+        $sqlController = $this->createMock(SqlController::class);
+        $sqlController->expects(self::once())->method('__invoke')->willReturn($response->response());
+
+        $replaceController = new ReplaceController(
+            $response,
+            new InsertEdit(
+                $dbi,
+                $relation,
+                $transformations,
+                new FileListing(),
+                $template,
+                $config,
+                $response,
+                new IniReader(),
+            ),
+            $transformations,
+            $relation,
+            $dbi,
+            $sqlController,
+            self::createStub(DatabaseSqlController::class),
+            self::createStub(ChangeController::class),
+            self::createStub(TableSqlController::class),
+            $template,
+        );
+
+        $dummyDbi->addSelectDb('my_db');
+        $dummyDbi->addResult(
+            "SELECT COLUMN_NAME, CASE WHEN INSTR(EXTRA, 'DEFAULT_GENERATED') THEN COLUMN_DEFAULT "
+                . "ELSE CONCAT('''', COLUMN_DEFAULT, '''') END AS COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS "
+                . "WHERE TABLE_NAME = 'test_tbl' AND TABLE_SCHEMA = 'my_db'",
+            [['col', null]],
+        );
+        $dummyDbi->addResult("INSERT INTO `test_tbl` (`col`) VALUES ('val')", true);
+
+        $replaceController($request);
+
+        self::assertNull(Current::$message);
+        self::assertNotNull(Current::$displayMessage);
+        self::assertSame("INSERT INTO `test_tbl` (`col`) VALUES ('val');", Current::$displayQuery);
+        self::assertSame('SELECT * FROM `test_tbl`', Current::$sqlQuery);
+        $dummyDbi->assertAllSelectsConsumed();
+        $dummyDbi->assertAllQueriesConsumed();
     }
 }
