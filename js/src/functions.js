@@ -4167,15 +4167,17 @@ Functions.createViewModal = function ($this) {
     $.post($this.attr('href'), params, function (data) {
         if (typeof data !== 'undefined' && data.success === true) {
             Functions.ajaxRemoveMessage($msg);
-            $('#createViewModalGoButton').on('click', function () {
+            var $createViewModal = $('#createViewModal');
+            var $createViewModalGoButton = $('#createViewModalGoButton');
+            $createViewModalGoButton.off('click').on('click', function () {
                 if (typeof CodeMirror !== 'undefined') {
                     codeMirrorEditor.save();
                 }
                 $msg = Functions.ajaxShowMessage();
-                $.post('index.php?route=/view/create', $('#createViewModal').find('form').serialize(), function (data) {
+                $.post('index.php?route=/view/create', $createViewModal.find('form').serialize(), function (data) {
                     Functions.ajaxRemoveMessage($msg);
                     if (typeof data !== 'undefined' && data.success === true) {
-                        $('#createViewModal').modal('hide');
+                        $createViewModal.modal('hide');
                         $('.result_query').html(data.message);
                         Navigation.reload();
                     } else {
@@ -4183,14 +4185,16 @@ Functions.createViewModal = function ($this) {
                     }
                 });
             });
-            $('#createViewModal').find('.modal-body').first().html(data.message);
+            $createViewModal.find('.modal-body').first().html(data.message);
             // Attach syntax highlighted editor
-            $('#createViewModal').on('shown.bs.modal', function () {
-                codeMirrorEditor = Functions.getSqlEditor($('#createViewModal').find('textarea'));
-                $('input:visible[type=text]', $('#createViewModal')).first().trigger('focus');
-                $('#createViewModal').off('shown.bs.modal');
+            $createViewModal.off('shown.bs.modal').one('shown.bs.modal', function () {
+                codeMirrorEditor = Functions.getSqlEditor($createViewModal.find('textarea'));
+                $('input:visible[type=text]', $createViewModal).first().trigger('focus');
             });
-            $('#createViewModal').modal('show');
+            $createViewModal.off('hidden.bs.modal').one('hidden.bs.modal', function () {
+                $createViewModalGoButton.off('click');
+            });
+            $createViewModal.modal('show');
         } else {
             Functions.ajaxShowMessage(data.error);
         }
