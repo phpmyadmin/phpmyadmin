@@ -39,7 +39,7 @@ final readonly class RecentTableHandling implements MiddlewareInterface
         if ($db !== null && $table !== null) {
             $recentTable = new RecentFavoriteTable($db, $table);
             $isAddedOrError = RecentFavoriteTables::getInstance(TableType::Recent)->add($recentTable);
-            if ($isAddedOrError instanceof Message) {
+            if ($isAddedOrError instanceof Message && $response->getBody()->isWritable()) {
                 $response->getBody()->write($isAddedOrError->getMessage());
             }
         }
