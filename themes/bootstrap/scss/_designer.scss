@@ -451,9 +451,11 @@ a {
   position: fixed;
   width: auto;
   height: auto;
+  max-height: calc(100vh - 120px);
   background: #efefef;
   border: 1px solid grey;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 50;
   padding: 2px;
 
@@ -467,16 +469,22 @@ a {
   }
 
   a {
-    display: block;
+    display: flex;
+    align-items: center;
     float: none;
     overflow: hidden;
     line-height: 1em;
+    white-space: nowrap;
   }
 
   img,
   .text {
     float: left;
   }
+}
+
+.content_fullscreen .side-menu {
+  max-height: calc(100vh - 45px);
 }
 
 #name-panel {
