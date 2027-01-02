@@ -158,11 +158,11 @@ function addColumnToIndex (sourceArray, arrayIndex, indexChoice, colIndex): void
         Indexes.removeColumnFromIndex(colIndex);
     }
 
-    const indexName = ($('input[name="index[Key_name]"]').val() as string);
-    const indexComment = $('input[name="index[Index_comment]"]').val();
-    const keyBlockSize = $('input[name="index[Key_block_size]"]').val();
-    const parser = $('input[name="index[Parser]"]').val();
-    const indexType = $('select[name="index[Index_type]"]').val();
+    const indexName = ($('input[name="index[Key_name]"]').val() as string) ?? '';
+    const indexComment = $('input[name="index[Index_comment]"]').val() ?? '';
+    const keyBlockSize = $('input[name="index[Key_block_size]"]').val() ?? '';
+    const parser = $('input[name="index[Parser]"]').val() ?? '';
+    const indexType = $('select[name="index[Index_type]"]').val() ?? '';
     const columns = [];
     $('#index_columns').find('tbody').find('tr').each(function () {
         // Get columns in particular order.
@@ -332,11 +332,11 @@ function showAddIndexDialog (sourceArray, arrayIndex, targetColumns, colIndex, i
 
     createAddIndexModal();
 
-    $('#addIndexModalGoButton').on('click', function () {
+    $('#addIndexModalGoButton').off('click').on('click', function () {
         addIndexGo(sourceArray, arrayIndex, index, colIndex);
     });
 
-    $('#addIndexModalCancelButton').on('click', function () {
+    $('#addIndexModalCancelButton').off('click').on('click', function () {
         if (colIndex >= 0) {
             // Handle state on 'Cancel'.
             const $selectList = $('select[name="field_key[' + colIndex + ']"]');
@@ -352,7 +352,7 @@ function showAddIndexDialog (sourceArray, arrayIndex, targetColumns, colIndex, i
         $('#addIndexModal').modal('hide');
     });
 
-    $('#addIndexModalCloseButton').on('click', function () {
+    $('#addIndexModalCloseButton').off('click').on('click', function () {
         $('#addIndexModal').modal('hide');
     });
 
@@ -370,7 +370,7 @@ function showAddIndexDialog (sourceArray, arrayIndex, targetColumns, colIndex, i
                     $('#addIndex').remove();
                 }
 
-                $('#addIndexModal').on('keypress', function (e) {
+                $('#addIndexModal').off('keypress').on('keypress', function (e) {
                     if (e.which === 13 || e.keyCode === 13 || (window.event as KeyboardEvent).keyCode === 13) {
                         e.preventDefault();
                         console.log('BOOM');
@@ -460,8 +460,10 @@ function indexTypeSelectionDialog (sourceArray, indexChoice, colIndex): void {
 
     createAddIndexModal();
 
+    $('#addIndexModal').off('keypress');
+
     // 'OK' operation.
-    $('#addIndexModalGoButton').on('click', function () {
+    $('#addIndexModalGoButton').off('click').on('click', function () {
         if ($('#single_column').is(':checked')) {
             const index = {
                 'Key_name': (indexChoice === 'primary' ? 'PRIMARY' : ''),
@@ -499,7 +501,7 @@ function indexTypeSelectionDialog (sourceArray, indexChoice, colIndex): void {
         $('#addIndexModal').modal('hide');
     });
 
-    $('#addIndexModalCancelButton').on('click', function () {
+    $('#addIndexModalCancelButton').off('click').on('click', function () {
         // Handle state on 'Cancel'.
         const $selectList = $('select[name="field_key[' + colIndex + ']"]');
         if (! $selectList.attr('data-index').length) {
@@ -513,7 +515,7 @@ function indexTypeSelectionDialog (sourceArray, indexChoice, colIndex): void {
         removeIndexOnChangeEvent();
     });
 
-    $('#addIndexModalCloseButton').on('click', function () {
+    $('#addIndexModalCloseButton').off('click').on('click', function () {
         removeIndexOnChangeEvent();
     });
 

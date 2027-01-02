@@ -157,7 +157,12 @@ class CreateAddField
         $indexFields = [];
         foreach ($index['columns'] as $key => $column) {
             $indexFields[$key] = Util::backquote(rtrim($_POST['field_name'][$column['col_index']]));
-            if (! $column['size']) {
+            if (
+                ! isset($column['size'])
+                || $column['size'] === ''
+                || $column['size'] === '0'
+                || $column['size'] === 0
+            ) {
                 continue;
             }
 
@@ -166,24 +171,34 @@ class CreateAddField
 
         $sqlQuery .= ' (' . implode(', ', $indexFields) . ')';
 
-        if ($index['Key_block_size']) {
+        if (
+            isset($index['Key_block_size'])
+            && $index['Key_block_size'] !== ''
+            && $index['Key_block_size'] !== '0'
+            && $index['Key_block_size'] !== 0
+        ) {
             $sqlQuery .= ' KEY_BLOCK_SIZE = ' . (int) $index['Key_block_size'];
         }
 
         // specifying index type is allowed only for primary, unique and index only
         if (
-            $index['Index_choice'] !== 'SPATIAL'
+            isset($index['Index_choice'], $index['Index_type'])
+            && $index['Index_choice'] !== 'SPATIAL'
             && $index['Index_choice'] !== 'FULLTEXT'
             && in_array($index['Index_type'], Index::getIndexTypes(), true)
         ) {
             $sqlQuery .= ' USING ' . $index['Index_type'];
         }
 
-        if ($index['Index_choice'] === 'FULLTEXT' && $index['Parser']) {
+        if (
+            isset($index['Index_choice'], $index['Parser'])
+            && $index['Index_choice'] === 'FULLTEXT'
+            && $index['Parser'] !== ''
+        ) {
             $sqlQuery .= ' WITH PARSER ' . $index['Parser'];
         }
 
-        if ($index['Index_comment']) {
+        if (isset($index['Index_comment']) && $index['Index_comment'] !== '') {
             $sqlQuery .= ' COMMENT ' . $this->dbi->quoteString($index['Index_comment']);
         }
 
