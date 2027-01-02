@@ -4970,7 +4970,8 @@
     <MixedArrayAccess occurrences="1">
       <code>$event['name']</code>
     </MixedArrayAccess>
-    <MixedArrayAssignment occurrences="9">
+    <MixedArrayAssignment occurrences="10">
+      <code>$errors[]</code>
       <code>$errors[]</code>
       <code>$errors[]</code>
       <code>$errors[]</code>
@@ -5003,7 +5004,7 @@
     <MixedOperand occurrences="1">
       <code>$string</code>
     </MixedOperand>
-    <PossiblyInvalidArgument occurrences="17">
+    <PossiblyInvalidArgument occurrences="21">
       <code>$_POST['item_comment']</code>
       <code>$_POST['item_definer']</code>
       <code>$_POST['item_definer']</code>
@@ -5014,6 +5015,7 @@
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
+      <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_starts']</code>
@@ -5021,14 +5023,19 @@
       <code>$_REQUEST['item_name']</code>
       <code>$itemName</code>
       <code>$itemName</code>
+      <code>$name ?? $_POST['item_name']</code>
+      <code>$trialName</code>
+      <code>$trialName</code>
     </PossiblyInvalidArgument>
-    <PossiblyInvalidCast occurrences="10">
+    <PossiblyInvalidCast occurrences="12">
       <code>$_POST['item_comment']</code>
       <code>$_POST['item_definer']</code>
       <code>$_POST['item_ends']</code>
       <code>$_POST['item_execute_at']</code>
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
+      <code>$_POST['item_name']</code>
+      <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_starts']</code>
       <code>$_REQUEST['item_name']</code>
@@ -5433,7 +5440,7 @@
       <code>$routine['item_num_params']</code>
       <code>$string</code>
     </MixedOperand>
-    <PossiblyInvalidArgument occurrences="34">
+    <PossiblyInvalidArgument occurrences="40">
       <code>$_GET['item_name']</code>
       <code>$_GET['item_name']</code>
       <code>$_GET['item_name']</code>
@@ -5450,6 +5457,9 @@
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
+      <code>$_POST['item_name']</code>
+      <code>$_POST['item_name']</code>
+      <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_type']</code>
@@ -5468,11 +5478,14 @@
       <code>$itemReturnType</code>
       <code>$itemType</code>
       <code>$itemType</code>
+      <code>$trialName</code>
+      <code>$trialName</code>
+      <code>$trialName</code>
     </PossiblyInvalidArgument>
     <PossiblyInvalidArrayAccess occurrences="1">
       <code>$params['dir'][$i]</code>
     </PossiblyInvalidArrayAccess>
-    <PossiblyInvalidCast occurrences="22">
+    <PossiblyInvalidCast occurrences="24">
       <code>$_GET['item_name']</code>
       <code>$_GET['item_name']</code>
       <code>$_GET['item_name']</code>
@@ -5484,6 +5497,8 @@
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
+      <code>$_POST['item_name']</code>
+      <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_type']</code>
       <code>$_POST['item_returnopts_num']</code>
@@ -5499,12 +5514,13 @@
     <PossiblyInvalidIterator occurrences="1">
       <code>$retval['item_param_dir']</code>
     </PossiblyInvalidIterator>
-    <PossiblyInvalidOperand occurrences="9">
+    <PossiblyInvalidOperand occurrences="10">
       <code>$_POST['item_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_type']</code>
       <code>$_POST['item_original_type']</code>
       <code>$_POST['item_returnlength']</code>
+      <code>$_POST['item_type']</code>
       <code>$_POST['item_type']</code>
       <code>$itemDefinition</code>
       <code>$itemReturnType</code>
@@ -5549,8 +5565,9 @@
     </RedundantPropertyInitializationCheck>
   </file>
   <file src="libraries/classes/Database/Triggers.php">
-    <MixedArgument occurrences="17">
+    <MixedArgument occurrences="18">
       <code>$create_item</code>
+      <code>$db</code>
       <code>$db</code>
       <code>$db</code>
       <code>$db</code>
@@ -5568,7 +5585,9 @@
       <code>$table</code>
       <code>$table</code>
     </MixedArgument>
-    <MixedArrayAssignment occurrences="9">
+    <MixedArrayAssignment occurrences="11">
+      <code>$errors[]</code>
+      <code>$errors[]</code>
       <code>$errors[]</code>
       <code>$errors[]</code>
       <code>$errors[]</code>
@@ -5589,9 +5608,9 @@
     </MixedMethodCall>
     <MixedOperand occurrences="2">
       <code>$string</code>
-      <code>$trigger['drop']</code>
+      <code>$trigger['drop'] ?? ''</code>
     </MixedOperand>
-    <PossiblyInvalidArgument occurrences="12">
+    <PossiblyInvalidArgument occurrences="19">
       <code>$_POST['item_definer']</code>
       <code>$_POST['item_definer']</code>
       <code>$_POST['item_name']</code>
@@ -5599,15 +5618,24 @@
       <code>$_POST['item_name']</code>
       <code>$_POST['item_name']</code>
       <code>$_POST['item_original_name']</code>
+      <code>$_POST['item_original_name']</code>
+      <code>$_POST['item_original_name']</code>
+      <code>$_POST['item_original_name']</code>
       <code>$_POST['item_table']</code>
       <code>$_REQUEST['item_name']</code>
       <code>$_REQUEST['item_name']</code>
       <code>$itemName</code>
       <code>$itemName</code>
+      <code>$name ?? $_POST['item_name']</code>
+      <code>$trialName</code>
+      <code>$trialName</code>
+      <code>$trialName</code>
     </PossiblyInvalidArgument>
-    <PossiblyInvalidCast occurrences="4">
+    <PossiblyInvalidCast occurrences="6">
       <code>$_POST['item_definer']</code>
       <code>$_POST['item_name']</code>
+      <code>$_POST['item_name']</code>
+      <code>$_POST['item_original_name']</code>
       <code>$_POST['item_original_name']</code>
       <code>$_REQUEST['item_name']</code>
     </PossiblyInvalidCast>

@@ -12,12 +12,15 @@ use PhpMyAdmin\Template;
 use PhpMyAdmin\Util;
 
 use function __;
+use function bin2hex;
 use function count;
 use function explode;
 use function htmlspecialchars;
 use function in_array;
 use function intval;
+use function mb_strtolower;
 use function mb_strtoupper;
+use function random_bytes;
 use function sprintf;
 use function str_contains;
 use function strtoupper;
@@ -98,8 +101,10 @@ class Events
                     $drop_item = 'DROP EVENT IF EXISTS '
                         . Util::backquote($_POST['item_original_name'])
                         . ";\n";
-                    $result = $this->dbi->tryQuery($drop_item);
-                    if (! $result) {
+                    $trialError = $this->tryNewVersion($item_query);
+                    if ($trialError !== '') {
+                        $errors[] = $trialError;
+                    } elseif (! $this->dbi->tryQuery($drop_item)) {
                         $errors[] = sprintf(
                             __('The following query has failed: "%s"'),
                             htmlspecialchars($drop_item)
@@ -396,11 +401,43 @@ class Events
     }
 
     /**
+     * Creates the new version of an event next to the old one and removes it again
+     *
+     * The old event can not always be restored once it is dropped, for example when it
+     * belongs to another user. So errors should show up while it still exists.
+     *
+     * It is always disabled, so that it does not run, and always preserved. Otherwise the server
+     * accepts an event in the past without creating it, and even if the name is already taken.
+     *
+     * @return string error message, or an empty string if the server accepts the new version
+     */
+    private function tryNewVersion(string $itemQuery): string
+    {
+        $isRenamed = mb_strtolower($_POST['item_name']) !== mb_strtolower($_POST['item_original_name']);
+        // Using the new name also finds out if it is already taken
+        $trialName = $isRenamed ? $_POST['item_name'] : 'pma_' . bin2hex(random_bytes(8));
+
+        if (
+            $this->dbi->tryQuery($this->getQueryFromRequest($trialName, true))
+            && $this->dbi->tryQuery('DROP EVENT IF EXISTS ' . Util::backquote($trialName) . ';')
+        ) {
+            return '';
+        }
+
+        return sprintf(__('The following query has failed: "%s"'), htmlspecialchars($itemQuery))
+            . '<br>'
+            . __('MySQL said: ') . $this->dbi->getError();
+    }
+
+    /**
      * Composes the query necessary to create an event from an HTTP request.
+     *
+     * @param string|null $name    Name to use instead of the one from the request
+     * @param bool        $isTrial Whether to preserve and disable the event regardless of the request
      *
      * @return string  The CREATE EVENT query.
      */
-    public function getQueryFromRequest()
+    public function getQueryFromRequest(?string $name = null, bool $isTrial = false)
     {
         global $errors;
 
@@ -417,7 +454,7 @@ class Events
 
         $query .= 'EVENT ';
         if (! empty($_POST['item_name'])) {
-            $query .= Util::backquote($_POST['item_name']) . ' ';
+            $query .= Util::backquote($name ?? $_POST['item_name']) . ' ';
         } else {
             $errors[] = __('You must provide an event name!');
         }
@@ -461,12 +498,14 @@ class Events
         }
 
         $query .= 'ON COMPLETION ';
-        if (empty($_POST['item_preserve'])) {
+        if (empty($_POST['item_preserve']) && ! $isTrial) {
             $query .= 'NOT ';
         }
 
         $query .= 'PRESERVE ';
-        if (! empty($_POST['item_status'])) {
+        if ($isTrial) {
+            $query .= 'DISABLE ';
+        } elseif (! empty($_POST['item_status'])) {
             foreach ($this->status['display'] as $key => $value) {
                 if ($value == $_POST['item_status']) {
                     $query .= $this->status['query'][$key] . ' ';

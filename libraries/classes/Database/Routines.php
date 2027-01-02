@@ -19,6 +19,7 @@ use PhpMyAdmin\Util;
 use function __;
 use function _ngettext;
 use function array_merge;
+use function bin2hex;
 use function count;
 use function explode;
 use function htmlentities;
@@ -31,8 +32,10 @@ use function max;
 use function mb_strtolower;
 use function mb_strtoupper;
 use function preg_match;
+use function random_bytes;
 use function sprintf;
 use function str_contains;
+use function str_replace;
 use function stripos;
 use function substr;
 use function trim;
@@ -219,8 +222,10 @@ class Routines
                     $drop_routine = 'DROP ' . $_POST['item_original_type'] . ' '
                         . Util::backquote($_POST['item_original_name'])
                         . ";\n";
-                    $result = $this->dbi->tryQuery($drop_routine);
-                    if (! $result) {
+                    $trialError = $this->tryNewVersion($routine_query);
+                    if ($trialError !== '') {
+                        $errors[] = $trialError;
+                    } elseif (! $this->dbi->tryQuery($drop_routine)) {
                         $errors[] = sprintf(
                             __('The following query has failed: "%s"'),
                             htmlspecialchars($drop_routine)
@@ -299,6 +304,39 @@ class Routines
         $this->response->addJSON('message', $output);
         $this->response->addJSON('tableType', 'routines');
         exit;
+    }
+
+    /**
+     * Creates the new version of a routine next to the old one and removes it again
+     *
+     * The old routine can not always be restored once it is dropped, for example when it
+     * belongs to another user. So errors should show up while it still exists.
+     *
+     * @return string error message, or an empty string if the server accepts the new version
+     */
+    private function tryNewVersion(string $routineQuery): string
+    {
+        // Without this setting, users may not be allowed to drop the routines they create
+        if ($this->dbi->fetchValue('SELECT @@automatic_sp_privileges;') === '0') {
+            return '';
+        }
+
+        $isRenamed = $_POST['item_type'] !== $_POST['item_original_type']
+            || mb_strtolower($_POST['item_name']) !== mb_strtolower($_POST['item_original_name']);
+        // Using the new name also finds out if it is already taken
+        $trialName = $isRenamed ? $_POST['item_name'] : 'pma_' . bin2hex(random_bytes(8));
+
+        if (
+            $this->dbi->tryQuery($this->getQueryFromRequest($trialName))
+            && $this->dbi->tryQuery('DROP ' . $_POST['item_type'] . ' ' . Util::backquote($trialName) . ';')
+        ) {
+            return '';
+        }
+
+        return sprintf(__('The following query has failed: "%s"'), htmlspecialchars($routineQuery))
+            . '<br>'
+            . __('MySQL said: ')
+            . str_replace($trialName, htmlspecialchars($_POST['item_name']), $this->dbi->getError());
     }
 
     /**
@@ -965,15 +1003,17 @@ class Routines
     /**
      * Composes the query necessary to create a routine from an HTTP request.
      *
+     * @param string|null $name Name to use instead of the one from the request
+     *
      * @return string  The CREATE [ROUTINE | PROCEDURE] query.
      */
-    public function getQueryFromRequest(): string
+    public function getQueryFromRequest(?string $name = null): string
     {
         global $errors;
 
         $itemType = $_POST['item_type'] ?? '';
         $itemDefiner = $_POST['item_definer'] ?? '';
-        $itemName = $_POST['item_name'] ?? '';
+        $itemName = $name ?? $_POST['item_name'] ?? '';
 
         $query = 'CREATE ';
         if (! empty($itemDefiner)) {

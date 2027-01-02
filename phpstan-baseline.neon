@@ -13115,7 +13115,7 @@ parameters:
 
 		-
 			message: "#^Cannot access an offset on mixed\\.$#"
-			count: 9
+			count: 10
 			path: libraries/classes/Database/Events.php
 
 		-
@@ -13164,6 +13164,16 @@ parameters:
 			path: libraries/classes/Database/Events.php
 
 		-
+			message: "#^Only booleans are allowed in &&, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given on the left side\\.$#"
+			count: 1
+			path: libraries/classes/Database/Events.php
+
+		-
+			message: "#^Only booleans are allowed in &&, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given on the right side\\.$#"
+			count: 1
+			path: libraries/classes/Database/Events.php
+
+		-
 			message: "#^Only booleans are allowed in a negated boolean, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given\\.$#"
 			count: 4
 			path: libraries/classes/Database/Events.php
@@ -13205,7 +13215,7 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$identifier of static method PhpMyAdmin\\\\Util\\:\\:backquote\\(\\) expects string\\|Stringable\\|null, mixed given\\.$#"
-			count: 8
+			count: 9
 			path: libraries/classes/Database/Events.php
 
 		-
@@ -13219,8 +13229,18 @@ parameters:
 			path: libraries/classes/Database/Events.php
 
 		-
+			message: "#^Parameter \\#1 \\$name of method PhpMyAdmin\\\\Database\\\\Events\\:\\:getQueryFromRequest\\(\\) expects string\\|null, mixed given\\.$#"
+			count: 1
+			path: libraries/classes/Database/Events.php
+
+		-
 			message: "#^Parameter \\#1 \\$query of method PhpMyAdmin\\\\DatabaseInterface\\:\\:tryQuery\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
+			path: libraries/classes/Database/Events.php
+
+		-
+			message: "#^Parameter \\#1 \\$str of function mb_strtolower expects string, mixed given\\.$#"
+			count: 2
 			path: libraries/classes/Database/Events.php
 
 		-
@@ -14024,6 +14044,16 @@ parameters:
 			path: libraries/classes/Database/Routines.php
 
 		-
+			message: "#^Only booleans are allowed in &&, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given on the left side\\.$#"
+			count: 1
+			path: libraries/classes/Database/Routines.php
+
+		-
+			message: "#^Only booleans are allowed in &&, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given on the right side\\.$#"
+			count: 1
+			path: libraries/classes/Database/Routines.php
+
+		-
 			message: "#^Only booleans are allowed in &&, int\\|false given on the right side\\.$#"
 			count: 2
 			path: libraries/classes/Database/Routines.php
@@ -14085,7 +14115,7 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$identifier of static method PhpMyAdmin\\\\Util\\:\\:backquote\\(\\) expects string\\|Stringable\\|null, mixed given\\.$#"
-			count: 17
+			count: 18
 			path: libraries/classes/Database/Routines.php
 
 		-
@@ -14109,6 +14139,11 @@ parameters:
 			path: libraries/classes/Database/Routines.php
 
 		-
+			message: "#^Parameter \\#1 \\$name of method PhpMyAdmin\\\\Database\\\\Routines\\:\\:getQueryFromRequest\\(\\) expects string\\|null, mixed given\\.$#"
+			count: 1
+			path: libraries/classes/Database/Routines.php
+
+		-
 			message: "#^Parameter \\#1 \\$quotedString of static method PhpMyAdmin\\\\Util\\:\\:unQuote\\(\\) expects string, mixed given\\.$#"
 			count: 1
 			path: libraries/classes/Database/Routines.php
@@ -14119,8 +14154,13 @@ parameters:
 			path: libraries/classes/Database/Routines.php
 
 		-
+			message: "#^Parameter \\#1 \\$search of function str_replace expects array\\|string, mixed given\\.$#"
+			count: 1
+			path: libraries/classes/Database/Routines.php
+
+		-
 			message: "#^Parameter \\#1 \\$str of function mb_strtolower expects string, mixed given\\.$#"
-			count: 7
+			count: 9
 			path: libraries/classes/Database/Routines.php
 
 		-
@@ -14140,7 +14180,7 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$string of function htmlspecialchars expects string, mixed given\\.$#"
-			count: 4
+			count: 5
 			path: libraries/classes/Database/Routines.php
 
 		-
@@ -14305,7 +14345,7 @@ parameters:
 
 		-
 			message: "#^Cannot access an offset on mixed\\.$#"
-			count: 9
+			count: 11
 			path: libraries/classes/Database/Triggers.php
 
 		-
@@ -14344,28 +14384,28 @@ parameters:
 			path: libraries/classes/Database/Triggers.php
 
 		-
+			message: "#^Method PhpMyAdmin\\\\Database\\\\Triggers\\:\\:getErrorCode\\(\\) should return int but returns mixed\\.$#"
+			count: 1
+			path: libraries/classes/Database/Triggers.php
+
+		-
 			message: "#^Method PhpMyAdmin\\\\Database\\\\Triggers\\:\\:sendEditor\\(\\) has parameter \\$item with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: libraries/classes/Database/Triggers.php
 
 		-
-			message: "#^Offset 'create' does not exist on array\\|null\\.$#"
-			count: 1
-			path: libraries/classes/Database/Triggers.php
-
-		-
-			message: "#^Offset 'drop' does not exist on array\\|null\\.$#"
-			count: 1
-			path: libraries/classes/Database/Triggers.php
-
-		-
 			message: "#^Only booleans are allowed in a negated boolean, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given\\.$#"
-			count: 4
+			count: 5
 			path: libraries/classes/Database/Triggers.php
 
 		-
 			message: "#^Only booleans are allowed in a negated boolean, int\\<0, max\\> given\\.$#"
 			count: 2
+			path: libraries/classes/Database/Triggers.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, PhpMyAdmin\\\\Dbal\\\\ResultInterface\\|false given\\.$#"
+			count: 1
 			path: libraries/classes/Database/Triggers.php
 
 		-
@@ -14395,7 +14435,7 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$identifier of static method PhpMyAdmin\\\\Util\\:\\:backquote\\(\\) expects string\\|Stringable\\|null, mixed given\\.$#"
-			count: 8
+			count: 12
 			path: libraries/classes/Database/Triggers.php
 
 		-
@@ -14409,8 +14449,18 @@ parameters:
 			path: libraries/classes/Database/Triggers.php
 
 		-
+			message: "#^Parameter \\#1 \\$name of method PhpMyAdmin\\\\Database\\\\Triggers\\:\\:getQueryFromRequest\\(\\) expects string\\|null, mixed given\\.$#"
+			count: 2
+			path: libraries/classes/Database/Triggers.php
+
+		-
 			message: "#^Parameter \\#1 \\$query of method PhpMyAdmin\\\\DatabaseInterface\\:\\:tryQuery\\(\\) expects string, mixed given\\.$#"
 			count: 1
+			path: libraries/classes/Database/Triggers.php
+
+		-
+			message: "#^Parameter \\#1 \\$str of function mb_strtolower expects string, mixed given\\.$#"
+			count: 2
 			path: libraries/classes/Database/Triggers.php
 
 		-

@@ -14,6 +14,11 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\MockObject\Stub;
+
+use function count;
+use function implode;
+use function preg_replace;
 
 /**
  * @covers \PhpMyAdmin\Database\Routines
@@ -24,6 +29,9 @@ class RoutinesTest extends AbstractTestCase
 {
     /** @var Routines */
     private $routines;
+
+    /** @var string[] */
+    private $queries = [];
 
     /**
      * Set up
@@ -1415,5 +1423,145 @@ class RoutinesTest extends AbstractTestCase
                 1,
             ],
         ];
+    }
+
+    /**
+     * @param int[]    $errorCodes
+     * @param string[] $expectedQueries
+     *
+     * @dataProvider providerEditRoutine
+     */
+    #[DataProvider('providerEditRoutine')]
+    public function testEditRoutine(
+        string $newName,
+        string $newType,
+        array $errorCodes,
+        array $expectedQueries,
+        string $error
+    ): void {
+        $GLOBALS['errors'] = [];
+        $_POST = [
+            'editor_process_edit' => '1',
+            'item_original_name' => 'old',
+            'item_original_type' => 'PROCEDURE',
+            'item_name' => $newName,
+            'item_type' => $newType,
+            'item_returntype' => 'INT',
+            'item_definition' => 'BODY',
+        ];
+
+        $routines = new Routines(
+            $this->getDbiWithErrors($errorCodes),
+            new Template(),
+            $this->createStub(ResponseRenderer::class)
+        );
+        /** @var string[] $errors */
+        $errors = $routines->handleRequestCreateOrEdit([], 'db');
+
+        $queries = preg_replace('/pma_[0-9a-f]{16}/', 'pma_trial', $this->queries);
+        self::assertSame($expectedQueries, $queries);
+        self::assertStringContainsString($error, implode('', $errors));
+        self::assertCount($error === '' ? 0 : 1, $errors);
+        self::assertSame([], $GLOBALS['errors']);
+    }
+
+    public function testEditRoutineWithoutAutomaticPrivileges(): void
+    {
+        $GLOBALS['errors'] = [];
+        $_POST = [
+            'editor_process_edit' => '1',
+            'item_original_name' => 'old',
+            'item_original_type' => 'PROCEDURE',
+            'item_name' => 'old',
+            'item_type' => 'PROCEDURE',
+            'item_definition' => 'BODY',
+        ];
+
+        $dbi = $this->getDbiWithErrors([0, 0]);
+        $dbi->method('fetchValue')->willReturn('0');
+        $routines = new Routines($dbi, new Template(), $this->createStub(ResponseRenderer::class));
+
+        self::assertSame([], $routines->handleRequestCreateOrEdit([], 'db'));
+        self::assertSame(
+            ["DROP PROCEDURE `old`;\n", 'CREATE PROCEDURE `old`() NOT DETERMINISTIC BODY'],
+            $this->queries
+        );
+    }
+
+    /** @return iterable<string, array{string, string, int[], string[], string}> */
+    public static function providerEditRoutine(): iterable
+    {
+        $trial = 'CREATE PROCEDURE `pma_trial`() NOT DETERMINISTIC BODY';
+        $dropTrial = 'DROP PROCEDURE `pma_trial`;';
+        $drop = "DROP PROCEDURE `old`;\n";
+        $create = 'CREATE PROCEDURE `old`() NOT DETERMINISTIC BODY';
+        $rename = 'CREATE PROCEDURE `new`() NOT DETERMINISTIC BODY';
+        $function = 'CREATE FUNCTION `old`() RETURNS INT NOT DETERMINISTIC BODY';
+
+        yield 'accepted' => ['old', 'PROCEDURE', [0, 0, 0, 0], [$trial, $dropTrial, $drop, $create], ''];
+        yield 'refused' => ['old', 'PROCEDURE', [1227], [$trial], 'failed: "CREATE PROCEDURE `old`'];
+        yield 'error has the real name' => ['old', 'PROCEDURE', [1320], [$trial], '#1320 - CREATE PROCEDURE `old`'];
+        yield 'trial can not be removed' => ['old', 'PROCEDURE', [0, 1370], [$trial, $dropTrial], '#1370'];
+        yield 'only the case changes' => [
+            'OLD',
+            'PROCEDURE',
+            [0, 0, 0, 0],
+            [$trial, $dropTrial, $drop, 'CREATE PROCEDURE `OLD`() NOT DETERMINISTIC BODY'],
+            '',
+        ];
+
+        yield 'renamed' => [
+            'new',
+            'PROCEDURE',
+            [0, 0, 0, 0],
+            [$rename, 'DROP PROCEDURE `new`;', $drop, $rename],
+            '',
+        ];
+
+        yield 'new name is taken' => ['new', 'PROCEDURE', [1304], [$rename], '#1304'];
+        yield 'changed type' => [
+            'old',
+            'FUNCTION',
+            [0, 0, 0, 0],
+            [$function, 'DROP FUNCTION `old`;', $drop, $function],
+            '',
+        ];
+
+        yield 'drop fails' => ['old', 'PROCEDURE', [0, 0, 1370], [$trial, $dropTrial, $drop], '#1370'];
+        yield 'old version is restored' => [
+            'old',
+            'PROCEDURE',
+            [0, 0, 0, 1227, 0],
+            [$trial, $dropTrial, $drop, $create, 'CREATE PROCEDURE backup'],
+            '#1227',
+        ];
+    }
+
+    /**
+     * @param int[] $errorCodes Error code for each executed query, 0 if it succeeds
+     *
+     * @return DatabaseInterface&Stub
+     */
+    private function getDbiWithErrors(array $errorCodes): DatabaseInterface
+    {
+        $dbi = $this->createStub(DatabaseInterface::class);
+        $dbi->method('escapeString')->willReturnArgument(0);
+        $dbi->method('getDefinition')->willReturn('CREATE PROCEDURE backup');
+        $dbi->method('tryQuery')->willReturnCallback(
+            function (string $query) use ($errorCodes): bool {
+                $this->queries[] = $query;
+
+                return $errorCodes[count($this->queries) - 1] === 0;
+            }
+        );
+        $dbi->method('getError')->willReturnCallback(
+            function () use ($errorCodes): string {
+                $last = count($this->queries) - 1;
+
+                return '#' . $errorCodes[$last] . ' - ' . $this->queries[$last];
+            }
+        );
+
+        return $dbi;
     }
 }

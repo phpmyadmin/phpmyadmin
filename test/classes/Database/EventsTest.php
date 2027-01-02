@@ -13,6 +13,10 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+use function count;
+use function implode;
+use function preg_replace;
+
 /**
  * @covers \PhpMyAdmin\Database\Events
  */
@@ -22,6 +26,9 @@ class EventsTest extends AbstractTestCase
 {
     /** @var Events */
     private $events;
+
+    /** @var string[] */
+    private $queries = [];
 
     /**
      * Set up
@@ -466,5 +473,99 @@ class EventsTest extends AbstractTestCase
         yield ['ON', '1'];
         yield ['OFF', '0'];
         yield ['OFF', 'Unknown'];
+    }
+
+    /**
+     * @param int[]    $errorCodes
+     * @param string[] $expectedQueries
+     *
+     * @dataProvider providerEditEvent
+     */
+    #[DataProvider('providerEditEvent')]
+    public function testEditEvent(string $newName, array $errorCodes, array $expectedQueries, string $error): void
+    {
+        $GLOBALS['errors'] = [];
+        $_POST = $_REQUEST = [
+            'editor_process_edit' => '1',
+            'item_original_name' => 'old',
+            'item_name' => $newName,
+            'item_type' => 'RECURRING',
+            'item_interval_value' => '1',
+            'item_interval_field' => 'DAY',
+            'item_status' => 'ENABLED',
+            'item_definition' => 'SELECT 1',
+        ];
+
+        $events = new Events(
+            $this->getDbiWithErrors($errorCodes),
+            $this->createStub(Template::class),
+            $this->createStub(ResponseRenderer::class)
+        );
+        $this->expectOutputRegex('/^/');
+        $events->handleEditor();
+
+        $queries = preg_replace('/pma_[0-9a-f]{16}/', 'pma_trial', $this->queries);
+        self::assertSame($expectedQueries, $queries);
+        self::assertStringContainsString($error, implode('', $GLOBALS['errors']));
+        self::assertCount($error === '' ? 0 : 1, $GLOBALS['errors']);
+    }
+
+    /** @return iterable<string, array{string, int[], string[], string}> */
+    public static function providerEditEvent(): iterable
+    {
+        $schedule = ' ON SCHEDULE EVERY 1 DAY ON COMPLETION ';
+        $trial = 'CREATE EVENT `pma_trial`' . $schedule . 'PRESERVE DISABLE DO SELECT 1';
+        $dropTrial = 'DROP EVENT IF EXISTS `pma_trial`;';
+        $drop = "DROP EVENT IF EXISTS `old`;\n";
+        $create = 'CREATE EVENT `old`' . $schedule . 'NOT PRESERVE ENABLE DO SELECT 1';
+        $trialRename = 'CREATE EVENT `new`' . $schedule . 'PRESERVE DISABLE DO SELECT 1';
+        $rename = 'CREATE EVENT `new`' . $schedule . 'NOT PRESERVE ENABLE DO SELECT 1';
+        $changeCase = 'CREATE EVENT `OLD`' . $schedule . 'NOT PRESERVE ENABLE DO SELECT 1';
+
+        yield 'accepted' => ['old', [0, 0, 0, 0], [$trial, $dropTrial, $drop, $create], ''];
+        yield 'refused' => ['old', [1227], [$trial], 'failed: "CREATE EVENT `old`'];
+        yield 'trial can not be removed' => ['old', [0, 1227], [$trial, $dropTrial], '#1227'];
+        yield 'only the case changes' => ['OLD', [0, 0, 0, 0], [$trial, $dropTrial, $drop, $changeCase], ''];
+        yield 'renamed' => [
+            'new',
+            [0, 0, 0, 0],
+            [$trialRename, 'DROP EVENT IF EXISTS `new`;', $drop, $rename],
+            '',
+        ];
+
+        yield 'new name is taken' => ['new', [1537], [$trialRename], '#1537'];
+        yield 'drop fails' => ['old', [0, 0, 1227], [$trial, $dropTrial, $drop], '#1227'];
+        yield 'old version is restored' => [
+            'old',
+            [0, 0, 0, 1227, 0],
+            [$trial, $dropTrial, $drop, $create, 'CREATE EVENT backup'],
+            '#1227',
+        ];
+    }
+
+    /**
+     * @param int[] $errorCodes Error code for each executed query, 0 if it succeeds
+     */
+    private function getDbiWithErrors(array $errorCodes): DatabaseInterface
+    {
+        $dbi = $this->createStub(DatabaseInterface::class);
+        $dbi->method('escapeString')->willReturnArgument(0);
+        $dbi->method('getDefinition')->willReturn('CREATE EVENT backup');
+        $dbi->method('tryQuery')->willReturnCallback(
+            function (string $query) use ($errorCodes): bool {
+                $this->queries[] = $query;
+
+                return $errorCodes[count($this->queries) - 1] === 0;
+            }
+        );
+        $dbi->method('getError')->willReturnCallback(
+            function () use ($errorCodes): string {
+                $last = count($this->queries) - 1;
+
+                return '#' . $errorCodes[$last] . ' - ' . $this->queries[$last];
+            }
+        );
+
+        return $dbi;
     }
 }
