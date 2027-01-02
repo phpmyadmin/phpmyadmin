@@ -895,8 +895,34 @@ class InsertEditTest extends AbstractTestCase
                     'html' => '&lt;',
                 ],
             ],
-            2,
+            3,
         ], $result);
+
+        $resultWithEmpty = $this->callFunction(
+            $this->insertEdit,
+            InsertEdit::class,
+            'getColumnSetValueAndSelectSize',
+            [
+                [],
+                [
+                    'a',
+                    '',
+                ],
+            ]
+        );
+        self::assertSame([
+            [
+                [
+                    'plain' => 'a',
+                    'html' => 'a',
+                ],
+                [
+                    'plain' => '',
+                    'html' => '',
+                ],
+            ],
+            2,
+        ], $resultWithEmpty);
 
         $column['values'] = [
             1,
@@ -2621,6 +2647,49 @@ class InsertEditTest extends AbstractTestCase
         );
 
         self::assertSame('uuid_v7()', $result);
+    }
+
+    public function testGetCurrentValueForSetColumnWithEmptyOption(): void
+    {
+        $_POST = ['fields' => ['multi_edit' => [0 => [0 => ['']]]]];
+        $result = $this->insertEdit->getCurrentValueForDifferentTypes(
+            false,
+            '0',
+            ['set'],
+            '',
+            [],
+            0,
+            [],
+            [],
+            [],
+            true,
+            true,
+            '',
+            'test_table',
+            []
+        );
+
+        self::assertSame("''", $result);
+
+        $_POST = ['fields' => ['multi_edit' => [0 => [0 => ['', 'a', 'b']]]]];
+        $result = $this->insertEdit->getCurrentValueForDifferentTypes(
+            false,
+            '0',
+            ['set'],
+            '',
+            [],
+            0,
+            [],
+            [],
+            [],
+            true,
+            true,
+            '',
+            'test_table',
+            []
+        );
+
+        self::assertSame("'a,b'", $result);
     }
 
     /**

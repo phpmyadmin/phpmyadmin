@@ -1,5 +1,9 @@
-{% set values_amount = values|length %}
+{% set has_empty = '' in values %}
+{% set values_amount = values|length + (has_empty ? 0 : 1) %}
 <select class="resize-vertical" size="{{ values_amount < 10 ? values_amount : 10 }}" multiple>
+{% if not has_empty %}
+    <option value=""></option>
+{% endif %}
   {% for value in values %}
     <option value="{{ value }}"{{ value in current_values ? ' selected' }}>{{ value }}</option>
   {% endfor %}
