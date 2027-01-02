@@ -148,7 +148,7 @@ AJAX.registerOnload('database/search.js', function () {
                         scrollTop: $('#browse-results').offset().top
                     }, 1000);
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         });
     });
@@ -180,7 +180,7 @@ AJAX.registerOnload('database/search.js', function () {
 
             $.post(url, params, function (data) {
                 if (typeof data === 'undefined' || !data.success) {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                     return;
                 }
 
@@ -243,7 +243,7 @@ AJAX.registerOnload('database/search.js', function () {
                     .show();
             } else {
                 // error message (zero rows)
-                $('#searchresults').html(data.error).show();
+                $('#searchresults').html(data && data.error ? data.error : Messages.strErrorProcessingRequest).show();
             }
 
             Functions.ajaxRemoveMessage($msgbox);

@@ -82,7 +82,7 @@ AJAX.registerOnload('table/structure.js', function () {
                 } else if ($('.error:not(.tab)').length !== 0) {
                     $('.error:not(.tab)').remove();
                 }
-                if (typeof data.success !== 'undefined' && data.success === true) {
+                if (typeof data !== 'undefined' && data !== null && data.success === true) {
                     $('#page_content')
                         .empty()
                         .append(data.message)
@@ -99,7 +99,7 @@ AJAX.registerOnload('table/structure.js', function () {
                     if (typeof data.structure_refresh_route === 'string') {
                         // Fetch the table structure right after adding a new column
                         $.get(data.structure_refresh_route, function (data) {
-                            if (typeof data.success !== 'undefined' && data.success === true) {
+                            if (typeof data !== 'undefined' && data !== null && data.success === true) {
                                 $('#page_content').append(data.message).show();
                             }
                         });
@@ -107,7 +107,7 @@ AJAX.registerOnload('table/structure.js', function () {
                         CommonActions.refreshMain('index.php?route=/table/structure');
                     }
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             }); // end $.post()
         }
@@ -235,7 +235,12 @@ AJAX.registerOnload('table/structure.js', function () {
                     $('.index_info').replaceWith(data.indexes_list);
                     Navigation.reload();
                 } else {
-                    Functions.ajaxShowMessage(Messages.strErrorProcessingRequest + ' : ' + data.error, false);
+                    Functions.ajaxShowMessage(
+                        data && data.error
+                            ? Messages.strErrorProcessingRequest + ' : ' + data.error
+                            : Messages.strErrorProcessingRequest,
+                        false
+                    );
                 }
             }); // end $.post()
         });

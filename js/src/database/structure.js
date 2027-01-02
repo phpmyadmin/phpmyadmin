@@ -339,7 +339,12 @@ AJAX.registerOnload('database/structure.js', function () {
                     $tr.find('.tbl_size, .tbl_overhead').text('-');
                     DatabaseStructure.adjustTotals();
                 } else {
-                    Functions.ajaxShowMessage(Messages.strErrorProcessingRequest + ' : ' + data.error, false);
+                    Functions.ajaxShowMessage(
+                        data && data.error
+                            ? Messages.strErrorProcessingRequest + ' : ' + data.error
+                            : Messages.strErrorProcessingRequest,
+                        false
+                    );
                 }
             }); // end $.post()
         }, Functions.loadForeignKeyCheckbox);
@@ -392,7 +397,12 @@ AJAX.registerOnload('database/structure.js', function () {
                     Navigation.reload();
                     Functions.ajaxRemoveMessage($msg);
                 } else {
-                    Functions.ajaxShowMessage(Messages.strErrorProcessingRequest + ' : ' + data.error, false);
+                    Functions.ajaxShowMessage(
+                        data && data.error
+                            ? Messages.strErrorProcessingRequest + ' : ' + data.error
+                            : Messages.strErrorProcessingRequest,
+                        false
+                    );
                 }
             }); // end $.post()
         }, Functions.loadForeignKeyCheckbox);

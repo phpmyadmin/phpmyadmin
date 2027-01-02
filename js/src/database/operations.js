@@ -74,7 +74,7 @@ AJAX.registerOnload('database/operations.js', function () {
                             });
                     });
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             }); // end $.post()
         });
@@ -109,7 +109,7 @@ AJAX.registerOnload('database/operations.js', function () {
                 }
                 Navigation.reload();
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }); // end $.post()
     }); // end copy database
@@ -134,7 +134,7 @@ AJAX.registerOnload('database/operations.js', function () {
             if (typeof data !== 'undefined' && data.success === true) {
                 Functions.ajaxShowMessage(data.message);
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }); // end $.post()
     }); // end change charset
@@ -169,7 +169,7 @@ AJAX.registerOnload('database/operations.js', function () {
                         }
                     );
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             });
         });

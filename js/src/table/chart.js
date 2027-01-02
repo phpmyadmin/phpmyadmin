@@ -379,7 +379,7 @@ AJAX.registerOnload('table/chart.js', function () {
                 drawChart();
                 Functions.ajaxRemoveMessage($msgbox);
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }, 'json'); // end $.post()
 

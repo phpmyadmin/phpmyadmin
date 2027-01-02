@@ -117,7 +117,7 @@ TableRelation.getDropdownValues = function ($dropdown) {
                     TableRelation.setDropdownValues($columnDd.slice(1), data.columns);
                 }
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }
     });

@@ -51,7 +51,7 @@ var confirmAndPost = function (linkObject, action) {
                 $('.sqlqueryresults').html(data.sql_query);
                 Functions.highlightSql($('#page_content'));
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         });
     }, Functions.loadForeignKeyCheckbox);
@@ -90,7 +90,7 @@ AJAX.registerOnload('table/operations.js', function () {
                 // Refresh navigation when the table is copied
                 Navigation.reload();
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }); // end $.post()
     });// end of copyTable ajax submit
@@ -113,7 +113,7 @@ AJAX.registerOnload('table/operations.js', function () {
                 // Refresh navigation when the table is copied
                 Navigation.reload();
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         });
     });
@@ -163,7 +163,7 @@ AJAX.registerOnload('table/operations.js', function () {
                     // Refresh navigation when the table is renamed
                     Navigation.reload();
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             });
         }
@@ -215,7 +215,7 @@ AJAX.registerOnload('table/operations.js', function () {
                 scrollToTop();
             } else {
                 $tempDiv = $('<div id=\'temp_div\'></div>');
-                $tempDiv.html(data.error);
+                $tempDiv.html(data && data.error ? data.error : Messages.strErrorProcessingRequest);
 
                 var $error;
                 if ($tempDiv.find('.error code').length !== 0) {
@@ -286,7 +286,7 @@ AJAX.registerOnload('table/operations.js', function () {
                         }
                     );
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             });
         }, Functions.loadForeignKeyCheckbox);
@@ -320,7 +320,7 @@ AJAX.registerOnload('table/operations.js', function () {
                         }
                     );
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             });
         });

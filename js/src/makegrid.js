@@ -976,8 +976,8 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
                     };
                     g.lastXHR = $.post('index.php?route=/sql/get-enum-values', postParams, function (data) {
                         g.lastXHR = null;
-                        if (typeof data === 'object' && data.success === false) {
-                            Functions.ajaxShowMessage(data.error, undefined, 'error');
+                        if (typeof data !== 'object' || data === null || data.success === false) {
+                            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, undefined, 'error');
                             return;
                         }
                         $editArea.removeClass('edit_area_loading');
@@ -1018,8 +1018,8 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
 
                     g.lastXHR = $.post('index.php?route=/sql/get-set-values', postParams, function (data) {
                         g.lastXHR = null;
-                        if (typeof data === 'object' && data.success === false) {
-                            Functions.ajaxShowMessage(data.error, undefined, 'error');
+                        if (typeof data !== 'object' || data === null || data.success === false) {
+                            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, undefined, 'error');
                             return;
                         }
                         $editArea.removeClass('edit_area_loading');
@@ -1074,7 +1074,7 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
                                 $td.data('original_data', data.value);
                                 $(g.cEdit).find('.edit_box').val(data.value);
                             } else {
-                                Functions.ajaxShowMessage(data.error, false);
+                                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                             }
                         }); // end $.post()
                     }
@@ -1457,7 +1457,7 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
 
                             g.isCellEdited = false;
                         } else {
-                            Functions.ajaxShowMessage(data.error, false);
+                            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                             if (!g.saveCellsAtOnce) {
                                 $(g.t).find('.to_be_saved')
                                     .removeClass('to_be_saved');

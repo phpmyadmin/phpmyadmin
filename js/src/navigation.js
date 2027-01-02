@@ -468,7 +468,7 @@ $(function () {
                 if (typeof data !== 'undefined' && data.success === true) {
                     Navigation.reload();
                 } else {
-                    Functions.ajaxShowMessage(data.error);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
                 }
             }
         });
@@ -487,7 +487,7 @@ $(function () {
                 $('#unhideNavItemModal').modal('show');
                 $('#unhideNavItemModal').find('.modal-body').first().html(data.message);
             } else {
-                Functions.ajaxShowMessage(data.error);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
         });
     });
@@ -515,7 +515,7 @@ $(function () {
                     }
                     Navigation.reload();
                 } else {
-                    Functions.ajaxShowMessage(data.error);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
                 }
             }
         });
@@ -633,7 +633,7 @@ Navigation.expandTreeNode = function ($expandElem, callback) {
                 }
                 Navigation.showFullName($destination);
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
             $icon.show();
             $throbber.remove();
@@ -910,7 +910,7 @@ Navigation.ensureSettings = function (selflink) {
                 setupValidation();
                 $('#pma_navigation_settings').find('form').attr('action', selflink);
             } else {
-                Functions.ajaxShowMessage(data.error);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
         });
     } else {
@@ -959,7 +959,7 @@ Navigation.reload = function (callback, paths) {
                 }
                 Navigation.treeStateUpdate();
             } else {
-                Functions.ajaxShowMessage(data.error);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
         });
     }
@@ -1044,7 +1044,7 @@ Navigation.treePagination = function ($this) {
                 );
             }
         } else {
-            Functions.ajaxShowMessage(data.error);
+            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             Functions.handleRedirectAndReload(data);
         }
         Navigation.treeStateUpdate();

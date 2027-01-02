@@ -260,6 +260,9 @@ Functions.addDateTimePicker = function () {
  * @param data ajax response data
  */
 Functions.handleRedirectAndReload = function (data) {
+    if (typeof data === 'undefined' || data === null) {
+        return;
+    }
     if (parseInt(data.redirect_flag) === 1) {
         // add one more GET param to display session expiry msg
         if (window.location.href.indexOf('?') === -1) {
@@ -2053,7 +2056,7 @@ Functions.checkReservedWordColumns = function ($form) {
         url: 'index.php?route=/table/structure/reserved-word-check',
         data: $form.serialize(),
         success: function (data) {
-            if (typeof data.success !== 'undefined' && data.success === true) {
+            if (typeof data !== 'undefined' && data !== null && data.success === true) {
                 isConfirmed = confirm(data.message);
             }
         },
@@ -2643,7 +2646,7 @@ AJAX.registerOnload('functions.js', function () {
                         $.get(tableStructureUrl, params12, AJAX.responseHandler);
                     } else {
                         Functions.ajaxShowMessage(
-                            '<div class="alert alert-danger" role="alert">' + data.error + '</div>',
+                            '<div class="alert alert-danger" role="alert">' + (data && data.error ? data.error : Messages.strErrorProcessingRequest) + '</div>',
                             false
                         );
                     }
@@ -2677,7 +2680,7 @@ AJAX.registerOnload('functions.js', function () {
                 Functions.hideShowConnection($('.create_table_form select[name=tbl_storage_engine]'));
                 Functions.ajaxRemoveMessage($msgbox);
             } else {
-                Functions.ajaxShowMessage(data.error);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
         }); // end $.post()
     }
@@ -2887,7 +2890,7 @@ AJAX.registerOnload('functions.js', function () {
 
             $.post($theForm.attr('action'), $theForm.serialize() + CommonParams.get('arg_separator') + 'change_pw=' + thisValue, function (data) {
                 if (typeof data === 'undefined' || data.success !== true) {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                     return;
                 }
 
@@ -2905,7 +2908,7 @@ AJAX.registerOnload('functions.js', function () {
         };
         $.get($(this).attr('href'), { 'ajax_request': true }, function (data) {
             if (typeof data === 'undefined' || !data.success) {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 return;
             }
 
@@ -3526,7 +3529,7 @@ Functions.indexDialogModal = function (routeUrl, url, title, callbackSuccess, ca
                 }
                 Navigation.reload();
             } else {
-                var $tempDiv = $('<div id=\'temp_div\'><div>').append(data.error);
+                var $tempDiv = $('<div id=\'temp_div\'><div>').append(data && data.error ? data.error : Messages.strErrorProcessingRequest);
                 var $error;
                 if ($tempDiv.find('.error code').length !== 0) {
                     $error = $tempDiv.find('.error code').addClass('error');
@@ -3543,9 +3546,9 @@ Functions.indexDialogModal = function (routeUrl, url, title, callbackSuccess, ca
 
     var $msgbox = Functions.ajaxShowMessage();
     $.post(routeUrl, url, function (data) {
-        if (typeof data !== 'undefined' && data.success === false) {
+        if (typeof data !== 'object' || data === null || data.success === false) {
             // in the case of an error, show the error message returned.
-            Functions.ajaxShowMessage(data.error, false);
+            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
         } else {
             Functions.ajaxRemoveMessage($msgbox);
             // Show dialog if the request was successful
@@ -3788,7 +3791,7 @@ Functions.toggleButton = function ($obj) {
                 // eslint-disable-next-line no-eval
                 eval(callback);
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 $container.removeClass('isActive');
             }
         });
@@ -4179,7 +4182,7 @@ Functions.createViewModal = function ($this) {
                         $('.result_query').html(data.message);
                         Navigation.reload();
                     } else {
-                        Functions.ajaxShowMessage(data.error);
+                        Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
                     }
                 });
             });
@@ -4192,7 +4195,7 @@ Functions.createViewModal = function ($this) {
             });
             $('#createViewModal').modal('show');
         } else {
-            Functions.ajaxShowMessage(data.error);
+            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
         }
     });
 };
