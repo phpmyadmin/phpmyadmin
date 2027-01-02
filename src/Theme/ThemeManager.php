@@ -62,18 +62,15 @@ class ThemeManager
 
         $this->loadThemes();
 
-        if (! $this->themeExists($config->config->ThemeDefault)) {
-            throw new MissingTheme(sprintf(
-                __('Default theme %s not found!'),
-                htmlspecialchars($config->config->ThemeDefault),
-            ));
+        if ($this->themeExists($config->config->ThemeDefault)) {
+            $this->themeDefault = $config->config->ThemeDefault;
+        } else {
+            $this->themeDefault = self::FALLBACK_THEME;
         }
-
-        $this->themeDefault = $config->config->ThemeDefault;
 
         // check if user have a theme cookie
         $cookieTheme = $this->getThemeCookie();
-        if ($cookieTheme !== '') {
+        if ($cookieTheme !== '' && $this->themeExists($cookieTheme)) {
             $this->setActiveTheme($cookieTheme);
         } else {
             $this->setActiveTheme($this->themeDefault);
