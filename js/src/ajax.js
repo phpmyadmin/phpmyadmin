@@ -927,3 +927,12 @@ $(document).on('ajaxError', function (event, request, settings) {
         AJAX.xhr = null;
     }
 });
+
+/**
+ * Handle session expiry redirect/reload flags on any AJAX response
+ */
+$(document).on('ajaxSuccess', function (event, xhr, settings, data) {
+    if (typeof data === 'object' && data !== null && data.success === false) {
+        Functions.handleRedirectAndReload(data);
+    }
+});
