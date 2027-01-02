@@ -152,7 +152,7 @@ function loadGISEditor (value, field, type, inputName) {
             initGISEditorVisualization();
             prepareJSVersion();
         } else {
-            Functions.ajaxShowMessage(data.error, false);
+            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
         }
     }, 'json');
 }
@@ -186,7 +186,7 @@ function insertDataAndClose () {
         if (typeof data !== 'undefined' && data.success === true) {
             $('input[name=\'' + inputName + '\']').val(data.result);
         } else {
-            Functions.ajaxShowMessage(data.error, false);
+            Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
         }
     }, 'json');
     closeGISEditor();
@@ -240,7 +240,7 @@ AJAX.registerOnload('gis_data_editor.js', function () {
                 eval(data.openLayers);
                 initGISEditorVisualization();
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }, 'json');
     });
@@ -259,7 +259,7 @@ AJAX.registerOnload('gis_data_editor.js', function () {
                 initGISEditorVisualization();
                 prepareJSVersion();
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }, 'json');
     });

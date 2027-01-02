@@ -178,7 +178,7 @@ AJAX.registerOnload('table/select.js', function () {
                     .show();
                 $('html, body').animate({ scrollTop: 0 }, 'fast');
             } else {
-                $('#sqlqueryresultsouter').html(data.error);
+                $('#sqlqueryresultsouter').html(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
             Functions.highlightSql($('#sqlqueryresultsouter'));
         }); // end $.post()

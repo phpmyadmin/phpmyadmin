@@ -707,7 +707,12 @@ AJAX.registerOnload('indexes.js', function () {
                     Navigation.reload();
                     CommonActions.refreshMain('index.php?route=/table/structure');
                 } else {
-                    Functions.ajaxShowMessage(Messages.strErrorProcessingRequest + ' : ' + data.error, false);
+                    Functions.ajaxShowMessage(
+                        data && data.error
+                            ? Messages.strErrorProcessingRequest + ' : ' + data.error
+                            : Messages.strErrorProcessingRequest,
+                        false
+                    );
                 }
             }); // end $.post()
         });

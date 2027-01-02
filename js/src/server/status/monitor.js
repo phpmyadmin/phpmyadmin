@@ -2202,11 +2202,12 @@ AJAX.registerOnload('server/status/monitor.js', function () {
             if (typeof data !== 'undefined' && data.success === true) {
                 data = data.message;
             }
-            if (data.error) {
-                if (data.error.indexOf('1146') !== -1 || data.error.indexOf('1046') !== -1) {
-                    data.error = Messages.strServerLogError;
+            if (typeof data === 'undefined' || data === null || data.error) {
+                var errorMessage = data && data.error ? data.error : Messages.strErrorProcessingRequest;
+                if (errorMessage.indexOf('1146') !== -1 || errorMessage.indexOf('1046') !== -1) {
+                    errorMessage = Messages.strServerLogError;
                 }
-                $('#queryAnalyzerDialog').find('div.placeHolder').html('<div class="alert alert-danger" role="alert">' + data.error + '</div>');
+                $('#queryAnalyzerDialog').find('div.placeHolder').html('<div class="alert alert-danger" role="alert">' + errorMessage + '</div>');
                 return;
             }
             var totalTime = 0;

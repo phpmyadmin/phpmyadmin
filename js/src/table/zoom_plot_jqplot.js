@@ -400,7 +400,7 @@ AJAX.registerOnload('table/zoom_plot_jqplot.js', function () {
                     $('#sqlqueryresultsouter').html(data.sql_query);
                     Functions.highlightSql($('#sqlqueryresultsouter'));
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             }); // End $.post
         }// End database update

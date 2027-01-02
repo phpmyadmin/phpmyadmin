@@ -85,7 +85,7 @@ AJAX.registerOnload('server/databases.js', function () {
                     Navigation.reload();
                 } else {
                     $form.find('tr.removeMe').removeClass('removeMe');
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             });
 
@@ -129,7 +129,7 @@ AJAX.registerOnload('server/databases.js', function () {
                 var params = 'ajax_request=true' + CommonParams.get('arg_separator') + 'ajax_page_request=true';
                 $.get(dbStructUrl, params, AJAX.responseHandler);
             } else {
-                Functions.ajaxShowMessage(data.error, false);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
             }
         }); // end $.post()
     }); // end $(document).on()

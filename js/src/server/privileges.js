@@ -55,7 +55,7 @@ function exportPrivilegesModalHandler (data, msgbox) {
         });
         return;
     }
-    Functions.ajaxShowMessage(data.error, false);
+    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
 }
 
 /**
@@ -78,7 +78,7 @@ const EditUserGroup = {
             },
             data => {
                 if (typeof data === 'undefined' || data.success !== true) {
-                    Functions.ajaxShowMessage(data.error, false, 'error');
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false, 'error');
 
                     return;
                 }
@@ -97,7 +97,7 @@ const EditUserGroup = {
                         form.serialize() + CommonParams.get('arg_separator') + 'ajax_request=1',
                         data => {
                             if (typeof data === 'undefined' || data.success !== true) {
-                                Functions.ajaxShowMessage(data.error, false, 'error');
+                                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false, 'error');
 
                                 return;
                             }
@@ -320,7 +320,7 @@ AJAX.registerOnload('server/privileges.js', function () {
                         $(Functions.checkboxesSel).trigger('change');
                     });
                 } else {
-                    Functions.ajaxShowMessage(data.error, false);
+                    Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest, false);
                 }
             }); // end $.post()
         });

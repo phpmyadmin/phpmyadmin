@@ -784,7 +784,7 @@ function savePrefsToLocalStorage (form) {
                 $form.hide('fast');
                 $form.prev('.click-hide-message').show('fast');
             } else {
-                Functions.ajaxShowMessage(data.error);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
         },
         complete: function () {

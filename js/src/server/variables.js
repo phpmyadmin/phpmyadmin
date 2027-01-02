@@ -108,7 +108,7 @@ AJAX.registerOnload('server/variables.js', function () {
                 Functions.ajaxRemoveMessage($msgbox);
             } else {
                 $cell.removeClass('edit').html($myEditLink);
-                Functions.ajaxShowMessage(data.error);
+                Functions.ajaxShowMessage(data && data.error ? data.error : Messages.strErrorProcessingRequest);
             }
         });
     }
