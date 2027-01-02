@@ -14,6 +14,8 @@
  * @param enableReorder Optional, if false, column reordering feature will be disabled
  * @param enableVisib Optional, if false, show/hide column feature will be disabled
  * @param enableGridEdit Optional, if false, grid editing feature will be disabled
+ *
+ * @test-module makeGrid
  */
 // eslint-disable-next-line no-unused-vars
 var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGridEdit) {
@@ -768,7 +770,7 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
 
             // hide the cell editing area
             $(g.cEdit).hide();
-            $(g.cEdit).find('.edit_box').trigger('blur');
+            $(g.cEdit).find('.edit_box').off('keyup.datepicker').trigger('blur');
             g.isCellEditActive = false;
             g.currentEditCell = null;
             // destroy datepicker in edit area, if exist
@@ -1124,7 +1126,7 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
                         firstDay: firstDayOfCalendar
                     });
 
-                    $inputField.on('keyup', function (e) {
+                    $inputField.off('keyup.datepicker').on('keyup.datepicker', function (e) {
                         if (e.which === 13) {
                             // post on pressing "Enter"
                             e.preventDefault();
@@ -1566,6 +1568,9 @@ var makeGrid = function (t, enableResize, enableReorder, enableVisib, enableGrid
          *                and a <td> to which the grid_edit should move
          */
         saveOrPostEditedCell: function (options) {
+            if (!g.isCellEditActive || g.currentEditCell === null) {
+                return;
+            }
             var saved = g.saveEditedCell();
             // Check if $cfg['SaveCellsAtOnce'] is false
             if (!g.saveCellsAtOnce) {
