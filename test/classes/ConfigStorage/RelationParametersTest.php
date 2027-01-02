@@ -277,6 +277,12 @@ class RelationParametersTest extends TestCase
         self::assertTrue(RelationParameters::fromArray($params)->hasAllFeatures());
         $params['bookmarkwork'] = false;
         self::assertFalse(RelationParameters::fromArray($params)->hasAllFeatures());
+        $params['allworks'] = true;
+        $relationParameters = RelationParameters::fromArray($params);
+        self::assertTrue($relationParameters->hasAllFeatures());
+        self::assertTrue($relationParameters->toArray()['allworks']);
+        self::assertFalse(RelationParameters::fromArray(['allworks' => true])->hasAllFeatures());
+        self::assertFalse(RelationParameters::fromArray(['db' => 'db', 'allworks' => 1])->hasAllFeatures());
     }
 
     /**
